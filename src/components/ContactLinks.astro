@@ -1,0 +1,65 @@
+---
+// Los tres enlaces de contacto, en una fila que ocupa todo el ancho.
+import { profile } from "../data/profile";
+---
+
+<ul>
+  {profile.links.map(({ label, detail, href }) => (
+    <li>
+      <a href={href}>
+        <span class="label">{label}</span>
+        <span class="detail">{detail}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    border-top: var(--line);
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+  }
+
+  li + li {
+    border-left: var(--line);
+  }
+
+  a {
+    display: flex;
+    height: 100%;
+    min-height: clamp(4rem, 12svh, 9rem);
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-s) var(--space-links);
+    font-family: var(--font-label);
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  .label {
+    font-size: var(--size-label);
+    font-weight: 700;
+  }
+
+  .detail {
+    font-size: var(--size-small);
+    overflow-wrap: anywhere;
+  }
+
+  /* En un celular en vertical no hay ancho para el detalle: alcanza con el nombre. */
+  @media (max-width: 40rem) and (orientation: portrait) {
+    .detail {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+</style>

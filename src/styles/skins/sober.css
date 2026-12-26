@@ -1,0 +1,49 @@
+/* Minimalista: blanco y negro, un verde muy suave, una sola letra y mucho aire. */
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
+
+[data-skin="sober"] {
+  --color-background: #ffffff;
+  --color-text: #000000;
+  --color-text-soft: #5c5c5c;
+  --color-hover: #f0f0f0;
+  --color-on-hover: #000000;
+  --color-highlight: #d3dccd;
+  --color-on-highlight: #000000;
+
+  --line: 1px solid var(--color-text);
+
+  --font-text: "Source Serif 4 Variable", Georgia, serif;
+  --font-label: var(--font-text);
+  --font-display: var(--font-text);
+  --weight-display: 400;
+  --tracking-display: -0.02em;
+  --size-small: clamp(0.9375rem, 0.7rem + 0.5vw, 1.25rem);
+  --size-text: clamp(1rem, max(0.75rem + 0.6vw, 2svh), 1.5rem);
+  --size-label: clamp(1rem, 0.8rem + 0.7vw, 1.5rem);
+  --size-title: clamp(1.0625rem, 0.9rem + 0.7vw, 1.625rem);
+  --size-section: clamp(1.625rem, 1rem + 2.6vw, 4rem);
+  --size-name: var(--size-section);
+  --size-lead: clamp(1.25rem, max(0.8rem + 1.3vw, 2.9svh), 2.75rem);
+  --size-display: clamp(2.25rem, min(11.4vw, 7svh), 6rem);
+}
+
+@media (orientation: landscape) {
+  [data-skin="sober"] {
+    --size-display: clamp(1.75rem, min(6.6vw, 13svh), 8rem);
+  }
+}
+
+[data-skin="sober"] .audience {
+  border-top: var(--line);
+}
+
+[data-skin="sober"] .featured .project {
+  border-top: var(--line);
+}
+
+[data-skin="sober"] .area {
+  color: var(--color-text-soft);
+  font-size: var(--size-text);
+  font-style: italic;
+}

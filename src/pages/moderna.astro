@@ -1,0 +1,164 @@
+---
+// Skin moderna: neobrutalista y de correo. El texto va suelto; las estampillas
+// son solo para los proyectos, y los botones son cuadrados.
+import "../styles/skins/medium.css";
+import Audience from "../components/Audience.astro";
+import FeaturedProjects from "../components/FeaturedProjects.astro";
+import Highlight from "../components/Highlight.astro";
+import ProjectStack from "../components/ProjectStack.astro";
+import SquareButton from "../components/SquareButton.astro";
+import { profile } from "../data/profile";
+import { skins } from "../data/skins";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const { message, highlight } = skins.medium;
+const { lead, detail, highlights } = profile.intro;
+const buttonColors = [
+  { background: "var(--color-green)", color: "var(--color-text)" },
+  { background: "var(--color-night)", color: "var(--color-green)" },
+  { background: "var(--color-text)", color: "var(--color-paper)" },
+];
+---
+
+<BaseLayout skin="medium">
+  <div class="first-screen">
+    <header>
+      <img src="/logos/medium.svg" alt="" width="185" height="92" />
+      <h1>{profile.name}</h1>
+    </header>
+
+    <main>
+      <div class="statement">
+        <p class="message">
+          <Highlight text={message} phrases={[highlight]} />
+        </p>
+        <p class="lead">{lead}</p>
+        <p class="detail">
+          <Highlight text={detail} phrases={highlights} />
+        </p>
+      </div>
+
+      <ul>
+        {profile.links.map((link, i) => (
+          <li>
+            <SquareButton {...link} {...buttonColors[i]} />
+          </li>
+        ))}
+      </ul>
+
+      <div class="projects">
+        <ProjectStack />
+      </div>
+    </main>
+  </div>
+
+  <FeaturedProjects skin="medium" />
+  <Audience current="medium" />
+</BaseLayout>
+
+<style>
+  /* La primera pantalla se ocupa entera. En horizontal van lado a lado el
+     texto, las estampillas y los contactos. En vertical, los contactos van antes que
+     las estampillas, para que se vean sin bajar. */
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: var(--navbar);
+    padding: var(--space-s) var(--space-l);
+    border-bottom: var(--line);
+    gap: var(--space-l);
+  }
+
+  header img {
+    width: auto;
+    height: clamp(2.5rem, 7svh, 4.5rem);
+  }
+
+  h1 {
+    font: 400 var(--size-title) / 1.2 var(--font-display);
+    text-transform: uppercase;
+  }
+
+  main {
+    display: grid;
+    flex: 1;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .statement {
+    display: grid;
+    align-content: center;
+    padding: min(var(--space-l), 2.5svh) var(--space-l);
+    gap: min(var(--space-m), 2svh);
+  }
+
+  .message {
+    --highlight-height: 72%;
+
+    font: 400 var(--size-display) / 1.2 var(--font-display);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .message :global(mark) {
+    white-space: nowrap;
+  }
+
+  .lead {
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .detail {
+    max-width: 44em;
+    font-size: var(--size-small);
+    line-height: 1.6;
+  }
+
+  .projects {
+    --stack-width: min(50vw, 30svh, 24rem);
+
+    display: grid;
+    min-height: calc(1.55 * var(--stack-width));
+    background: var(--color-green);
+    border-top: var(--line);
+    place-items: center;
+  }
+
+  ul {
+    display: grid;
+    padding: var(--space-m) var(--space-l) calc(var(--space-m) + var(--shadow));
+    gap: var(--space-m);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+  }
+
+  @media (orientation: landscape) {
+    main {
+      grid-template-columns: 1fr 34vw auto;
+      grid-template-rows: 1fr;
+    }
+
+    .projects {
+      --stack-width: min(24vw, 48svh);
+
+      min-height: 0;
+      border-top: 0;
+      border-left: var(--line);
+      grid-area: 1 / 2;
+    }
+
+    ul {
+      --square: min(15vw, 24svh);
+
+      align-content: space-evenly;
+      padding: min(var(--space-m), 2svh) var(--space-l);
+      border-left: var(--line);
+      grid-area: 1 / 3;
+      gap: min(var(--space-m), 2.5svh);
+      grid-template-columns: var(--square);
+    }
+  }
+</style>

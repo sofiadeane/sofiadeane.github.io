@@ -1,0 +1,34 @@
+---
+// Las capturas de un proyecto, cada una con su epígrafe. Se ven todas a la vez.
+import type { ProjectImage } from "../data/projects";
+import Screenshot from "./Screenshot.astro";
+
+interface Props {
+  images: ProjectImage[];
+  sizes: string;
+}
+
+const { images, sizes } = Astro.props;
+---
+
+{images.map(({ file, alt, caption }) => (
+  <figure>
+    <Screenshot file={file} alt={alt} sizes={sizes} />
+    <figcaption>{caption}</figcaption>
+  </figure>
+))}
+
+<style>
+  figure {
+    margin: 0;
+  }
+
+  figure :global(img) {
+    border: var(--line);
+  }
+
+  figcaption {
+    padding-top: var(--space-s);
+    font: var(--size-small) / 1.4 var(--font-label);
+  }
+</style>

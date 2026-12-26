@@ -1,0 +1,53 @@
+---
+// El botón redondo para pausar al pez. Aparece solo si hay movimiento
+// (scripts/dive/motion.ts), que también cambia el dibujo y el nombre.
+---
+
+<button type="button" hidden aria-label="Pausar" data-pause>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+    <path class="play" d="M8 4.5v15L20 12z"></path>
+  </svg>
+</button>
+
+<style>
+  button {
+    position: fixed;
+    z-index: 4;
+    right: var(--space-m);
+    bottom: var(--space-m);
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--color-accent);
+    background: var(--color-liquid);
+    border-radius: 50%;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  svg {
+    width: 24px;
+    fill: currentColor;
+  }
+
+  [aria-label="Pausar"] .play,
+  [aria-label="Seguir"] .pause {
+    display: none;
+  }
+
+  button:hover {
+    background: var(--color-accent);
+    color: var(--color-liquid);
+  }
+
+  button:focus-visible {
+    outline-color: var(--color-accent);
+    outline-offset: 3px;
+  }
+</style>

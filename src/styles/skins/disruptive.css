@@ -1,0 +1,106 @@
+/* Única: blanco que se hunde en negro, verde y letras gigantes. */
+@import "@fontsource-variable/unbounded";
+
+[data-skin="disruptive"] {
+  --color-background: #ffffff;
+  --color-text: #000000;
+  --color-liquid: #000000;
+  --color-on-liquid: #ffffff;
+  --color-accent: #7dff29;
+  --color-hover: #000000;
+  --color-on-hover: var(--color-accent);
+  --color-highlight: var(--color-accent);
+  --color-on-highlight: #000000;
+
+  --line: 3px solid var(--color-accent);
+
+  --font-text: "Unbounded Variable", sans-serif;
+  --font-label: var(--font-text);
+  --font-display: var(--font-text);
+  --weight-display: 900;
+  --tracking-display: -0.04em;
+  --size-small: clamp(0.75rem, 0.6rem + 0.5vw, 1.125rem);
+  --size-text: clamp(0.9375rem, 0.75rem + 0.6vw, 1.5rem);
+  --size-section: clamp(1.5rem, 0.8rem + 2.8vw, 4.25rem);
+  --size-name: clamp(1.5rem, 6.8vw, 7.5rem);
+  --size-lead: clamp(1.625rem, min(0.7rem + 3.4vw, 8.5svh), 5rem);
+  --size-title: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
+  --size-display: min(14.4vw, 8.4svh);
+  --size-page: min(11.6vw, 40svh);
+}
+
+@media (orientation: landscape) {
+  [data-skin="disruptive"] {
+    --size-display: min(8.4vw, 15svh);
+  }
+}
+
+@media (orientation: landscape) and (min-width: 50rem) {
+  [data-skin="disruptive"] {
+    --size-name: min(4.1vw, 7.5rem); /* el nombre comparte el ancho con la captura */
+  }
+}
+
+[data-skin="disruptive"] .audience {
+  position: relative;
+  z-index: 3; /* delante del agua y del pez */
+  background: var(--color-liquid);
+  padding-bottom: 5.5rem; /* lugar para el botón de pausa */
+  color: var(--color-on-liquid);
+}
+
+[data-skin="disruptive"] .featured {
+  position: relative;
+  z-index: 3; /* delante del agua */
+  background: var(--color-liquid);
+  color: var(--color-on-liquid);
+
+  --color-hover: var(--color-accent);
+  --color-on-hover: var(--color-liquid);
+}
+
+[data-skin="disruptive"] .featured > h2 {
+  text-align: center;
+}
+
+[data-skin="disruptive"] .featured .more {
+  margin-inline: auto;
+}
+
+[data-skin="disruptive"] .featured h3 {
+  text-transform: uppercase;
+}
+
+/* La flecha dice que el nombre es un enlace. Ocupa su lugar siempre, para que el nombre
+   no se mueva al aparecer. El segundo texto vacío evita que se lea en voz alta. */
+[data-skin="disruptive"] .featured h3::after {
+  content: "\a0↗\fe0e" / "";
+  opacity: 0;
+}
+
+[data-skin="disruptive"] .project:is(:hover, :focus-visible) h3::after {
+  opacity: 1;
+}
+
+/* En una pantalla táctil no hay puntero que pasar por encima: se ve siempre. */
+@media (hover: none) {
+  [data-skin="disruptive"] .featured h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.14em;
+  }
+
+  [data-skin="disruptive"] .featured h3::after {
+    opacity: 1;
+  }
+}
+
+/* El tipo de proyecto va siempre resaltado. */
+[data-skin="disruptive"] .area {
+  width: fit-content;
+  padding: 0.1em 0.3em;
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  font-size: var(--size-text);
+  font-weight: 700;
+}

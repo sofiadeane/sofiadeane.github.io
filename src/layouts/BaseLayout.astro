@@ -1,0 +1,43 @@
+---
+// Lo común a todas las páginas: idioma, título, ícono y vista previa al compartir.
+import "../styles/tokens.css";
+import "../styles/base.css";
+import { profile } from "../data/profile";
+import { skins, type SkinId } from "../data/skins";
+
+interface Props {
+  skin?: SkinId; // la entrada no lleva ninguna
+  page?: { path: string; title: string; description: string }; // las portadas no la llevan
+}
+
+const { skin, page } = Astro.props;
+const title = page ? `${page.title} · ${profile.name}` : profile.name;
+const description = page?.description ?? (skin ? skins[skin].message : profile.intro.lead);
+const addressIn = (id: SkinId) => new URL(skins[id].path + (page?.path ?? ""), Astro.site);
+const url = skin ? addressIn(skin) : new URL("/", Astro.site);
+// Las tres skins dicen lo mismo: para los buscadores, la principal es la moderna.
+const canonical = skin ? addressIn("medium") : url;
+---
+
+<!doctype html>
+<html lang="es-AR" data-skin={skin}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`/icons/${skin ?? "medium"}.svg`} />
+
+    <!-- Lo que muestran las redes al compartir el link -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

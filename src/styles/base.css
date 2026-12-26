@@ -1,0 +1,90 @@
+/* Estilos generales, comunes a todas las páginas. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --navbar: space-between; /* el logo de un lado y el nombre del otro */
+}
+
+/* En el celular, el logo y el nombre van centrados. */
+@media not ((orientation: landscape) and (min-width: 50rem)) {
+  :root {
+    --navbar: center;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh; /* ocupa al menos toda la pantalla */
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--size-text) / 1.5 var(--font-text);
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* El resaltador. Va detrás del texto, para no tapar el renglón de arriba. */
+:has(> mark) {
+  isolation: isolate;
+}
+
+mark {
+  position: relative;
+  z-index: -1;
+  padding: 0 0.12em;
+  background: linear-gradient(var(--color-highlight) 0 0) no-repeat center / 100%
+    var(--highlight-height, 100%);
+  box-decoration-break: clone;
+  color: var(--color-on-highlight);
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+
+/* La primera pantalla ocupa siempre la ventana entera. */
+.first-screen {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+}
+
+/* Muestra dónde está el foco al navegar con teclado. */
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: -6px;
+}
+
+/* Al cambiar de skin, una página se funde con la otra. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Al llegar por un botón de públicos, la sección sigue a la vista aunque la letra
+   termine de cargar después y el texto cambie de alto. */
+html:has(#publicos:target) {
+  scroll-snap-type: y proximity;
+}
+
+#publicos {
+  scroll-snap-align: end;
+}

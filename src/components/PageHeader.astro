@@ -1,0 +1,54 @@
+---
+// El encabezado de las páginas internas: el logo lleva a la portada de la skin.
+import { profile } from "../data/profile";
+import { skins, type SkinId } from "../data/skins";
+
+interface Props {
+  skin: SkinId;
+  title: string;
+}
+
+const { skin, title } = Astro.props;
+---
+
+<header>
+  <a href={skins[skin].path}>
+    <img src={`/logos/${skin}.svg`} alt="" />
+    <span>{profile.name}</span>
+  </a>
+  <h1>{title}</h1>
+</header>
+
+<style>
+  header {
+    display: grid;
+    padding: var(--space-m) var(--space-l) var(--space-l);
+    gap: clamp(1.5rem, 8svh, 6rem);
+    grid-template-columns: minmax(0, 1fr); /* un título ancho no corre el logo de lugar */
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: var(--navbar);
+    font: var(--weight-display) var(--size-title) / 1.2 var(--font-display);
+    gap: var(--space-l);
+    text-decoration: none;
+    text-transform: var(--case-display, none);
+  }
+
+  a:focus-visible {
+    outline-offset: 2px;
+  }
+
+  img {
+    width: auto;
+    height: clamp(2.25rem, 7svh, 4.5rem);
+  }
+
+  h1 {
+    font: var(--weight-display) var(--size-page, var(--size-display)) / 1.1 var(--font-display);
+    letter-spacing: var(--tracking-display, normal);
+    text-transform: var(--case-display, none);
+  }
+</style>

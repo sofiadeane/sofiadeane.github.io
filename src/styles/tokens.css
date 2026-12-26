@@ -1,0 +1,11 @@
+/* Medidas comunes a todas las skins. Los colores y las letras están en skins/. */
+
+:root {
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: clamp(1.25rem, 3vw, 2.5rem);
+  --space-links: clamp(0.75rem, 2vw, 2.5rem);
+
+  --font-system: system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+}

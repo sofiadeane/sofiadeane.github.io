@@ -1,0 +1,156 @@
+---
+// Proyectos en la skin moderna: un bloque de color por proyecto. Cada uno lleva una
+// sola estampilla, con su captura principal; si hay otra captura, va suelta.
+import "../../styles/skins/medium.css";
+import Audience from "../../components/Audience.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ProjectImages from "../../components/ProjectImages.astro";
+import ProjectStory from "../../components/ProjectStory.astro";
+import Screenshot from "../../components/Screenshot.astro";
+import Stamp from "../../components/Stamp.astro";
+import { coverOf, projects, projectsPage } from "../../data/projects";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const sizes = "(orientation: landscape) 42vw, 100vw";
+---
+
+<BaseLayout skin="medium" page={projectsPage}>
+  <PageHeader skin="medium" title={projectsPage.title} />
+
+  <main>
+    {projects.map((project) => {
+      const cover = coverOf(project);
+
+      return (
+        <article id={project.id}>
+          <div class="name">
+            <p class="area">{project.area}</p>
+            <h2>{project.name}</h2>
+          </div>
+          <p class="problem">{project.problem}</p>
+          <div class="images">
+            {project.images.map((image) =>
+              image === cover ? (
+                <figure>
+                  <Stamp>
+                    <Screenshot file={image.file} alt={image.alt} sizes={sizes} />
+                    <figcaption>{image.caption}</figcaption>
+                  </Stamp>
+                </figure>
+              ) : (
+                <ProjectImages images={[image]} sizes={sizes} />
+              ),
+            )}
+          </div>
+          <ProjectStory project={project} />
+        </article>
+      );
+    })}
+  </main>
+
+  <Audience current="medium" page={projectsPage.path} />
+</BaseLayout>
+
+<style>
+  article {
+    display: grid;
+    padding: clamp(2.5rem, 9svh, 6rem) var(--space-l);
+    background: var(--block, var(--color-background));
+    border-top: var(--line);
+    color: var(--on-block, var(--color-text));
+    gap: var(--space-l);
+  }
+
+  /* Los colores de la paleta se turnan. */
+  article:nth-child(4n + 1) {
+    --block: var(--color-green);
+  }
+
+  article:nth-child(4n + 3) {
+    --block: var(--color-night);
+    --on-block: var(--color-paper);
+    --color-hover: var(--color-green);
+    --color-on-hover: var(--color-text);
+    --line: 3px solid var(--color-paper);
+
+    border-top-color: var(--color-text);
+  }
+
+  article:nth-child(4n) {
+    --block: var(--color-paper);
+  }
+
+  h2 {
+    font: 400 var(--size-name) / 1.1 var(--font-display);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .area {
+    padding-bottom: var(--space-s);
+  }
+
+  .problem {
+    max-width: 30em;
+    font-size: var(--size-label);
+    font-weight: 700;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .images {
+    display: grid;
+    align-content: start;
+    gap: var(--space-l);
+  }
+
+  /* La estampilla, apenas torcida. */
+  figure {
+    margin: 0;
+    color: var(--color-text);
+    transform: rotate(-1.5deg);
+  }
+
+  figure :global(img) {
+    border: 2px solid;
+  }
+
+  figcaption {
+    padding-top: var(--space-s);
+    font-size: var(--size-small);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* La captura de un lado y el texto del otro; en el proyecto siguiente, al revés. */
+  @media (orientation: landscape) and (min-width: 50rem) {
+    article {
+      --images: 1;
+      --text: 2;
+
+      column-gap: clamp(2rem, 6vw, 8rem);
+      grid-template-columns: 5fr 6fr;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    article:nth-of-type(even) figure {
+      transform: rotate(1.5deg);
+    }
+
+    article:nth-of-type(even) {
+      --images: 2;
+      --text: 1;
+
+      grid-template-columns: 6fr 5fr;
+    }
+
+    article > :global(*) {
+      grid-column: var(--text);
+    }
+
+    .images {
+      grid-column: var(--images);
+      grid-row: 1 / span 3;
+    }
+  }
+</style>

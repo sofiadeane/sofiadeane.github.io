@@ -1,0 +1,91 @@
+---
+// Un botón cuadrado y de color pleno, con sombra dura (skin moderna).
+
+interface Props {
+  href: string;
+  label: string;
+  detail: string;
+  background: string;
+  color: string;
+}
+
+const { href, label, detail, background, color } = Astro.props;
+// Si no entra en un renglón, el correo se corta antes de la arroba.
+const [user, domain] = detail.split("@");
+---
+
+<a href={href} style={{ background, color }}>
+  <svg viewBox="0 0 10 10" aria-hidden="true">
+    <path d="M1 9L9 1M2 1H9V8"></path>
+  </svg>
+  <span class="label">{label}</span>
+  <span class="detail">
+    {user}
+    {domain && (
+      <>
+        <wbr />@{domain}
+      </>
+    )}
+  </span>
+</a>
+
+<style>
+  a {
+    display: grid;
+    aspect-ratio: 1;
+    align-content: end;
+    padding: clamp(0.5rem, 1.1vw, 1.25rem);
+    border: var(--line);
+    box-shadow: var(--shadow) var(--shadow) 0 var(--color-text);
+    font-family: var(--font-label);
+    grid-template-rows: 1fr;
+    text-decoration: none;
+    transition: 120ms;
+    transition-property: transform, box-shadow;
+  }
+
+  /* Al pasar el puntero, el botón se aprieta contra la página. */
+  a:hover {
+    box-shadow: 0 0 0 var(--color-text);
+    transform: translate(var(--shadow), var(--shadow));
+  }
+
+  a:focus-visible {
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 22%;
+    fill: none;
+    justify-self: end;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .label {
+    font: 400 var(--size-label) / 1.3 var(--font-display);
+    text-transform: uppercase;
+  }
+
+  .detail {
+    font-size: clamp(0.75rem, 0.95vw, 1.125rem);
+    line-height: 1.3;
+  }
+
+  /* Si el botón es chico, alcanza con el nombre. */
+  @media (max-width: 40rem), (max-width: 60rem) and (orientation: landscape) {
+    .detail {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+</style>

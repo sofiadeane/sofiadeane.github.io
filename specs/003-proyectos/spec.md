@@ -1,0 +1,198 @@
+# 003 · Proyectos
+
+> Estado: **construida el 26/12/2026, falta que Sofía la revise**. Textos y plan aprobados por Sofía ese día.
+
+## Problema
+
+La portada dice qué hace Sofía, pero no lo muestra. El sello "Ver proyectos" lleva a la lista de repositorios de GitHub: ahí no se entiende qué resolvió cada proyecto ni qué parte hizo ella, sobre todo en los trabajos en equipo.
+
+## A quién le sirve
+
+- **A quien recluta sin perfil técnico:** entiende en un minuto qué problema había y qué cambió.
+- **A quien evalúa código:** llega con un clic al cambio exacto que hizo Sofía, sin buscar en el historial de un equipo.
+- **A Sofía:** tiene un relato corto y comprobable de cada proyecto, que también le sirve para una entrevista.
+
+## Historias
+
+1. Como persona que recluta, quiero ver qué problema resolvió cada proyecto, para saber si su experiencia sirve para mi búsqueda.
+2. Como persona que evalúa código, quiero ver qué hizo Sofía y abrir la evidencia, para no confundirlo con el trabajo de su equipo.
+3. Como persona que recluta para un área, quiero ver de qué área es cada proyecto, para ir directo al que me interesa.
+
+## Qué incluye
+
+Una página de proyectos en cada skin: `/minimalista/proyectos/`, `/moderna/proyectos/` y `/unica/proyectos/`. Se llega desde las tres portadas. En la moderna, el sello pasa a llevar ahí.
+
+### En la portada
+
+Después de la presentación, cada portada tiene una sección con los cuatro proyectos: la captura principal, el nombre y el tipo. La captura y el texto alternan los lados. Cada fila lleva al relato de ese proyecto y, al final, un botón lleva a la página entera. En la única, el título y el botón van centrados, y al pasar el puntero el nombre se subraya y muestra una flecha ↗. En una pantalla táctil se ven siempre, porque no hay puntero. En la moderna son bloques de color: las estampillas quedan solo en la pila de arriba.
+
+### En la página de proyectos
+
+Cada proyecto muestra siempre lo mismo, en este orden:
+
+| Parte       | Qué responde                                                       |
+| ----------- | ------------------------------------------------------------------ |
+| Nombre      | ¿Cómo se llama y de qué área es?                                   |
+| Problema    | ¿Qué le pasaba a quién?                                            |
+| Imágenes    | ¿Cómo se ve? Una o dos capturas, en las tres skins                 |
+| Qué hizo    | ¿Qué hizo Sofía? Seis puntos con su evidencia, en un desplegable   |
+| Contexto    | ¿Sola o en equipo? ¿De cuántas personas? ¿Dónde? ¿En qué estado?   |
+| Tecnologías | ¿Con qué se hizo? Solo lo que ella usó                             |
+| Enlaces     | ¿Dónde se ve? El código y, si existe, la versión que se puede usar |
+
+Al final de la página están los tres botones de públicos. Llevan a la misma página en otra skin, así la prueba de concepto se ve también con contenido más largo.
+
+### Orden
+
+Primero los proyectos abiertos, es decir, los que siguen en curso. Después, los terminados. En cada grupo, el más reciente va arriba.
+
+| Proyecto                     | Estado      | Último avance |
+| ---------------------------- | ----------- | ------------- |
+| UTN.BA Helper                | En revisión | 25/12/2026    |
+| Rediseño Red por la Infancia | En curso    | 3/12/2026     |
+| DonaTrack                    | Terminado   | 20/12/2026    |
+| Código a Voluntad            | Terminado   | 11/12/2026    |
+
+### Textos
+
+Cada afirmación salió de leer el cambio que enlaza. Arriba de los seis puntos, los proyectos en equipo dicen: **"Algunas de mis contribuciones"**.
+
+#### 1. UTN.BA Helper · Código abierto
+
+- **Problema:** planificar la carrera en la UTN obliga a cruzar a mano el plan, las correlativas y lo aprobado.
+- **Algunas de mis contribuciones:**
+  - Un planificador para elegir cuándo cursar cada materia y ver cómo queda la carrera. [PR 125](https://github.com/pablomatiasgomez/utn.ba-helper/pull/125)
+  - Avisos de lo que falta para cursar una materia y de cuáles atrasarían el título. [PR 125](https://github.com/pablomatiasgomez/utn.ba-helper/pull/125)
+  - Las correlativas a la vista en cada materia, en lugar de escondidas. [PR 122](https://github.com/pablomatiasgomez/utn.ba-helper/pull/122)
+  - Lo que falta para el título intermedio y las certificaciones. [PR 123](https://github.com/pablomatiasgomez/utn.ba-helper/pull/123)
+  - El plan para descargar en PDF, imagen o Excel, sin sumar dependencias. [PR 124](https://github.com/pablomatiasgomez/utn.ba-helper/pull/124)
+  - Privacidad: lo planificado queda en el navegador y los archivos no llevan nombre ni legajo. [PR 124](https://github.com/pablomatiasgomez/utn.ba-helper/pull/124) y [125](https://github.com/pablomatiasgomez/utn.ba-helper/pull/125)
+- **Contexto:** aporte individual a una extensión de Chrome que mantiene otra persona. Los cuatro cambios esperan su revisión.
+- **Tecnologías:** JavaScript, extensiones de Chrome.
+- **Enlaces:** [código](https://github.com/pablomatiasgomez/utn.ba-helper)
+
+#### 2. Rediseño Red por la Infancia · UX/UI
+
+- **Problema:** el sitio de la fundación no acompaña a quien llega desde el celular o necesita ayuda urgente. Solo el 4 % llega a la página "Necesito ayuda".
+- **Qué hice:**
+  - Una auditoría del sitio, con 21 problemas documentados.
+  - El análisis de 12 meses de Google Analytics.
+  - Una entrevista con la directora ejecutiva, que sumó dos públicos nuevos.
+  - La comparación con otras 18 organizaciones.
+  - Las decisiones de diseño: ayuda fija en todas las pantallas, primero el celular y una entrada para cada público.
+  - El sitio que cuenta el proceso, programado sin frameworks.
+- **Contexto:** trabajo individual para la fundación. Prototipo en curso, etapa 4 de 5.
+- **Tecnologías:** Figma, Google Analytics, HTML, CSS y JavaScript.
+- **Enlaces:** [caso de estudio](https://sofiadeane.github.io/redesign-Red-por-la-Infancia/) · [proceso](https://sofiadeane.github.io/redesign-Red-por-la-Infancia/proceso.html), que tiene la evidencia de los seis puntos
+
+#### 3. DonaTrack · Backend, datos y diseño
+
+- **Problema:** quien dona no sabe si su donación llegó, y a las organizaciones les cuesta seguirla. DonaTrack registra el recorrido completo.
+- **Algunas de mis contribuciones:**
+  - El prototipo navegable del sitio, con datos de ejemplo. [Demo](https://sofiadeane.github.io/frontend-donatrack/)
+  - La estética final de las pantallas, con guías para quien entra por primera vez. [PR 979](https://github.com/tsorren/DonaTrack-TP-DDS/pull/979)
+  - Un almacenamiento privado para planillas y fotos. De paso, cerró una falla que permitía leer cualquier archivo del servidor. [PR 908](https://github.com/tsorren/DonaTrack-TP-DDS/pull/908)
+  - El pedido de entregas: si un transporte lo rechaza, pasa al siguiente; si no responde, reintenta. [Cambio ff4d43b](https://github.com/tsorren/DonaTrack-TP-DDS/commit/ff4d43bab)
+  - Una importación que ya no carga a todas las personas por cada fila para encontrar duplicados. [Cambio 630aba1](https://github.com/tsorren/DonaTrack-TP-DDS/commit/630aba19a)
+  - Una sola consulta con GraphQL en lugar de dos, que pide solo lo que la pantalla muestra. [PR 1022](https://github.com/tsorren/DonaTrack-TP-DDS/pull/1022)
+- **Contexto:** equipo de nueve personas para Diseño de Sistemas, UTN FRBA, 2026. Terminado, con ajustes en revisión.
+- **Tecnologías:** Java, Spring Boot, PostgreSQL, MinIO, GraphQL, Thymeleaf, HTMX.
+- **Enlaces:** [código](https://github.com/tsorren/DonaTrack-TP-DDS)
+
+#### 4. Código a Voluntad · Full stack
+
+- **Problema:** hay organizaciones sociales que necesitan software y no pueden pagarlo, y personas de sistemas que quieren ayudar. La plataforma las conecta.
+- **Algunas de mis contribuciones:**
+  - Casi todo el front: las 26 pantallas de la maqueta y su conexión con el backend. Cambios [ff966cf](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/commit/ff966cf) y [a7a4e04](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/commit/a7a4e04)
+  - La suite de pruebas del backend, rehecha para correr contra una base de datos real en memoria. [PR 61](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/pull/61)
+  - Endpoints nuevos: los proyectos de cada organización, el equipo de cada proyecto y el historial de cada persona que colabora. [Cambio 2abec0f](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/commit/2abec0f)
+  - Opciones de accesibilidad que cada persona activa y guarda: texturas en los gráficos, íconos en los estados, texto más grande y menos animaciones. [PR 67](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/pull/67)
+  - Menos consultas a la base: de una por cada habilidad a una sola para todas. [Cambio 4cf8003](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/commit/4cf8003)
+  - Dependencias armadas en un solo lugar y validación de datos con zod. [PR 40](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/pull/40)
+- **Contexto:** equipo de cinco personas para Desarrollo de Software, UTN FRBA, 2026. Terminado.
+- **Tecnologías:** React, Node.js, Express, MongoDB, Keycloak, Jest.
+- **Enlaces:** [código](https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad)
+
+El "casi todo" está medido: en la versión actual, Sofía escribió el 88 % de las líneas del front y el 95 % de las pruebas del backend.
+
+### Imágenes
+
+Capturas, no video. Se entienden de un vistazo, no hay que darles play, pesan poco y se leen con un lector de pantalla. Un video obliga a esperar, y quien recluta suele mirar rápido. Lo que se entiende mejor en movimiento se prueba en la demo.
+
+Cada captura demuestra un punto del relato y lleva un epígrafe. Son dos como máximo, a la vista las dos: sin carrusel, porque lo que queda escondido no se mira.
+
+| Proyecto                     | Primera captura                           | Segunda captura                                          |
+| ---------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| UTN.BA Helper                | Antes: el plan por nivel, solo para mirar | Después: una materia mientras se arrastra de 2027 a 2028 |
+| Rediseño Red por la Infancia | Antes: la portada actual                  | Después: el concepto de la portada nueva                 |
+| DonaTrack                    | El recorrido de una donación              | No lleva                                                 |
+| Código a Voluntad            | La portada                                | La mensajería, con datos inventados                      |
+
+De UTN.BA Helper, el "antes" sale del repositorio original, sin el cuadro de promedios. El "después" es el prototipo de Sofía, con una carrera inventada.
+
+### Cómo se ve en cada skin
+
+| Skin        | Presentación                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| Minimalista | Una lista con líneas finas                                                                             |
+| Moderna     | Bloques de color plano. Una sola estampilla por proyecto, con su captura. El relato, en texto suelto   |
+| Única       | Bajo el agua: fondo negro, nombres gigantes y el tipo resaltado en verde. El pez acompaña el recorrido |
+
+En las tres, la captura y el texto alternan los lados de un proyecto al siguiente. En el celular van una debajo del otro.
+
+El pez de la única nada en forma de S: sale de atrás de una captura, cruza el agua en diagonal y se mete detrás de la siguiente. Nunca tapa un texto. En el celular cruza el agua de un borde al otro y sale de la pantalla, una vez hacia cada lado. Cuando se sube, se da vuelta y nada hacia arriba.
+
+### Versiones para probar
+
+GitHub Pages publica archivos, pero no puede correr un servidor ni una base de datos. Por eso las demos son maquetas: se recorren con datos inventados y lo dicen a la vista.
+
+| Proyecto          | Qué hay hoy                                                                                                                         | Qué falta                                                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| DonaTrack         | Un prototipo de Sofía, [ya publicado](https://sofiadeane.github.io/frontend-donatrack/). El sitio final cambió mucho desde entonces | Exportar las pantallas finales. El proyecto ya puede correr con datos de ejemplo y hay un script que lo convierte en archivos |
+| Código a Voluntad | Nada publicado                                                                                                                      | Un modo demo: en lugar de llamar al backend, el front responde con datos de ejemplo, y se entra eligiendo un rol, sin clave   |
+
+Cada demo tiene su propia spec, porque se hace en otro repositorio y necesita el visto bueno del equipo. Esta página no las espera: el botón "Probar" aparece cuando la demo existe.
+
+## Qué no incluye
+
+- **Una página por proyecto.** El detalle ya está en el caso de estudio y en GitHub. Si un proyecto pide más espacio, tendrá su spec.
+- **Datos en vivo de GitHub ni uso de IA.** Van en la spec del dashboard, que es la etapa siguiente.
+- **Nombres de compañeros de equipo.**
+- **Filtros por área.** Con cuatro proyectos se ven todos de un vistazo.
+
+## Criterios de aceptación
+
+Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002-skins/spec.md) que hablan de todas las skins. Además:
+
+| N.º  | Dado                                           | Cuando                                | Entonces                                                                      |
+| ---- | ---------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------- |
+| CA1  | Cualquiera de las tres portadas                | se toca el enlace a proyectos         | se abre la página de proyectos de esa misma skin                              |
+| CA2  | La página de proyectos                         | se lee un proyecto                    | están el problema, qué hizo Sofía, el contexto y los enlaces                  |
+| CA3  | Un proyecto en equipo                          | se lee qué hizo Sofía                 | dice "Algunas de mis contribuciones" y cada punto enlaza su evidencia         |
+| CA4  | Cualquier proyecto                             | se lee su contexto                    | dice si fue individual o de cuántas personas, y en qué estado está            |
+| CA5  | La página de proyectos en cualquier skin       | se toca otro público                  | se abre la misma página en la otra skin                                       |
+| CA6  | Los enlaces de evidencia                       | corre la revisión de enlaces          | todos abren                                                                   |
+| CA7  | La página de proyectos                         | se mira el orden                      | los proyectos en curso están primero y, en cada grupo, el más reciente arriba |
+| CA8  | Una pantalla de 360 a 2560 px de ancho         | se abre la página                     | todo se lee sin desplazarse hacia los costados                                |
+| CA9  | Cualquier skin                                 | se abre la página de proyectos        | cada proyecto tiene una o dos capturas, con descripción y epígrafe            |
+| CA10 | Un proyecto con antes y después                | se miran sus capturas                 | cada una dice "Antes" o "Después" con texto, y se ven las dos sin tocar nada  |
+| CA11 | Cualquiera de las tres portadas                | se baja a los proyectos               | cada uno muestra captura, nombre y tipo, y al tocarlo se abre su relato       |
+| CA12 | Una pantalla ancha                             | se recorren los proyectos             | la captura y el texto alternan los lados                                      |
+| CA13 | La página de proyectos de la única             | el pez nada                           | ningún texto lo tiene detrás                                                  |
+| CA14 | La portada de la única, en una pantalla táctil | se miran los nombres de los proyectos | se ven subrayados y con la flecha ↗                                           |
+
+## Decidido por Sofía
+
+- Los proyectos van también en la portada, y alternan los lados.
+- Lo que hizo en cada uno va en un desplegable, para que la página no quede tan larga.
+- En la única, el tipo de proyecto va siempre resaltado y la pausa es un botón redondo.
+- Seis puntos por proyecto, y se aclara que son solo algunas de las contribuciones.
+- Los proyectos abiertos primero; después, del más reciente al más viejo.
+- Las capturas van también en la minimalista.
+- El pez vuelve a aparecer en la skin única.
+- El contexto dice cuántas personas había en el equipo.
+- UTN.BA Helper se muestra con un antes, del repositorio, y un después, del prototipo con una materia a mitad de camino.
+
+## Para confirmar
+
+**El equipo de Código a Voluntad.** Cinco personas, según quiénes abrieron cambios en GitHub. Hay una sexta cuenta, que solo subió la base del proyecto en julio de 2025.

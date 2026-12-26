@@ -1,0 +1,39 @@
+---
+// Una estampilla: papel con el borde perforado, contorno y sombra dura.
+---
+
+<div class="stamp">
+  <div class="paper">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* El contorno y la sombra siguen la forma de los agujeros: por eso son filtros. */
+  .stamp {
+    filter: drop-shadow(2px 0 0 var(--color-text)) drop-shadow(-2px 0 0 var(--color-text))
+      drop-shadow(0 2px 0 var(--color-text)) drop-shadow(0 -2px 0 var(--color-text))
+      drop-shadow(var(--shadow) var(--shadow) 0 var(--color-text));
+  }
+
+  .paper {
+    position: relative;
+    isolation: isolate;
+    padding: calc(2.6 * var(--hole));
+  }
+
+  /* El papel va detrás del contenido. Los agujeros son círculos transparentes
+     repetidos por todo el borde; el segundo fondo tapa los del medio. */
+  .paper::before {
+    position: absolute;
+    z-index: -1;
+    background: var(--color-paper);
+    content: "";
+    inset: 0;
+    mask:
+      radial-gradient(var(--hole), transparent 97%, black) round calc(-1.5 * var(--hole))
+        calc(-1.5 * var(--hole)) / calc(3 * var(--hole)) calc(3 * var(--hole)),
+      linear-gradient(black 0 0) no-repeat center / calc(100% - 3 * var(--hole))
+        calc(100% - 3 * var(--hole));
+  }
+</style>

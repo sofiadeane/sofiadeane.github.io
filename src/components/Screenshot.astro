@@ -1,0 +1,32 @@
+---
+// Una captura de un proyecto. Astro la convierte a WebP en tres tamaños y el
+// navegador baja solo el que necesita.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  file: string;
+  alt: string;
+  sizes: string; // cuánto ocupa en la pantalla
+  loading?: "lazy" | "eager"; // por defecto, se descarga al acercarse
+}
+
+const { file, alt, sizes, loading = "lazy" } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/*.png", {
+  eager: true,
+});
+const image = files[`../assets/projects/${file}`]?.default;
+if (!image) throw new Error(`Falta la captura src/assets/projects/${file}`);
+
+const widths = [400, 800, 1200].filter((width) => width < image.width);
+---
+
+<Image src={image} alt={alt} widths={[...widths, image.width]} sizes={sizes} loading={loading} />
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+// Un texto con algunas frases marcadas con resaltador. El color lo pone cada skin.
+
+interface Props {
+  text: string;
+  phrases: string[];
+}
+
+const { text, phrases } = Astro.props;
+
+// Separa el texto en partes. Las frases quedan como partes propias.
+const parts = phrases.reduce<string[]>(
+  (pieces, phrase) =>
+    pieces.flatMap((piece) => {
+      const start = piece.indexOf(phrase);
+      if (start < 0 || phrases.includes(piece)) return [piece];
+      return [piece.slice(0, start), phrase, piece.slice(start + phrase.length)];
+    }),
+  [text],
+);
+---
+
+{parts.map((part) => (phrases.includes(part) ? <mark>{part}</mark> : part))}
