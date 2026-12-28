@@ -28,6 +28,7 @@ export function createBait(link: HTMLAnchorElement, circle: HTMLElement, fish: F
   let swallowed = 0; // 1 cuando ya se la comió
   let isEating = false;
   let isLeaving = false;
+  let backup = 0; // el reloj que abre la página si el pez no llega
 
   function place() {
     const { left, top, width, height } = link.getBoundingClientRect();
@@ -48,7 +49,7 @@ export function createBait(link: HTMLAnchorElement, circle: HTMLElement, fish: F
     const interest = findInterest(pointer) * (isEating ? 1 : attention);
     pull += (interest - pull) * (1 - Math.exp(-(isEating ? 14 : 6) * delta));
     if (isEating && pull > 0.95) swallowed = clamp(swallowed + delta / SWALLOW);
-    if (swallowed === 1) openPage();
+    if (swallowed === 1) void openPage();
     fish.bite(smooth(0.15, 0.8, pull) * (1 - swallowed));
     return pull;
   }
@@ -80,6 +81,7 @@ export function createBait(link: HTMLAnchorElement, circle: HTMLElement, fish: F
   async function openPage(): Promise<void> {
     if (isLeaving) return;
     isLeaving = true;
+    clearTimeout(backup); // si no, al volver con "atrás" abriría la página otra vez
     // Con el menú plegado no se ve "Proyectos": el círculo sale del botón del menú.
     const origin =
       [`.menu a[href="${link.pathname}"]`, ".menu summary"]
@@ -105,7 +107,7 @@ export function createBait(link: HTMLAnchorElement, circle: HTMLElement, fish: F
     event.preventDefault();
     if (isEating) return;
     isEating = true;
-    setTimeout(openPage, PATIENCE);
+    backup = window.setTimeout(openPage, PATIENCE);
   });
 
   // Al volver con el botón "atrás", el navegador puede mostrar la página como quedó.

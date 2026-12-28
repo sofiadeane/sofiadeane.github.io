@@ -224,6 +224,12 @@ for (const way of ["clic", "teclado"]) {
     await page.goto(path);
     await expect(pauseButton(page)).toBeVisible();
 
+    // El círculo dura menos de medio segundo: lo anota la misma página, para no perdérselo.
+    await circle(page).evaluate((circle) => {
+      const note = () => circle.checkVisibility() && sessionStorage.setItem("circle", "seen");
+      new MutationObserver(note).observe(circle, { attributes: true });
+    });
+
     if (way === "clic") await bubble(page).click();
     else {
       await page.keyboard.press("Tab"); // así el navegador sabe que se usa el teclado
@@ -231,8 +237,8 @@ for (const way of ["clic", "teclado"]) {
       await expect.poll(() => isBitten(page)).toBe(true);
       await page.keyboard.press("Enter");
     }
-    await expect(circle(page)).toBeVisible();
     await expect(page).toHaveURL(projectsUrl);
+    expect(await page.evaluate(() => sessionStorage.getItem("circle"))).toBe("seen");
 
     await page.goBack();
     await expect(circle(page)).toBeHidden();
