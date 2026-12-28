@@ -74,6 +74,7 @@ for (const id of skinIds) {
     });
 
     for (const [width, height] of [
+      [320, 640],
       [360, 640],
       [768, 1024],
       [1280, 720],
@@ -86,6 +87,8 @@ for (const id of skinIds) {
         const content = await page.locator("body").boundingBox();
         expect(content?.width).toBe(width);
         expect(content?.height).toBeGreaterThanOrEqual(height);
+        const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(contentWidth).toBe(width); // nada se sale por el costado
       });
     }
 

@@ -71,7 +71,7 @@
   --size-lead: clamp(1.625rem, min(0.7rem + 3.4vw, 8.5svh), 5rem);
   --size-fish: min(50vw, 40svh); /* largo del pez que acompaña */
   --size-title: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
-  --size-display: min(14.1vw, 8.4svh);
+  --size-display: min(13.9vw, 8.4svh);
   --size-page: min(0.116 * var(--page-width), 40svh);
 }
 

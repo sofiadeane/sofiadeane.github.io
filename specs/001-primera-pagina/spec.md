@@ -63,7 +63,7 @@ Cada una de estas partes va a tener su propia spec:
 | CA6 | Alguien comparte el link                  | la red social arma la vista previa            | se ven el nombre, el titular y lo que busca                                        |
 | CA7 | Un cambio aprobado                        | llega a la rama principal                     | se publica solo                                                                    |
 | CA8 | Un cambio con una verificación que falla  | llega a la rama principal                     | no se publica y sigue en línea la versión anterior                                 |
-| CA9 | Una pantalla de 360 a 2560 px de ancho    | se abre la página                             | ocupa todo el ancho y el alto, y las partes se acomodan al tamaño                  |
+| CA9 | Una pantalla de 320 a 2560 px de ancho    | se abre la página                             | ocupa todo el ancho y el alto, y las partes se acomodan al tamaño                  |
 
 ## Decidido
 
