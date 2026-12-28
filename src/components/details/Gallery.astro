@@ -3,6 +3,7 @@
 // lado se asoman (scripts/details/gallery.ts). Sin JavaScript es una tira que se desliza, y
 // el video se abre en YouTube.
 import type { Detail } from "../../data/details/types";
+import { speak } from "../../data/languages";
 import type { ProjectImage } from "../../data/projects";
 import Screenshot from "../Screenshot.astro";
 
@@ -13,14 +14,20 @@ interface Props {
 }
 
 const { name, images, video } = Astro.props;
+const { t } = speak(Astro.currentLocale);
 const slides = [
-  ...(video ? [{ file: video.poster, alt: "", caption: video.label, isVideo: true }] : []),
-  ...images.map((image) => ({ ...image, isVideo: false })),
+  ...(video ? [{ file: video.poster, alt: "", caption: t(video.label), isVideo: true }] : []),
+  ...images.map((image) => ({
+    file: image.file,
+    alt: t(image.alt),
+    caption: t(image.caption),
+    isVideo: false,
+  })),
 ];
 ---
 
-<section class="gallery" aria-label={`Pantallas de ${name}`} data-gallery>
-  <ul class="track" tabindex="0" aria-label="Pantallas" data-track>
+<section class="gallery" aria-label={`${t("Pantallas de")} ${name}`} data-gallery>
+  <ul class="track" tabindex="0" aria-label={t("Pantallas")} data-track>
     {slides.map(({ file, alt, caption, isVideo }, i) => {
       const picture = (
         <Screenshot
@@ -38,7 +45,7 @@ const slides = [
                 <a
                   class="video"
                   href={`https://www.youtube.com/watch?v=${video.id}`}
-                  aria-label="Ver el video (YouTube)"
+                  aria-label={`${t("Ver el video")} (YouTube)`}
                   data-video={video.id}
                   data-title={`${name}: ${caption}`}
                 >
@@ -47,7 +54,7 @@ const slides = [
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M8 5v14l11-7z" />
                     </svg>
-                    Ver el video
+                    {t("Ver el video")}
                   </span>
                 </a>
               ) : (
@@ -63,7 +70,7 @@ const slides = [
 
   {slides.length > 1 && (
     <div class="controls">
-      <button type="button" data-step aria-label="Pantalla anterior">
+      <button type="button" data-step aria-label={t("Pantalla anterior")}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M15 5l-7 7 7 7"></path>
         </svg>
@@ -82,7 +89,7 @@ const slides = [
           </li>
         ))}
       </ul>
-      <button type="button" data-step aria-label="Pantalla siguiente">
+      <button type="button" data-step aria-label={t("Pantalla siguiente")}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M9 5l7 7-7 7"></path>
         </svg>

@@ -2,9 +2,12 @@
 // Si cambia el español, hay que cambiarlo también acá: si no, la web no se construye.
 
 import { changesEnglish } from "./dashboard/changes-english";
+import { detailsEnglish } from "./details/english";
 
 /** Nombres propios y palabras que se dicen igual en los dos idiomas. */
 export const sameInEnglish = [
+  "Gateway",
+  "Kubernetes.",
   "Dashboard",
   "UTN.BA Helper",
   "R2D2",
@@ -521,5 +524,6 @@ export const english: Record<string, string> = {
   "Bitácora del almacenamiento": "Storage log",
   "Comparaciones de pantallas": "Screen comparisons",
 
+  ...detailsEnglish,
   ...changesEnglish,
 };

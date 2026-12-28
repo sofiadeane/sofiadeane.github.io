@@ -1,10 +1,13 @@
 ---
 // La ventana donde se abre un diagrama a pantalla completa (scripts/details/explorer.ts).
+import { speak } from "../../data/languages";
+
+const { t } = speak(Astro.currentLocale);
 ---
 
 <dialog class="explorer" aria-labelledby="explorer-title" data-explorer>
   <div class="top">
-    <button type="button" data-back aria-label="Volver al paquete anterior" hidden>
+    <button type="button" data-back aria-label={t("Volver al paquete anterior")} hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H8"></path>
       </svg>
@@ -13,33 +16,38 @@
       <strong id="explorer-title" data-title></strong>
       <span data-service></span>
     </p>
-    <button type="button" data-close aria-label="Cerrar">
+    <button type="button" data-close aria-label={t("Cerrar")}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 5l14 14M19 5 5 19"></path>
       </svg>
     </button>
   </div>
 
-  <div class="stage" tabindex="0" role="group" aria-label="Diagrama" data-stage></div>
+  <div class="stage" tabindex="0" role="group" aria-label={t("Diagrama")} data-stage></div>
 
   <div class="bottom">
     <p
       aria-live="polite"
       data-status
-      data-hint="Tocá una clase para ver con quién se conecta. Las etiquetas del borde llevan a otros paquetes."
+      data-hint={t(
+        "Tocá una clase para ver con quién se conecta. Las etiquetas del borde llevan a otros paquetes.",
+      )}
+      data-drag={t("Arrastrá para recorrerlo y acercate con los botones.")}
+      data-linked={t("se conecta con")}
+      data-alone={t("no tiene conexiones en este diagrama")}
     ></p>
     <div class="zoom">
-      <button type="button" data-farther aria-label="Alejar">
+      <button type="button" data-farther aria-label={t("Alejar")}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14"></path>
         </svg>
       </button>
-      <button type="button" data-all aria-label="Ver todo">
+      <button type="button" data-all aria-label={t("Ver todo")}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path>
         </svg>
       </button>
-      <button type="button" data-closer aria-label="Acercar">
+      <button type="button" data-closer aria-label={t("Acercar")}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14M12 5v14"></path>
         </svg>

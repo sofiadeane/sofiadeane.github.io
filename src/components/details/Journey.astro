@@ -2,6 +2,7 @@
 // El hilo conductor: un recorrido en pasos, de a uno por vez. En cada paso, qué hice, qué se
 // decidió y la pantalla o la parte del diagrama donde se ve.
 import type { Detail } from "../../data/details/types";
+import { speak } from "../../data/languages";
 import Screenshot from "../Screenshot.astro";
 import Decisions from "./Decisions.astro";
 import Tabs from "./Tabs.astro";
@@ -11,13 +12,14 @@ interface Props {
 }
 
 const { title, lead, steps } = Astro.props.journey;
-const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: title }));
+const { t, nameOf, labelOf } = speak(Astro.currentLocale);
+const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) }));
 ---
 
 <article id="recorrido">
-  <h2>{title}</h2>
-  <p class="lead">{lead}</p>
-  <Tabs label={title} tabs={tabs} look="route" />
+  <h2>{t(title)}</h2>
+  <p class="lead">{t(lead)}</p>
+  <Tabs label={t(title)} tabs={tabs} look="route" />
 
   {steps.map(({ title, did, evidence = [], decisions, image, spot }, i) => (
     <div
@@ -29,30 +31,35 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: title }))
     >
       {image && (
         <figure data-stop>
-          <Screenshot file={image.file} alt={image.alt} sizes="(min-width: 64rem) 48vw, 100vw" />
-          <figcaption>{image.caption}</figcaption>
+          <Screenshot file={image.file} alt={t(image.alt)} sizes="(min-width: 64rem) 48vw, 100vw" />
+          <figcaption>{t(image.caption)}</figcaption>
         </figure>
       )}
       <div class="telling">
-        <h3>{title}</h3>
-        <p class="did">{did}</p>
+        <h3>{t(title)}</h3>
+        <p class="did">{t(did)}</p>
         {evidence.length > 0 && (
           <p class="evidence">
             {evidence.map(({ label, href }) => (
-              <a href={href}>{label}</a>
+              <a href={href}>{labelOf(label)}</a>
             ))}
           </p>
         )}
         {decisions.length > 0 && <Decisions list={decisions} />}
         <p class="actions">
           {spot && (
-            <button type="button" class="action" data-open={spot.sheet} data-name={spot.name}>
-              Verlo en el diagrama
+            <button
+              type="button"
+              class="action"
+              data-open={spot.sheet}
+              data-name={nameOf(spot.name)}
+            >
+              {t("Verlo en el diagrama")}
             </button>
           )}
           {i < steps.length - 1 && (
             <button type="button" class="action main" data-next>
-              Sigue: {steps[i + 1].title.toLowerCase()}
+              {t("Sigue")}: {tabs[i + 1].name.toLowerCase()}
             </button>
           )}
         </p>

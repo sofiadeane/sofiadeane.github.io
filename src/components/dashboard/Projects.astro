@@ -15,7 +15,7 @@ interface Props {
   skin: SkinId;
 }
 
-const { t } = speak(Astro.currentLocale);
+const { t, to } = speak(Astro.currentLocale);
 const { path } = skins[Astro.props.skin];
 const figures: FigureName[] = ["commits", "pullsMerged", "reviews"];
 const standards = [
@@ -35,7 +35,7 @@ const list = dashboardProjects.map(({ id, name }) => {
     name,
     spark: curve(values, Math.max(...values, 1)),
     page: pages.find((project) => project.id === id),
-    more: details[id] && path + detailPath(id),
+    more: details[id] && to(path + detailPath(id)),
     standards: found && standards.map(({ key, name }) => ({ name, href: found[key] })),
   };
 });

@@ -150,7 +150,7 @@ const distance = ([px, py], { x, y, width, height }) =>
  */
 function readLink({ part, ...link }, find) {
   const ends = [link["data-entity-1"], link["data-entity-2"]];
-  const boxes = ends.map(find);
+  const boxes = ends.map((id) => find(id));
   if (!boxes[0] || !boxes[1]) return [];
   const type = link["data-link-type"];
   const closest = (point) =>

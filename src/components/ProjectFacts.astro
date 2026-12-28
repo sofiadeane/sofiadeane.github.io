@@ -8,14 +8,14 @@ interface Props {
 }
 
 const { context, technologies } = Astro.props.project;
-const { t } = speak(Astro.currentLocale);
+const { t, nameOf } = speak(Astro.currentLocale);
 ---
 
 <dl>
   <dt>{t("Contexto")}</dt>
   <dd>{t(context)}</dd>
   <dt>{t("Tecnologías")}</dt>
-  <dd>{technologies.map((name) => (name.includes("Chrome") ? t(name) : name)).join(", ")}</dd>
+  <dd>{technologies.map(nameOf).join(", ")}</dd>
 </dl>
 
 <style>

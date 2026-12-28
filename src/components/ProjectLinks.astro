@@ -13,24 +13,19 @@ interface Props {
 }
 
 const { project, skin, isDetail, extra } = Astro.props;
-const { language, t, to } = speak(Astro.currentLocale);
+const { t, to } = speak(Astro.currentLocale);
 const links = [extra, ...project.links].filter((link) => link !== undefined);
-// El detalle está solo en español: desde el inglés, el enlace lo avisa.
-const more = !isDetail &&
-  details[project.id] && {
-    href: skins[skin].path + detailPath(project.id),
-    hreflang: language === "es" ? undefined : "es",
-  };
 
 /** Los enlaces a otra página de esta web siguen en la misma skin y en el mismo idioma. */
 const linkTo = (href: string) => (href.startsWith("https://") ? href : to(skins[skin].path + href));
+const more = !isDetail && details[project.id] && linkTo(detailPath(project.id));
 ---
 
 {(more || links.length > 0) && (
   <ul class="project-links">
     {more && (
       <li>
-        <a {...more} aria-label={`${t("Ver más")}: ${t(project.name)}`}>
+        <a href={more} aria-label={`${t("Ver más")}: ${t(project.name)}`}>
           {t("Ver más")}
         </a>
       </li>

@@ -1,6 +1,7 @@
 ---
 // Las decisiones de diseño: qué se eligió, en lugar de qué y por qué.
 import type { Decision } from "../../data/details/types";
+import { speak } from "../../data/languages";
 
 interface Props {
   list: Decision[];
@@ -8,19 +9,20 @@ interface Props {
 }
 
 const { list, heading: Heading = "h4" } = Astro.props;
+const { t, labelOf } = speak(Astro.currentLocale);
 ---
 
 <ul>
   {list.map(({ title, instead, why, evidence }) => (
     <li>
-      <Heading>{title}</Heading>
+      <Heading>{t(title)}</Heading>
       <p>
-        <strong>En lugar de:</strong> {instead}
+        <strong>{t("En lugar de:")}</strong> {t(instead)}
       </p>
       <p>
-        <strong>Por qué:</strong> {why}
+        <strong>{t("Por qué:")}</strong> {t(why)}
       </p>
-      {evidence && <a href={evidence.href}>{evidence.label}</a>}
+      {evidence && <a href={evidence.href}>{labelOf(evidence.label)}</a>}
     </li>
   ))}
 </ul>

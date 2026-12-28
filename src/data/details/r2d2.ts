@@ -73,7 +73,7 @@ export const r2d2: Detail = {
         spot: { sheet: "clases", name: "t_io_pedido" },
       },
       {
-        title: "Probar",
+        title: "Poner a prueba",
         did: "Hice un script que compila los programas, los levanta y corre las pruebas de la cátedra.",
         evidence: [commit("20e5693")],
         decisions: [
@@ -93,6 +93,7 @@ export const r2d2: Detail = {
     lead: "C no tiene clases: los datos se agrupan en estructuras. Estas son las principales del planificador y de la memoria. Las hicimos en equipo.",
     source: delivered,
     drawing: {
+      isCode: true,
       columns: [
         [
           {

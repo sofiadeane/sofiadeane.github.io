@@ -28,17 +28,21 @@ async function load(sheet: string): Promise<Place> {
   }
   const { packages } = await services[`../../data/diagrams/donatrack/${service}.json`]();
   const found = packages.find((each) => each.id === id)!;
+  /** El nombre de un paquete, en el idioma de la página: ya está escrito en el mapa. */
+  const nameOf = (id: string) =>
+    document.querySelector(`[data-open="${service}/${id}"] strong`)!.textContent!;
+  const tags = found.tags.map((tag) => ({ ...tag, place: nameOf(tag.package) }));
   const holder = document.createElement("div");
-  holder.innerHTML = drawSheet(found);
+  holder.innerHTML = drawSheet({ ...found, name: nameOf(id), tags });
   return {
     sheet,
     svg: holder.querySelector("svg")!,
-    title: found.name,
-    service: `Parte de ${document.getElementById(`servicio-${service}`)!.dataset.name}`,
+    title: nameOf(id),
+    service: document.getElementById(`servicio-${service}`)!.dataset.name!,
   };
 }
 
-const list = (names: string[]) => new Intl.ListFormat("es").format(names);
+const list = (names: string[]) => new Intl.ListFormat(document.documentElement.lang).format(names);
 
 export function startExplorer(dialog: HTMLDialogElement) {
   const find = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-${name}]`)!;
@@ -79,12 +83,15 @@ export function startExplorer(dialog: HTMLDialogElement) {
       if (isNear) names.push(tag.dataset.name!);
     }
     svg.classList.toggle("has-choice", id !== undefined);
-    const name = svg.querySelector<SVGElement>(".is-chosen")?.dataset.name;
-    status.textContent = name
-      ? `${name} ${names.length ? `se conecta con ${list([...new Set(names)])}` : "no tiene conexiones en este diagrama"}.`
-      : svg.querySelector(".class")
-        ? status.dataset.hint!
-        : "Arrastrá para recorrerlo y acercate con los botones.";
+    status.textContent = tell(names, svg.querySelector<SVGElement>(".is-chosen")?.dataset.name);
+  }
+
+  /** Con quién se conecta la clase elegida; si no hay ninguna, qué se puede hacer. */
+  function tell(names: string[], chosen?: string) {
+    const { linked, alone, hint, drag } = status.dataset;
+    if (chosen && names.length > 0) return `${chosen} ${linked} ${list([...new Set(names)])}.`;
+    if (chosen) return `${chosen} ${alone}.`;
+    return now.svg.querySelector(".class") ? hint! : drag!;
   }
 
   function center(id: string) {
@@ -104,24 +111,30 @@ export function startExplorer(dialog: HTMLDialogElement) {
     choose(place.chosen);
   }
 
+  /** Si la descarga falla, todo queda como estaba y se puede volver a intentar. */
   async function open(sheet: string, spot: DOMRect, name?: string) {
+    if (isMoving) return;
     isMoving = true;
-    const place = await load(sheet);
-    const last = dialog.open ? now : undefined;
-    if (!last) dialog.showModal();
-    put(place);
-    if (last) stage.append(place.svg); // arriba: crece por encima de la anterior
-    const node = [...place.svg.querySelectorAll<SVGElement>(".class")].find(
-      ({ dataset }) => name && (dataset.class === name || dataset.name === name),
-    );
-    if (node) {
-      choose(node.dataset.class);
-      center(node.dataset.class!);
+    try {
+      const place = await load(sheet);
+      const last = dialog.open ? now : undefined;
+      if (last) past.push({ place: last, view: viewer.now(), tag: name! });
+      else dialog.showModal();
+      put(place);
+      if (last) stage.append(place.svg); // arriba: crece por encima de la anterior
+      const node = [...place.svg.querySelectorAll<SVGElement>(".class")].find(
+        ({ dataset }) => name && (dataset.class === name || dataset.name === name),
+      );
+      if (node) {
+        choose(node.dataset.class);
+        center(node.dataset.class!);
+      }
+      stage.focus({ preventScroll: true });
+      await growFrom(last ? place.svg : dialog, spot);
+      last?.svg.remove();
+    } finally {
+      isMoving = false;
     }
-    stage.focus({ preventScroll: true });
-    await growFrom(last ? place.svg : dialog, spot);
-    last?.svg.remove();
-    isMoving = false;
   }
 
   /** Vuelve al paquete anterior: el actual se achica hasta la etiqueta que lo abrió. */
@@ -147,9 +160,8 @@ export function startExplorer(dialog: HTMLDialogElement) {
     if (isMoving) return;
     const tag = target.closest<SVGElement>(".tag");
     if (tag) {
-      past.push({ place: now, view: viewer.now(), tag: tag.dataset.to! });
       const [current] = now.sheet.split("/");
-      open(`${current}/${tag.dataset.package}`, tag.getBoundingClientRect(), tag.dataset.to);
+      void open(`${current}/${tag.dataset.package}`, tag.getBoundingClientRect(), tag.dataset.to);
       return;
     }
     const id = target.closest<SVGElement>(".class")?.dataset.class;
@@ -170,7 +182,7 @@ export function startExplorer(dialog: HTMLDialogElement) {
   find("all").addEventListener("click", () => viewer.seeAll());
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault(); // con Esc también se achica
-    close();
+    void close();
   });
   dialog.addEventListener("close", () => {
     past = [];
@@ -181,14 +193,14 @@ export function startExplorer(dialog: HTMLDialogElement) {
   for (const button of document.querySelectorAll<HTMLElement>("[data-open]")) {
     button.addEventListener("click", () => {
       opener = button;
-      open(button.dataset.open!, button.getBoundingClientRect(), button.dataset.name);
+      void open(button.dataset.open!, button.getBoundingClientRect(), button.dataset.name);
     });
   }
   for (const drawing of document.querySelectorAll<HTMLElement>("[data-drawing]")) {
     const openAt = ({ target }: Event) => {
       const node = (target as Element).closest<SVGElement>(".class");
       opener = drawing;
-      open(drawing.dataset.drawing!, drawing.getBoundingClientRect(), node?.dataset.class);
+      void open(drawing.dataset.drawing!, drawing.getBoundingClientRect(), node?.dataset.class);
     };
     drawing.addEventListener("click", openAt);
     drawing.addEventListener("keydown", (event) => {

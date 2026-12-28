@@ -2,6 +2,7 @@
 // El mapa de paquetes de un servicio: cada paquete es un botón que abre sus clases a
 // pantalla completa, y las líneas dicen quién usa a quién. En el celular es una lista.
 import type { Sheet } from "../../charts/sheet";
+import { speak } from "../../data/languages";
 import Fold from "../Fold.astro";
 
 interface Props {
@@ -21,14 +22,15 @@ interface ServiceMap {
 }
 
 const { service } = Astro.props;
+const { language, t, nameOf: translated } = speak(Astro.currentLocale);
 const files = import.meta.glob<ServiceMap>("../../data/diagrams/donatrack/*.json", {
   eager: true,
   import: "default",
 });
 const { packages, map } = files[`../../data/diagrams/donatrack/${service}.json`];
 
-const nameOf = (id: string) => packages.find((each) => each.id === id)!.name;
-const listOf = (names: string[]) => new Intl.ListFormat("es").format(names);
+const nameOf = (id: string) => translated(packages.find((each) => each.id === id)!.name);
+const listOf = (names: string[]) => new Intl.ListFormat(language).format(names);
 
 // Todo va en porcentajes del mapa: así se adapta al ancho sin deformar las puntas.
 const across = (value: number) => `${(value / map.width) * 100}%`;
@@ -36,6 +38,7 @@ const down = (value: number) => `${(value / map.height) * 100}%`;
 
 const list = packages.map((each) => ({
   ...each,
+  name: translated(each.name),
   place: map.places.find(({ id }) => id === each.id)!,
   uses: map.lines.filter(({ from }) => from === each.id).map(({ to }) => nameOf(to)),
 }));
@@ -94,21 +97,25 @@ const list = packages.map((each) => ({
             ))}
           </svg>
           <span>
-            {classes.length} {classes.length === 1 ? "clase" : "clases"}
+            {classes.length} {classes.length === 1 ? t("clase") : t("clases")}
           </span>
-          {uses.length > 0 && <span class="uses">Usa {listOf(uses)}</span>}
+          {uses.length > 0 && (
+            <span class="uses">
+              {t("Usa")} {listOf(uses)}
+            </span>
+          )}
         </button>
       </li>
     ))}
   </ul>
 </div>
 
-<Fold title="El mapa en palabras">
+<Fold title={t("El mapa en palabras")}>
   <ul class="words">
     {list.map(({ name, classes, uses }) => (
       <li>
         <strong>{name}</strong>
-        {uses.length > 0 && ` usa ${listOf(uses)}`}. Clases:{" "}
+        {uses.length > 0 && ` ${t("Usa").toLowerCase()} ${listOf(uses)}`}. {t("Clases:")}{" "}
         {classes.map(({ name }) => name).join(", ")}.
       </li>
     ))}

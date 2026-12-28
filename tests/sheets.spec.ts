@@ -2,11 +2,12 @@
 // (CA10) están en specs/009-detalle.
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { toSheet } from "../src/charts/diagram";
+import { toSheet, translate } from "../src/charts/diagram";
 import type { Area } from "../src/charts/router";
 import type { Sheet } from "../src/charts/sheet";
 import { widthOf } from "../src/charts/text";
 import { details } from "../src/data/details";
+import { speak } from "../src/data/languages";
 
 type Part = [number, number, number, number]; // un tramo: x1, y1, x2, y2
 
@@ -21,7 +22,12 @@ const sheets = [
   ),
   ...Object.entries(details).flatMap(([id, detail]) =>
     [detail!.classes, detail!.deployment].flatMap(({ title, drawing }) =>
-      drawing ? [toSheet(id, `${id}: ${title}`, drawing)] : [],
+      drawing
+        ? [
+            toSheet(id, `${id}: ${title}`, drawing),
+            toSheet(id, `${id}: ${title}, en inglés`, translate(drawing, speak("en").nameOf)),
+          ]
+        : [],
     ),
   ),
 ];

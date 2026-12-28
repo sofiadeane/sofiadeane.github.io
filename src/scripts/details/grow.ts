@@ -11,8 +11,8 @@ function cropTo(element: Element, spot: DOMRect) {
     area.right - spot.right,
     area.bottom - spot.bottom,
     spot.left - area.left,
-  ];
-  return `inset(${sides.map((side) => `${Math.max(side, 0)}px`).join(" ")})`;
+  ].map((side) => Math.max(side, 0) + "px");
+  return `inset(${sides.join(" ")})`;
 }
 
 function animate(element: Element, from: string, to: string) {

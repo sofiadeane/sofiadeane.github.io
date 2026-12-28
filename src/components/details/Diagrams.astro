@@ -2,6 +2,7 @@
 // Los diagramas, de a uno: el de clases y el de despliegue (en DonaTrack, el de componentes).
 // Si el de clases está separado por servicios, también se elige cuál.
 import type { Detail, DiagramSection } from "../../data/details/types";
+import { speak } from "../../data/languages";
 import Drawing from "./Drawing.astro";
 import PackageMap from "./PackageMap.astro";
 import Tabs from "./Tabs.astro";
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { classes, deployment } = Astro.props;
+const { t, labelOf } = speak(Astro.currentLocale);
 const sections: ({ id: string } & DiagramSection)[] = [
   { id: "clases", ...classes },
   { id: "despliegue", ...deployment },
@@ -19,20 +21,20 @@ const sections: ({ id: string } & DiagramSection)[] = [
 ---
 
 <article id="diagramas">
-  <h2>Cómo está hecho por dentro</h2>
-  <Tabs label="Diagramas" tabs={sections.map(({ id, title }) => ({ id, name: title }))} />
+  <h2>{t("Cómo está hecho por dentro")}</h2>
+  <Tabs label={t("Diagramas")} tabs={sections.map(({ id, title }) => ({ id, name: t(title) }))} />
 
   {sections.map(({ id, title, lead, drawing, original, services = [], source }, i) => (
     <div class="panel" id={id} role="tabpanel" aria-labelledby={`ver-${id}`} hidden={i > 0}>
-      <p class="lead">{lead}</p>
+      <p class="lead">{t(lead)}</p>
       {(drawing || original) && (
-        <Drawing id={id} title={title} diagram={drawing} original={original} />
+        <Drawing id={id} title={t(title)} diagram={drawing} original={original} />
       )}
       {services.length > 0 && (
         <Tabs
-          label="Servicios"
+          label={t("Servicios")}
           look="quiet"
-          tabs={services.map(({ id, name }) => ({ id: `servicio-${id}`, name }))}
+          tabs={services.map(({ id, name }) => ({ id: `servicio-${id}`, name: t(name) }))}
         />
       )}
       {services.map(({ id, name }, i) => (
@@ -41,7 +43,7 @@ const sections: ({ id: string } & DiagramSection)[] = [
           id={`servicio-${id}`}
           role="tabpanel"
           aria-labelledby={`ver-servicio-${id}`}
-          data-name={name}
+          data-name={`${t("Parte de")} ${t(name)}`}
           hidden={i > 0}
         >
           <PackageMap service={id} />
@@ -49,7 +51,7 @@ const sections: ({ id: string } & DiagramSection)[] = [
       ))}
       {source && (
         <a class="source" href={source.href}>
-          {source.label}
+          {labelOf(source.label)}
         </a>
       )}
     </div>

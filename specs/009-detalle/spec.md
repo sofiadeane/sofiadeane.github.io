@@ -47,7 +47,7 @@ La página de proyectos cuenta lo principal, para leerla rápido. Quien quiere s
 ## Qué no incluye
 
 - **Seguimiento de estudiantes:** no tiene código ni datos públicos para mostrar.
-- **La versión en inglés.** El botón avisa que el detalle está en español. Se traduce cuando los textos estén aprobados.
+- **Traducir el código.** En inglés, los nombres de clases, atributos y funciones quedan como están en el repositorio, y la página lo avisa.
 - **La carpeta de Drive de DonaTrack:** es privada y pide iniciar sesión. Los diagramas están en la web.
 
 ## Criterios de aceptación
@@ -60,7 +60,7 @@ La página de proyectos cuenta lo principal, para leerla rápido. Quien quiere s
 | CA4  | Una decisión                                       | se lee                        | dice en lugar de qué se tomó y por qué                                                                                        |
 | CA5  | La galería y el recorrido                          | se avanza                     | se ve una pantalla o un paso por vez, y "Verlo en el diagrama" abre la clase indicada                                         |
 | CA6  | Un diagrama                                        | se toca                       | se abre a pantalla completa; de un paquete se salta a otro y se vuelve, también con teclado                                   |
-| CA7  | El detalle de un proyecto                          | se cambia el idioma o la skin | el idioma lleva a los proyectos en inglés; la skin, al mismo detalle                                                          |
+| CA7  | El detalle de un proyecto                          | se cambia el idioma o la skin | los dos llevan al mismo detalle                                                                                               |
 | CA8  | El detalle de un proyecto                          | se abre a 360 y a 1280 px     | entra en la pantalla y no tiene errores de accesibilidad                                                                      |
 | CA9  | El detalle de un proyecto                          | no hay JavaScript             | se ve todo, y los diagramas están escritos en palabras                                                                        |
 | CA10 | Cualquier diagrama de clases, módulos o despliegue | se mira                       | los nombres entran en su caja; las líneas van en ángulo recto, no se enciman ni pasan por detrás de nada, y casi no se cruzan |

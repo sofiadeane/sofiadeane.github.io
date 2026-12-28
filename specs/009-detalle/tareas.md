@@ -9,4 +9,4 @@
 - [x] 7. Pruebas
 - [x] 8. Ordenar todos los diagramas (CA10) y sumar el dashboard y R2D2
 - [ ] 9. Sofía aprueba el diseño, los textos, las decisiones y los diagramas
-- [ ] 10. Traducir el detalle al inglés
+- [x] 10. Traducir el detalle al inglés

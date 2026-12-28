@@ -25,14 +25,35 @@ export interface Arrow {
   from: string;
   to: string;
   label: string; // un verbo: "publica", "usa"
-  many?: [string, string]; // cuántos de cada lado: ["1", "*"]
+  many?: [Amount, Amount]; // cuántos de cada lado: ["1", "*"]
   isPart?: boolean; // composición: la parte no existe sin el todo
 }
 
 export interface Diagram {
+  isCode?: boolean; // las cajas salen tal cual del código: sus nombres no se traducen
   columns: Box[][]; // de izquierda a derecha y, en cada una, de arriba abajo
   groups?: Group[];
   arrows: Arrow[];
+}
+
+type Translate = (text: string) => string;
+
+/** El mismo diagrama en otro idioma. `nameOf` deja como están los nombres sin traducción. */
+export function translate(diagram: Diagram, nameOf: Translate): Diagram {
+  const { isCode, columns, groups, arrows } = diagram;
+  const inside = isCode ? (text: string) => text : nameOf;
+  return {
+    columns: columns.map((column) =>
+      column.map((box) => ({
+        ...box,
+        name: inside(box.name),
+        kind: box.kind && nameOf(box.kind),
+        fields: box.fields?.map(inside),
+      })),
+    ),
+    groups: groups?.map((group) => ({ ...group, name: nameOf(group.name) })),
+    arrows: arrows.map((arrow) => ({ ...arrow, label: nameOf(arrow.label) })),
+  };
 }
 
 const GAP_X = 9 * STEP; // entre dos columnas: tiene que entrar el texto de una flecha
@@ -163,7 +184,8 @@ export function toSheet(id: string, name: string, diagram: Diagram): Sheet {
   };
 }
 
-const amounts: Record<string, string> = { "1": "uno", "*": "muchos", "0..1": "uno o ninguno" };
+const amounts = { "1": "uno", "*": "muchos", "0..1": "uno o ninguno", "1..*": "uno o más" };
+type Amount = keyof typeof amounts;
 
 /** Una caja en palabras: qué es y con quién se conecta. */
 export interface Piece {
@@ -173,7 +195,7 @@ export interface Piece {
 }
 
 /** El diagrama en palabras, para quien no lo ve o prefiere leerlo. */
-export function describe({ columns, arrows }: Diagram): Piece[] {
+export function describe({ columns, arrows }: Diagram, t: Translate): Piece[] {
   const boxes = columns.flat();
   const nameOf = (id: string) => boxes.find((box) => box.id === id)?.name;
   return boxes.map(({ id, name, fields = [], methods = [] }) => ({
@@ -182,7 +204,7 @@ export function describe({ columns, arrows }: Diagram): Piece[] {
     relations: arrows
       .filter(({ from }) => from === id)
       .map(({ to, label, many }) => {
-        const amount = many ? ` (${many.map((end) => amounts[end]).join(" a ")})` : "";
+        const amount = many ? ` (${many.map((end) => t(amounts[end])).join(t(" a "))})` : "";
         return `${label} → ${nameOf(to)}${amount}`;
       }),
   }));

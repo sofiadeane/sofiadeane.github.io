@@ -35,7 +35,7 @@ for (const id of skinIds) {
       await expect(page).toHaveURL(path + detailPath("donatrack"));
     });
 
-    test("CA7: el idioma lleva a los proyectos y la skin, al mismo detalle", async ({ page }) => {
+    test("CA7: el idioma y la skin llevan al mismo detalle", async ({ page }) => {
       const detail = detailPath("donatrack");
       await page.goto(path + detail);
       for (const other of skinIds) {
@@ -43,7 +43,37 @@ for (const id of skinIds) {
         await expect(button).toHaveAttribute("href", `${skins[other].path}${detail}#publicos`);
       }
       await page.getByRole("link", { name: "English" }).first().click();
-      await expect(page).toHaveURL(`/en${path}${projectsPage.path}`);
+      await expect(page).toHaveURL(`/en${path}${detail}`);
+    });
+
+    test("CA6: si un diagrama no se descarga, se puede volver a intentar", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path + detailPath("donatrack"));
+      const file = "**/_astro/donaciones.*.js";
+      await page.route(file, (route) => route.abort());
+      const failure = page.waitForEvent("requestfailed");
+      const opener = page.locator('[data-package="P_ALG"]').first();
+      await opener.click();
+      await failure;
+      await expect(page.getByRole("dialog")).toBeHidden();
+
+      await page.unroute(file);
+      await opener.click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+    });
+
+    test("CA6: en inglés, los paquetes y sus conexiones hablan inglés", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`/en${path}${detailPath("donatrack")}`);
+      await page.locator('[data-package="P_ALG"]').first().click();
+      const explorer = page.getByRole("dialog", { name: "Matching algorithms" });
+      await expect(explorer.locator("[data-status]")).toContainText("Select a class");
+      await explorer.locator('.tag[data-package="P_PROP"]').first().click();
+      const next = page.getByRole("dialog", { name: "Proposals" });
+      await expect(next.locator("[data-status]")).toContainText("connects to");
+      await expect(
+        page.getByRole("button", { name: "Back to the previous package" }),
+      ).toBeVisible();
     });
 
     test("CA6: de un paquete se salta a otro y se vuelve", async ({ page }) => {

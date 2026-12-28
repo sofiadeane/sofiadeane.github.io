@@ -111,6 +111,7 @@ export const codigoAVoluntad: Detail = {
       href: "https://github.com/sofiadeane/Tp-dds-CodigoAVoluntad/tree/main/packages/backend/src/models",
     },
     drawing: {
+      isCode: true,
       columns: [
         [
           {

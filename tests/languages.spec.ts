@@ -5,8 +5,9 @@ import { aboutPage } from "../src/data/about";
 import { areas } from "../src/data/areas";
 import { changes } from "../src/data/dashboard";
 import { english, sameInEnglish } from "../src/data/english";
-import { hasTranslation, speak } from "../src/data/languages";
-import { projectsPage } from "../src/data/projects";
+import { speak } from "../src/data/languages";
+import { details } from "../src/data/details";
+import { detailPath, projectsPage } from "../src/data/projects";
 import { skins } from "../src/data/skins";
 import { removeLeftovers } from "./leftovers";
 
@@ -19,6 +20,7 @@ const paths = [
   ...areas.map(({ path }) => path),
   "dashboard/",
   aboutPage.path,
+  ...Object.keys(details).map(detailPath),
 ];
 
 const switchTo = (page: Page, name: string) =>
@@ -31,7 +33,8 @@ const textsOf = (page: Page) =>
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const { parentElement, textContent } = walker.currentNode;
-      if (!parentElement!.closest("script, style, [lang]:not(html)")) texts.push(textContent!);
+      if (!parentElement!.closest("script, style, [lang]:not(html), [translate=no]"))
+        texts.push(textContent!);
     }
     for (const element of document.querySelectorAll(
       "[alt], [aria-label], [property='og:title'], [property='og:description']",
@@ -96,11 +99,7 @@ for (const [id, skin] of Object.entries(skins)) {
           .locator('a[href^="/"]:not([hreflang])')
           .evaluateAll((all) => all.map((link) => link.getAttribute("href")));
         expect(links.length).toBeGreaterThan(5);
-        // El detalle de cada proyecto todavía está solo en español.
-        const inSpanish = links.filter(
-          (href) => !href!.startsWith("/en/") && hasTranslation(href!),
-        );
-        expect(inSpanish).toEqual([]);
+        expect(links.filter((href) => !href!.startsWith("/en/"))).toEqual([]);
       }
     });
 

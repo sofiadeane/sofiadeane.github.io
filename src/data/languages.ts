@@ -1,7 +1,6 @@
 // La web en dos idiomas. El español está en los datos y en los componentes. El inglés,
 // en english.ts. Las páginas son las mismas: en inglés, la dirección empieza con /en.
 import { english, sameInEnglish } from "./english";
-import { detailPath, projects } from "./projects";
 
 export const languages = {
   es: { name: "Español", tag: "es-AR", prefix: "" },
@@ -24,17 +23,14 @@ export function speak(locale = "es") {
   /** Traduce un nombre si tiene traducción. Las tecnologías, por ejemplo, casi nunca. */
   const nameOf = (text: string) => (language === "en" && english[text]) || text;
 
+  /** El texto de un enlace a la evidencia: "Cambio 3f4b1b9" pasa a "Change 3f4b1b9". */
+  const labelOf = (text: string) => nameOf(text).replace(/^Cambio(?= )/, t("Cambio"));
+
   /** Arma un enlace interno en el mismo idioma. */
   const to = (path: string) => languages[language].prefix + path;
 
-  return { language, other: language === "es" ? "en" : "es", t, nameOf, to } as const;
+  return { language, other: language === "es" ? "en" : "es", t, nameOf, labelOf, to } as const;
 }
-
-/** El detalle de cada proyecto todavía está solo en español. */
-const onlyInSpanish = projects.map(({ id }) => detailPath(id));
-
-/** Recibe la página o su dirección entera. */
-export const hasTranslation = (page = "") => !onlyInSpanish.some((path) => page.endsWith(path));
 
 interface Route {
   params: Record<string, string | undefined>;

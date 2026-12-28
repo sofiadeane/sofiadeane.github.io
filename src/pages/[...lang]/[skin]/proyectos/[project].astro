@@ -1,40 +1,43 @@
 ---
 // El detalle de un proyecto (/moderna/proyectos/donatrack/). Primero las pantallas; después
 // el recorrido con lo que hice y lo que se decidió, los diagramas y, al final, todo lo demás.
-// Se llega con "Ver más". Solo está en español.
+// Se llega con "Ver más".
 // Es una sola página para las tres skins: lo que cambia es el CSS (styles/).
-import "../../../styles/skins/sober.css";
-import "../../../styles/skins/medium.css";
-import "../../../styles/skins/disruptive.css";
-import "../../../styles/details/sheet.css";
-import "../../../styles/details/skins.css";
-import Audience from "../../../components/Audience.astro";
-import Contact from "../../../components/Contact.astro";
-import Contributions from "../../../components/Contributions.astro";
-import AllChanges from "../../../components/details/AllChanges.astro";
-import Decisions from "../../../components/details/Decisions.astro";
-import Diagrams from "../../../components/details/Diagrams.astro";
-import Explorer from "../../../components/details/Explorer.astro";
-import Gallery from "../../../components/details/Gallery.astro";
-import Journey from "../../../components/details/Journey.astro";
-import Fold from "../../../components/Fold.astro";
-import PageHeader from "../../../components/PageHeader.astro";
-import ProjectFacts from "../../../components/ProjectFacts.astro";
-import ProjectLinks from "../../../components/ProjectLinks.astro";
-import { details } from "../../../data/details";
-import type { Detail } from "../../../data/details/types";
-import { coverOf, detailPath, projects, type Project } from "../../../data/projects";
-import { skinPaths, type SkinId } from "../../../data/skins";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../../styles/skins/sober.css";
+import "../../../../styles/skins/medium.css";
+import "../../../../styles/skins/disruptive.css";
+import "../../../../styles/details/sheet.css";
+import "../../../../styles/details/skins.css";
+import Audience from "../../../../components/Audience.astro";
+import Contact from "../../../../components/Contact.astro";
+import Contributions from "../../../../components/Contributions.astro";
+import AllChanges from "../../../../components/details/AllChanges.astro";
+import Decisions from "../../../../components/details/Decisions.astro";
+import Diagrams from "../../../../components/details/Diagrams.astro";
+import Explorer from "../../../../components/details/Explorer.astro";
+import Gallery from "../../../../components/details/Gallery.astro";
+import Journey from "../../../../components/details/Journey.astro";
+import Fold from "../../../../components/Fold.astro";
+import PageHeader from "../../../../components/PageHeader.astro";
+import ProjectFacts from "../../../../components/ProjectFacts.astro";
+import ProjectLinks from "../../../../components/ProjectLinks.astro";
+import { details } from "../../../../data/details";
+import type { Detail } from "../../../../data/details/types";
+import { inEveryLanguage, speak } from "../../../../data/languages";
+import { coverOf, detailPath, projects, type Project } from "../../../../data/projects";
+import { skinPaths, type SkinId } from "../../../../data/skins";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = () =>
-  skinPaths().flatMap(({ params, props }) =>
-    projects
-      .filter(({ id }) => details[id])
-      .map((project) => ({
-        params: { ...params, project: project.id },
-        props: { ...props, project, detail: details[project.id] },
-      })),
+  inEveryLanguage(
+    skinPaths().flatMap(({ params, props }) =>
+      projects
+        .filter(({ id }) => details[id])
+        .map((project) => ({
+          params: { ...params, project: project.id },
+          props: { ...props, project, detail: details[project.id] },
+        })),
+    ),
   );
 
 interface Props {
@@ -44,11 +47,12 @@ interface Props {
 }
 
 const { skin, project, detail } = Astro.props;
+const { t } = speak(Astro.currentLocale);
 const { screens = [], decisions, video } = detail;
 const page = {
   path: detailPath(project.id),
   title: project.name,
-  description: `Qué hice en ${project.name}, las decisiones de diseño y sus diagramas.`,
+  description: project.problem,
 };
 // La captura que ya representa al proyecto en el resto de la web va primera.
 const cover = coverOf(project);
@@ -72,10 +76,10 @@ const hasFish = skin === "disruptive"; // cruza el agua entre una parte y otra
 
   <PageHeader skin={skin} title={page.title} isLong>
     <div class="intro">
-      <p class="lead">{project.problem}</p>
+      <p class="lead">{t(project.problem)}</p>
       <ProjectLinks skin={skin} project={project} isDetail />
     </div>
-    <Gallery name={project.name} images={images} video={video} />
+    <Gallery name={t(project.name)} images={images} video={video} />
   </PageHeader>
 
   <main class="detail">
@@ -87,16 +91,16 @@ const hasFish = skin === "disruptive"; // cruza el agua entre una parte y otra
 
     {hasFish && <div class="water" data-water />}
     <article id="mas">
-      <h2>Todo lo demás</h2>
+      <h2>{t("Todo lo demás")}</h2>
       <div class="rest">
         <ProjectFacts project={project} />
-        <Fold title={project.contributionsTitle}>
+        <Fold title={t(project.contributionsTitle)}>
           <div class="inside">
             <Contributions list={project.contributions} />
           </div>
         </Fold>
         {decisions && (
-          <Fold title={decisions.title}>
+          <Fold title={t(decisions.title)}>
             <div class="inside">
               <Decisions list={decisions.list} heading="h3" />
             </div>

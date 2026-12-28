@@ -1,9 +1,10 @@
 ---
 // Un diagrama entero y a todo el ancho: uno hecho a mano (charts/diagram.ts) o uno que ya
 // estaba dibujado. Al tocarlo se abre a pantalla completa. Debajo está escrito en palabras.
-import { describe, toSheet, type Diagram } from "../../charts/diagram";
+import { describe, toSheet, translate, type Diagram } from "../../charts/diagram";
 import { drawSheet } from "../../charts/sheet";
 import type { Original } from "../../data/details/types";
+import { speak } from "../../data/languages";
 import Fold from "../Fold.astro";
 
 interface Props {
@@ -13,23 +14,33 @@ interface Props {
   original?: Original;
 }
 
-const { id, title, diagram, original } = Astro.props;
+const { id, title, original } = Astro.props;
+const { t, nameOf } = speak(Astro.currentLocale);
+const diagram = Astro.props.diagram && translate(Astro.props.diagram, nameOf);
+// Los nombres del código no los traduce nadie, tampoco el navegador.
+const asIs = Astro.props.diagram?.isCode ? "no" : undefined;
 const files = import.meta.glob<string>("../../assets/projects/*.svg", {
   eager: true,
   import: "default",
   query: "?url",
 });
-const pieces = diagram ? describe(diagram) : (original?.pieces ?? []);
+const pieces = diagram
+  ? describe(diagram, t)
+  : original!.pieces.map(({ name, content, relations }) => ({
+      name: nameOf(name),
+      content: content && nameOf(content),
+      relations: relations.map(nameOf),
+    }));
 ---
 
-<div class="drawing" data-drawing={id} data-name={title} data-stop>
+<div class="drawing" data-drawing={id} data-name={title} translate={asIs} data-stop>
   {diagram && <Fragment set:html={drawSheet(toSheet(id, title, diagram))} />}
   {original && (
     <svg
       class="original"
       viewBox={`0 0 ${original.width} ${original.height}`}
       role="img"
-      aria-label={original.alt}
+      aria-label={t(original.alt)}
     >
       <image
         href={files[`../../assets/projects/${original.file}`]}
@@ -40,14 +51,14 @@ const pieces = diagram ? describe(diagram) : (original?.pieces ?? []);
   )}
 </div>
 <button type="button" class="action" data-open={id}>
-  Abrir a pantalla completa
+  {t("Abrir a pantalla completa")}
 </button>
 
-<Fold title="El diagrama en palabras">
+<Fold title={t("El diagrama en palabras")}>
   <ul>
     {pieces.map(({ name, content, relations }) => (
       <li>
-        <strong>{name}</strong>
+        <strong translate={asIs}>{name}</strong>
         {content && `: ${content}`}.{relations.length > 0 && ` ${relations.join("; ")}.`}
       </li>
     ))}
