@@ -1,25 +1,29 @@
 ---
 // Las contribuciones que cuenta GitHub: cuántas están en repos públicos, a la vista de
 // cualquiera. No se separan por proyecto, tecnología ni tipo: solo cambian con el período.
-import { format } from "../../data/dashboard/filter";
 import { contributions } from "../../data/dashboard/summary";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 
+const { language, t } = speak(Astro.currentLocale);
+const { format } = wordsIn(language);
 const all = contributions.reduce((sum, { total }) => sum + total, 0);
 const inPublic = all - contributions.reduce((sum, month) => sum + month.private, 0);
 ---
 
 <Card id="contribuciones" title="Contribuciones">
   <Fragment slot="title">
-    <span data-contributions="total">{format(all)}</span> <span>contribuciones</span>
+    <span data-contributions="total">{format(all)}</span> <span>{t("contribuciones")}</span>
   </Fragment>
   <div class="share" aria-hidden="true">
     <div data-share style={`--share: ${inPublic / all}`}></div>
   </div>
   <p>
-    en todo GitHub, <span data-contributions="public">{format(inPublic)}</span> en repos públicos.
+    {t("en todo GitHub,")} <span data-contributions="public">{format(inPublic)}</span>{" "}
+    {t("en repos públicos.")}
   </p>
   <p class="note" data-general hidden>
-    No se separan por proyecto, tecnología ni tipo.
+    {t("No se separan por proyecto, tecnología ni tipo.")}
   </p>
 </Card>

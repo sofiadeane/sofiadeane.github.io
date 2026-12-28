@@ -1,10 +1,13 @@
 // Todos los textos en inglés, cada uno al lado de su original en español.
 // Si cambia el español, hay que cambiarlo también acá: si no, la web no se construye.
 
+import { changesEnglish } from "./dashboard/changes-english";
+
 /** Nombres propios y palabras que se dicen igual en los dos idiomas. */
 export const sameInEnglish = [
   "Dashboard",
   "UTN.BA Helper",
+  "R2D2",
   "DonaTrack",
   "Código a Voluntad",
   "Fundación Red por la Infancia",
@@ -18,16 +21,13 @@ export const sameInEnglish = [
   "UX/UI",
   "GitHub",
   "LinkedIn",
+  "Commits",
+  "Pull requests",
+  "PR 61",
+  "PR 70",
 ];
 
 export const english: Record<string, string> = {
-  // La entrada
-  "¿Cómo querés ver mi portfolio?": "How would you like to see my portfolio?",
-  "Minimalista, limpia y formal.": "Minimal, clean and formal.",
-  "Moderna, creativa y colorida.": "Modern, creative and colorful.",
-  "Única, nueva y memorable.": "Unique, new and memorable.",
-  "Entrar →": "Enter →",
-
   // El mensaje de cada skin. Lo que va con resaltador se repite aparte.
   "Convierto problemas complejos en herramientas simples de usar.":
     "I turn complex problems into tools that are simple to use.",
@@ -39,10 +39,13 @@ export const english: Record<string, string> = {
 
   // La presentación
   Presentación: "Introduction",
+  "Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX":
+    "Information Systems Engineering student (UTN) · Full-stack developer with a foundation in data and UX",
+  "Busco pasantía o primer empleo": "Looking for an internship or first job",
   "Creo sistemas con sentido, pensados desde quienes los usan.":
     "I build systems with purpose, designed around the people who use them.",
-  "Mi nombre es Sofía María Deane, tengo 26 años, estudio Ingeniería en Sistemas en la UTN FRBA y me especializo en desarrollo web e ingeniería de datos.":
-    "My name is Sofía María Deane. I’m 26, I study Information Systems Engineering at UTN FRBA, in Buenos Aires, and I specialize in web development and data engineering.",
+  "Tengo 26 años, hago desarrollo web y me estoy formando en ingeniería de datos.":
+    "I’m 26, I do web development and I’m learning data engineering.",
   "desarrollo web": "web development",
   "ingeniería de datos": "data engineering",
   "Más sobre mí": "More about me",
@@ -58,6 +61,10 @@ export const english: Record<string, string> = {
   "Estilo: ver el siguiente": "Style: see the next one",
   Pausar: "Pause",
   Seguir: "Resume",
+  "¿Querés ver esta web con otro estilo? Tocá la varita del menú.":
+    "Want to see this site in another style? Tap the magic wand in the menu.",
+  Entendido: "Got it",
+  "Ir al inicio": "Go to the home page",
 
   // Los públicos
   "Un mismo contenido, tres maneras de recorrerlo.": "Same content, three ways to explore it.",
@@ -77,21 +84,21 @@ export const english: Record<string, string> = {
   "Qué me mueve, cómo llegué a sistemas y mi experiencia.":
     "What drives me, how I got into tech and my work experience.",
   "Me mueve ayudar.": "Helping people is what drives me.",
-  "Por eso empecé Bioingeniería. En una materia, Introducción a la Informática, me enamoré de programar y me pasé a Sistemas: encontré otra forma de hacer lo mismo.":
-    "What drove me to bioengineering right out of school has remained constant: a need to help and add value using my skills in STEM. While taking my bioengineering classes, I simultaneously fell out of love with biology and medicine and IN love with computing and programming. In an intro to programming class, I found the feeling of being a mini-god: able to create systems out of nothing, build things that are used daily to ease our lives, and work towards progress and improvement (without the need for organic chemistry or advanced anatomy).",
-  "Trabajo en la Fundación Red por la Infancia desde 2019. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.":
+  "Elegí Bioingeniería al terminar el colegio por algo que no cambió: la necesidad de ayudar y aportar valor con lo que sé de ciencia y tecnología. En el camino me desenamoré de la biología y la medicina, y me enamoré de la programación. En Introducción a la Informática descubrí que con una idea y una computadora podía crear sistemas de la nada y construir cosas que nos facilitan la vida todos los días (sin química orgánica ni anatomía avanzada).":
+    "I chose bioengineering right out of school for a reason that hasn’t changed: a need to help and add value using my skills in STEM. Along the way, I fell out of love with biology and medicine and IN love with programming. In an intro to programming class, I discovered that with an idea and a computer I could create systems out of nothing and build things that ease our daily lives (without the need for organic chemistry or advanced anatomy).",
+  "Desde 2019 soy parte de la Fundación Red por la Infancia, una organización argentina que trabaja para prevenir la violencia contra niñas, niños y adolescentes. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.":
     "Since 2019 I’ve been part of Fundación Red por la Infancia, an Argentine nonprofit that works to prevent violence against children. I came in as a graphic designer and now I coordinate projects. Along the way, I also taught math, physics and chemistry.",
   "Lo que más disfruto es diseñar herramientas que se entienden sin explicación.":
     "What I enjoy most is designing tools that just make sense, no instructions needed.",
   Recorrido: "Experience",
   hoy: "present",
   "Coordinadora de proyectos": "Project Coordinator",
-  "Conecto a las áreas de la fundación con desarrollo y lidero el rediseño del sitio.":
-    "I’m the link between the foundation’s teams and development, and I lead the website redesign.",
+  "Soy el puente entre las áreas de la fundación y desarrollo. Lidero el rediseño del sitio: documenté 21 problemas, analicé 12 meses de datos de uso y escribí más de 30 historias de usuario.":
+    "I’m the link between the foundation’s teams and development. I lead the website redesign: I documented 21 problems, analyzed 12 months of usage data and wrote more than 30 user stories.",
   "Profesora de matemática y fisicoquímica": "Math, Physics and Chemistry Teacher",
   "Dos colegios": "Two schools",
-  "Armé un seguimiento con datos para detectar a tiempo quién necesitaba ayuda.":
-    "I tracked student progress with data to catch early on who needed help.",
+  "Armé un seguimiento en Excel y Power BI. Mostró que una parte del curso venía bajando en las materias STEM, y por eso reforzamos los repasos antes de cada unidad.":
+    "I set up student tracking in Excel and Power BI. It showed that part of the class was slipping in STEM subjects, so we put more emphasis on review before each unit.",
   "Coordinadora de comunicación": "Communications Coordinator",
   "Coordiné la comunicación de la fundación.": "I coordinated the foundation’s communications.",
   "Diseñadora gráfica": "Graphic Designer",
@@ -125,7 +132,7 @@ export const english: Record<string, string> = {
   Cambio: "Commit",
   Código: "Code",
   Probar: "Try it (in Spanish)",
-  "Ver más": "See more (in Spanish)",
+  "Ver más": "See more",
   "Caso de estudio": "Case study (in Spanish)",
   Proceso: "Process (in Spanish)",
 
@@ -156,6 +163,85 @@ export const english: Record<string, string> = {
     "In progress: anonymizing the dashboard’s data so I can publish it.",
   "Trabajo como profesora de matemática en un colegio, 2024.":
     "Work as a math teacher at a school, 2024.",
+
+  // Los proyectos en la portada
+  "Backend y diseño, en un equipo de nueve": "Back end and design, in a team of nine",
+  "Cerré una falla que permitía leer cualquier archivo del servidor.":
+    "I closed a flaw that allowed anyone to read any file on the server.",
+  "Front y backend, en un equipo de cinco": "Front end and back end, in a team of five",
+  "Conecté 26 pantallas con el backend.": "I connected 26 screens to the back end.",
+  "Investigación y diseño, trabajo individual": "Research and design, individual work",
+  "Documenté 21 problemas y analicé 12 meses de datos de uso.":
+    "I documented 21 problems and analyzed 12 months of usage data.",
+  "Contenido y desarrollo, trabajo individual": "Content and development, individual work",
+  "Llegó a 43 usuarios en un cuatrimestre.": "It reached 43 users in one term.",
+  "Aporte individual": "Individual contribution",
+  "Propuse cuatro cambios a una extensión con 10.000 usuarios. Esperan revisión.":
+    "I proposed four changes to an extension with 10K users. They’re awaiting review.",
+  "Datos, diseño y desarrollo, trabajo individual": "Data, design and development, individual work",
+  "Se actualiza solo, todos los días.": "It updates itself every day.",
+  "Memoria y planificación, en equipo": "Memory and scheduling, in a team",
+  "Seis programas que se coordinan por red como un sistema operativo.":
+    "Six programs that work together over a network like an operating system.",
+
+  // Dashboard, como proyecto
+  "Dashboard de mi actividad en GitHub": "Dashboard of my GitHub activity",
+  "Datos y full stack": "Data and full stack",
+  "Mi trabajo está repartido en repositorios de distintos equipos, y mi perfil de GitHub muestra solo una parte. El tablero lo junta y deja comprobar cada dato.":
+    "My work is spread across different teams’ repositories, and my GitHub profile only shows part of it. The dashboard brings it together and lets anyone check every number.",
+  "Un proceso que todos los días trae los datos de GitHub, los prueba y publica el tablero. Si algo falla, queda en línea lo del día anterior.":
+    "A process that pulls the data from GitHub every day, tests it and publishes the dashboard. If anything fails, the previous day’s version stays online.",
+  "Las tecnologías de cada cambio, detectadas por lo que tiene cada archivo y no solo por su nombre.":
+    "The technologies in each change, detected from what’s inside each file and not just its name.",
+  "Cuatro filtros que se combinan. Cada gráfico también filtra, y el enlace guarda lo que se está mirando.":
+    "Four filters that work together. Every chart is a filter too, and the link saves the current view.",
+  "Cada cambio clasificado con ayuda de IA y enlazado a su código, para que cualquiera lo compruebe.":
+    "Every change classified with the help of AI and linked to its code, so anyone can check it.",
+  "Solo datos públicos: lo que hago en repositorios privados suma en el total, sin nombre ni detalle.":
+    "Public data only: what I do in private repositories counts toward the total, with no names or details.",
+  "Los gráficos, programados sin librerías. También se recorren con el teclado.":
+    "The charts, coded without libraries. They also work with a keyboard.",
+  "Tarea diaria": "Daily job",
+  Reglas: "Rules",
+  Filtros: "Filters",
+  Gráficos: "Charts",
+  "Trabajo individual para este portfolio, 2026. Terminado, con datos nuevos cada día.":
+    "Individual work for this portfolio, 2026. Finished, with new data every day.",
+  "Abrir el dashboard": "Open the dashboard",
+  "Cintas que van de cada proyecto al tipo de cambio y a su estado. Al lado, las líneas de código por mes.":
+    "Ribbons from each project to the type of change and its status. Beside them, the lines of code per month.",
+  "Qué cambié en cada proyecto y cuántas líneas.":
+    "What I changed in each project, and how many lines.",
+  "Dos dibujos de la misma memoria. Arriba, tres procesos separados por huecos, y un cuarto que no entra en ninguno. Abajo, los tres juntos y el cuarto ya adentro.":
+    "Two drawings of the same memory. Above, three processes separated by gaps, and a fourth that fits in none of them. Below, the three side by side and the fourth already in.",
+  "La compactación: hay lugar para P4 cuando los huecos se juntan.":
+    "Compaction: P4 fits once the gaps are joined.",
+  "El dashboard: una frase con los filtros, la cantidad de commits en números grandes y una curva por mes.":
+    "The dashboard: a sentence with the filters, the number of commits in large type and a curve by month.",
+  "La primera pantalla, con los filtros y los commits de cada mes.":
+    "The first screen, with the filters and the commits for each month.",
+
+  // R2D2
+  "Sistema operativo en C": "Operating system in C",
+  "Un sistema operativo reparte el procesador y la memoria entre programas que compiten. Para entenderlo por dentro, construimos una simulación: seis programas en C que se comunican por red.":
+    "An operating system shares the processor and memory among programs that compete for them. To understand it from the inside, we built a simulation: six C programs that talk over a network.",
+  "La compactación de la memoria: cuando queda lugar pero en pedazos, el planificador frena los procesos, la memoria los junta y todo sigue.":
+    "Memory compaction: when there’s enough free space but it’s in pieces, the scheduler pauses the processes, the memory module packs them together and everything resumes.",
+  "Una memoria física repartida entre varios programas: una lectura puede empezar en uno y terminar en otro.":
+    "A physical memory split across several programs: a single read can start in one and end in another.",
+  "Correcciones de bloqueos entre hilos y de errores que dependían de cuál llegaba primero.":
+    "Fixes for deadlocks and race conditions between threads.",
+  "Los mutex del planificador y las colas de procesos que esperan un recurso o un dispositivo.":
+    "The scheduler’s mutexes and the queues of processes waiting for a resource or a device.",
+  "La entrada y la salida de texto de los procesos, conectadas con su memoria.":
+    "Text input and output for processes, connected to their memory.",
+  "Un script que compila los programas, los levanta y corre las pruebas de la cátedra.":
+    "A script that compiles the programs, starts them and runs the course’s tests.",
+  "Trabajo en equipo para Sistemas Operativos, UTN FRBA, 2026. Terminado.":
+    "Team work for the Operating Systems course, UTN FRBA, 2026. Finished.",
+  "Diagrama de los seis programas y sus conexiones: el planificador, la memoria del kernel, la CPU, los dispositivos, la memoria física y el disco.":
+    "Diagram of the six programs and their connections: the scheduler, the kernel memory, the CPU, the devices, the physical memory and the disk.",
+  "Los seis programas y quién habla con quién.": "The six programs and who talks to whom.",
 
   // UTN.BA Helper
   "Código abierto": "Open source",
@@ -282,4 +368,158 @@ export const english: Record<string, string> = {
     "Messaging: on the left, the list of conversations; on the right, the chat with someone who applied to a project.",
   "La mensajería entre organizaciones y colaboradores, con datos inventados.":
     "Messaging between organizations and volunteers, with made-up data.",
+
+  // El dashboard: los filtros
+  "Qué hice en cada proyecto, con qué tecnologías y cuándo, con datos de GitHub.":
+    "What I did on each project, with which technologies and when, using data from GitHub.",
+  "Esto hice en": "This is what I did on",
+  con: "with",
+  durante: "during",
+  mirando: "looking at",
+  "todos mis proyectos": "all my projects",
+  "todo mi stack": "my whole stack",
+  "todo el período": "the whole period",
+  "todos los cambios": "all changes",
+  "los últimos 3 meses": "the last 3 months",
+  "los últimos 12 meses": "the last 12 months",
+  Proyecto: "Project",
+  Tecnología: "Technology",
+  Período: "Period",
+  "Tipo de cambio": "Type of change",
+  "Ver todo": "Show everything",
+  "Otros públicos": "Other public work",
+
+  // El dashboard: los tipos de cambio y cómo terminaron
+  "Funciones creadas": "New features",
+  "las funciones creadas": "new features",
+  "Funciones modificadas": "Changed features",
+  "las funciones modificadas": "changed features",
+  Correcciones: "Fixes",
+  "las correcciones": "fixes",
+  Visuales: "Visual",
+  "los cambios visuales": "visual changes",
+  Pruebas: "Tests",
+  "las pruebas": "tests",
+  Internos: "Internal",
+  "los cambios internos": "internal changes",
+  "Sin clasificar": "Not classified",
+  "lo que falta clasificar": "what’s not classified yet",
+  Integrados: "Merged",
+  "En revisión": "In review",
+  "Sin integrar": "Not merged",
+  "Cómo terminó": "Outcome",
+
+  // El dashboard: las tarjetas
+  en: "in",
+  y: "and",
+  Desde: "From",
+  Hasta: "To",
+  Mes: "Month",
+  "Líneas nuevas": "Lines added",
+  "Líneas borradas": "Lines deleted",
+  "Ver los meses en una tabla": "See the months in a table",
+  "PRs integrados": "merged PRs",
+  "en revisión. Tocá cualquiera para verlo.": "in review. Pick any of them to see it.",
+  "en revisión": "in review",
+  integrado: "merged",
+  Revisiones: "Reviews",
+  revisiones: "reviews",
+  "a código de otras personas.": "of other people’s code.",
+  "Revisión del PR": "Review of PR",
+  "No se separan por tecnología ni por tipo.": "They can’t be split by technology or type.",
+  Contribuciones: "Contributions",
+  contribuciones: "contributions",
+  "en todo GitHub,": "across GitHub,",
+  "en repos públicos.": "in public repos.",
+  "No se separan por proyecto, tecnología ni tipo.":
+    "They can’t be split by project, technology or type.",
+  "En qué proyectos": "Which projects",
+  "Tocá uno y todo el tablero pasa a hablar de ese proyecto.":
+    "Pick one and the whole dashboard switches to that project.",
+  "Últimos 12 meses": "Last 12 months",
+  Estándares: "Standards",
+  "de 4 estándares": "of 4 standards",
+  "de 4": "of 4",
+  "No se miran": "Not checked",
+  "Verificación automática": "Automated checks",
+  "Revisión de otra persona": "Review by someone else",
+  Documentación: "Documentation",
+  "No tiene:": "Missing:",
+  "Prototipos y trabajos de la facultad. Suman commits, no líneas ni estándares.":
+    "Prototypes and university work. They count towards commits, not lines or standards.",
+  "Con qué tecnologías": "Which technologies",
+  "Cuanto más grande el círculo, en más commits aparece. Tocá uno para ver dónde la usé.":
+    "The bigger the circle, the more commits it appears in. Pick one to see where I used it.",
+  "Estos cambios no tocaron código.": "These changes didn’t touch any code.",
+  Lenguajes: "Languages",
+  "Frameworks y servicios": "Frameworks and services",
+  "Pruebas y entrega": "Testing and delivery",
+  "Figma y Google Analytics no dejan commits: por eso no están.":
+    "Figma and Google Analytics leave no commits, so they aren’t here.",
+  "Qué tipo de cambios": "What kind of changes",
+  "Claude leyó el código de cada uno y lo clasificó. El ancho de la cinta es la cantidad.":
+    "Claude read the code of each one and classified it. The wider the ribbon, the more changes.",
+  "No hay cambios clasificados con estos filtros.": "No classified changes match these filters.",
+  "Cuántas líneas": "How many lines",
+  "en archivos nuevos": "in new files",
+  "en archivos que ya existían": "in existing files",
+  borradas: "deleted",
+  'Acá no hay líneas para mostrar. "Otros públicos" suma commits, pero no líneas.':
+    "No lines to show here. “Other public work” counts commits, but not lines.",
+  "Sin dependencias, archivos generados, datos ni documentación.":
+    "Excludes dependencies, generated files, data and documentation.",
+  "Qué días": "Which days",
+  "días con commits": "days with commits",
+  "Cómo uso la IA": "How I use AI",
+  "Este proyecto todavía no tiene un caso contado.":
+    "I haven’t written up a case for this project yet.",
+  Cambios: "Changes",
+  "cambios, con su código": "changes, with their code",
+
+  // El dashboard: de dónde sale cada dato
+  "De dónde sale": "Where the data comes from",
+  "Automático, a menos que se exprese lo contrario": "Automatic, unless stated otherwise",
+  "Un programa lee mis repositorios de GitHub y cuenta. La tecnología sale de los archivos que tocó cada commit.":
+    "A program reads my GitHub repositories and counts. The technology comes from the files each commit touched.",
+  "Analizado por IA": "Analyzed by AI",
+  "Claude leyó el código de cada cambio y dijo de qué tipo es. Cada uno tiene su enlace para comprobarlo.":
+    "Claude read the code of each change and said what type it is. Each one has a link so you can check it.",
+  Declarado: "Self-reported",
+  "Lo escribo yo, con enlaces a la evidencia.": "I write it myself, with links to the evidence.",
+  "Se actualiza solo todos los días. Últimos datos:": "It updates itself every day. Latest data:",
+  "En los trabajos de equipo cuenta solo lo mío.": "For team projects, it only counts my work.",
+
+  // El dashboard: los dos casos de IA
+  "Las pruebas que nunca fallaban": "The tests that never failed",
+  "Qué pasó": "What happened",
+  "Con una entrega encima, la primera suite de pruebas se hizo con IA. En lugar de la base de datos, usaba reemplazos.":
+    "With a deadline looming, the first test suite was made with AI. Instead of the database, it used stand-ins.",
+  "Qué noté": "What I noticed",
+  "Yo cambiaba bastante código y ninguna prueba se rompía. Me pareció sospechoso, las abrí y vi que probaban los reemplazos, no el sistema.":
+    "I was changing a lot of code and no test ever broke. That seemed suspicious, so I opened them and saw they were testing the stand-ins, not the system.",
+  "Qué decidí": "What I decided",
+  "Rehacer la suite, también con IA, contra una base de datos real en memoria. Cuando llegó la autenticación la rehíce de nuevo: un servidor de prueba firma credenciales reales y el control de acceso no se simula.":
+    "To rebuild the suite, also with AI, against a real in-memory database. When authentication arrived I rebuilt it again: a test server signs real credentials and access control isn’t simulated.",
+  "Cómo lo verifiqué": "How I checked it",
+  "Hoy pasan más de 790 pruebas del backend. Antes de rehacerla fallaban 417. Solo se simulan dos servicios externos: el captcha y el envío de mails.":
+    "Today more than 790 backend tests pass. Before the rebuild, 417 were failing. Only two external services are simulated: the captcha and sending emails.",
+  "Primera suite": "First suite",
+  "Las pruebas, corridas en GitHub": "The tests, run on GitHub",
+  "Reglas antes que velocidad": "Rules before speed",
+  "El proyecto era muy grande y en el equipo sabíamos que íbamos a necesitar IA para llegar.":
+    "The project was very big, and as a team we knew we’d need AI to make it in time.",
+  "Qué decidimos en equipo": "What we decided as a team",
+  "Nos reunimos a acordar reglas para los agentes y un protocolo para las personas: primero se piensa el diseño, después se desarrolla con IA comparando alternativas, queda una bitácora que se puede auditar y alguien revisa el código a mano.":
+    "We met to agree on rules for the agents and a protocol for people: think through the design first, then develop with AI comparing alternatives, keep a log that can be audited, and have someone review the code by hand.",
+  "Trabajé con ese protocolo: dejé registradas mis decisiones y las alternativas que descarté, y en varias pantallas comparé tres versiones antes de elegir.":
+    "I worked with that protocol: I recorded my decisions and the alternatives I ruled out, and on several screens I compared three versions before choosing.",
+  "Cómo se verifica": "How it’s checked",
+  "Las reglas están en el repositorio y, en cada cambio, una verificación automática revisa que no queden desactualizadas.":
+    "The rules are in the repository and, on every change, an automated check makes sure they don’t go out of date.",
+  "Reglas del equipo": "Team rules",
+  Verificación: "Check",
+  "Bitácora del almacenamiento": "Storage log",
+  "Comparaciones de pantallas": "Screen comparisons",
+
+  ...changesEnglish,
 };

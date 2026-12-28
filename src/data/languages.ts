@@ -21,14 +21,17 @@ export function speak(locale = "es") {
     return english[text];
   };
 
+  /** Traduce un nombre si tiene traducción. Las tecnologías, por ejemplo, casi nunca. */
+  const nameOf = (text: string) => (language === "en" && english[text]) || text;
+
   /** Arma un enlace interno en el mismo idioma. */
   const to = (path: string) => languages[language].prefix + path;
 
-  return { language, other: language === "es" ? "en" : "es", t, to } as const;
+  return { language, other: language === "es" ? "en" : "es", t, nameOf, to } as const;
 }
 
-/** El dashboard y el detalle de cada proyecto todavía están solo en español. */
-const onlyInSpanish = ["dashboard/", ...projects.map(({ id }) => detailPath(id))];
+/** El detalle de cada proyecto todavía está solo en español. */
+const onlyInSpanish = projects.map(({ id }) => detailPath(id));
 
 /** Recibe la página o su dirección entera. */
 export const hasTranslation = (page = "") => !onlyInSpanish.some((path) => page.endsWith(path));

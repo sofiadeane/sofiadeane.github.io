@@ -1,24 +1,31 @@
 ---
 // Cada cambio, con el enlace a su código. Es la prueba de todo lo de arriba.
 import { changes } from "../../data/dashboard";
-import { dayName } from "../../data/dashboard/dates";
 import { changeTypes, dashboardProjects, states } from "../../data/dashboard/summary";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 import Figure from "./Figure.astro";
 
+const { language, t, nameOf } = speak(Astro.currentLocale);
+const { dayName } = wordsIn(language);
+/** Un commit que todavía no se clasificó solo está en español: así lo sabe un lector de pantalla. */
+const langOf = (text: string) => (language !== "es" && nameOf(text) === text ? "es" : undefined);
 const nameIn = (list: { id: string; name: string }[], id: string) =>
-  list.find((item) => item.id === id)?.name;
+  t(list.find((item) => item.id === id)?.name ?? "");
 ---
 
 <Card id="detalle" title="Cambios" origin="Analizado por IA">
   <Fragment slot="title">
-    <Figure name="changes" /> <span>cambios, con su código</span>
+    <Figure name="changes" /> <span>{t("cambios, con su código")}</span>
   </Fragment>
   <ol class="changes" data-changes>
     {changes.map(({ project, type, state, date, href, text, note }, i) => (
       <li data-row={i}>
-        <a href={href}>{text}</a>
-        {note && <small>{note}</small>}
+        <a href={href} lang={langOf(text)}>
+          {nameOf(text)}
+        </a>
+        {note && <small>{nameOf(note)}</small>}
         <p>
           <span class="tag" data-type={type}>
             {nameIn(changeTypes, type)}
@@ -31,9 +38,9 @@ const nameIn = (list: { id: string; name: string }[], id: string) =>
     ))}
   </ol>
   <p class="empty" data-empty hidden>
-    No hay cambios clasificados con estos filtros.
+    {t("No hay cambios clasificados con estos filtros.")}
   </p>
   <button type="button" class="more" data-more hidden>
-    Ver más
+    {t("Ver más")}
   </button>
 </Card>

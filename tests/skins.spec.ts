@@ -25,6 +25,8 @@ for (const id of skinIds) {
 
       await expect(page.getByRole("heading", { name: profile.name })).toBeInViewport({ ratio: 1 });
       await expect(page.getByText(message)).toBeInViewport({ ratio: 1 });
+      await expect(page.getByText(profile.headline)).toBeInViewport({ ratio: 1 });
+      await expect(page.getByText(profile.availability)).toBeInViewport({ ratio: 1 });
       for (const link of profile.links) {
         await expect(contactLink(page, link.href)).toBeInViewport({ ratio: 1 });
       }
@@ -54,12 +56,17 @@ for (const id of skinIds) {
       });
     }
 
-    test("001-CA6: la vista previa lleva el nombre y el mensaje de la skin", async ({ page }) => {
+    test("001-CA6: la vista previa lleva el nombre, el titular y lo que busca", async ({
+      page,
+    }) => {
       await page.goto(path);
 
       const preview = (property: string) => page.locator(`meta[property="og:${property}"]`);
       await expect(preview("title")).toHaveAttribute("content", profile.name);
-      await expect(preview("description")).toHaveAttribute("content", message);
+      await expect(preview("description")).toHaveAttribute(
+        "content",
+        `${profile.headline}. ${profile.availability}.`,
+      );
       await expect(preview("url")).toHaveAttribute(
         "content",
         `https://sofiadeane.github.io${path}`,
@@ -213,11 +220,11 @@ test("002-CA16: el texto de los públicos ocupa todo el ancho", async ({ page })
 test.describe("sin JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("001-CA5 y 002-CA8: desde la entrada se abre cada skin, completa", async ({ page }) => {
-    for (const { path, promise, message } of Object.values(skins)) {
-      await page.goto("/");
-      await page.getByRole("link", { name: promise }).click();
-      await expect(page).toHaveURL(path);
+  test("001-CA5: la entrada y cada skin se leen completas", async ({ page }) => {
+    const entry = { ...skins.disruptive, path: "/" };
+    for (const { path, message } of [entry, ...Object.values(skins)]) {
+      await page.goto(path);
+      await expect(page.locator("[data-wand-hint]")).toBeHidden();
       await expect(page.getByText(message)).toBeVisible();
       await expect(page.getByText(profile.intro.lead)).toBeVisible();
       await expect(page.getByText(profile.intro.detail)).toBeVisible();

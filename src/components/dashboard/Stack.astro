@@ -1,11 +1,15 @@
 ---
 // El stack: un círculo por tecnología. El área es en cuántos commits aparece.
 import { pack } from "../../charts/bubbles";
-import { count, totalBy } from "../../data/dashboard/filter";
+import { totalBy } from "../../data/dashboard/filter";
 import { rows, stack } from "../../data/dashboard/summary";
 import { techGroups } from "../../data/dashboard/technologies";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 
+const { language, t } = speak(Astro.currentLocale);
+const { count } = wordsIn(language);
 const commits = totalBy(rows, "commits", {}, ({ tech }) => tech);
 const spots = pack(
   stack.map(({ id }) => commits[id]),
@@ -18,7 +22,9 @@ const lettersIn = (name: string) => Math.max(...name.split(" ").map(widthOf), 3.
 ---
 
 <Card id="stack" title="Con qué tecnologías">
-  <p>Cuanto más grande el círculo, en más commits aparece. Tocá uno para ver dónde la usé.</p>
+  <p>
+    {t("Cuanto más grande el círculo, en más commits aparece. Tocá uno para ver dónde la usé.")}
+  </p>
   <ul class="bubbles" data-bubbles>
     {stack.map(({ id, name, group }, i) => (
       <li style={`left: ${spots[i].x}%; top: ${spots[i].y}%; width: ${spots[i].size}%`}>
@@ -38,15 +44,15 @@ const lettersIn = (name: string) => Math.max(...name.split(" ").map(widthOf), 3.
     ))}
   </ul>
   <p class="empty" data-empty hidden>
-    Estos cambios no tocaron código.
+    {t("Estos cambios no tocaron código.")}
   </p>
   <ul class="legend">
     {techGroups.map(({ id, name }) => (
       <li>
         <i data-group={id} />
-        {name}
+        {t(name)}
       </li>
     ))}
   </ul>
-  <p class="note">Figma y Google Analytics no dejan commits: por eso no están.</p>
+  <p class="note">{t("Figma y Google Analytics no dejan commits: por eso no están.")}</p>
 </Card>

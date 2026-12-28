@@ -2,32 +2,35 @@
 // Los dos casos de uso de IA, contados paso a paso.
 import { aiStories } from "../../data/dashboard/ai";
 import { dashboardProjects } from "../../data/dashboard/summary";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 
-const nameOf = (id: string) => dashboardProjects.find((project) => project.id === id)?.name;
+const { t } = speak(Astro.currentLocale);
+const projectName = (id: string) =>
+  t(dashboardProjects.find((project) => project.id === id)?.name ?? "");
 ---
 
 <Card id="ia" title="Cómo uso la IA" origin="Declarado">
   {aiStories.map(({ project, title, parts, evidence }) => (
     <div class="case" data-only={project}>
-      <h3>{title}</h3>
-      <p class="where">{nameOf(project)}</p>
+      <h3>{t(title)}</h3>
+      <p class="where">{projectName(project)}</p>
       <ol>
         {parts.map(({ label, text }) => (
           <li>
-            <h4>{label}</h4>
-            <p>{text}</p>
+            <h4>{t(label)}</h4>
+            <p>{t(text)}</p>
           </li>
         ))}
       </ol>
       <p class="links">
         {evidence.map(({ label, href }) => (
-          <a href={href}>{label}</a>
+          <a href={href}>{t(label)}</a>
         ))}
       </p>
     </div>
   ))}
   <p class="empty" data-empty hidden>
-    Este proyecto todavía no tiene un caso contado.
+    {t("Este proyecto todavía no tiene un caso contado.")}
   </p>
 </Card>

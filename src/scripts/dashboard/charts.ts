@@ -5,10 +5,11 @@ import { calendar } from "../../charts/calendar";
 import { countChanges, LEAST, STAGE_X, stages } from "../../charts/changes-flow";
 import { linkBlocks, ribbon, stackBlocks } from "../../charts/flow";
 import { lineColumns } from "../../charts/lines";
-import { count, format, totalBy, type Scope } from "../../data/dashboard/filter";
-import { find, findAll, months, rows, setEmpty, today, write } from "./facts";
+import { totalBy, type Scope } from "../../data/dashboard/filter";
+import { find, findAll, months, rows, setEmpty, today, words, write } from "./facts";
 import { tween } from "./tween";
 
+const { count, format } = words;
 const tipWith = (value: string, name: string) => `${value}|${name}`;
 
 // El stack
@@ -103,7 +104,7 @@ function updateFlow(scope: Scope) {
   shape.totals.flat().forEach((value, i) => {
     const block = find<HTMLElement>(".block", flowItems[i]);
     flowItems[i].classList.toggle("gone", value === 0);
-    block.dataset.tip = tipWith(count(value, "cambio"), block.dataset.name!);
+    block.dataset.tip = tipWith(count(value, "change"), block.dataset.name!);
     write(find("b", block), format(value));
   });
   chosenType = scope.type;
@@ -117,7 +118,7 @@ const lineBox = find<HTMLElement>("[data-lines]");
 const bars = findAll<HTMLButtonElement>("button", lineBox);
 
 function updateLines(scope: Scope) {
-  const { columns, upShare, isEmpty } = lineColumns(rows, months, scope);
+  const { columns, upShare, isEmpty } = lineColumns(rows, months, scope, words);
   lineBox.style.setProperty("--up", String(upShare));
   columns.forEach(({ month, name, isShown, isOut, heights, tip }, i) => {
     const bar = bars[i];
@@ -139,12 +140,12 @@ function updateLines(scope: Scope) {
 const dayBox = find<HTMLElement>("[data-calendar]");
 const cells = findAll<HTMLElement>("i", dayBox);
 const labels = findAll<HTMLElement>(".label", dayBox);
-const daysTo = tween([calendar(rows, today, {}).days], ([days]) => {
+const daysTo = tween([calendar(rows, today, {}, words).days], ([days]) => {
   write(find("[data-days]"), format(days));
 });
 
 function updateCalendar(scope: Scope) {
-  const year = calendar(rows, today, scope);
+  const year = calendar(rows, today, scope, words);
   year.cells.forEach(({ level, tip, isOut }, i) => {
     cells[i].style.setProperty("--level", String(level));
     cells[i].classList.toggle("out", isOut);

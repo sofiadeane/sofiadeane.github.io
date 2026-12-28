@@ -1,1 +1,2405 @@
-{"packages":[{"id":"P_ENT","name":"Entregas","width":1330,"height":1008,"classes":[{"id":"ent0002","name":"Entrega","x":56,"y":84,"width":336,"height":644,"title":["«AggregateRoot»","Entrega"],"titles":[21.3,39.3],"rules":[52.7,375.3],"lines":[{"x":10,"text":"− id: UUID {final}","y":74},{"x":10,"text":"− idRuta: UUID","y":92},{"x":10,"text":"− idDonacion: UUID {final}","y":110},{"x":10,"text":"− idBeneficiaria: UUID {final}","y":128},{"x":10,"text":"− donanteId: UUID","y":146},{"x":10,"text":"− destino: Direccion {final}","y":164},{"x":10,"text":"− estadoActual: EstadoEntrega","y":182},{"x":10,"text":"− historialEstado: List<CambioEstadoEntrega> {final}","y":200},{"x":10,"text":"− horaArribo: LocalDateTime","y":218},{"x":10,"text":"− horaSalida: LocalDateTime","y":236},{"x":10,"text":"− fotosRecepcion: List<String> {final}","y":254},{"x":10,"text":"− numeroRemito: String","y":272},{"x":10,"text":"− reporteRecepcion: ReporteRecepcion","y":290},{"x":10,"text":"− recibidoPor: String","y":308},{"x":10,"text":"− pesoTotalKG: float {final}","y":326},{"x":10,"text":"− volumenTotalM3: float {final}","y":344},{"x":10,"text":"− version: Long","y":362},{"x":10,"text":"+ registrarDonante(UUID): void","y":396.7},{"x":10,"text":"+ asignarRuta(UUID): void","y":414.7},{"x":10,"text":"+ iniciarRuta(String): void","y":432.7},{"x":10,"text":"+ llegarAPuerta(String): void","y":450.7},{"x":10,"text":"+ confirmarEntrega(String, List<String>, String,","y":468.7},{"x":24,"text":"ReporteRecepcion, String): void","y":486.7},{"x":10,"text":"+ adjuntarFotosRecepcion(List<String>): void","y":504.7},{"x":10,"text":"+ adjuntarFotoRecepcion(String): void","y":522.7},{"x":10,"text":"+ negarEntrega(String, String, boolean): void","y":540.7},{"x":10,"text":"+ mandarARevision(String): void","y":558.7},{"x":10,"text":"+ regresarAlDeposito(String): void","y":576.7},{"x":10,"text":"+ cancelar(String, String): void","y":594.7},{"x":10,"text":"+ reconstituirRecepcion(String, ReporteRecepcion,","y":612.7},{"x":24,"text":"String): void","y":630.7}]},{"id":"ent0003","name":"CambioEstadoEntrega","x":56,"y":784,"width":336,"height":140,"title":["«Record»","CambioEstadoEntrega"],"titles":[21,39],"rules":[52],"lines":[{"x":10,"text":"estadoAnterior: EstadoEntrega","y":73},{"x":10,"text":"estadoNuevo: EstadoEntrega","y":91},{"x":10,"text":"timeStamp: LocalDateTime","y":109},{"x":10,"text":"actor: String","y":127}]},{"id":"ent0016","name":"EstadoEntrega","kind":"enum","x":462,"y":140,"width":168,"height":196,"title":["«Enum»","EstadoEntrega"],"titles":[21.5,39.5],"rules":[53],"lines":[{"x":10,"text":"PENDIENTE","y":74.5},{"x":10,"text":"EN_TRASLADO","y":92.5},{"x":10,"text":"EN_PUERTA","y":110.5},{"x":10,"text":"ENTREGADA","y":128.5},{"x":10,"text":"NO_RECIBIDA","y":146.5},{"x":10,"text":"REVISION","y":164.5},{"x":10,"text":"CANCELADA","y":182.5}]},{"id":"ent0017","name":"MotivoReporte","kind":"enum","x":462,"y":392,"width":168,"height":140,"title":["«Enum»","MotivoReporte"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"INCOMPLETA","y":86.5},{"x":10,"text":"DANADA","y":104.5},{"x":10,"text":"OTRO","y":122.5}]},{"id":"ent0009","name":"RevisionEntrega","x":462,"y":588,"width":168,"height":112,"title":["«Record»","RevisionEntrega"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"entrega: Entrega","y":79},{"x":10,"text":"actor: String","y":97}]},{"id":"ent0010","name":"RegresoDeposito","x":462,"y":756,"width":168,"height":112,"title":["«Record»","RegresoDeposito"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"entrega: Entrega","y":79},{"x":10,"text":"actor: String","y":97}]},{"id":"ent0013","name":"EntregaEnPuerta","x":700,"y":56,"width":308,"height":84,"title":["EntregaEnPuerta"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"− entregaId: UUID {final}","y":53.5},{"x":10,"text":"− donacionId: UUID {final}","y":71.5}]},{"id":"ent0011","name":"EventoEntrega","kind":"abstract","x":700,"y":196,"width":308,"height":56,"title":["«Abstract, sealed»","EventoEntrega"],"titles":[23,41],"rules":[],"lines":[]},{"id":"ent0012","name":"EntregaConfirmada","x":700,"y":308,"width":308,"height":140,"title":["EntregaConfirmada"],"titles":[21],"rules":[34],"lines":[{"x":10,"text":"− entregaId: UUID {final}","y":55},{"x":10,"text":"− donacionId: UUID {final}","y":73},{"x":10,"text":"− idRuta: UUID {final}","y":91},{"x":10,"text":"− reporte: ReporteRecepcion {final}","y":109},{"x":10,"text":"− fotosRecepcion: List<String> {final}","y":127}]},{"id":"ent0004","name":"ReporteRecepcion","x":700,"y":504,"width":308,"height":140,"title":["«Record»","ReporteRecepcion"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"motivo: MotivoReporte","y":86.5},{"x":10,"text":"detalle: String","y":104.5},{"x":10,"text":"cantidadRecibida: Double","y":122.5}]},{"id":"ent0006","name":"SolicitudTransicionEntrega","kind":"abstract","x":700,"y":700,"width":308,"height":112,"title":["«sealed»","SolicitudTransicionEntrega"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"+ entrega(): Entrega","y":79},{"x":10,"text":"+ actor(): String","y":97}]},{"id":"ent0005","name":"GestorDeEntregas","x":700,"y":868,"width":308,"height":84,"title":["GestorDeEntregas"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ cambiarEstado(SolicitudTransicionEntrega): void","y":67}]},{"id":"ent0015","name":"EntregaCancelada","x":1078,"y":112,"width":196,"height":112,"title":["EntregaCancelada"],"titles":[23],"rules":[38],"lines":[{"x":10,"text":"− entregaId: UUID {final}","y":61},{"x":10,"text":"− donacionId: UUID {final}","y":79},{"x":10,"text":"− motivo: String {final}","y":97}]},{"id":"ent0014","name":"EntregaFallida","x":1078,"y":280,"width":196,"height":140,"title":["EntregaFallida"],"titles":[25.5],"rules":[43],"lines":[{"x":10,"text":"− entregaId: UUID {final}","y":68.5},{"x":10,"text":"− donacionId: UUID {final}","y":86.5},{"x":10,"text":"− justificacion: String {final}","y":104.5},{"x":10,"text":"− replanificable: boolean {final}","y":122.5}]},{"id":"ent0007","name":"ConfirmacionRecepcion","x":1078,"y":476,"width":196,"height":224,"title":["«Record»","ConfirmacionRecepcion"],"titles":[23.3,41.3],"rules":[56.7,185.3],"lines":[{"x":10,"text":"entrega: Entrega","y":80},{"x":10,"text":"actor: String","y":98},{"x":10,"text":"fotosRecepcion: List<String>","y":116},{"x":10,"text":"numeroRemito: String","y":134},{"x":10,"text":"reporte: ReporteRecepcion","y":152},{"x":10,"text":"recibidoPor: String","y":170},{"x":10,"text":"+ fotoRecepcionUrl(): String","y":208.7}]},{"id":"ent0008","name":"NoRecepcion","x":1078,"y":756,"width":196,"height":140,"title":["«Record»","NoRecepcion"],"titles":[21,39],"rules":[52],"lines":[{"x":10,"text":"entrega: Entrega","y":73},{"x":10,"text":"actor: String","y":91},{"x":10,"text":"justificacion: String","y":109},{"x":10,"text":"replanificable: boolean","y":127}]}],"links":[{"from":"ent0002","to":"ent0003","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[224,728],[224,784]],"labels":[{"text":"*","x":231.3,"y":767}]},{"from":"ent0002","to":"ent0004","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[392,560],[700,560]],"labels":[{"text":"0..1","x":672.9,"y":556}]},{"from":"ent0007","to":"ent0004","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[1078,588],[1008,588]],"labels":[{"text":"0..1","x":1035.1,"y":584}]},{"from":"ent0012","to":"ent0004","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[854,448],[854,504]],"labels":[{"text":"0..1","x":869.1,"y":487}]},{"from":"ent0002","to":"ent0016","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,308],[462,308]],"labels":[]},{"from":"ent0004","to":"ent0017","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[700,518],[630,518]],"labels":[]},{"from":"ent0002","to":"ent0011","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,364],[672,364],[672,238],[700,238]],"labels":[{"text":"registra","x":611.8,"y":368,"isOver":true}]},{"from":"ent0012","to":"ent0011","heads":[{"at":"to","kind":"triangle"}],"points":[[854,308],[854,252]],"labels":[]},{"from":"ent0013","to":"ent0011","heads":[{"at":"to","kind":"triangle"}],"points":[[854,140],[854,196]],"labels":[]},{"from":"ent0014","to":"ent0011","heads":[{"at":"to","kind":"triangle"}],"points":[[1078,294],[1036,294],[1036,238],[1008,238]],"labels":[]},{"from":"ent0015","to":"ent0011","heads":[{"at":"to","kind":"triangle"}],"points":[[1078,210],[1008,210]],"labels":[]},{"from":"ent0005","to":"ent0006","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[854,868],[854,812]],"labels":[]},{"from":"ent0007","to":"ent0006","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[1092,700],[1092,728],[1008,728]],"labels":[]},{"from":"ent0008","to":"ent0006","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[1078,798],[1008,798]],"labels":[]},{"from":"ent0009","to":"ent0006","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[616,700],[616,728],[700,728]],"labels":[]},{"from":"ent0010","to":"ent0006","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[630,798],[700,798]],"labels":[]},{"from":"ent0006","to":"ent0002","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[714,812],[714,840],[658,840],[658,896],[420,896],[420,714],[392,714]],"labels":[{"text":"1","x":412.4,"y":710},{"text":"entrega","x":501.2,"y":900,"isOver":true}]},{"from":"ent0002","to":"ent0036","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[56,266],[-56,266]],"labels":[]},{"from":"ent0002","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,336],[-56,336]],"labels":[]},{"from":"ent0046","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,322],[56,322]],"labels":[]},{"from":"ent0048","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,406],[56,406]],"labels":[]},{"from":"ent0075","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,476],[56,476]],"labels":[]},{"from":"ent0073","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,560],[56,560]],"labels":[]}],"tags":[{"id":"ent0036","name":"Direccion","package":"P_DIR","place":"Dirección","title":["Direccion"],"x":-252,"y":238,"width":196,"height":42},{"id":"ent0046","name":"Ruta","package":"P_RUT","place":"Rutas","title":["Ruta"],"x":-252,"y":308,"width":196,"height":42},{"id":"ent0048","name":"GestorDeRutas","package":"P_RUT","place":"Rutas","title":["GestorDeRutas"],"x":-252,"y":378,"width":196,"height":42},{"id":"ent0075","name":"AlgoritmoAsignadorDeEntregas","package":"P_PLAN","place":"Planificación","title":["AlgoritmoAsignadorDe","Entregas"],"x":-252,"y":448,"width":196,"height":56},{"id":"ent0073","name":"AlgoritmoOrdenadorDeEntregas","package":"P_PLAN","place":"Planificación","title":["AlgoritmoOrdenadorDe","Entregas"],"x":-252,"y":532,"width":196,"height":56}]},{"id":"P_DIR","name":"Dirección","width":700,"height":616,"classes":[{"id":"ent0040","name":"CoordenadasGeograficas","x":56,"y":70,"width":336,"height":168,"title":["«Record»","CoordenadasGeograficas"],"titles":[23,41],"rules":[56,112],"lines":[{"x":10,"text":"latitud: double","y":79},{"x":10,"text":"longitud: double","y":97},{"x":10,"text":"+ validar(double, double): void","y":135},{"x":10,"text":"+ toGeoJsonCoordinates(): List<Double>","y":153}]},{"id":"ent0036","name":"Direccion","x":56,"y":294,"width":336,"height":252,"title":["Direccion"],"titles":[22],"rules":[36,180],"lines":[{"x":10,"text":"− calle: String","y":58},{"x":10,"text":"− altura: Integer","y":76},{"x":10,"text":"− piso: Integer","y":94},{"x":10,"text":"− departamento: String","y":112},{"x":10,"text":"− codigoPostal: String","y":130},{"x":10,"text":"− localidad: Localidad {final}","y":148},{"x":10,"text":"− coordenadas: CoordenadasGeograficas","y":166},{"x":10,"text":"+ tieneCoordenadas(): boolean","y":202},{"x":10,"text":"+ actualizarCoordenadas(CoordenadasGeograficas): void","y":220},{"x":10,"text":"+ anonimizar(): void","y":238}]},{"id":"ent0039","name":"Pais","x":448,"y":56,"width":196,"height":112,"title":["Pais"],"titles":[22.7],"rules":[37.3,74.7],"lines":[{"x":10,"text":"− nombre: String","y":60},{"x":10,"text":"+ anonimizar(): void","y":97.3}]},{"id":"ent0038","name":"Provincia","x":448,"y":224,"width":196,"height":140,"title":["Provincia"],"titles":[24.3],"rules":[40.7,99.3],"lines":[{"x":10,"text":"− nombre: String","y":65},{"x":10,"text":"− pais: Pais {final}","y":83},{"x":10,"text":"+ anonimizar(): void","y":123.7}]},{"id":"ent0037","name":"Localidad","x":448,"y":420,"width":196,"height":140,"title":["Localidad"],"titles":[24.3],"rules":[40.7,99.3],"lines":[{"x":10,"text":"− nombre: String","y":65},{"x":10,"text":"− provincia: Provincia {final}","y":83},{"x":10,"text":"+ anonimizar(): void","y":123.7}]}],"links":[{"from":"ent0036","to":"ent0037","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[392,434],[448,434]],"labels":[]},{"from":"ent0037","to":"ent0038","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[546,420],[546,364]],"labels":[]},{"from":"ent0038","to":"ent0039","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[546,224],[546,168]],"labels":[]},{"from":"ent0036","to":"ent0040","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[224,294],[224,238]],"labels":[{"text":"0..1","x":239.1,"y":264}]},{"from":"ent0002","to":"ent0036","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,420],[56,420]],"labels":[]},{"from":"ent0049","to":"ent0040","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,126],[56,126]],"labels":[]},{"from":"ent0088","to":"ent0040","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,182],[56,182]],"labels":[]}],"tags":[{"id":"ent0049","name":"EstimadorDeLlegada","package":"P_RUT","place":"Rutas","title":["EstimadorDeLlegada"],"x":-224,"y":98,"width":168,"height":42},{"id":"ent0088","name":"PosicionCamion","package":"P_CAM","place":"Camiones","title":["PosicionCamion"],"x":-224,"y":168,"width":168,"height":42},{"id":"ent0002","name":"Entrega","package":"P_ENT","place":"Entregas","title":["Entrega"],"x":-224,"y":406,"width":168,"height":42}]},{"id":"P_RUT","name":"Rutas","width":1316,"height":980,"classes":[{"id":"ent0047","name":"CambioEstadoRuta","x":56,"y":112,"width":336,"height":140,"title":["«Record»","CambioEstadoRuta"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"estadoAnterior: EstadoRuta","y":86.5},{"x":10,"text":"estadoNuevo: EstadoRuta","y":104.5},{"x":10,"text":"timestamp: LocalDateTime","y":122.5}]},{"id":"ent0046","name":"Ruta","x":56,"y":308,"width":336,"height":364,"title":["«AggregateRoot»","Ruta"],"titles":[22.7,40.7],"rules":[55.3,254.7],"lines":[{"x":10,"text":"− id: UUID {final}","y":78},{"x":10,"text":"− fecha: LocalDate {final}","y":96},{"x":10,"text":"− entregas: List<UUID> {final}","y":114},{"x":10,"text":"− choferId: UUID {final}","y":132},{"x":10,"text":"− camionId: UUID {final}","y":150},{"x":10,"text":"− estado: EstadoRuta","y":168},{"x":10,"text":"− historialEstado: List<CambioEstadoRuta> {final}","y":186},{"x":10,"text":"− horaInicioReal: LocalDateTime","y":204},{"x":10,"text":"− horaFinReal: LocalDateTime","y":222},{"x":10,"text":"− version: Long","y":240},{"x":10,"text":"+ iniciarRuta(): void","y":277.3},{"x":10,"text":"+ completarRuta(): void","y":295.3},{"x":10,"text":"+ agregarEntrega(UUID): void","y":313.3},{"x":10,"text":"+ quitarEntrega(UUID): void","y":331.3},{"x":10,"text":"+ tieneSeguimientoDisponible(): boolean","y":349.3}]},{"id":"ent0048","name":"GestorDeRutas","x":56,"y":728,"width":336,"height":140,"title":["GestorDeRutas"],"titles":[21],"rules":[34],"lines":[{"x":10,"text":"+ agregarEntrega(Ruta, Entrega): void","y":55},{"x":10,"text":"+ iniciarRuta(Ruta, Camion, Chofer, List<Entrega>,","y":73},{"x":24,"text":"String): void","y":91},{"x":10,"text":"+ completarRuta(Ruta, Camion, Chofer,","y":109},{"x":24,"text":"List<Entrega>): void","y":127}]},{"id":"ent0052","name":"EventoRutaIniciada","x":490,"y":56,"width":336,"height":140,"title":["EventoRutaIniciada"],"titles":[25.5],"rules":[43],"lines":[{"x":10,"text":"− rutaId: UUID {final}","y":68.5},{"x":10,"text":"− camionId: UUID {final}","y":86.5},{"x":10,"text":"− entregaIds: List<UUID> {final}","y":104.5},{"x":10,"text":"− fechaInicio: LocalDateTime {final}","y":122.5}]},{"id":"ent0050","name":"EventoRuta","kind":"abstract","x":490,"y":252,"width":336,"height":56,"title":["«Abstract, sealed»","EventoRuta"],"titles":[23,41],"rules":[],"lines":[]},{"id":"ent0053","name":"EstadoRuta","kind":"enum","x":490,"y":364,"width":336,"height":140,"title":["«Enum»","EstadoRuta"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"PENDIENTE","y":86.5},{"x":10,"text":"EN_TRASLADO","y":104.5},{"x":10,"text":"COMPLETADA","y":122.5}]},{"id":"ent0054","name":"GeneradorDeRutas","x":490,"y":560,"width":336,"height":140,"title":["GeneradorDeRutas"],"titles":[21.3],"rules":[34.7,69.3],"lines":[{"x":10,"text":"− generadorLotes: GeneradorLotes {final}","y":56},{"x":10,"text":"+ planificar(List<Entrega>, List<Camion>, List<Chofer>,","y":90.7},{"x":24,"text":"LocalDate, int): List<PlanificacionSolicitada>","y":108.7},{"x":10,"text":"+ calcularRutas(RespuestaPlanificacion): List<Ruta>","y":126.7}]},{"id":"ent0058","name":"RespuestaPlanificacion","x":490,"y":756,"width":336,"height":168,"title":["«Record»","RespuestaPlanificacion"],"titles":[23.5,41.5],"rules":[57],"lines":[{"x":10,"text":"id: UUID","y":80.5},{"x":10,"text":"idPlanificacionSolicitada: UUID","y":98.5},{"x":10,"text":"fecha: LocalDate","y":116.5},{"x":10,"text":"datos: Map<Camion, List<Entrega>>","y":134.5},{"x":10,"text":"choferesPorCamion: Map<Camion, Chofer>","y":152.5}]},{"id":"ent0049","name":"EstimadorDeLlegada","x":924,"y":98,"width":336,"height":84,"title":["EstimadorDeLlegada"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ estimar(PosicionCamion,","y":53.5},{"x":24,"text":"List<CoordenadasGeograficas>, int): Instant","y":71.5}]},{"id":"ent0051","name":"EventoRutaAsignada","x":924,"y":238,"width":336,"height":84,"title":["EventoRutaAsignada"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"− rutaId: UUID {final}","y":53.5},{"x":10,"text":"− entregaId: UUID {final}","y":71.5}]},{"id":"ent0056","name":"GeneradorLotesSimple","x":924,"y":378,"width":336,"height":84,"title":["GeneradorLotesSimple"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ particionarEnLotes(List<Entrega>, int):","y":53.5},{"x":24,"text":"List<List<Entrega>>","y":71.5}]},{"id":"ent0055","name":"GeneradorLotes","kind":"abstract","x":924,"y":518,"width":336,"height":84,"title":["GeneradorLotes"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ particionarEnLotes(List<Entrega>, int):","y":53.5},{"x":24,"text":"List<List<Entrega>>","y":71.5}]},{"id":"ent0057","name":"PlanificacionSolicitada","x":924,"y":658,"width":336,"height":224,"title":["«Record»","PlanificacionSolicitada"],"titles":[23.3,41.3],"rules":[56.7,185.3],"lines":[{"x":10,"text":"id: UUID","y":80},{"x":10,"text":"fecha: LocalDate","y":98},{"x":10,"text":"maximoPorLote: Integer","y":116},{"x":10,"text":"lotesEntregas: List<List<Entrega>>","y":134},{"x":10,"text":"camionesDisponibles: List<Camion>","y":152},{"x":10,"text":"choferesDisponibles: List<Chofer>","y":170},{"x":10,"text":"+ entregas(): List<Entrega>","y":208.7}]}],"links":[{"from":"ent0046","to":"ent0047","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[224,308],[224,252]],"labels":[{"text":"*","x":231.3,"y":278}]},{"from":"ent0046","to":"ent0053","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,476],[490,476]],"labels":[]},{"from":"ent0046","to":"ent0050","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[378,308],[378,280],[490,280]],"labels":[{"text":"registra","x":422.8,"y":284,"isOver":true}]},{"from":"ent0051","to":"ent0050","heads":[{"at":"to","kind":"triangle"}],"points":[[924,280],[826,280]],"labels":[]},{"from":"ent0052","to":"ent0050","heads":[{"at":"to","kind":"triangle"}],"points":[[658,196],[658,252]],"labels":[]},{"from":"ent0048","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[224,728],[224,672]],"labels":[]},{"from":"ent0054","to":"ent0055","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[826,588],[924,588]],"labels":[{"text":"1","x":903.6,"y":584},{"text":"generadorLotes","x":875,"y":602}]},{"from":"ent0056","to":"ent0055","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[1092,462],[1092,518]],"labels":[]},{"from":"ent0054","to":"ent0057","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[826,686],[924,686]],"labels":[{"text":"crea","x":876.1,"y":690,"isOver":true}]},{"from":"ent0054","to":"ent0058","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[658,700],[658,756]],"labels":[]},{"from":"ent0054","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[490,616],[392,616]],"labels":[{"text":"crea","x":439.9,"y":620,"isOver":true}]},{"from":"ent0054","to":"ent0048","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[490,686],[448,686],[448,924],[378,924],[378,868]],"labels":[]},{"from":"ent0002","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[294,1036],[294,938],[420,938],[420,658],[392,658]],"labels":[]},{"from":"ent0046","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,644],[434,644],[434,966],[308,966],[308,1036]],"labels":[]},{"from":"ent0046","to":"ent0086","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,546],[-56,546]],"labels":[]},{"from":"ent0086","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,560],[56,560]],"labels":[]},{"from":"ent0046","to":"ent0100","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,630],[-56,630]],"labels":[]},{"from":"ent0100","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,644],[56,644]],"labels":[]},{"from":"ent0082","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,490],[56,490]],"labels":[]},{"from":"ent0048","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[224,868],[224,1036]],"labels":[]},{"from":"ent0048","to":"ent0086","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[70,728],[70,700],[28,700],[28,574],[-56,574]],"labels":[]},{"from":"ent0048","to":"ent0100","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,742],[14,742],[14,658],[-56,658]],"labels":[]},{"from":"ent0049","to":"ent0088","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[1260,112],[1372,112]],"labels":[]},{"from":"ent0049","to":"ent0040","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[1260,168],[1372,168]],"labels":[]},{"from":"ent0072","to":"ent0057","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[952,1036],[952,882]],"labels":[]},{"from":"ent0072","to":"ent0058","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[798,1036],[798,924]],"labels":[]}],"tags":[{"id":"ent0082","name":"SolicitudPlanificacion","package":"P_SOL","place":"Solicitudes","title":["SolicitudPlanificacion"],"x":-252,"y":462,"width":196,"height":42},{"id":"ent0086","name":"Camion","package":"P_CAM","place":"Camiones","title":["Camion"],"x":-252,"y":532,"width":196,"height":56},{"id":"ent0100","name":"Chofer","package":"P_CHO","place":"Choferes","title":["Chofer"],"x":-252,"y":616,"width":196,"height":56},{"id":"ent0088","name":"PosicionCamion","package":"P_CAM","place":"Camiones","title":["PosicionCamion"],"x":1372,"y":84,"width":196,"height":42},{"id":"ent0040","name":"CoordenadasGeograficas","package":"P_DIR","place":"Dirección","title":["CoordenadasGeograficas"],"x":1372,"y":154,"width":196,"height":42},{"id":"ent0002","name":"Entrega","package":"P_ENT","place":"Entregas","title":["Entrega"],"x":126,"y":1036,"width":196,"height":42},{"id":"ent0072","name":"PlanificadorDeRutas","package":"P_PLAN","place":"Planificación","title":["PlanificadorDeRutas"],"x":784,"y":1036,"width":196,"height":42}]},{"id":"P_PLAN","name":"Planificación","width":896,"height":476,"classes":[{"id":"ent0072","name":"PlanificadorDeRutas","x":56,"y":84,"width":336,"height":168,"title":["PlanificadorDeRutas"],"titles":[20],"rules":[32,118],"lines":[{"x":10,"text":"− ordenadorEntregas:","y":52},{"x":24,"text":"AlgoritmoOrdenadorDeEntregas {final}","y":70},{"x":10,"text":"− asignadorDeEntregas:","y":88},{"x":24,"text":"AlgoritmoAsignadorDeEntregas {final}","y":106},{"x":10,"text":"+ procesarSolicitud(PlanificacionSolicitada):","y":138},{"x":24,"text":"RespuestaPlanificacion","y":156}]},{"id":"ent0075","name":"AlgoritmoAsignadorDeEntregas","kind":"abstract","x":56,"y":308,"width":336,"height":84,"title":["AlgoritmoAsignadorDeEntregas"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ asignar(List<Entrega>, List<Camion>): Map<Camion,","y":53.5},{"x":24,"text":"List<Entrega>>","y":71.5}]},{"id":"ent0074","name":"AlgoritmoOrdenadorSimple","x":504,"y":56,"width":336,"height":84,"title":["AlgoritmoOrdenadorSimple"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ obtenerEntregasOrdenadas(List<Entrega>):","y":53.5},{"x":24,"text":"List<Entrega>","y":71.5}]},{"id":"ent0073","name":"AlgoritmoOrdenadorDeEntregas","kind":"abstract","x":504,"y":196,"width":336,"height":84,"title":["AlgoritmoOrdenadorDeEntregas"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ obtenerEntregasOrdenadas(List<Entrega>):","y":53.5},{"x":24,"text":"List<Entrega>","y":71.5}]},{"id":"ent0076","name":"AsignadorDeEntregasPorDimension","x":504,"y":336,"width":336,"height":84,"title":["AsignadorDeEntregasPorDimension"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ asignar(List<Entrega>, List<Camion>): Map<Camion,","y":53.5},{"x":24,"text":"List<Entrega>>","y":71.5}]}],"links":[{"from":"ent0072","to":"ent0073","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,210],[504,210]],"labels":[{"text":"1","x":483.6,"y":206},{"text":"ordenadorEntregas","x":448,"y":224}]},{"from":"ent0072","to":"ent0075","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[224,252],[224,308]],"labels":[{"text":"1","x":232.4,"y":291},{"text":"asignadorDeEntregas","x":224,"y":277.5,"isOver":true}]},{"from":"ent0074","to":"ent0073","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[672,140],[672,196]],"labels":[]},{"from":"ent0076","to":"ent0075","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[504,378],[392,378]],"labels":[]},{"from":"ent0072","to":"ent0057","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,140],[-56,140]],"labels":[]},{"from":"ent0072","to":"ent0058","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,196],[-56,196]],"labels":[]},{"from":"ent0075","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[364,392],[364,532]],"labels":[]},{"from":"ent0075","to":"ent0086","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,350],[-56,350]],"labels":[]},{"from":"ent0073","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[840,266],[868,266],[868,462],[532,462],[532,532]],"labels":[]}],"tags":[{"id":"ent0057","name":"PlanificacionSolicitada","package":"P_RUT","place":"Rutas","title":["PlanificacionSolicitada"],"x":-252,"y":112,"width":196,"height":42},{"id":"ent0058","name":"RespuestaPlanificacion","package":"P_RUT","place":"Rutas","title":["RespuestaPlanificacion"],"x":-252,"y":182,"width":196,"height":42},{"id":"ent0086","name":"Camion","package":"P_CAM","place":"Camiones","title":["Camion"],"x":-252,"y":336,"width":196,"height":42},{"id":"ent0002","name":"Entrega","package":"P_ENT","place":"Entregas","title":["Entrega"],"x":350,"y":532,"width":196,"height":42}]},{"id":"P_SOL","name":"Solicitudes","width":588,"height":420,"classes":[{"id":"ent0082","name":"SolicitudPlanificacion","x":56,"y":56,"width":252,"height":308,"title":["«AggregateRoot»","SolicitudPlanificacion"],"titles":[22.3,40.3],"rules":[54.7,235.3],"lines":[{"x":10,"text":"− id: UUID {final}","y":77},{"x":10,"text":"− fecha: LocalDate {final}","y":95},{"x":10,"text":"− estado: EstadoSolicitud","y":113},{"x":10,"text":"− cantidadDonaciones: Integer {final}","y":131},{"x":10,"text":"− callbackUrl: String {final}","y":149},{"x":10,"text":"− rutasGeneradas: List<UUID> {final}","y":167},{"x":10,"text":"− intentosFallidos: Integer","y":185},{"x":10,"text":"− motivoError: String","y":203},{"x":10,"text":"− version: Long","y":221},{"x":10,"text":"+ procesarResultados(List<UUID>): void","y":257.7},{"x":10,"text":"+ marcarError(String): void","y":275.7},{"x":10,"text":"+ reintentar(): void","y":293.7}]},{"id":"ent0083","name":"EstadoSolicitud","kind":"enum","x":364,"y":140,"width":168,"height":140,"title":["«Enum»","EstadoSolicitud"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"PENDIENTE","y":86.5},{"x":10,"text":"PROCESADA","y":104.5},{"x":10,"text":"ERROR","y":122.5}]}],"links":[{"from":"ent0082","to":"ent0083","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[308,210],[364,210]],"labels":[]},{"from":"ent0082","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,210],[-56,210]],"labels":[]}],"tags":[{"id":"ent0046","name":"Ruta","package":"P_RUT","place":"Rutas","title":["Ruta"],"x":-140,"y":196,"width":84,"height":42}]},{"id":"P_CAM","name":"Camiones","width":1092,"height":672,"classes":[{"id":"ent0089","name":"SolicitudNuevoCamion","x":56,"y":140,"width":252,"height":168,"title":["«Record»","SolicitudNuevoCamion"],"titles":[23.5,41.5],"rules":[57],"lines":[{"x":10,"text":"patente: String","y":80.5},{"x":10,"text":"capacidadVolumen: Float","y":98.5},{"x":10,"text":"altura: Float","y":116.5},{"x":10,"text":"capacidadKG: Float","y":134.5},{"x":10,"text":"patentesExistentes: List<String>","y":152.5}]},{"id":"ent0088","name":"PosicionCamion","x":56,"y":364,"width":252,"height":168,"title":["«Record»","PosicionCamion"],"titles":[23,41],"rules":[56,130],"lines":[{"x":10,"text":"latitud: double","y":79},{"x":10,"text":"longitud: double","y":97},{"x":10,"text":"registradaEn: Instant","y":115},{"x":10,"text":"+ esPosteriorA(PosicionCamion): boolean","y":153}]},{"id":"ent0090","name":"GestorDeCamiones","x":364,"y":56,"width":336,"height":112,"title":["GestorDeCamiones"],"titles":[23],"rules":[38],"lines":[{"x":10,"text":"+ procesarSolicitudNuevoCamion(","y":61},{"x":24,"text":"SolicitudNuevoCamion): Optional<Camion>","y":79},{"x":10,"text":"+ cambiarEstado(Camion, EstadoCamion): void","y":97}]},{"id":"ent0086","name":"Camion","x":364,"y":224,"width":336,"height":392,"title":["«AggregateRoot»","Camion"],"titles":[24.3,42.3],"rules":[58.7,261.3],"lines":[{"x":10,"text":"− id: UUID {final}","y":83},{"x":10,"text":"− rutaId: UUID","y":101},{"x":10,"text":"− patente: String {final}","y":119},{"x":10,"text":"− capacidadVolumen: Float {final}","y":137},{"x":10,"text":"− altura: Float {final}","y":155},{"x":10,"text":"− capacidadKG: Float {final}","y":173},{"x":10,"text":"− estado: EstadoCamion","y":191},{"x":10,"text":"− posicion: PosicionCamion","y":209},{"x":10,"text":"− historialEstado: List<CambioEstadoCamion> {final}","y":227},{"x":10,"text":"− version: Long","y":245},{"x":10,"text":"+ registrarPosicion(PosicionCamion): boolean","y":285.7},{"x":10,"text":"+ asignarARuta(UUID): void","y":303.7},{"x":10,"text":"+ completarRuta(): void","y":321.7},{"x":10,"text":"+ habilitar(): void","y":339.7},{"x":10,"text":"+ deshabilitar(): void","y":357.7},{"x":10,"text":"+ estaDisponibleParaAsignar(): boolean","y":375.7}]},{"id":"ent0091","name":"ValidadorPatentes","x":756,"y":70,"width":280,"height":140,"title":["ValidadorPatentes"],"titles":[21.3],"rules":[34.7,69.3],"lines":[{"x":10,"text":"− camionRepository: ICamionRepository {final}","y":56},{"x":10,"text":"+ validar(String): void","y":90.7},{"x":10,"text":"+ validar(String, List<String>): boolean","y":108.7},{"x":10,"text":"+ normalizar(String): String","y":126.7}]},{"id":"ent0092","name":"EstadoCamion","kind":"enum","x":756,"y":266,"width":280,"height":140,"title":["«Enum»","EstadoCamion"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"DISPONIBLE","y":86.5},{"x":10,"text":"EN_RUTA","y":104.5},{"x":10,"text":"DESHABILITADO","y":122.5}]},{"id":"ent0087","name":"CambioEstadoCamion","x":756,"y":462,"width":280,"height":140,"title":["«Record»","CambioEstadoCamion"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"estadoAnterior: EstadoCamion","y":86.5},{"x":10,"text":"estadoNuevo: EstadoCamion","y":104.5},{"x":10,"text":"timestamp: LocalDateTime","y":122.5}]}],"links":[{"from":"ent0086","to":"ent0087","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[700,518],[756,518]],"labels":[{"text":"*","x":736.7,"y":514}]},{"from":"ent0086","to":"ent0088","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[364,434],[308,434]],"labels":[{"text":"0..1","x":335.1,"y":430}]},{"from":"ent0086","to":"ent0092","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[700,392],[756,392]],"labels":[]},{"from":"ent0090","to":"ent0089","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[364,154],[308,154]],"labels":[]},{"from":"ent0090","to":"ent0086","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[532,168],[532,224]],"labels":[{"text":"crea","x":532,"y":200.5,"isOver":true}]},{"from":"ent0090","to":"ent0091","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[700,126],[756,126]],"labels":[]},{"from":"ent0046","to":"ent0086","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[378,728],[378,616]],"labels":[]},{"from":"ent0086","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,616],[392,728]],"labels":[]},{"from":"ent0048","to":"ent0086","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[532,728],[532,616]],"labels":[]},{"from":"ent0049","to":"ent0088","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,420],[56,420]],"labels":[]},{"from":"ent0088","to":"ent0040","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,476],[-56,476]],"labels":[]},{"from":"ent0075","to":"ent0086","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[686,728],[686,616]],"labels":[]}],"tags":[{"id":"ent0049","name":"EstimadorDeLlegada","package":"P_RUT","place":"Rutas","title":["EstimadorDeLlegada"],"x":-252,"y":392,"width":196,"height":42},{"id":"ent0040","name":"CoordenadasGeograficas","package":"P_DIR","place":"Dirección","title":["CoordenadasGeograficas"],"x":-252,"y":462,"width":196,"height":42},{"id":"ent0046","name":"Ruta","package":"P_RUT","place":"Rutas","title":["Ruta"],"x":210,"y":728,"width":196,"height":42},{"id":"ent0048","name":"GestorDeRutas","package":"P_RUT","place":"Rutas","title":["GestorDeRutas"],"x":434,"y":728,"width":196,"height":42},{"id":"ent0075","name":"AlgoritmoAsignadorDeEntregas","package":"P_PLAN","place":"Planificación","title":["AlgoritmoAsignadorDe","Entregas"],"x":658,"y":728,"width":196,"height":56}]},{"id":"P_CHO","name":"Choferes","width":686,"height":504,"classes":[{"id":"ent0102","name":"EstadoChofer","kind":"enum","x":56,"y":70,"width":196,"height":140,"title":["«Enum»","EstadoChofer"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"DISPONIBLE","y":86.5},{"x":10,"text":"EN_RUTA","y":104.5},{"x":10,"text":"DESHABILITADO","y":122.5}]},{"id":"ent0101","name":"CambioEstadoChofer","x":56,"y":308,"width":196,"height":140,"title":["«Record»","CambioEstadoChofer"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"estadoAnterior: EstadoChofer","y":86.5},{"x":10,"text":"estadoNuevo: EstadoChofer","y":104.5},{"x":10,"text":"timestamp: LocalDateTime","y":122.5}]},{"id":"ent0100","name":"Chofer","x":322,"y":56,"width":308,"height":392,"title":["«AggregateRoot»","Chofer"],"titles":[21.3,39.3],"rules":[52.7,231.3],"lines":[{"x":10,"text":"− id: UUID {final}","y":74},{"x":10,"text":"− nombre: String {final}","y":92},{"x":10,"text":"− apellido: String {final}","y":110},{"x":10,"text":"− licencia: String","y":128},{"x":10,"text":"− telefonoContacto: String","y":146},{"x":10,"text":"− estado: EstadoChofer","y":164},{"x":10,"text":"− rutaId: UUID","y":182},{"x":10,"text":"− historialEstados: List<CambioEstadoChofer> {final}","y":200},{"x":10,"text":"− version: Long","y":218},{"x":10,"text":"+ actualizarLicencia(String): void","y":252.7},{"x":10,"text":"+ actualizarTelefonoContacto(String): void","y":270.7},{"x":10,"text":"+ asignarARuta(UUID): void","y":288.7},{"x":10,"text":"+ completarRuta(): void","y":306.7},{"x":10,"text":"+ habilitar(): void","y":324.7},{"x":10,"text":"+ deshabilitar(): void","y":342.7},{"x":10,"text":"+ estaDisponibleParaAsignar(): boolean","y":360.7},{"x":10,"text":"+ cambiarEstado(EstadoChofer): void","y":378.7}]}],"links":[{"from":"ent0100","to":"ent0101","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[322,336],[252,336]],"labels":[{"text":"*","x":271.3,"y":332}]},{"from":"ent0100","to":"ent0102","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[322,154],[252,154]],"labels":[]},{"from":"ent0046","to":"ent0100","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[742,224],[630,224]],"labels":[]},{"from":"ent0100","to":"ent0046","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[630,210],[742,210]],"labels":[]},{"from":"ent0048","to":"ent0100","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[742,280],[630,280]],"labels":[]}],"tags":[{"id":"ent0046","name":"Ruta","package":"P_RUT","place":"Rutas","title":["Ruta"],"x":742,"y":196,"width":140,"height":42},{"id":"ent0048","name":"GestorDeRutas","package":"P_RUT","place":"Rutas","title":["GestorDeRutas"],"x":742,"y":266,"width":140,"height":42}]}],"map":{"width":994,"height":392,"places":[{"id":"P_PLAN","x":0,"y":28,"width":196,"height":140},{"id":"P_DIR","x":266,"y":28,"width":196,"height":140},{"id":"P_ENT","x":532,"y":28,"width":196,"height":140},{"id":"P_SOL","x":798,"y":28,"width":196,"height":140},{"id":"P_CAM","x":140,"y":224,"width":196,"height":140},{"id":"P_RUT","x":406,"y":224,"width":196,"height":140},{"id":"P_CHO","x":672,"y":224,"width":196,"height":140}],"lines":[{"from":"P_ENT","to":"P_DIR","points":[[532,98],[462,98]]},{"from":"P_ENT","to":"P_RUT","points":[[588,168],[588,224]]},{"from":"P_RUT","to":"P_ENT","points":[[546,224],[546,168]]},{"from":"P_RUT","to":"P_CAM","points":[[406,294],[336,294]]},{"from":"P_CAM","to":"P_RUT","points":[[336,280],[406,280]]},{"from":"P_RUT","to":"P_CHO","points":[[602,294],[672,294]]},{"from":"P_CHO","to":"P_RUT","points":[[672,280],[602,280]]},{"from":"P_SOL","to":"P_RUT","points":[[812,168],[812,196],[630,196],[630,238],[602,238]]},{"from":"P_RUT","to":"P_DIR","points":[[448,224],[448,168]]},{"from":"P_CAM","to":"P_DIR","points":[[280,224],[280,168]]},{"from":"P_PLAN","to":"P_RUT","points":[[112,168],[112,392],[420,392],[420,364]]},{"from":"P_PLAN","to":"P_ENT","points":[[182,28],[182,0],[546,0],[546,28]]},{"from":"P_PLAN","to":"P_CAM","points":[[154,168],[154,224]]}]}}
+{
+  "packages": [
+    {
+      "id": "P_ENT",
+      "name": "Entregas",
+      "width": 1330,
+      "height": 1008,
+      "classes": [
+        {
+          "id": "ent0002",
+          "name": "Entrega",
+          "x": 56,
+          "y": 84,
+          "width": 336,
+          "height": 644,
+          "title": ["«AggregateRoot»", "Entrega"],
+          "titles": [21.3, 39.3],
+          "rules": [52.7, 375.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 74 },
+            { "x": 10, "text": "− idRuta: UUID", "y": 92 },
+            { "x": 10, "text": "− idDonacion: UUID {final}", "y": 110 },
+            { "x": 10, "text": "− idBeneficiaria: UUID {final}", "y": 128 },
+            { "x": 10, "text": "− donanteId: UUID", "y": 146 },
+            { "x": 10, "text": "− destino: Direccion {final}", "y": 164 },
+            { "x": 10, "text": "− estadoActual: EstadoEntrega", "y": 182 },
+            { "x": 10, "text": "− historialEstado: List<CambioEstadoEntrega> {final}", "y": 200 },
+            { "x": 10, "text": "− horaArribo: LocalDateTime", "y": 218 },
+            { "x": 10, "text": "− horaSalida: LocalDateTime", "y": 236 },
+            { "x": 10, "text": "− fotosRecepcion: List<String> {final}", "y": 254 },
+            { "x": 10, "text": "− numeroRemito: String", "y": 272 },
+            { "x": 10, "text": "− reporteRecepcion: ReporteRecepcion", "y": 290 },
+            { "x": 10, "text": "− recibidoPor: String", "y": 308 },
+            { "x": 10, "text": "− pesoTotalKG: float {final}", "y": 326 },
+            { "x": 10, "text": "− volumenTotalM3: float {final}", "y": 344 },
+            { "x": 10, "text": "− version: Long", "y": 362 },
+            { "x": 10, "text": "+ registrarDonante(UUID): void", "y": 396.7 },
+            { "x": 10, "text": "+ asignarRuta(UUID): void", "y": 414.7 },
+            { "x": 10, "text": "+ iniciarRuta(String): void", "y": 432.7 },
+            { "x": 10, "text": "+ llegarAPuerta(String): void", "y": 450.7 },
+            { "x": 10, "text": "+ confirmarEntrega(String, List<String>, String,", "y": 468.7 },
+            { "x": 24, "text": "ReporteRecepcion, String): void", "y": 486.7 },
+            { "x": 10, "text": "+ adjuntarFotosRecepcion(List<String>): void", "y": 504.7 },
+            { "x": 10, "text": "+ adjuntarFotoRecepcion(String): void", "y": 522.7 },
+            { "x": 10, "text": "+ negarEntrega(String, String, boolean): void", "y": 540.7 },
+            { "x": 10, "text": "+ mandarARevision(String): void", "y": 558.7 },
+            { "x": 10, "text": "+ regresarAlDeposito(String): void", "y": 576.7 },
+            { "x": 10, "text": "+ cancelar(String, String): void", "y": 594.7 },
+            { "x": 10, "text": "+ reconstituirRecepcion(String, ReporteRecepcion,", "y": 612.7 },
+            { "x": 24, "text": "String): void", "y": 630.7 }
+          ]
+        },
+        {
+          "id": "ent0003",
+          "name": "CambioEstadoEntrega",
+          "x": 56,
+          "y": 784,
+          "width": 336,
+          "height": 140,
+          "title": ["«Record»", "CambioEstadoEntrega"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "estadoAnterior: EstadoEntrega", "y": 73 },
+            { "x": 10, "text": "estadoNuevo: EstadoEntrega", "y": 91 },
+            { "x": 10, "text": "timeStamp: LocalDateTime", "y": 109 },
+            { "x": 10, "text": "actor: String", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0016",
+          "name": "EstadoEntrega",
+          "kind": "enum",
+          "x": 462,
+          "y": 140,
+          "width": 168,
+          "height": 196,
+          "title": ["«Enum»", "EstadoEntrega"],
+          "titles": [21.5, 39.5],
+          "rules": [53],
+          "lines": [
+            { "x": 10, "text": "PENDIENTE", "y": 74.5 },
+            { "x": 10, "text": "EN_TRASLADO", "y": 92.5 },
+            { "x": 10, "text": "EN_PUERTA", "y": 110.5 },
+            { "x": 10, "text": "ENTREGADA", "y": 128.5 },
+            { "x": 10, "text": "NO_RECIBIDA", "y": 146.5 },
+            { "x": 10, "text": "REVISION", "y": 164.5 },
+            { "x": 10, "text": "CANCELADA", "y": 182.5 }
+          ]
+        },
+        {
+          "id": "ent0017",
+          "name": "MotivoReporte",
+          "kind": "enum",
+          "x": 462,
+          "y": 392,
+          "width": 168,
+          "height": 140,
+          "title": ["«Enum»", "MotivoReporte"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "INCOMPLETA", "y": 86.5 },
+            { "x": 10, "text": "DANADA", "y": 104.5 },
+            { "x": 10, "text": "OTRO", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0009",
+          "name": "RevisionEntrega",
+          "x": 462,
+          "y": 588,
+          "width": 168,
+          "height": 112,
+          "title": ["«Record»", "RevisionEntrega"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "entrega: Entrega", "y": 79 },
+            { "x": 10, "text": "actor: String", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0010",
+          "name": "RegresoDeposito",
+          "x": 462,
+          "y": 756,
+          "width": 168,
+          "height": 112,
+          "title": ["«Record»", "RegresoDeposito"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "entrega: Entrega", "y": 79 },
+            { "x": 10, "text": "actor: String", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0013",
+          "name": "EntregaEnPuerta",
+          "x": 700,
+          "y": 56,
+          "width": 308,
+          "height": 84,
+          "title": ["EntregaEnPuerta"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "− entregaId: UUID {final}", "y": 53.5 },
+            { "x": 10, "text": "− donacionId: UUID {final}", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0011",
+          "name": "EventoEntrega",
+          "kind": "abstract",
+          "x": 700,
+          "y": 196,
+          "width": 308,
+          "height": 56,
+          "title": ["«Abstract, sealed»", "EventoEntrega"],
+          "titles": [23, 41],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0012",
+          "name": "EntregaConfirmada",
+          "x": 700,
+          "y": 308,
+          "width": 308,
+          "height": 140,
+          "title": ["EntregaConfirmada"],
+          "titles": [21],
+          "rules": [34],
+          "lines": [
+            { "x": 10, "text": "− entregaId: UUID {final}", "y": 55 },
+            { "x": 10, "text": "− donacionId: UUID {final}", "y": 73 },
+            { "x": 10, "text": "− idRuta: UUID {final}", "y": 91 },
+            { "x": 10, "text": "− reporte: ReporteRecepcion {final}", "y": 109 },
+            { "x": 10, "text": "− fotosRecepcion: List<String> {final}", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0004",
+          "name": "ReporteRecepcion",
+          "x": 700,
+          "y": 504,
+          "width": 308,
+          "height": 140,
+          "title": ["«Record»", "ReporteRecepcion"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "motivo: MotivoReporte", "y": 86.5 },
+            { "x": 10, "text": "detalle: String", "y": 104.5 },
+            { "x": 10, "text": "cantidadRecibida: Double", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0006",
+          "name": "SolicitudTransicionEntrega",
+          "kind": "abstract",
+          "x": 700,
+          "y": 700,
+          "width": 308,
+          "height": 112,
+          "title": ["«sealed»", "SolicitudTransicionEntrega"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "+ entrega(): Entrega", "y": 79 },
+            { "x": 10, "text": "+ actor(): String", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0005",
+          "name": "GestorDeEntregas",
+          "x": 700,
+          "y": 868,
+          "width": 308,
+          "height": 84,
+          "title": ["GestorDeEntregas"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [
+            { "x": 10, "text": "+ cambiarEstado(SolicitudTransicionEntrega): void", "y": 67 }
+          ]
+        },
+        {
+          "id": "ent0015",
+          "name": "EntregaCancelada",
+          "x": 1078,
+          "y": 112,
+          "width": 196,
+          "height": 112,
+          "title": ["EntregaCancelada"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "− entregaId: UUID {final}", "y": 61 },
+            { "x": 10, "text": "− donacionId: UUID {final}", "y": 79 },
+            { "x": 10, "text": "− motivo: String {final}", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0014",
+          "name": "EntregaFallida",
+          "x": 1078,
+          "y": 280,
+          "width": 196,
+          "height": 140,
+          "title": ["EntregaFallida"],
+          "titles": [25.5],
+          "rules": [43],
+          "lines": [
+            { "x": 10, "text": "− entregaId: UUID {final}", "y": 68.5 },
+            { "x": 10, "text": "− donacionId: UUID {final}", "y": 86.5 },
+            { "x": 10, "text": "− justificacion: String {final}", "y": 104.5 },
+            { "x": 10, "text": "− replanificable: boolean {final}", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0007",
+          "name": "ConfirmacionRecepcion",
+          "x": 1078,
+          "y": 476,
+          "width": 196,
+          "height": 224,
+          "title": ["«Record»", "ConfirmacionRecepcion"],
+          "titles": [23.3, 41.3],
+          "rules": [56.7, 185.3],
+          "lines": [
+            { "x": 10, "text": "entrega: Entrega", "y": 80 },
+            { "x": 10, "text": "actor: String", "y": 98 },
+            { "x": 10, "text": "fotosRecepcion: List<String>", "y": 116 },
+            { "x": 10, "text": "numeroRemito: String", "y": 134 },
+            { "x": 10, "text": "reporte: ReporteRecepcion", "y": 152 },
+            { "x": 10, "text": "recibidoPor: String", "y": 170 },
+            { "x": 10, "text": "+ fotoRecepcionUrl(): String", "y": 208.7 }
+          ]
+        },
+        {
+          "id": "ent0008",
+          "name": "NoRecepcion",
+          "x": 1078,
+          "y": 756,
+          "width": 196,
+          "height": 140,
+          "title": ["«Record»", "NoRecepcion"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "entrega: Entrega", "y": 73 },
+            { "x": 10, "text": "actor: String", "y": 91 },
+            { "x": 10, "text": "justificacion: String", "y": 109 },
+            { "x": 10, "text": "replanificable: boolean", "y": 127 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0002",
+          "to": "ent0003",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [224, 728],
+            [224, 784]
+          ],
+          "labels": [{ "text": "*", "x": 231.3, "y": 767 }]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0004",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [392, 560],
+            [700, 560]
+          ],
+          "labels": [{ "text": "0..1", "x": 672.9, "y": 556 }]
+        },
+        {
+          "from": "ent0007",
+          "to": "ent0004",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1078, 588],
+            [1008, 588]
+          ],
+          "labels": [{ "text": "0..1", "x": 1035.1, "y": 584 }]
+        },
+        {
+          "from": "ent0012",
+          "to": "ent0004",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [854, 448],
+            [854, 504]
+          ],
+          "labels": [{ "text": "0..1", "x": 869.1, "y": 487 }]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0016",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 308],
+            [462, 308]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0004",
+          "to": "ent0017",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [700, 518],
+            [630, 518]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0011",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 364],
+            [672, 364],
+            [672, 238],
+            [700, 238]
+          ],
+          "labels": [{ "text": "registra", "x": 611.8, "y": 368, "isOver": true }]
+        },
+        {
+          "from": "ent0012",
+          "to": "ent0011",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [854, 308],
+            [854, 252]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0013",
+          "to": "ent0011",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [854, 140],
+            [854, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0014",
+          "to": "ent0011",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1078, 294],
+            [1036, 294],
+            [1036, 238],
+            [1008, 238]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0015",
+          "to": "ent0011",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1078, 210],
+            [1008, 210]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0005",
+          "to": "ent0006",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [854, 868],
+            [854, 812]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0007",
+          "to": "ent0006",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1092, 700],
+            [1092, 728],
+            [1008, 728]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0008",
+          "to": "ent0006",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1078, 798],
+            [1008, 798]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0009",
+          "to": "ent0006",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [616, 700],
+            [616, 728],
+            [700, 728]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0010",
+          "to": "ent0006",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [630, 798],
+            [700, 798]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0006",
+          "to": "ent0002",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [714, 812],
+            [714, 840],
+            [658, 840],
+            [658, 896],
+            [420, 896],
+            [420, 714],
+            [392, 714]
+          ],
+          "labels": [
+            { "text": "1", "x": 412.4, "y": 710 },
+            { "text": "entrega", "x": 501.2, "y": 900, "isOver": true }
+          ]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0036",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [56, 266],
+            [-56, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 336],
+            [-56, 336]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 322],
+            [56, 322]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0048",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 406],
+            [56, 406]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0075",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 476],
+            [56, 476]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0073",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 560],
+            [56, 560]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0036",
+          "name": "Direccion",
+          "package": "P_DIR",
+          "place": "Dirección",
+          "title": ["Direccion"],
+          "x": -252,
+          "y": 238,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0046",
+          "name": "Ruta",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["Ruta"],
+          "x": -252,
+          "y": 308,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0048",
+          "name": "GestorDeRutas",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["GestorDeRutas"],
+          "x": -252,
+          "y": 378,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0075",
+          "name": "AlgoritmoAsignadorDeEntregas",
+          "package": "P_PLAN",
+          "place": "Planificación",
+          "title": ["AlgoritmoAsignadorDe", "Entregas"],
+          "x": -252,
+          "y": 448,
+          "width": 196,
+          "height": 56
+        },
+        {
+          "id": "ent0073",
+          "name": "AlgoritmoOrdenadorDeEntregas",
+          "package": "P_PLAN",
+          "place": "Planificación",
+          "title": ["AlgoritmoOrdenadorDe", "Entregas"],
+          "x": -252,
+          "y": 532,
+          "width": 196,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "id": "P_DIR",
+      "name": "Dirección",
+      "width": 700,
+      "height": 616,
+      "classes": [
+        {
+          "id": "ent0040",
+          "name": "CoordenadasGeograficas",
+          "x": 56,
+          "y": 70,
+          "width": 336,
+          "height": 168,
+          "title": ["«Record»", "CoordenadasGeograficas"],
+          "titles": [23, 41],
+          "rules": [56, 112],
+          "lines": [
+            { "x": 10, "text": "latitud: double", "y": 79 },
+            { "x": 10, "text": "longitud: double", "y": 97 },
+            { "x": 10, "text": "+ validar(double, double): void", "y": 135 },
+            { "x": 10, "text": "+ toGeoJsonCoordinates(): List<Double>", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0036",
+          "name": "Direccion",
+          "x": 56,
+          "y": 294,
+          "width": 336,
+          "height": 252,
+          "title": ["Direccion"],
+          "titles": [22],
+          "rules": [36, 180],
+          "lines": [
+            { "x": 10, "text": "− calle: String", "y": 58 },
+            { "x": 10, "text": "− altura: Integer", "y": 76 },
+            { "x": 10, "text": "− piso: Integer", "y": 94 },
+            { "x": 10, "text": "− departamento: String", "y": 112 },
+            { "x": 10, "text": "− codigoPostal: String", "y": 130 },
+            { "x": 10, "text": "− localidad: Localidad {final}", "y": 148 },
+            { "x": 10, "text": "− coordenadas: CoordenadasGeograficas", "y": 166 },
+            { "x": 10, "text": "+ tieneCoordenadas(): boolean", "y": 202 },
+            { "x": 10, "text": "+ actualizarCoordenadas(CoordenadasGeograficas): void", "y": 220 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 238 }
+          ]
+        },
+        {
+          "id": "ent0039",
+          "name": "Pais",
+          "x": 448,
+          "y": 56,
+          "width": 196,
+          "height": 112,
+          "title": ["Pais"],
+          "titles": [22.7],
+          "rules": [37.3, 74.7],
+          "lines": [
+            { "x": 10, "text": "− nombre: String", "y": 60 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 97.3 }
+          ]
+        },
+        {
+          "id": "ent0038",
+          "name": "Provincia",
+          "x": 448,
+          "y": 224,
+          "width": 196,
+          "height": 140,
+          "title": ["Provincia"],
+          "titles": [24.3],
+          "rules": [40.7, 99.3],
+          "lines": [
+            { "x": 10, "text": "− nombre: String", "y": 65 },
+            { "x": 10, "text": "− pais: Pais {final}", "y": 83 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 123.7 }
+          ]
+        },
+        {
+          "id": "ent0037",
+          "name": "Localidad",
+          "x": 448,
+          "y": 420,
+          "width": 196,
+          "height": 140,
+          "title": ["Localidad"],
+          "titles": [24.3],
+          "rules": [40.7, 99.3],
+          "lines": [
+            { "x": 10, "text": "− nombre: String", "y": 65 },
+            { "x": 10, "text": "− provincia: Provincia {final}", "y": 83 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 123.7 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0036",
+          "to": "ent0037",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [392, 434],
+            [448, 434]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0037",
+          "to": "ent0038",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [546, 420],
+            [546, 364]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0038",
+          "to": "ent0039",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [546, 224],
+            [546, 168]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0036",
+          "to": "ent0040",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [224, 294],
+            [224, 238]
+          ],
+          "labels": [{ "text": "0..1", "x": 239.1, "y": 264 }]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0036",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [-56, 420],
+            [56, 420]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0049",
+          "to": "ent0040",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 126],
+            [56, 126]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0088",
+          "to": "ent0040",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 182],
+            [56, 182]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0049",
+          "name": "EstimadorDeLlegada",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["EstimadorDeLlegada"],
+          "x": -224,
+          "y": 98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0088",
+          "name": "PosicionCamion",
+          "package": "P_CAM",
+          "place": "Camiones",
+          "title": ["PosicionCamion"],
+          "x": -224,
+          "y": 168,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0002",
+          "name": "Entrega",
+          "package": "P_ENT",
+          "place": "Entregas",
+          "title": ["Entrega"],
+          "x": -224,
+          "y": 406,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_RUT",
+      "name": "Rutas",
+      "width": 1316,
+      "height": 980,
+      "classes": [
+        {
+          "id": "ent0047",
+          "name": "CambioEstadoRuta",
+          "x": 56,
+          "y": 112,
+          "width": 336,
+          "height": 140,
+          "title": ["«Record»", "CambioEstadoRuta"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "estadoAnterior: EstadoRuta", "y": 86.5 },
+            { "x": 10, "text": "estadoNuevo: EstadoRuta", "y": 104.5 },
+            { "x": 10, "text": "timestamp: LocalDateTime", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0046",
+          "name": "Ruta",
+          "x": 56,
+          "y": 308,
+          "width": 336,
+          "height": 364,
+          "title": ["«AggregateRoot»", "Ruta"],
+          "titles": [22.7, 40.7],
+          "rules": [55.3, 254.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 78 },
+            { "x": 10, "text": "− fecha: LocalDate {final}", "y": 96 },
+            { "x": 10, "text": "− entregas: List<UUID> {final}", "y": 114 },
+            { "x": 10, "text": "− choferId: UUID {final}", "y": 132 },
+            { "x": 10, "text": "− camionId: UUID {final}", "y": 150 },
+            { "x": 10, "text": "− estado: EstadoRuta", "y": 168 },
+            { "x": 10, "text": "− historialEstado: List<CambioEstadoRuta> {final}", "y": 186 },
+            { "x": 10, "text": "− horaInicioReal: LocalDateTime", "y": 204 },
+            { "x": 10, "text": "− horaFinReal: LocalDateTime", "y": 222 },
+            { "x": 10, "text": "− version: Long", "y": 240 },
+            { "x": 10, "text": "+ iniciarRuta(): void", "y": 277.3 },
+            { "x": 10, "text": "+ completarRuta(): void", "y": 295.3 },
+            { "x": 10, "text": "+ agregarEntrega(UUID): void", "y": 313.3 },
+            { "x": 10, "text": "+ quitarEntrega(UUID): void", "y": 331.3 },
+            { "x": 10, "text": "+ tieneSeguimientoDisponible(): boolean", "y": 349.3 }
+          ]
+        },
+        {
+          "id": "ent0048",
+          "name": "GestorDeRutas",
+          "x": 56,
+          "y": 728,
+          "width": 336,
+          "height": 140,
+          "title": ["GestorDeRutas"],
+          "titles": [21],
+          "rules": [34],
+          "lines": [
+            { "x": 10, "text": "+ agregarEntrega(Ruta, Entrega): void", "y": 55 },
+            { "x": 10, "text": "+ iniciarRuta(Ruta, Camion, Chofer, List<Entrega>,", "y": 73 },
+            { "x": 24, "text": "String): void", "y": 91 },
+            { "x": 10, "text": "+ completarRuta(Ruta, Camion, Chofer,", "y": 109 },
+            { "x": 24, "text": "List<Entrega>): void", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0052",
+          "name": "EventoRutaIniciada",
+          "x": 490,
+          "y": 56,
+          "width": 336,
+          "height": 140,
+          "title": ["EventoRutaIniciada"],
+          "titles": [25.5],
+          "rules": [43],
+          "lines": [
+            { "x": 10, "text": "− rutaId: UUID {final}", "y": 68.5 },
+            { "x": 10, "text": "− camionId: UUID {final}", "y": 86.5 },
+            { "x": 10, "text": "− entregaIds: List<UUID> {final}", "y": 104.5 },
+            { "x": 10, "text": "− fechaInicio: LocalDateTime {final}", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0050",
+          "name": "EventoRuta",
+          "kind": "abstract",
+          "x": 490,
+          "y": 252,
+          "width": 336,
+          "height": 56,
+          "title": ["«Abstract, sealed»", "EventoRuta"],
+          "titles": [23, 41],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0053",
+          "name": "EstadoRuta",
+          "kind": "enum",
+          "x": 490,
+          "y": 364,
+          "width": 336,
+          "height": 140,
+          "title": ["«Enum»", "EstadoRuta"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "PENDIENTE", "y": 86.5 },
+            { "x": 10, "text": "EN_TRASLADO", "y": 104.5 },
+            { "x": 10, "text": "COMPLETADA", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0054",
+          "name": "GeneradorDeRutas",
+          "x": 490,
+          "y": 560,
+          "width": 336,
+          "height": 140,
+          "title": ["GeneradorDeRutas"],
+          "titles": [21.3],
+          "rules": [34.7, 69.3],
+          "lines": [
+            { "x": 10, "text": "− generadorLotes: GeneradorLotes {final}", "y": 56 },
+            {
+              "x": 10,
+              "text": "+ planificar(List<Entrega>, List<Camion>, List<Chofer>,",
+              "y": 90.7
+            },
+            { "x": 24, "text": "LocalDate, int): List<PlanificacionSolicitada>", "y": 108.7 },
+            { "x": 10, "text": "+ calcularRutas(RespuestaPlanificacion): List<Ruta>", "y": 126.7 }
+          ]
+        },
+        {
+          "id": "ent0058",
+          "name": "RespuestaPlanificacion",
+          "x": 490,
+          "y": 756,
+          "width": 336,
+          "height": 168,
+          "title": ["«Record»", "RespuestaPlanificacion"],
+          "titles": [23.5, 41.5],
+          "rules": [57],
+          "lines": [
+            { "x": 10, "text": "id: UUID", "y": 80.5 },
+            { "x": 10, "text": "idPlanificacionSolicitada: UUID", "y": 98.5 },
+            { "x": 10, "text": "fecha: LocalDate", "y": 116.5 },
+            { "x": 10, "text": "datos: Map<Camion, List<Entrega>>", "y": 134.5 },
+            { "x": 10, "text": "choferesPorCamion: Map<Camion, Chofer>", "y": 152.5 }
+          ]
+        },
+        {
+          "id": "ent0049",
+          "name": "EstimadorDeLlegada",
+          "x": 924,
+          "y": 98,
+          "width": 336,
+          "height": 84,
+          "title": ["EstimadorDeLlegada"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ estimar(PosicionCamion,", "y": 53.5 },
+            { "x": 24, "text": "List<CoordenadasGeograficas>, int): Instant", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0051",
+          "name": "EventoRutaAsignada",
+          "x": 924,
+          "y": 238,
+          "width": 336,
+          "height": 84,
+          "title": ["EventoRutaAsignada"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "− rutaId: UUID {final}", "y": 53.5 },
+            { "x": 10, "text": "− entregaId: UUID {final}", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0056",
+          "name": "GeneradorLotesSimple",
+          "x": 924,
+          "y": 378,
+          "width": 336,
+          "height": 84,
+          "title": ["GeneradorLotesSimple"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ particionarEnLotes(List<Entrega>, int):", "y": 53.5 },
+            { "x": 24, "text": "List<List<Entrega>>", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0055",
+          "name": "GeneradorLotes",
+          "kind": "abstract",
+          "x": 924,
+          "y": 518,
+          "width": 336,
+          "height": 84,
+          "title": ["GeneradorLotes"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ particionarEnLotes(List<Entrega>, int):", "y": 53.5 },
+            { "x": 24, "text": "List<List<Entrega>>", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0057",
+          "name": "PlanificacionSolicitada",
+          "x": 924,
+          "y": 658,
+          "width": 336,
+          "height": 224,
+          "title": ["«Record»", "PlanificacionSolicitada"],
+          "titles": [23.3, 41.3],
+          "rules": [56.7, 185.3],
+          "lines": [
+            { "x": 10, "text": "id: UUID", "y": 80 },
+            { "x": 10, "text": "fecha: LocalDate", "y": 98 },
+            { "x": 10, "text": "maximoPorLote: Integer", "y": 116 },
+            { "x": 10, "text": "lotesEntregas: List<List<Entrega>>", "y": 134 },
+            { "x": 10, "text": "camionesDisponibles: List<Camion>", "y": 152 },
+            { "x": 10, "text": "choferesDisponibles: List<Chofer>", "y": 170 },
+            { "x": 10, "text": "+ entregas(): List<Entrega>", "y": 208.7 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0046",
+          "to": "ent0047",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [224, 308],
+            [224, 252]
+          ],
+          "labels": [{ "text": "*", "x": 231.3, "y": 278 }]
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0053",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 476],
+            [490, 476]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0050",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [378, 308],
+            [378, 280],
+            [490, 280]
+          ],
+          "labels": [{ "text": "registra", "x": 422.8, "y": 284, "isOver": true }]
+        },
+        {
+          "from": "ent0051",
+          "to": "ent0050",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [924, 280],
+            [826, 280]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0052",
+          "to": "ent0050",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [658, 196],
+            [658, 252]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0048",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [224, 728],
+            [224, 672]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0055",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [826, 588],
+            [924, 588]
+          ],
+          "labels": [
+            { "text": "1", "x": 903.6, "y": 584 },
+            { "text": "generadorLotes", "x": 875, "y": 602 }
+          ]
+        },
+        {
+          "from": "ent0056",
+          "to": "ent0055",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1092, 462],
+            [1092, 518]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0057",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [826, 686],
+            [924, 686]
+          ],
+          "labels": [{ "text": "crea", "x": 876.1, "y": 690, "isOver": true }]
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0058",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [658, 700],
+            [658, 756]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [490, 616],
+            [392, 616]
+          ],
+          "labels": [{ "text": "crea", "x": 439.9, "y": 620, "isOver": true }]
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0048",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [490, 686],
+            [448, 686],
+            [448, 924],
+            [378, 924],
+            [378, 868]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [294, 1036],
+            [294, 938],
+            [420, 938],
+            [420, 658],
+            [392, 658]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 644],
+            [434, 644],
+            [434, 966],
+            [308, 966],
+            [308, 1036]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0086",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 546],
+            [-56, 546]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0086",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 560],
+            [56, 560]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0100",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 630],
+            [-56, 630]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0100",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 644],
+            [56, 644]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0082",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 490],
+            [56, 490]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0048",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [224, 868],
+            [224, 1036]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0048",
+          "to": "ent0086",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [70, 728],
+            [70, 700],
+            [28, 700],
+            [28, 574],
+            [-56, 574]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0048",
+          "to": "ent0100",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 742],
+            [14, 742],
+            [14, 658],
+            [-56, 658]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0049",
+          "to": "ent0088",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1260, 112],
+            [1372, 112]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0049",
+          "to": "ent0040",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1260, 168],
+            [1372, 168]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0072",
+          "to": "ent0057",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [952, 1036],
+            [952, 882]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0072",
+          "to": "ent0058",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [798, 1036],
+            [798, 924]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0082",
+          "name": "SolicitudPlanificacion",
+          "package": "P_SOL",
+          "place": "Solicitudes",
+          "title": ["SolicitudPlanificacion"],
+          "x": -252,
+          "y": 462,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0086",
+          "name": "Camion",
+          "package": "P_CAM",
+          "place": "Camiones",
+          "title": ["Camion"],
+          "x": -252,
+          "y": 532,
+          "width": 196,
+          "height": 56
+        },
+        {
+          "id": "ent0100",
+          "name": "Chofer",
+          "package": "P_CHO",
+          "place": "Choferes",
+          "title": ["Chofer"],
+          "x": -252,
+          "y": 616,
+          "width": 196,
+          "height": 56
+        },
+        {
+          "id": "ent0088",
+          "name": "PosicionCamion",
+          "package": "P_CAM",
+          "place": "Camiones",
+          "title": ["PosicionCamion"],
+          "x": 1372,
+          "y": 84,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0040",
+          "name": "CoordenadasGeograficas",
+          "package": "P_DIR",
+          "place": "Dirección",
+          "title": ["CoordenadasGeograficas"],
+          "x": 1372,
+          "y": 154,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0002",
+          "name": "Entrega",
+          "package": "P_ENT",
+          "place": "Entregas",
+          "title": ["Entrega"],
+          "x": 126,
+          "y": 1036,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0072",
+          "name": "PlanificadorDeRutas",
+          "package": "P_PLAN",
+          "place": "Planificación",
+          "title": ["PlanificadorDeRutas"],
+          "x": 784,
+          "y": 1036,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_PLAN",
+      "name": "Planificación",
+      "width": 896,
+      "height": 476,
+      "classes": [
+        {
+          "id": "ent0072",
+          "name": "PlanificadorDeRutas",
+          "x": 56,
+          "y": 84,
+          "width": 336,
+          "height": 168,
+          "title": ["PlanificadorDeRutas"],
+          "titles": [20],
+          "rules": [32, 118],
+          "lines": [
+            { "x": 10, "text": "− ordenadorEntregas:", "y": 52 },
+            { "x": 24, "text": "AlgoritmoOrdenadorDeEntregas {final}", "y": 70 },
+            { "x": 10, "text": "− asignadorDeEntregas:", "y": 88 },
+            { "x": 24, "text": "AlgoritmoAsignadorDeEntregas {final}", "y": 106 },
+            { "x": 10, "text": "+ procesarSolicitud(PlanificacionSolicitada):", "y": 138 },
+            { "x": 24, "text": "RespuestaPlanificacion", "y": 156 }
+          ]
+        },
+        {
+          "id": "ent0075",
+          "name": "AlgoritmoAsignadorDeEntregas",
+          "kind": "abstract",
+          "x": 56,
+          "y": 308,
+          "width": 336,
+          "height": 84,
+          "title": ["AlgoritmoAsignadorDeEntregas"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ asignar(List<Entrega>, List<Camion>): Map<Camion,", "y": 53.5 },
+            { "x": 24, "text": "List<Entrega>>", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0074",
+          "name": "AlgoritmoOrdenadorSimple",
+          "x": 504,
+          "y": 56,
+          "width": 336,
+          "height": 84,
+          "title": ["AlgoritmoOrdenadorSimple"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ obtenerEntregasOrdenadas(List<Entrega>):", "y": 53.5 },
+            { "x": 24, "text": "List<Entrega>", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0073",
+          "name": "AlgoritmoOrdenadorDeEntregas",
+          "kind": "abstract",
+          "x": 504,
+          "y": 196,
+          "width": 336,
+          "height": 84,
+          "title": ["AlgoritmoOrdenadorDeEntregas"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ obtenerEntregasOrdenadas(List<Entrega>):", "y": 53.5 },
+            { "x": 24, "text": "List<Entrega>", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0076",
+          "name": "AsignadorDeEntregasPorDimension",
+          "x": 504,
+          "y": 336,
+          "width": 336,
+          "height": 84,
+          "title": ["AsignadorDeEntregasPorDimension"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ asignar(List<Entrega>, List<Camion>): Map<Camion,", "y": 53.5 },
+            { "x": 24, "text": "List<Entrega>>", "y": 71.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0072",
+          "to": "ent0073",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 210],
+            [504, 210]
+          ],
+          "labels": [
+            { "text": "1", "x": 483.6, "y": 206 },
+            { "text": "ordenadorEntregas", "x": 448, "y": 224 }
+          ]
+        },
+        {
+          "from": "ent0072",
+          "to": "ent0075",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [224, 252],
+            [224, 308]
+          ],
+          "labels": [
+            { "text": "1", "x": 232.4, "y": 291 },
+            { "text": "asignadorDeEntregas", "x": 224, "y": 277.5, "isOver": true }
+          ]
+        },
+        {
+          "from": "ent0074",
+          "to": "ent0073",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [672, 140],
+            [672, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0076",
+          "to": "ent0075",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [504, 378],
+            [392, 378]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0072",
+          "to": "ent0057",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 140],
+            [-56, 140]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0072",
+          "to": "ent0058",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 196],
+            [-56, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0075",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [364, 392],
+            [364, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0075",
+          "to": "ent0086",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 350],
+            [-56, 350]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0073",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [840, 266],
+            [868, 266],
+            [868, 462],
+            [532, 462],
+            [532, 532]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0057",
+          "name": "PlanificacionSolicitada",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["PlanificacionSolicitada"],
+          "x": -252,
+          "y": 112,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0058",
+          "name": "RespuestaPlanificacion",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["RespuestaPlanificacion"],
+          "x": -252,
+          "y": 182,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0086",
+          "name": "Camion",
+          "package": "P_CAM",
+          "place": "Camiones",
+          "title": ["Camion"],
+          "x": -252,
+          "y": 336,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0002",
+          "name": "Entrega",
+          "package": "P_ENT",
+          "place": "Entregas",
+          "title": ["Entrega"],
+          "x": 350,
+          "y": 532,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_SOL",
+      "name": "Solicitudes",
+      "width": 588,
+      "height": 420,
+      "classes": [
+        {
+          "id": "ent0082",
+          "name": "SolicitudPlanificacion",
+          "x": 56,
+          "y": 56,
+          "width": 252,
+          "height": 308,
+          "title": ["«AggregateRoot»", "SolicitudPlanificacion"],
+          "titles": [22.3, 40.3],
+          "rules": [54.7, 235.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 77 },
+            { "x": 10, "text": "− fecha: LocalDate {final}", "y": 95 },
+            { "x": 10, "text": "− estado: EstadoSolicitud", "y": 113 },
+            { "x": 10, "text": "− cantidadDonaciones: Integer {final}", "y": 131 },
+            { "x": 10, "text": "− callbackUrl: String {final}", "y": 149 },
+            { "x": 10, "text": "− rutasGeneradas: List<UUID> {final}", "y": 167 },
+            { "x": 10, "text": "− intentosFallidos: Integer", "y": 185 },
+            { "x": 10, "text": "− motivoError: String", "y": 203 },
+            { "x": 10, "text": "− version: Long", "y": 221 },
+            { "x": 10, "text": "+ procesarResultados(List<UUID>): void", "y": 257.7 },
+            { "x": 10, "text": "+ marcarError(String): void", "y": 275.7 },
+            { "x": 10, "text": "+ reintentar(): void", "y": 293.7 }
+          ]
+        },
+        {
+          "id": "ent0083",
+          "name": "EstadoSolicitud",
+          "kind": "enum",
+          "x": 364,
+          "y": 140,
+          "width": 168,
+          "height": 140,
+          "title": ["«Enum»", "EstadoSolicitud"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "PENDIENTE", "y": 86.5 },
+            { "x": 10, "text": "PROCESADA", "y": 104.5 },
+            { "x": 10, "text": "ERROR", "y": 122.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0082",
+          "to": "ent0083",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [308, 210],
+            [364, 210]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0082",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 210],
+            [-56, 210]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0046",
+          "name": "Ruta",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["Ruta"],
+          "x": -140,
+          "y": 196,
+          "width": 84,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_CAM",
+      "name": "Camiones",
+      "width": 1092,
+      "height": 672,
+      "classes": [
+        {
+          "id": "ent0089",
+          "name": "SolicitudNuevoCamion",
+          "x": 56,
+          "y": 140,
+          "width": 252,
+          "height": 168,
+          "title": ["«Record»", "SolicitudNuevoCamion"],
+          "titles": [23.5, 41.5],
+          "rules": [57],
+          "lines": [
+            { "x": 10, "text": "patente: String", "y": 80.5 },
+            { "x": 10, "text": "capacidadVolumen: Float", "y": 98.5 },
+            { "x": 10, "text": "altura: Float", "y": 116.5 },
+            { "x": 10, "text": "capacidadKG: Float", "y": 134.5 },
+            { "x": 10, "text": "patentesExistentes: List<String>", "y": 152.5 }
+          ]
+        },
+        {
+          "id": "ent0088",
+          "name": "PosicionCamion",
+          "x": 56,
+          "y": 364,
+          "width": 252,
+          "height": 168,
+          "title": ["«Record»", "PosicionCamion"],
+          "titles": [23, 41],
+          "rules": [56, 130],
+          "lines": [
+            { "x": 10, "text": "latitud: double", "y": 79 },
+            { "x": 10, "text": "longitud: double", "y": 97 },
+            { "x": 10, "text": "registradaEn: Instant", "y": 115 },
+            { "x": 10, "text": "+ esPosteriorA(PosicionCamion): boolean", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0090",
+          "name": "GestorDeCamiones",
+          "x": 364,
+          "y": 56,
+          "width": 336,
+          "height": 112,
+          "title": ["GestorDeCamiones"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "+ procesarSolicitudNuevoCamion(", "y": 61 },
+            { "x": 24, "text": "SolicitudNuevoCamion): Optional<Camion>", "y": 79 },
+            { "x": 10, "text": "+ cambiarEstado(Camion, EstadoCamion): void", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0086",
+          "name": "Camion",
+          "x": 364,
+          "y": 224,
+          "width": 336,
+          "height": 392,
+          "title": ["«AggregateRoot»", "Camion"],
+          "titles": [24.3, 42.3],
+          "rules": [58.7, 261.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 83 },
+            { "x": 10, "text": "− rutaId: UUID", "y": 101 },
+            { "x": 10, "text": "− patente: String {final}", "y": 119 },
+            { "x": 10, "text": "− capacidadVolumen: Float {final}", "y": 137 },
+            { "x": 10, "text": "− altura: Float {final}", "y": 155 },
+            { "x": 10, "text": "− capacidadKG: Float {final}", "y": 173 },
+            { "x": 10, "text": "− estado: EstadoCamion", "y": 191 },
+            { "x": 10, "text": "− posicion: PosicionCamion", "y": 209 },
+            { "x": 10, "text": "− historialEstado: List<CambioEstadoCamion> {final}", "y": 227 },
+            { "x": 10, "text": "− version: Long", "y": 245 },
+            { "x": 10, "text": "+ registrarPosicion(PosicionCamion): boolean", "y": 285.7 },
+            { "x": 10, "text": "+ asignarARuta(UUID): void", "y": 303.7 },
+            { "x": 10, "text": "+ completarRuta(): void", "y": 321.7 },
+            { "x": 10, "text": "+ habilitar(): void", "y": 339.7 },
+            { "x": 10, "text": "+ deshabilitar(): void", "y": 357.7 },
+            { "x": 10, "text": "+ estaDisponibleParaAsignar(): boolean", "y": 375.7 }
+          ]
+        },
+        {
+          "id": "ent0091",
+          "name": "ValidadorPatentes",
+          "x": 756,
+          "y": 70,
+          "width": 280,
+          "height": 140,
+          "title": ["ValidadorPatentes"],
+          "titles": [21.3],
+          "rules": [34.7, 69.3],
+          "lines": [
+            { "x": 10, "text": "− camionRepository: ICamionRepository {final}", "y": 56 },
+            { "x": 10, "text": "+ validar(String): void", "y": 90.7 },
+            { "x": 10, "text": "+ validar(String, List<String>): boolean", "y": 108.7 },
+            { "x": 10, "text": "+ normalizar(String): String", "y": 126.7 }
+          ]
+        },
+        {
+          "id": "ent0092",
+          "name": "EstadoCamion",
+          "kind": "enum",
+          "x": 756,
+          "y": 266,
+          "width": 280,
+          "height": 140,
+          "title": ["«Enum»", "EstadoCamion"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "DISPONIBLE", "y": 86.5 },
+            { "x": 10, "text": "EN_RUTA", "y": 104.5 },
+            { "x": 10, "text": "DESHABILITADO", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0087",
+          "name": "CambioEstadoCamion",
+          "x": 756,
+          "y": 462,
+          "width": 280,
+          "height": 140,
+          "title": ["«Record»", "CambioEstadoCamion"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "estadoAnterior: EstadoCamion", "y": 86.5 },
+            { "x": 10, "text": "estadoNuevo: EstadoCamion", "y": 104.5 },
+            { "x": 10, "text": "timestamp: LocalDateTime", "y": 122.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0086",
+          "to": "ent0087",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [700, 518],
+            [756, 518]
+          ],
+          "labels": [{ "text": "*", "x": 736.7, "y": 514 }]
+        },
+        {
+          "from": "ent0086",
+          "to": "ent0088",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [364, 434],
+            [308, 434]
+          ],
+          "labels": [{ "text": "0..1", "x": 335.1, "y": 430 }]
+        },
+        {
+          "from": "ent0086",
+          "to": "ent0092",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [700, 392],
+            [756, 392]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0090",
+          "to": "ent0089",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [364, 154],
+            [308, 154]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0090",
+          "to": "ent0086",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [532, 168],
+            [532, 224]
+          ],
+          "labels": [{ "text": "crea", "x": 532, "y": 200.5, "isOver": true }]
+        },
+        {
+          "from": "ent0090",
+          "to": "ent0091",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [700, 126],
+            [756, 126]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0086",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [378, 728],
+            [378, 616]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0086",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 616],
+            [392, 728]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0048",
+          "to": "ent0086",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [532, 728],
+            [532, 616]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0049",
+          "to": "ent0088",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 420],
+            [56, 420]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0088",
+          "to": "ent0040",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 476],
+            [-56, 476]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0075",
+          "to": "ent0086",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [686, 728],
+            [686, 616]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0049",
+          "name": "EstimadorDeLlegada",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["EstimadorDeLlegada"],
+          "x": -252,
+          "y": 392,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0040",
+          "name": "CoordenadasGeograficas",
+          "package": "P_DIR",
+          "place": "Dirección",
+          "title": ["CoordenadasGeograficas"],
+          "x": -252,
+          "y": 462,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0046",
+          "name": "Ruta",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["Ruta"],
+          "x": 210,
+          "y": 728,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0048",
+          "name": "GestorDeRutas",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["GestorDeRutas"],
+          "x": 434,
+          "y": 728,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0075",
+          "name": "AlgoritmoAsignadorDeEntregas",
+          "package": "P_PLAN",
+          "place": "Planificación",
+          "title": ["AlgoritmoAsignadorDe", "Entregas"],
+          "x": 658,
+          "y": 728,
+          "width": 196,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "id": "P_CHO",
+      "name": "Choferes",
+      "width": 686,
+      "height": 504,
+      "classes": [
+        {
+          "id": "ent0102",
+          "name": "EstadoChofer",
+          "kind": "enum",
+          "x": 56,
+          "y": 70,
+          "width": 196,
+          "height": 140,
+          "title": ["«Enum»", "EstadoChofer"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "DISPONIBLE", "y": 86.5 },
+            { "x": 10, "text": "EN_RUTA", "y": 104.5 },
+            { "x": 10, "text": "DESHABILITADO", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0101",
+          "name": "CambioEstadoChofer",
+          "x": 56,
+          "y": 308,
+          "width": 196,
+          "height": 140,
+          "title": ["«Record»", "CambioEstadoChofer"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "estadoAnterior: EstadoChofer", "y": 86.5 },
+            { "x": 10, "text": "estadoNuevo: EstadoChofer", "y": 104.5 },
+            { "x": 10, "text": "timestamp: LocalDateTime", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0100",
+          "name": "Chofer",
+          "x": 322,
+          "y": 56,
+          "width": 308,
+          "height": 392,
+          "title": ["«AggregateRoot»", "Chofer"],
+          "titles": [21.3, 39.3],
+          "rules": [52.7, 231.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 74 },
+            { "x": 10, "text": "− nombre: String {final}", "y": 92 },
+            { "x": 10, "text": "− apellido: String {final}", "y": 110 },
+            { "x": 10, "text": "− licencia: String", "y": 128 },
+            { "x": 10, "text": "− telefonoContacto: String", "y": 146 },
+            { "x": 10, "text": "− estado: EstadoChofer", "y": 164 },
+            { "x": 10, "text": "− rutaId: UUID", "y": 182 },
+            { "x": 10, "text": "− historialEstados: List<CambioEstadoChofer> {final}", "y": 200 },
+            { "x": 10, "text": "− version: Long", "y": 218 },
+            { "x": 10, "text": "+ actualizarLicencia(String): void", "y": 252.7 },
+            { "x": 10, "text": "+ actualizarTelefonoContacto(String): void", "y": 270.7 },
+            { "x": 10, "text": "+ asignarARuta(UUID): void", "y": 288.7 },
+            { "x": 10, "text": "+ completarRuta(): void", "y": 306.7 },
+            { "x": 10, "text": "+ habilitar(): void", "y": 324.7 },
+            { "x": 10, "text": "+ deshabilitar(): void", "y": 342.7 },
+            { "x": 10, "text": "+ estaDisponibleParaAsignar(): boolean", "y": 360.7 },
+            { "x": 10, "text": "+ cambiarEstado(EstadoChofer): void", "y": 378.7 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0100",
+          "to": "ent0101",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [322, 336],
+            [252, 336]
+          ],
+          "labels": [{ "text": "*", "x": 271.3, "y": 332 }]
+        },
+        {
+          "from": "ent0100",
+          "to": "ent0102",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [322, 154],
+            [252, 154]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0100",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [742, 224],
+            [630, 224]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0100",
+          "to": "ent0046",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [630, 210],
+            [742, 210]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0048",
+          "to": "ent0100",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [742, 280],
+            [630, 280]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0046",
+          "name": "Ruta",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["Ruta"],
+          "x": 742,
+          "y": 196,
+          "width": 140,
+          "height": 42
+        },
+        {
+          "id": "ent0048",
+          "name": "GestorDeRutas",
+          "package": "P_RUT",
+          "place": "Rutas",
+          "title": ["GestorDeRutas"],
+          "x": 742,
+          "y": 266,
+          "width": 140,
+          "height": 42
+        }
+      ]
+    }
+  ],
+  "map": {
+    "width": 994,
+    "height": 392,
+    "places": [
+      { "id": "P_PLAN", "x": 0, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_DIR", "x": 266, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_ENT", "x": 532, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_SOL", "x": 798, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_CAM", "x": 140, "y": 224, "width": 196, "height": 140 },
+      { "id": "P_RUT", "x": 406, "y": 224, "width": 196, "height": 140 },
+      { "id": "P_CHO", "x": 672, "y": 224, "width": 196, "height": 140 }
+    ],
+    "lines": [
+      {
+        "from": "P_ENT",
+        "to": "P_DIR",
+        "points": [
+          [532, 98],
+          [462, 98]
+        ]
+      },
+      {
+        "from": "P_ENT",
+        "to": "P_RUT",
+        "points": [
+          [588, 168],
+          [588, 224]
+        ]
+      },
+      {
+        "from": "P_RUT",
+        "to": "P_ENT",
+        "points": [
+          [546, 224],
+          [546, 168]
+        ]
+      },
+      {
+        "from": "P_RUT",
+        "to": "P_CAM",
+        "points": [
+          [406, 294],
+          [336, 294]
+        ]
+      },
+      {
+        "from": "P_CAM",
+        "to": "P_RUT",
+        "points": [
+          [336, 280],
+          [406, 280]
+        ]
+      },
+      {
+        "from": "P_RUT",
+        "to": "P_CHO",
+        "points": [
+          [602, 294],
+          [672, 294]
+        ]
+      },
+      {
+        "from": "P_CHO",
+        "to": "P_RUT",
+        "points": [
+          [672, 280],
+          [602, 280]
+        ]
+      },
+      {
+        "from": "P_SOL",
+        "to": "P_RUT",
+        "points": [
+          [812, 168],
+          [812, 196],
+          [630, 196],
+          [630, 238],
+          [602, 238]
+        ]
+      },
+      {
+        "from": "P_RUT",
+        "to": "P_DIR",
+        "points": [
+          [448, 224],
+          [448, 168]
+        ]
+      },
+      {
+        "from": "P_CAM",
+        "to": "P_DIR",
+        "points": [
+          [280, 224],
+          [280, 168]
+        ]
+      },
+      {
+        "from": "P_PLAN",
+        "to": "P_RUT",
+        "points": [
+          [112, 168],
+          [112, 392],
+          [420, 392],
+          [420, 364]
+        ]
+      },
+      {
+        "from": "P_PLAN",
+        "to": "P_ENT",
+        "points": [
+          [182, 28],
+          [182, 0],
+          [546, 0],
+          [546, 28]
+        ]
+      },
+      {
+        "from": "P_PLAN",
+        "to": "P_CAM",
+        "points": [
+          [154, 168],
+          [154, 224]
+        ]
+      }
+    ]
+  }
+}

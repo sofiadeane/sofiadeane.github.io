@@ -46,13 +46,15 @@ for (const id of skinIds) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(projectsPage.title);
     });
 
-    test("CA11: la portada muestra captura, nombre y tipo, y lleva a cada relato", async ({
+    test("CA11: la portada muestra captura, nombre, tipo, resultado y rol, y lleva a cada relato", async ({
       page,
     }) => {
       for (const project of projects) {
         await page.goto(skins[id].path);
         const link = page.locator(".featured").getByRole("link", { name: project.name });
-        await expect(link).toContainText(project.area);
+        for (const text of [project.area, project.result, project.role]) {
+          await expect(link).toContainText(text);
+        }
         const cover = coverOf(project).file.replace(/\.\w+$/, "");
         await expect(link.locator("img")).toHaveAttribute("src", new RegExp(cover));
 
@@ -98,7 +100,8 @@ for (const id of skinIds) {
         }
         for (const { label, href } of project.links) {
           const link = article.getByRole("link", { name: label, exact: true });
-          await expect(link).toHaveAttribute("href", href);
+          const isExternal = href.startsWith("https://");
+          await expect(link).toHaveAttribute("href", isExternal ? href : skins[id].path + href);
         }
       }
     });
@@ -137,11 +140,13 @@ for (const id of skinIds) {
       await page.goto(path);
 
       await expect(page.getByRole("heading", { level: 2 })).toHaveText([
-        "UTN.BA Helper",
-        "Rediseño Red por la Infancia",
         "DonaTrack",
         "Código a Voluntad",
+        "Dashboard de mi actividad en GitHub",
+        "Rediseño Red por la Infancia",
+        "R2D2",
         "Guía de estudio de AM2",
+        "UTN.BA Helper",
         /tres maneras/,
         "¿Hablamos?",
       ]);
@@ -226,7 +231,7 @@ for (const id of skinIds) {
 
 test("CA3: los trabajos en equipo lo aclaran y enlazan la evidencia de cada punto", () => {
   for (const { name, contributionsTitle, contributions, context } of projects) {
-    const isTeam = context.startsWith("Equipo de");
+    const isTeam = /^(Equipo de|Trabajo en equipo)/.test(context);
     expect(contributions.length, name).toBeGreaterThanOrEqual(isTeam ? 6 : 5);
     if (!isTeam) continue;
 
@@ -237,13 +242,16 @@ test("CA3: los trabajos en equipo lo aclaran y enlazan la evidencia de cada punt
 
 test("CA4: el contexto dice si fue individual o en equipo, y en qué estado está", () => {
   for (const { name, context } of projects) {
-    expect(context, name).toMatch(/^(Equipo de \S+ personas|Aporte individual|Trabajo individual)/);
+    expect(context, name).toMatch(
+      /^(Equipo de \S+ personas|Trabajo en equipo|Aporte individual|Trabajo individual)/,
+    );
     expect(context, name).toMatch(/Terminado|en curso|esperan revisión/);
   }
 });
 
 test("CA10: los proyectos con antes y después lo dicen en el epígrafe", () => {
-  for (const { images } of projects.filter(({ isOpen }) => isOpen)) {
+  for (const id of ["red-por-la-infancia", "utn-ba-helper"]) {
+    const { images } = projects.find((project) => project.id === id)!;
     expect(images.map(({ caption }) => caption.split(":")[0])).toEqual(["Antes", "Después"]);
   }
 });

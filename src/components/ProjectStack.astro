@@ -1,5 +1,5 @@
 ---
-// Una pila de estampillas con los proyectos y un sello que invita a verlos.
+// Una pila de estampillas con los primeros proyectos y un sello que invita a verlos.
 // Toda la pila es un solo enlace.
 import { speak } from "../data/languages";
 import { coverOf, projects, projectsPage } from "../data/projects";
@@ -18,19 +18,22 @@ const seal = Array.from({ length: 180 }, (_, i) => {
 ---
 
 <a href={to(skins.medium.path + projectsPage.path)}>
-  {projects.toReversed().map((project) => (
-    <span class="item">
-      <Stamp>
-        <Screenshot
-          file={coverOf(project).file}
-          alt=""
-          sizes="(orientation: landscape) 24vw, 50vw"
-          loading="eager"
-        />
-        <span class="name">{t(project.name)}</span>
-      </Stamp>
-    </span>
-  ))}
+  {projects
+    .slice(0, 5)
+    .toReversed()
+    .map((project) => (
+      <span class="item">
+        <Stamp>
+          <Screenshot
+            file={coverOf(project).file}
+            alt=""
+            sizes="(orientation: landscape) 24vw, 50vw"
+            loading="eager"
+          />
+          <span class="name">{t(project.name)}</span>
+        </Stamp>
+      </span>
+    ))}
   <span class="seal">
     <svg viewBox="0 0 100 100" aria-hidden="true">
       <polygon points={seal}></polygon>

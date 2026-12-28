@@ -3,14 +3,15 @@
 // datos del dashboard: se actualizan solos cada vez que se publica la web. Si el dashboard
 // todavía no tiene cambios de ese proyecto, no se ve.
 import { changes } from "../../data/dashboard";
-import { dayName } from "../../data/dashboard/dates";
 import { changeTypes, states } from "../../data/dashboard/summary";
+import { wordsIn } from "../../data/dashboard/words";
 import Fold from "../Fold.astro";
 
 interface Props {
   project: string;
 }
 
+const { dayName } = wordsIn("es");
 const own = changes.filter(({ project }) => project === Astro.props.project);
 const groups = changeTypes
   .map(({ id, name }) => ({ name, list: own.filter(({ type }) => type === id) }))

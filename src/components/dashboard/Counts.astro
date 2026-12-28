@@ -1,30 +1,34 @@
 ---
 // Los pull requests y las revisiones, de a uno: cada punto es uno y lleva a GitHub.
 import { activity } from "../../data/dashboard";
-import { dayName } from "../../data/dashboard/dates";
 import { dashboardProjects, firstRow } from "../../data/dashboard/summary";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 import Figure from "./Figure.astro";
 
-const nameOf = (id: string) => dashboardProjects.find((project) => project.id === id)?.name;
+const { language, t } = speak(Astro.currentLocale);
+const { dayName } = wordsIn(language);
+const projectName = (id: string) =>
+  t(dashboardProjects.find((project) => project.id === id)?.name ?? "");
 const pulls = activity.pullRequests.map(({ repo, number, state, date, project }) => ({
   href: `https://github.com/${repo}/pull/${number}`,
   isOpen: state === "open",
-  tip: `PR ${number}, ${state === "open" ? "en revisión" : "integrado"}|${nameOf(project)}, ${dayName(date)}`,
+  tip: `PR ${number}, ${t(state === "open" ? "en revisión" : "integrado")}|${projectName(project)}, ${dayName(date)}`,
 }));
 const reviews = activity.reviews.map(({ repo, pull, date, project }) => ({
   href: `https://github.com/${repo}/pull/${pull}`,
   isOpen: false,
-  tip: `Revisión del PR ${pull}|${nameOf(project)}, ${dayName(date)}`,
+  tip: `${t("Revisión del PR")} ${pull}|${projectName(project)}, ${dayName(date)}`,
 }));
 ---
 
 <Card id="prs" title="Pull requests">
   <Fragment slot="title">
-    <Figure name="pullsMerged" /> <span>PRs integrados</span>
+    <Figure name="pullsMerged" /> <span>{t("PRs integrados")}</span>
   </Fragment>
   <p>
-    y <Figure name="pullsOpen" /> en revisión. Tocá cualquiera para verlo.
+    {t("y")} <Figure name="pullsOpen" /> {t("en revisión. Tocá cualquiera para verlo.")}
   </p>
   <ul class="dots">
     {pulls.map(({ href, isOpen, tip }, i) => (
@@ -39,11 +43,11 @@ const reviews = activity.reviews.map(({ repo, pull, date, project }) => ({
 
 <Card id="revisiones" title="Revisiones">
   <Fragment slot="title">
-    <Figure name="reviews" /> <span>revisiones</span>
+    <Figure name="reviews" /> <span>{t("revisiones")}</span>
   </Fragment>
-  <p>a código de otras personas.</p>
+  <p>{t("a código de otras personas.")}</p>
   <p class="note" data-unknown hidden>
-    No se separan por tecnología ni por tipo.
+    {t("No se separan por tecnología ni por tipo.")}
   </p>
   <ul class="dots">
     {reviews.map(({ href, tip }, i) => (

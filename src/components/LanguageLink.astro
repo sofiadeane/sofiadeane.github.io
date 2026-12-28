@@ -4,8 +4,7 @@ import { hasTranslation, languages, speak } from "../data/languages";
 
 const { language, other } = speak(Astro.currentLocale);
 const page = Astro.url.pathname.slice(languages[language].prefix.length);
-// Lo que no está traducido lleva a la página de arriba: del dashboard, a la portada de la
-// skin; del detalle de un proyecto, a todos los proyectos.
+// El detalle de un proyecto todavía no está traducido: lleva a todos los proyectos.
 const path = hasTranslation(page) ? page : page.replace(/[^/]+\/$/, "");
 ---
 

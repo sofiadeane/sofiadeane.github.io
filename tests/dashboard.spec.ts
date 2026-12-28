@@ -2,10 +2,12 @@
 // Los datos cambian todos los días: lo que se espera se calcula, no se escribe a mano.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { monthName } from "../src/data/dashboard/dates.ts";
-import { format, total, type Figure, type Scope } from "../src/data/dashboard/filter.ts";
+import { total, type Figure, type Scope } from "../src/data/dashboard/filter.ts";
 import { activity } from "../src/data/dashboard/index.ts";
 import { contributions, months, periods, rows, years } from "../src/data/dashboard/summary.ts";
+import { wordsIn } from "../src/data/dashboard/words.ts";
+
+const { format, monthName } = wordsIn("es");
 
 const skins = ["minimalista", "moderna", "unica"];
 const url = (query = "", skin = "moderna") => `/${skin}/dashboard/${query}`;
@@ -216,7 +218,7 @@ test("con animaciones reducidas, los números cambian sin pasos intermedios", as
 
 /** El dibujo del fondo de los commits, para saber si cambió. */
 const drawing = (page: Page) =>
-  page.locator("[data-binary]").evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+  page.locator("[data-hex]").evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
 const countMoving = (page: Page) =>
   page.evaluate(
     () => document.getAnimations().filter(({ playState }) => playState === "running").length,
@@ -272,7 +274,7 @@ test("CA17: con animaciones reducidas, la única se ve completa y quieta", async
   await page.goto(url("", "unica"));
   const blank = await page.evaluate(() => {
     const canvas = document.createElement("canvas");
-    const { width, height } = document.querySelector<HTMLCanvasElement>("[data-binary]")!;
+    const { width, height } = document.querySelector<HTMLCanvasElement>("[data-hex]")!;
     return Object.assign(canvas, { width, height }).toDataURL();
   });
   const still = await drawing(page);
@@ -305,7 +307,7 @@ test("CA18: con el mouse encima, los peces de la única se ordenan en grilla", a
   await expect.poll(isInGrid).toBe(true);
 });
 
-test("CA19: con el mouse encima, el código binario se detiene", async ({ page }) => {
+test("CA19: con el mouse encima, el código hexadecimal se detiene", async ({ page }) => {
   await page.goto(url("", "unica"));
   await page.locator("#tiempo").hover({ position: { x: 20, y: 20 } });
   await page.waitForTimeout(200);

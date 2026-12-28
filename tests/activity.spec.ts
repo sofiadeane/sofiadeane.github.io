@@ -1,11 +1,14 @@
 // Los datos del tablero. Spec 005.
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { count, format, monthOf, total, totalBy } from "../src/data/dashboard/filter.ts";
+import { monthOf, total, totalBy } from "../src/data/dashboard/filter.ts";
 import { activity, changes } from "../src/data/dashboard/index.ts";
 import { others, sources } from "../src/data/dashboard/sources.ts";
 import { changeTypes, firstRow, months, periods, rows } from "../src/data/dashboard/summary.ts";
 import { technologies } from "../src/data/dashboard/technologies.ts";
+import { wordsIn } from "../src/data/dashboard/words.ts";
+
+const { count, format } = wordsIn("es");
 
 const formal = sources.map(({ id }) => id);
 const known = [...formal, others.id];

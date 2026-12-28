@@ -16,6 +16,11 @@ export default defineConfig({
     // En GitHub no hay placa de video: esto le permite a Chrome dibujar el pez igual.
     launchOptions: { args: ["--enable-unsafe-swiftshader"] },
     baseURL: url,
+    // Las pruebas entran como quien ya vio la pista de la varita. La pista se prueba aparte.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: url, localStorage: [{ name: "wand-hint", value: "seen" }] }],
+    },
   },
   // Prueba lo mismo que se publica: el resultado de `npm run build`.
   // Con `--ignore-lock` funciona aunque ya haya otro `npm run preview` abierto.

@@ -1,5 +1,6 @@
 // Los datos que la página ya trae adentro. No se pide nada más a la red.
 import type { Row } from "../../data/dashboard/filter";
+import { wordsIn } from "../../data/dashboard/words";
 
 interface Facts {
   rows: Row[];
@@ -10,6 +11,9 @@ interface Facts {
 
 export const facts: Facts = JSON.parse(document.querySelector("[data-facts]")!.textContent!);
 export const { rows, contributions, months, today } = facts;
+
+/** Las palabras en el idioma de la página. */
+export const words = wordsIn(document.documentElement.lang.startsWith("en") ? "en" : "es");
 
 export const find = <T extends Element>(selector: string, inside: ParentNode = document) =>
   inside.querySelector<T>(selector)!;

@@ -76,9 +76,3 @@ export function totalBy(
   }
   return totals;
 }
-
-export const format = (value: number) =>
-  Number.isNaN(value) ? "—" : Math.round(value).toLocaleString("es-AR");
-/** "1 commit", "2 commits". */
-export const count = (value: number, one: string, many = `${one}s`) =>
-  `${format(value)} ${Math.round(value) === 1 ? one : many}`;

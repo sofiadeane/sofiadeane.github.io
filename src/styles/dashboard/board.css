@@ -120,7 +120,7 @@ body:has(.dashboard) {
     display: inline-block;
     padding: 0 1.1em 0 0.2em;
     background: linear-gradient(currentcolor 0 0) 0 100% / 100% var(--rule, 1px) no-repeat;
-    line-height: 1.35;
+    line-height: max(1.35em, 1.5rem);
     transition:
       background-color var(--quick),
       color var(--quick);
@@ -564,6 +564,7 @@ body:has(.dashboard) {
 
   summary {
     width: fit-content;
+    padding-block: 0.4em;
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -818,6 +819,13 @@ body:has(.dashboard) {
   flex-wrap: wrap;
   font-size: var(--size-note);
   gap: 0.25em 1.25em;
+}
+
+/* Los enlaces chicos se tocan en un alto cómodo, sin separar más los renglones. */
+.links a,
+.sheet li.met a {
+  display: inline-block;
+  padding-block: 0.4em;
 }
 
 .spark {
@@ -1365,6 +1373,8 @@ body:has(.dashboard) {
   }
 
   a {
+    display: inline-block;
+    min-height: 1.5rem;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }

@@ -2,26 +2,30 @@
 // Lo común a todas las páginas: idioma, título, ícono, vista previa al compartir y menú.
 import "../styles/tokens.css";
 import "../styles/base.css";
+import unbounded from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url";
+import Analytics from "../components/Analytics.astro";
 import Menu from "../components/Menu.astro";
-import { hasTranslation, languages, speak } from "../data/languages";
+import WandHint from "../components/WandHint.astro";
+import { languages, speak } from "../data/languages";
 import { profile } from "../data/profile";
 import { skins, type SkinId } from "../data/skins";
 
 interface Props {
-  skin?: SkinId; // la entrada no lleva ninguna
+  skin: SkinId;
   page?: { path: string; title: string; description: string }; // las portadas no la llevan
 }
 
 const { skin, page } = Astro.props;
-const { language, t, to } = speak(Astro.currentLocale);
+const { language, t } = speak(Astro.currentLocale);
 const title = page ? `${t(page.title)} · ${profile.name}` : profile.name;
-const description = t(page?.description ?? (skin ? skins[skin].message : profile.intro.lead));
+const description = page
+  ? t(page.description)
+  : `${t(profile.headline)}. ${t(profile.availability)}.`;
 
-const pathIn = (id?: SkinId) => (id ? skins[id].path + (page?.path ?? "") : "/");
-const url = new URL(to(pathIn(skin)), Astro.site);
-// Las tres skins dicen lo mismo: para los buscadores, la principal es la moderna.
-const main = pathIn(skin && "medium");
-const canonical = new URL(to(main), Astro.site);
+// Las tres skins dicen lo mismo: para los buscadores, la principal es la única, y su
+// portada es la entrada de la web.
+const main = page ? skins.disruptive.path + page.path : "/";
+const canonical = new URL(languages[language].prefix + main, Astro.site);
 ---
 
 <!doctype html>
@@ -32,22 +36,30 @@ const canonical = new URL(to(main), Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {hasTranslation(page?.path) &&
-      Object.entries(languages).map(([hreflang, { prefix }]) => (
-        <link rel="alternate" hreflang={hreflang} href={new URL(prefix + main, Astro.site)} />
-      ))}
-    <link rel="icon" type="image/svg+xml" href={`/icons/${skin ?? "medium"}.svg`} />
+    {Object.entries(languages).map(([hreflang, { prefix }]) => (
+      <link rel="alternate" hreflang={hreflang} href={new URL(prefix + main, Astro.site)} />
+    ))}
+    {skin === "disruptive" && (
+      <link rel="preload" href={unbounded} as="font" type="font/woff2" crossorigin />
+    )}
+    <link rel="icon" type="image/svg+xml" href={`/icons/${skin}.svg`} />
 
     <!-- Lo que muestran las redes al compartir el link -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={languages[language].tag.replace("-", "_")} />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(`/share/${language}.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}. ${t(profile.headline)}.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Analytics />
   </head>
   <body class:list={{ inner: page }}>
-    {skin && <Menu skin={skin} page={page?.path} />}
+    <Menu skin={skin} page={page?.path} />
     <slot />
+    <WandHint />
   </body>
 </html>

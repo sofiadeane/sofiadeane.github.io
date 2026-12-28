@@ -27,7 +27,7 @@
   --size-section: clamp(1.625rem, 1rem + 2.6vw, 4rem);
   --size-name: calc(0.85 * var(--size-section));
   --size-lead: clamp(1.25rem, max(0.8rem + 1.3vw, 2.9svh), 2.75rem);
-  --size-display: clamp(2.25rem, min(11.4vw, 7svh), 6rem);
+  --size-display: clamp(2rem, min(9.4vw, 7svh), 6rem);
 }
 
 @media (orientation: landscape) {

@@ -1,6 +1,49 @@
 /* Única: blanco que se hunde en negro, verde y letras gigantes. */
 @import "@fontsource-variable/unbounded";
 
+/* Mientras Unbounded se descarga se ve Arial, agrandada hasta ocupar lo mismo. Así los
+   textos no saltan cuando llega. Va por peso, porque cada uno tiene otro ancho; los
+   porcentajes salen de comparar la portada y el dashboard en 14 anchos de pantalla. */
+@font-face {
+  font-family: "Unbounded de reserva";
+  font-weight: 200 599;
+  src: local("Arial"), local("Roboto");
+  ascent-override: 74%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+  size-adjust: 136%;
+}
+
+@font-face {
+  font-family: "Unbounded de reserva";
+  font-weight: 600 799;
+  src: local("Arial Bold"), local("Roboto Bold");
+  ascent-override: 74%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+  size-adjust: 132%;
+}
+
+@font-face {
+  font-family: "Unbounded de reserva";
+  font-weight: 800 899;
+  src: local("Arial Bold"), local("Roboto Bold");
+  ascent-override: 74%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+  size-adjust: 134%;
+}
+
+@font-face {
+  font-family: "Unbounded de reserva";
+  font-weight: 900;
+  src: local("Arial Bold"), local("Roboto Bold");
+  ascent-override: 74%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+  size-adjust: 132%;
+}
+
 [data-skin="disruptive"] {
   view-transition-name: unica; /* ver base.css */
 
@@ -16,7 +59,7 @@
 
   --line: 3px solid var(--color-accent);
 
-  --font-text: "Unbounded Variable", sans-serif;
+  --font-text: "Unbounded Variable", "Unbounded de reserva", sans-serif;
   --font-label: var(--font-text);
   --font-display: var(--font-text);
   --weight-display: 900;

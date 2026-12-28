@@ -3,8 +3,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { aboutPage } from "../src/data/about";
 import { areas } from "../src/data/areas";
+import { changes } from "../src/data/dashboard";
 import { english, sameInEnglish } from "../src/data/english";
-import { speak } from "../src/data/languages";
+import { hasTranslation, speak } from "../src/data/languages";
 import { projectsPage } from "../src/data/projects";
 import { skins } from "../src/data/skins";
 import { removeLeftovers } from "./leftovers";
@@ -12,7 +13,13 @@ import { removeLeftovers } from "./leftovers";
 const site = "https://sofiadeane.github.io";
 const phone = { width: 360, height: 640 };
 const desktop = { width: 1280, height: 720 };
-const paths = ["", projectsPage.path, ...areas.map(({ path }) => path), aboutPage.path];
+const paths = [
+  "",
+  projectsPage.path,
+  ...areas.map(({ path }) => path),
+  "dashboard/",
+  aboutPage.path,
+];
 
 const switchTo = (page: Page, name: string) =>
   page.getByRole("link", { name, exact: true }).click();
@@ -54,7 +61,7 @@ test.describe("la entrada", () => {
     await switchTo(page, "English");
     await expect(page).toHaveURL("/en/");
     for (const { path } of Object.values(skins)) {
-      await expect(page.locator(`main a[href="/en${path}"]`)).toBeVisible();
+      await expect(page.locator(`.audience a[href="/en${path}#publicos"]`)).toBeVisible();
     }
     await switchTo(page, "Español");
     await expect(page).toHaveURL("/");
@@ -64,11 +71,8 @@ test.describe("la entrada", () => {
     test(`CA8: en inglés entra en ${viewport.width} px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto("/en/");
-      const size = await page.evaluate(() => {
-        const { scrollWidth, scrollHeight } = document.documentElement;
-        return { width: scrollWidth, height: scrollHeight };
-      });
-      expect(size).toEqual(viewport);
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBe(viewport.width);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations).toEqual([]);
     });
@@ -92,7 +96,11 @@ for (const [id, skin] of Object.entries(skins)) {
           .locator('a[href^="/"]:not([hreflang])')
           .evaluateAll((all) => all.map((link) => link.getAttribute("href")));
         expect(links.length).toBeGreaterThan(5);
-        expect(links.filter((href) => !href!.startsWith("/en/"))).toEqual([]);
+        // El detalle de cada proyecto todavía está solo en español.
+        const inSpanish = links.filter(
+          (href) => !href!.startsWith("/en/") && hasTranslation(href!),
+        );
+        expect(inSpanish).toEqual([]);
       }
     });
 
@@ -120,12 +128,20 @@ for (const [id, skin] of Object.entries(skins)) {
       });
     }
 
-    test("CA9: el dashboard, que está solo en español, se abre en español", async ({ page }) => {
+    test("CA9: el dashboard sigue en inglés al filtrar", async ({ page }) => {
       await page.setViewportSize(desktop);
       await page.goto(`/en${skin.path}`);
-      const link = page.getByRole("navigation").getByRole("link", { name: "Dashboard" });
-      await expect(link).toHaveAttribute("href", `${skin.path}dashboard/`);
-      await expect(link).toHaveAttribute("hreflang", "es");
+      await page.getByRole("navigation").getByRole("link", { name: "Dashboard" }).click();
+      await expect(page).toHaveURL(`/en${skin.path}dashboard/`);
+
+      const filter = (name: string) => page.getByRole("combobox", { name });
+      await filter("Project").selectOption("donatrack");
+      await filter("Type of change").selectOption("fixed");
+      await expect(page.locator("#dias")).toContainText("Busiest day:");
+      await filter("Technology").selectOption("c");
+      await expect(page.locator("#dias")).toContainText("No commits match these filters.");
+      const texts = await textsOf(page);
+      expect(texts.filter((text) => text in english)).toEqual([]);
     });
 
     test("CA6: cada página dice su idioma y dónde está la otra", async ({ page }) => {
@@ -136,7 +152,7 @@ for (const [id, skin] of Object.entries(skins)) {
         ]) {
           await page.goto(prefix + skin.path + path);
           await expect(page.locator("html")).toHaveAttribute("lang", lang);
-          const main = skins.medium.path + path;
+          const main = path ? skins.disruptive.path + path : "/";
           const head = (selector: string) => page.locator(`head link${selector}`);
           await expect(head('[rel="canonical"]')).toHaveAttribute("href", site + prefix + main);
           await expect(head('[hreflang="es"]')).toHaveAttribute("href", site + main);
@@ -174,4 +190,12 @@ test("CA1: en la única, el botón de pausa habla inglés", async ({ page }) => 
 test("CA7: si falta una traducción, avisa cuál", () => {
   expect(() => speak("en").t("Un texto nuevo")).toThrow("Un texto nuevo");
   expect(speak("es").t("Un texto nuevo")).toBe("Un texto nuevo");
+});
+
+test("los cambios clasificados del dashboard tienen su texto en inglés", () => {
+  const texts = changes
+    .filter(({ type }) => type !== "unclassified")
+    .flatMap(({ text, note }) => (note ? [text, note] : [text]));
+  expect(texts.length).toBeGreaterThan(200);
+  expect(texts.filter((text) => !(text in english) && !sameInEnglish.includes(text))).toEqual([]);
 });

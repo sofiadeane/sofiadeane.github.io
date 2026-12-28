@@ -1,6 +1,6 @@
 # 004 · Sobre mí y contacto
 
-> Estado: **textos aprobados por Sofía el 26/12/2026**.
+> Estado: **textos aprobados por Sofía el 26/12/2026**. El 27/12/2026 pidió que la presentación diga lo mismo en español y en inglés, a partir de una versión resumida de la inglesa.
 
 ## Problema
 
@@ -36,20 +36,22 @@ Salen de los CVs de Sofía y de lo que contó al armar la web. En la página, el
 
 > **Me mueve ayudar.**
 >
-> Por eso empecé Bioingeniería. En una materia, Introducción a la Informática, me enamoré de programar y me pasé a Sistemas: encontré otra forma de hacer lo mismo.
+> Elegí Bioingeniería al terminar el colegio por algo que no cambió: la necesidad de ayudar y aportar valor con lo que sé de ciencia y tecnología. En el camino me desenamoré de la biología y la medicina, y me enamoré de la programación. En Introducción a la Informática descubrí que con una idea y una computadora podía crear sistemas de la nada y construir cosas que nos facilitan la vida todos los días (sin química orgánica ni anatomía avanzada).
 >
-> Trabajo en la Fundación Red por la Infancia desde 2019. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.
+> Desde 2019 soy parte de la Fundación Red por la Infancia, una organización argentina que trabaja para prevenir la violencia contra niñas, niños y adolescentes. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.
 >
 > Lo que más disfruto es diseñar herramientas que se entienden sin explicación.
 
 ### Recorrido
 
-| Desde | Hasta | Qué                                                         | Qué hice                                                                          |
-| ----- | ----- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| 2024  | Hoy   | Coordinadora de proyectos, Fundación Red por la Infancia    | Conecto a las áreas de la fundación con desarrollo y lidero el rediseño del sitio |
-| 2023  | 2024  | Profesora de matemática y fisicoquímica, en dos colegios    | Armé un seguimiento con datos para detectar a tiempo quién necesitaba ayuda       |
-| 2022  | 2024  | Coordinadora de comunicación, Fundación Red por la Infancia | Coordiné la comunicación de la fundación                                          |
-| 2019  | 2022  | Diseñadora gráfica, Fundación Red por la Infancia           | Diseñé piezas gráficas y contenidos digitales                                     |
+| Desde | Hasta | Qué                                                         | Qué hice                                                                                                                                                                                     |
+| ----- | ----- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2024  | Hoy   | Coordinadora de proyectos, Fundación Red por la Infancia    | Soy el puente entre las áreas de la fundación y desarrollo. Lidero el rediseño del sitio: documenté 21 problemas, analicé 12 meses de datos de uso y escribí más de 30 historias de usuario. |
+| 2023  | 2024  | Profesora de matemática y fisicoquímica, en dos colegios    | Armé un seguimiento en Excel y Power BI. Mostró que una parte del curso venía bajando en las materias STEM, y por eso reforzamos los repasos antes de cada unidad.                           |
+| 2022  | 2024  | Coordinadora de comunicación, Fundación Red por la Infancia | Coordiné la comunicación de la fundación                                                                                                                                                     |
+| 2019  | 2022  | Diseñadora gráfica, Fundación Red por la Infancia           | Diseñé piezas gráficas y contenidos digitales                                                                                                                                                |
+
+Cada puesto dice qué se logró, no solo la tarea. De comunicación y de diseño gráfico faltan resultados: los tiene que contar Sofía. Del seguimiento no se dice que el rendimiento haya mejorado, porque no hay un dato que lo muestre.
 
 ### Formación
 

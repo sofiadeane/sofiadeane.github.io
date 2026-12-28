@@ -1,54 +1,131 @@
-// La entrada: la pantalla dividida en tres. Los criterios están en specs/002-skins.
+// La entrada, la pista de la varita y la medición de visitas.
+// Los criterios están en specs/002-skins.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { profile } from "../src/data/profile";
-import { skins } from "../src/data/skins";
+import { skins, type SkinId } from "../src/data/skins";
 
-for (const [width, height] of [
-  [360, 640],
-  [844, 390],
-  [1280, 720],
-]) {
-  test(`CA8: en ${width} × ${height} se ven las tres opciones sin desplazarse`, async ({
+const phone = { width: 360, height: 640 };
+const desktop = { width: 1280, height: 720 };
+const hintOf = (page: Page) => page.locator("[data-wand-hint]");
+
+test("CA8: la entrada abre directo en la única", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL("/");
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "disruptive");
+  await expect(page.getByRole("heading", { name: profile.name })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText(skins.disruptive.message)).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
+    "https://sofiadeane.github.io/",
+  );
+});
+
+test("CA8: el pez también nada en la entrada", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/is-alive/, { timeout: 20_000 });
+});
+
+test.describe("la pista de la varita", () => {
+  test.use({ storageState: { cookies: [], origins: [] } }); // como quien llega por primera vez
+
+  for (const id of Object.keys(skins) as SkinId[]) {
+    for (const viewport of [phone, desktop]) {
+      test(`CA17: en la skin ${id} a ${viewport.width} px se ve, y no tapa el menú`, async ({
+        page,
+      }) => {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.setViewportSize(viewport);
+        await page.goto(skins[id].path);
+
+        await expect(hintOf(page)).toBeInViewport({ ratio: 1 });
+        const hint = (await hintOf(page).boundingBox())!;
+        const menu = (await page.locator(".menu :is(ul, summary):visible").first().boundingBox())!;
+        expect(hint.x + hint.width <= menu.x || hint.y + hint.height <= menu.y).toBe(true);
+
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        expect(violations).toEqual([]);
+      });
+    }
+  }
+
+  test("CA18: se va con un clic en cualquier lado y no vuelve", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("heading", { name: profile.name }).click();
+    await expect(hintOf(page)).toBeHidden();
+    await page.goto(skins.sober.path);
+    await expect(hintOf(page)).toBeHidden();
+  });
+
+  test("CA18: se va con Escape", async ({ page }) => {
+    await page.goto("/");
+    await expect(hintOf(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(hintOf(page)).toBeHidden();
+  });
+
+  test("CA18: no frena lo que se toca detrás", async ({ page }) => {
+    await page.setViewportSize(desktop);
+    await page.goto("/");
+    await page.getByRole("navigation").getByRole("link", { name: "Proyectos" }).click();
+    await expect(page).toHaveURL(`${skins.disruptive.path}proyectos/`);
+    await expect(hintOf(page)).toBeHidden();
+  });
+});
+
+test("CA19: las visitas se cuentan solo en la web publicada", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(requests.filter((url) => url.includes("googletagmanager"))).toEqual([]);
+
+  // La misma página, servida como si fuera la publicada. La etiqueta no sale a internet.
+  const html = await (await page.request.get("/")).text();
+  await page.route("https://sofiadeane.github.io/**", (route) =>
+    route.request().resourceType() === "document"
+      ? route.fulfill({ contentType: "text/html", body: html })
+      : route.abort(),
+  );
+  await page.route("https://www.googletagmanager.com/**", (route) => route.abort());
+  await page.goto("https://sofiadeane.github.io/");
+  await expect
+    .poll(() => requests)
+    .toContain("https://www.googletagmanager.com/gtm.js?id=GTM-N6J68SPP");
+});
+
+for (const [language, home] of Object.entries({ es: "/", en: "/en/" })) {
+  test(`CA20: al compartir la web en ${language} se ve una imagen`, async ({ page }) => {
+    await page.goto(home);
+    const image = `/share/${language}.png`;
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      `https://sofiadeane.github.io${image}`,
+    );
+    const size = await page.evaluate(async (src) => {
+      const picture = new Image();
+      picture.src = src;
+      await picture.decode();
+      return [picture.naturalWidth, picture.naturalHeight];
+    }, image);
+    expect(size).toEqual([1200, 630]); // la medida que piden las redes
+  });
+}
+
+for (const viewport of [phone, desktop]) {
+  test(`CA21: a ${viewport.width} px, una dirección que no existe lleva a algún lado`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.setViewportSize(viewport);
+    const response = await page.goto("/no-existe/");
+    expect(response!.status()).toBe(404);
 
-    await expect(page.getByRole("heading", { name: profile.name })).toBeInViewport({ ratio: 1 });
-    await expect(page.getByRole("main").getByRole("link")).toHaveCount(3);
-    await expect(page.getByRole("link", { name: "English" })).toBeInViewport({ ratio: 1 });
-    for (const { promise } of Object.values(skins)) {
-      await expect(page.getByRole("link", { name: promise })).toBeInViewport({ ratio: 1 });
-      await expect(page.getByText(promise)).toBeInViewport({ ratio: 1 });
-    }
-    const content = await page.evaluate(() => {
-      const { scrollWidth, scrollHeight } = document.documentElement;
-      return [scrollWidth, scrollHeight];
-    });
-    expect(content).toEqual([width, height]);
+    const links = page.getByRole("link");
+    const targets = await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+    expect(targets).toEqual(["/", "/unica/proyectos/", "/en/", "/en/unica/proyectos/"]);
+    for (const target of targets) expect((await page.request.get(target!)).ok()).toBe(true);
 
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
   });
 }
-
-test("CA8: con teclado se llega a las tres opciones", async ({ page }) => {
-  await page.goto("/");
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "English" })).toBeFocused();
-  for (const { promise } of Object.values(skins)) {
-    await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: promise })).toBeFocused();
-    await expect(page.getByRole("link", { name: promise })).toHaveCSS("outline", /3px solid/);
-  }
-});
-
-test("001-CA6: la vista previa de la entrada lleva el nombre y la presentación", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const preview = (property: string) => page.locator(`meta[property="og:${property}"]`);
-  await expect(preview("title")).toHaveAttribute("content", profile.name);
-  await expect(preview("description")).toHaveAttribute("content", profile.intro.lead);
-});

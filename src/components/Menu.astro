@@ -2,8 +2,8 @@
 // El menú: una barra que flota sobre el costado derecho y se pliega en un botón redondo.
 // Hay dos copias y siempre se ve una: la de la computadora arranca abierta y la del
 // celular, plegada. Los colores y las formas de cada skin están en styles/skins/.
-import { hasTranslation, speak } from "../data/languages";
-import { sections } from "../data/sections";
+import { speak } from "../data/languages";
+import { sections, wand } from "../data/sections";
 import { skins, type SkinId } from "../data/skins";
 
 interface Props {
@@ -15,13 +15,7 @@ const { skin, page = "" } = Astro.props;
 const { t, to } = speak(Astro.currentLocale);
 const links = sections.map(({ path, ...section }) => ({
   ...section,
-  // Lo que no está traducido se abre en español.
-  isSpanish: !hasTranslation(path),
-  href: path.startsWith("#")
-    ? path
-    : hasTranslation(path)
-      ? to(skins[skin].path + path)
-      : skins[skin].path + path,
+  href: path.startsWith("#") ? path : to(skins[skin].path + path),
   // Las páginas por área cuentan como "Proyectos".
   isCurrent: path === page || (path !== "" && page.startsWith(path)),
 }));
@@ -33,8 +27,6 @@ const copies = [
 // La varita lleva a esta misma página en la skin que sigue. Después de la última, la primera.
 const ids = Object.keys(skins) as SkinId[];
 const nextSkin = skins[ids[(ids.indexOf(skin) + 1) % ids.length]];
-
-const wand = "M4 20 14 10M17 2.5v5M14.5 5h5M20 11.5v4M18 13.5h4M8 3.5v4M6 5.5h4";
 ---
 
 <nav class="menu" aria-label={t("Secciones")}>
@@ -49,13 +41,9 @@ const wand = "M4 20 14 10M17 2.5v5M14.5 5h5M20 11.5v4M18 13.5h4M8 3.5v4M6 5.5h4"
         </svg>
       </summary>
       <ul>
-        {links.map(({ name, icon, href, isCurrent, isSpanish }) => (
+        {links.map(({ name, icon, href, isCurrent }) => (
           <li>
-            <a
-              href={href}
-              hreflang={isSpanish ? "es" : undefined}
-              aria-current={isCurrent ? "page" : undefined}
-            >
+            <a href={href} aria-current={isCurrent ? "page" : undefined}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d={icon} />
               </svg>

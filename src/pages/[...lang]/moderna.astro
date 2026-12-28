@@ -5,6 +5,7 @@ import "../../styles/skins/medium.css";
 import Audience from "../../components/Audience.astro";
 import Contact from "../../components/Contact.astro";
 import FeaturedProjects from "../../components/FeaturedProjects.astro";
+import Headline from "../../components/Headline.astro";
 import Highlight from "../../components/Highlight.astro";
 import LanguageLink from "../../components/LanguageLink.astro";
 import ProjectStack from "../../components/ProjectStack.astro";
@@ -40,6 +41,7 @@ const buttonColors = [
         <p class="message">
           <Highlight text={t(message)} phrases={[t(highlight)]} />
         </p>
+        <Headline />
         <p class="lead">{t(lead)}</p>
         <p class="detail">
           <Highlight text={t(detail)} phrases={highlights.map(t)} />{" "}
@@ -126,7 +128,7 @@ const buttonColors = [
   .detail {
     max-width: 44em;
     font-size: var(--size-small);
-    line-height: 1.6;
+    line-height: 1.5;
   }
 
   .projects {

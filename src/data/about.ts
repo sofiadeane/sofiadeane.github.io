@@ -29,8 +29,8 @@ export const aboutPage = {
 export const lead = "Me mueve ayudar.";
 
 export const story = [
-  "Por eso empecé Bioingeniería. En una materia, Introducción a la Informática, me enamoré de programar y me pasé a Sistemas: encontré otra forma de hacer lo mismo.",
-  "Trabajo en la Fundación Red por la Infancia desde 2019. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.",
+  "Elegí Bioingeniería al terminar el colegio por algo que no cambió: la necesidad de ayudar y aportar valor con lo que sé de ciencia y tecnología. En el camino me desenamoré de la biología y la medicina, y me enamoré de la programación. En Introducción a la Informática descubrí que con una idea y una computadora podía crear sistemas de la nada y construir cosas que nos facilitan la vida todos los días (sin química orgánica ni anatomía avanzada).",
+  "Desde 2019 soy parte de la Fundación Red por la Infancia, una organización argentina que trabaja para prevenir la violencia contra niñas, niños y adolescentes. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.",
   "Lo que más disfruto es diseñar herramientas que se entienden sin explicación.",
 ];
 
@@ -41,14 +41,14 @@ export const stages: Stage[] = [
     to: "hoy",
     role: "Coordinadora de proyectos",
     place: "Fundación Red por la Infancia",
-    what: "Conecto a las áreas de la fundación con desarrollo y lidero el rediseño del sitio.",
+    what: "Soy el puente entre las áreas de la fundación y desarrollo. Lidero el rediseño del sitio: documenté 21 problemas, analicé 12 meses de datos de uso y escribí más de 30 historias de usuario.",
   },
   {
     from: "2023",
     to: "2024",
     role: "Profesora de matemática y fisicoquímica",
     place: "Dos colegios",
-    what: "Armé un seguimiento con datos para detectar a tiempo quién necesitaba ayuda.",
+    what: "Armé un seguimiento en Excel y Power BI. Mostró que una parte del curso venía bajando en las materias STEM, y por eso reforzamos los repasos antes de cada unidad.",
     areas: ["datos"],
   },
   {

@@ -5,6 +5,7 @@ import "../../styles/skins/disruptive.css";
 import Audience from "../../components/Audience.astro";
 import Contact from "../../components/Contact.astro";
 import FeaturedProjects from "../../components/FeaturedProjects.astro";
+import Headline from "../../components/Headline.astro";
 import Highlight from "../../components/Highlight.astro";
 import LanguageLink from "../../components/LanguageLink.astro";
 import PauseButton from "../../components/PauseButton.astro";
@@ -44,6 +45,9 @@ const { lead, detail, highlights } = profile.intro;
       <p class="message">
         <Highlight text={t(message)} phrases={[t(highlight)]} />
       </p>
+      <div class="who">
+        <Headline />
+      </div>
       <div class="fish">
         <img src="/fish.svg" alt="" width="180" height="78" data-fish />
       </div>
@@ -169,7 +173,7 @@ const { lead, detail, highlights } = profile.intro;
   main {
     display: grid;
     flex: 1;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
   }
 
   .message {
@@ -203,6 +207,11 @@ const { lead, detail, highlights } = profile.intro;
     :global(.featured .water) {
       display: none;
     }
+  }
+
+  .who {
+    padding: 0 var(--space-end) 0 var(--space-l);
+    font-weight: 500;
   }
 
   .fish {

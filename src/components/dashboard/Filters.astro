@@ -2,7 +2,9 @@
 // Los filtros, escritos como una frase: cada parte subrayada es un control. Sin
 // JavaScript no pueden hacer nada, así que quedan escondidos.
 import { changeTypes, dashboardProjects, periods, stack } from "../../data/dashboard/summary";
+import { speak } from "../../data/languages";
 
+const { t } = speak(Astro.currentLocale);
 const byName = stack.toSorted((a, b) => a.name.localeCompare(b.name));
 const choices = [
   {
@@ -10,7 +12,7 @@ const choices = [
     name: "proyecto",
     label: "Proyecto",
     all: "todos mis proyectos",
-    options: dashboardProjects.map(({ id, name }) => ({ value: id, text: name })),
+    options: dashboardProjects.map(({ id, name }) => ({ value: id, text: t(name) })),
   },
   {
     before: "con",
@@ -24,14 +26,14 @@ const choices = [
     name: "periodo",
     label: "Período",
     all: "todo el período",
-    options: periods.map(({ name, from, to }) => ({ value: `${from}..${to}`, text: name })),
+    options: periods.map(({ name, from, to }) => ({ value: `${from}..${to}`, text: t(name) })),
   },
   {
     before: "mirando",
     name: "tipo",
     label: "Tipo de cambio",
     all: "todos los cambios",
-    options: changeTypes.map(({ id, phrase }) => ({ value: id, text: phrase })),
+    options: changeTypes.map(({ id, phrase }) => ({ value: id, text: t(phrase) })),
   },
 ];
 ---
@@ -40,14 +42,14 @@ const choices = [
   <p class="sentence">
     {choices.map(({ before, name, label, all, options }) => (
       <>
-        {before}{" "}
+        {t(before)}{" "}
         <label class="choice">
-          <span class="sr">{label}</span>
+          <span class="sr">{t(label)}</span>
           <span class="value" data-value={name} aria-hidden="true">
-            {all}
+            {t(all)}
           </span>
           <select name={name}>
-            <option value="">{all}</option>
+            <option value="">{t(all)}</option>
             {options.map(({ value, text }) => (
               <option value={value}>{text}</option>
             ))}
@@ -60,7 +62,7 @@ const choices = [
     <svg viewBox="0 0 12 12" aria-hidden="true">
       <path d="M2 2l8 8M10 2l-8 8"></path>
     </svg>
-    Ver todo
+    {t("Ver todo")}
   </button>
   <p class="sr" role="status" data-status></p>
 </form>

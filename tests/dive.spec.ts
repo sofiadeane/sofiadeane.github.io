@@ -46,7 +46,7 @@ test("CA3: al bajar, el pez se hunde y desaparece; al subir, vuelve", async ({ p
   await expect.poll(() => visibleFish(page)).toBeGreaterThan(5000);
 });
 
-test("CA17: ya hundido, el pez no aparece debajo del código, tampoco bajando rápido", async ({
+test("CA22: ya hundido, el pez no aparece debajo del código, tampoco bajando rápido", async ({
   page,
 }) => {
   await page.goto(path);
@@ -71,7 +71,7 @@ for (const [url, width, height] of [
   [`/en${path}`, 1280, 720],
   [path, 360, 760],
 ] as const) {
-  test(`CA18: en ${url}, a ${width} px, el pez cruza entre los proyectos sin tocar un texto`, async ({
+  test(`CA23: en ${url}, a ${width} px, el pez cruza entre los proyectos sin tocar un texto`, async ({
     page,
   }) => {
     test.slow(); // espera a que llegue nadando a cada lugar

@@ -1,9 +1,8 @@
 // Une el tablero: hay una sola elección (los cuatro filtros) y todos los gráficos la leen.
 // Elegir en cualquiera de ellos cambia los filtros, y los filtros cambian todo.
-import { periodName } from "../../data/dashboard/dates";
-import { count, total, type Scope } from "../../data/dashboard/filter";
+import { total, type Scope } from "../../data/dashboard/filter";
 import { updateCharts } from "./charts";
-import { find, findAll, months, rows, write } from "./facts";
+import { find, findAll, months, rows, words, write } from "./facts";
 import { updateFigures } from "./figures";
 import { onPeriod, previewTimeline, updateTimeline } from "./timeline";
 import { refreshTooltip } from "./tooltip";
@@ -34,7 +33,7 @@ function setPeriod(value: string) {
   const isAll = from === months[0] && to === months.at(-1);
   if (isValid && !isAll && ![...select.options].some((option) => option.value === value)) {
     find("[data-custom]", select)?.remove();
-    const option = new Option(periodName(from, to), value);
+    const option = new Option(words.periodName(from, to), value);
     option.dataset.custom = "";
     select.append(option);
   }
@@ -84,7 +83,7 @@ function save() {
   if (address.href !== location.href) history.pushState(null, "", address);
 
   const names = selects.filter(({ value }) => value).map(({ selectedOptions: [{ text }] }) => text);
-  const commits = count(total(rows, "commits", readScope()), "commit");
+  const commits = words.count(total(rows, "commits", readScope()), "commit");
   find("[data-status]").textContent = `${[commits, ...names].join(", ")}.`;
 }
 

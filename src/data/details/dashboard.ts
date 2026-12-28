@@ -13,17 +13,12 @@ export const dashboard: Detail = {
     {
       file: "dashboard-filtro.png",
       alt: "El tablero filtrado por DonaTrack: 135 commits, 15 pull requests integrados y 9 revisiones.",
-      caption: "Con un proyecto elegido, todas las cifras hablan de él",
+      caption: "Con un proyecto elegido, todas las cifras hablan de él.",
     },
     {
       file: "dashboard-tabla.png",
       alt: "La tabla de proyectos, con sus commits, pull requests y revisiones. Al lado, un círculo con un punto por día.",
-      caption: "Los proyectos, uno por uno, y los días con commits",
-    },
-    {
-      file: "dashboard-cambios.png",
-      alt: "Cintas que van de cada proyecto al tipo de cambio y a su estado. Al lado, las líneas de código por mes.",
-      caption: "Qué cambié en cada proyecto y cuántas líneas",
+      caption: "Los proyectos, uno por uno, y los días con commits.",
     },
   ],
   journey: {

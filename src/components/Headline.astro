@@ -1,0 +1,31 @@
+---
+// Lo que alguien que recluta busca primero: qué estudio, qué hago y qué estoy buscando.
+// Va en la primera pantalla de las tres portadas.
+import { speak } from "../data/languages";
+import { profile } from "../data/profile";
+
+const { t } = speak(Astro.currentLocale);
+// El punto queda al final del renglón, nunca al principio.
+const headline = t(profile.headline).replace(" ·", "\u00a0·");
+---
+
+<div class="headline">
+  <p>{headline}</p>
+  <p class="availability">{t(profile.availability)}</p>
+</div>
+
+<style>
+  .headline {
+    font-size: var(--size-headline, var(--size-small));
+    line-height: 1.4;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .availability {
+    margin-top: 0.3em;
+    font-weight: 700;
+  }
+</style>

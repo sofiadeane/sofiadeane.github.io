@@ -33,7 +33,9 @@ Texto:
 >
 > Creo sistemas con sentido, pensados desde quienes los usan.
 >
-> Mi nombre es Sofía María Deane, tengo 26 años, estudio Ingeniería en Sistemas en la UTN FRBA y me especializo en desarrollo web e ingeniería de datos.
+> Tengo 26 años, hago desarrollo web y me estoy formando en ingeniería de datos.
+
+Desde el 27/12/2026, debajo del mensaje va el titular: **"Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX"** y **"Busco pasantía o primer empleo"**. Es lo primero que busca quien recluta, y antes había que llegar al final de la página para leerlo. También es lo que se ve al compartir el link.
 
 El mensaje principal es el de la skin moderna. Los de las otras dos están en la [spec 002](../002-skins/spec.md).
 
@@ -58,7 +60,7 @@ Cada una de estas partes va a tener su propia spec:
 | CA3 | Alguien navega solo con teclado           | recorre la página con Tab                     | llega a todos los enlaces, y siempre ve dónde está el foco                         |
 | CA4 | La página terminada                       | corre la revisión automática de accesibilidad | no hay errores                                                                     |
 | CA5 | El navegador tiene JavaScript desactivado | se abre la página                             | el contenido y los enlaces funcionan igual                                         |
-| CA6 | Alguien comparte el link                  | la red social arma la vista previa            | se ven el nombre y el mensaje principal                                            |
+| CA6 | Alguien comparte el link                  | la red social arma la vista previa            | se ven el nombre, el titular y lo que busca                                        |
 | CA7 | Un cambio aprobado                        | llega a la rama principal                     | se publica solo                                                                    |
 | CA8 | Un cambio con una verificación que falla  | llega a la rama principal                     | no se publica y sigue en línea la versión anterior                                 |
 | CA9 | Una pantalla de 360 a 2560 px de ancho    | se abre la página                             | ocupa todo el ancho y el alto, y las partes se acomodan al tamaño                  |

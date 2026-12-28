@@ -1,7 +1,6 @@
 // Los números sueltos, los puntos, las líneas chicas de cada proyecto y la lista de cambios.
 import { curve } from "../../charts/curve";
 import {
-  format,
   isInScope,
   monthOf,
   total,
@@ -10,8 +9,10 @@ import {
   type Figure,
   type Scope,
 } from "../../data/dashboard/filter";
-import { contributions, find, findAll, months, rows, setEmpty, write } from "./facts";
+import { contributions, find, findAll, months, rows, setEmpty, words, write } from "./facts";
 import { tween } from "./tween";
+
+const { format } = words;
 
 /** Cada cifra de la página, con la porción que le toca: la elegida, la de su proyecto o la
  *  de su año. */

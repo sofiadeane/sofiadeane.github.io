@@ -19,22 +19,23 @@ Sofía también se postula a puestos fuera de Argentina, y la web está solo en 
 
 ## Qué incluye
 
-- **Las mismas páginas en inglés**, en las tres skins: la entrada, las portadas, Proyectos, cada área y Sobre mí.
+- **Las mismas páginas en inglés**, en las tres skins: las portadas, Proyectos, cada área, el dashboard y Sobre mí.
 - **La misma dirección con `/en` adelante.** Por ejemplo, `/moderna/proyectos/datos/` pasa a `/en/moderna/proyectos/datos/`.
 - **Un enlace para cambiar de idioma** arriba de todo, "English" o "Español". Se queda en la misma página y en la misma skin.
 - **Las descripciones de las imágenes** y lo que se ve al compartir un enlace, también traducidos.
 
-En inglés se agregan dos datos que en Argentina se dan por sabidos: qué hace la fundación y en qué ciudad está la UTN. Los enlaces a las demos y al caso de estudio avisan que están en español.
+En inglés se agrega un dato que en Argentina se da por sabido: qué hace la fundación. La ciudad no se dice en ningún idioma, a pedido de Sofía. Los enlaces a las demos y al caso de estudio avisan que están en español.
 
 ## Textos
 
-Están todos en [`src/data/english.ts`](../../src/data/english.ts), cada uno al lado de su original.
+Están todos en [`src/data/english.ts`](../../src/data/english.ts), cada uno al lado de su original. Los del dashboard que cambian al filtrar (números, fechas, "1 commit") están en [`words.ts`](../../src/data/dashboard/words.ts), y los de cada cambio, en [`changes-english.ts`](../../src/data/dashboard/changes-english.ts).
+
+El dashboard se actualiza solo todos los días. Si trae un cambio nuevo que todavía no tiene traducción, lo muestra en español en vez de frenar la publicación.
 
 ## Qué no incluye
 
 - **Elegir el idioma por la persona.** La web no redirige según el navegador: cada enlace abre siempre lo mismo.
 - **Las capturas, las demos y el caso de estudio.** Siguen en español.
-- **El dashboard.** Está solo en español: el menú en inglés lo abre así. Desde ahí, "English" lleva a la portada.
 
 ## Dónde va el idioma
 
@@ -61,4 +62,4 @@ Valen los de las otras specs que hablan de todas las páginas. Además:
 | CA6 | Cualquier página                                  | la lee un buscador o un lector | sabe en qué idioma está y cuál es la misma página en el otro  |
 | CA7 | Un texto nuevo en español                         | le falta la traducción         | la web no se construye y dice qué texto falta                 |
 | CA8 | Cualquier página en inglés                        | se abre a 360 y a 1280 px      | entra en la pantalla y no tiene errores de accesibilidad      |
-| CA9 | Cualquier página en inglés                        | se toca "Dashboard" en el menú | se abre en español, porque no está traducido                  |
+| CA9 | El dashboard en inglés                            | se filtra                      | los números, las fechas y los avisos siguen en inglés         |

@@ -1,1 +1,1638 @@
-{"packages":[{"id":"P_REPO","name":"Repositorios","width":728,"height":504,"classes":[{"id":"ent0004","name":"CrudRepositoryEnMemoria<T extends AggregateRoot>","kind":"abstract","x":56,"y":56,"width":224,"height":112,"title":["«Abstract»","CrudRepositoryEnMemoria<T","extends AggregateRoot>"],"titles":[23,41,59],"rules":[74],"lines":[{"x":10,"text":"# storage: Map<UUID, T> {final}","y":97}]},{"id":"ent0002","name":"AggregateRoot","kind":"abstract","x":56,"y":224,"width":224,"height":84,"title":["AggregateRoot"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ getId(): UUID","y":67}]},{"id":"ent0006","name":"RecursoDTO","kind":"abstract","x":56,"y":364,"width":224,"height":84,"title":["RecursoDTO"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ getId(): UUID","y":53.5},{"x":10,"text":"+ setId(UUID): void","y":71.5}]},{"id":"ent0003","name":"CrudRepository<T extends AggregateRoot>","kind":"abstract","x":336,"y":56,"width":336,"height":196,"title":["CrudRepository<T extends AggregateRoot>"],"titles":[21.5],"rules":[35],"lines":[{"x":10,"text":"+ save(T): T","y":56.5},{"x":10,"text":"+ saveAll(List<T>): List<T>","y":74.5},{"x":10,"text":"+ findAll(): List<T>","y":92.5},{"x":10,"text":"+ findById(UUID): Optional<T>","y":110.5},{"x":10,"text":"+ delete(T): void","y":128.5},{"x":10,"text":"+ existsById(UUID): boolean","y":146.5},{"x":10,"text":"+ count(): long","y":164.5},{"x":10,"text":"+ deleteAll(): void","y":182.5}]},{"id":"ent0005","name":"CrudRepositoryJpaAdapter<T extends AggregateRoot, E, R extends JpaRepository<E, UUID>>","kind":"abstract","x":336,"y":308,"width":336,"height":140,"title":["«Abstract»","CrudRepositoryJpaAdapter<T extends Aggregate","Root, E, R extends JpaRepository<E, UUID>>"],"titles":[21,39,57],"rules":[70],"lines":[{"x":10,"text":"# springDataRepo: R {final}","y":91},{"x":10,"text":"# toEntity: Function<T, E> {final}","y":109},{"x":10,"text":"# toDomain: Function<E, T> {final}","y":127}]}],"links":[{"from":"ent0003","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[336,238],[280,238]],"labels":[]},{"from":"ent0004","to":"ent0003","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[280,112],[336,112]],"labels":[]},{"from":"ent0005","to":"ent0003","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[504,308],[504,252]],"labels":[]},{"from":"ent0015","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[-56,266],[56,266]],"labels":[]},{"from":"ent0004","to":"ent0019","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[56,112],[-56,112]],"labels":[]}],"tags":[{"id":"ent0019","name":"ValidationException","package":"P_EXC","place":"Excepciones","title":["ValidationException"],"x":-252,"y":98,"width":196,"height":42},{"id":"ent0015","name":"AgregadoConEventos<E extends EventoDeDominio>","package":"P_EVENTS","place":"Eventos","title":["AgregadoConEventos<E","extends EventoDe","Dominio>"],"x":-252,"y":224,"width":196,"height":84}]},{"id":"P_EVENTS","name":"Eventos","width":742,"height":280,"classes":[{"id":"ent0015","name":"AgregadoConEventos<E extends EventoDeDominio>","kind":"abstract","x":56,"y":56,"width":224,"height":168,"title":["«Abstract»","AgregadoConEventos<E","extends EventoDeDominio>"],"titles":[20,38,56],"rules":[68,100],"lines":[{"x":10,"text":"− domainEvents: List<E> {final}","y":88},{"x":10,"text":"+ registrarEvento(E): void","y":120},{"x":10,"text":"+ getDomainEvents(): List<E>","y":138},{"x":10,"text":"+ clearDomainEvents(): void","y":156}]},{"id":"ent0014","name":"EventoDeDominio","kind":"abstract","x":406,"y":56,"width":280,"height":168,"title":["«Abstract»","EventoDeDominio"],"titles":[23,41],"rules":[56,112],"lines":[{"x":10,"text":"− id: UUID {final}","y":79},{"x":10,"text":"− timestamp: LocalDateTime {final}","y":97},{"x":10,"text":"# EventoDeDominio()","y":135},{"x":10,"text":"# EventoDeDominio(UUID, LocalDateTime)","y":153}]}],"links":[{"from":"ent0015","to":"ent0014","heads":[{"at":"from","kind":"diamond"},{"at":"to","kind":"arrow","isFull":true}],"points":[[280,140],[406,140]],"labels":[{"text":"*","x":386.7,"y":136},{"text":"domainEvents","x":335.5,"y":144,"isOver":true}]},{"from":"ent0015","to":"ent0002","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[168,224],[168,336]],"labels":[]}],"tags":[{"id":"ent0002","name":"AggregateRoot","package":"P_REPO","place":"Repositorios","title":["AggregateRoot"],"x":98,"y":336,"width":140,"height":42}]},{"id":"P_EXC","name":"Excepciones","width":812,"height":672,"classes":[{"id":"ent0022","name":"RecursoNoEncontradoException","x":56,"y":98,"width":308,"height":112,"title":["RecursoNoEncontradoException"],"titles":[22.7],"rules":[37.3,74.7],"lines":[{"x":10,"text":"− id: UUID {final}","y":60},{"x":10,"text":"+ RecursoNoEncontradoException(UUID)","y":97.3}]},{"id":"ent0018","name":"DonaTrackException","kind":"abstract","x":56,"y":266,"width":308,"height":168,"title":["«Abstract»","DonaTrackException"],"titles":[23,41],"rules":[56,94],"lines":[{"x":10,"text":"− error: ErrorCatalog {final}","y":79},{"x":10,"text":"# DonaTrackException(ErrorCatalog)","y":117},{"x":10,"text":"# DonaTrackException(ErrorCatalog, Throwable)","y":135},{"x":10,"text":"+ getErrorCode(): String","y":153}]},{"id":"ent0019","name":"ValidationException","x":56,"y":490,"width":308,"height":84,"title":["ValidationException"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ ValidationException(ErrorCatalog)","y":67}]},{"id":"ent0023","name":"ErrorCatalog","kind":"enum","x":448,"y":56,"width":308,"height":280,"title":["«Enum»","ErrorCatalog"],"titles":[23.7,41.7],"rules":[57.3,240.7],"lines":[{"x":10,"text":"CSV_READ_ERROR","y":81},{"x":10,"text":"RECURSO_NO_ENCONTRADO","y":99},{"x":10,"text":"ARGUMENTO_NULO","y":117},{"x":10,"text":"ARGUMENTO_INVALIDO","y":135},{"x":10,"text":"NO_AUTENTICADO","y":153},{"x":10,"text":"ACCESO_DENEGADO","y":171},{"x":10,"text":"DEMASIADAS_SOLICITUDES","y":189},{"x":10,"text":"ERROR_INTERNO","y":207},{"x":10,"text":"...","y":225},{"x":10,"text":"− code: String {final}","y":264.3}]},{"id":"ent0021","name":"InfrastructureException","x":448,"y":392,"width":308,"height":84,"title":["InfrastructureException"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ InfrastructureException(ErrorCatalog, Throwable)","y":67}]},{"id":"ent0020","name":"BusinessStateException","x":448,"y":532,"width":308,"height":84,"title":["BusinessStateException"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ BusinessStateException(ErrorCatalog)","y":67}]}],"links":[{"from":"ent0019","to":"ent0018","heads":[{"at":"to","kind":"triangle"}],"points":[[210,490],[210,434]],"labels":[]},{"from":"ent0020","to":"ent0018","heads":[{"at":"to","kind":"triangle"}],"points":[[448,546],[392,546],[392,420],[364,420]],"labels":[]},{"from":"ent0021","to":"ent0018","heads":[{"at":"to","kind":"triangle"}],"points":[[448,406],[364,406]],"labels":[]},{"from":"ent0022","to":"ent0018","heads":[{"at":"to","kind":"triangle"}],"points":[[210,210],[210,266]],"labels":[]},{"from":"ent0018","to":"ent0023","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[364,294],[448,294]],"labels":[{"text":"1","x":384.4,"y":290},{"text":"error","x":408.7,"y":298,"isOver":true}]},{"from":"ent0004","to":"ent0019","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,532],[56,532]],"labels":[]},{"from":"ent0032","to":"ent0018","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,294],[56,294]],"labels":[]},{"from":"ent0030","to":"ent0018","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[-56,350],[56,350]],"labels":[]},{"from":"ent0018","to":"ent0102","heads":[{"at":"to","kind":"triangle"}],"points":[[56,420],[-56,420]],"labels":[]}],"tags":[{"id":"ent0032","name":"GlobalExceptionHandler","package":"P_RESP","place":"Respuestas y errores","title":["GlobalExceptionHandler"],"x":-252,"y":266,"width":196,"height":42},{"id":"ent0030","name":"ErrorResponse","package":"P_RESP","place":"Respuestas y errores","title":["ErrorResponse"],"x":-252,"y":336,"width":196,"height":42},{"id":"ent0102","name":"RuntimeException","package":"P_EXT","place":"Java, Spring y OpenTelemetry","title":["RuntimeException"],"x":-252,"y":406,"width":196,"height":42},{"id":"ent0004","name":"CrudRepositoryEnMemoria<T extends AggregateRoot>","package":"P_REPO","place":"Repositorios","title":["CrudRepositoryEn","Memoria<T extends","AggregateRoot>"],"x":-252,"y":490,"width":196,"height":84}]},{"id":"P_RESP","name":"Respuestas y errores","width":1064,"height":532,"classes":[{"id":"ent0032","name":"GlobalExceptionHandler","x":56,"y":56,"width":336,"height":420,"title":["«RestControllerAdvice»","GlobalExceptionHandler"],"titles":[23,41],"rules":[56,94],"lines":[{"x":10,"text":"...","y":79},{"x":10,"text":"+ handleRecursoNoEncontrado(","y":117},{"x":24,"text":"RecursoNoEncontradoException): ResponseEntity<","y":135},{"x":24,"text":"ErrorResponse>","y":153},{"x":10,"text":"+ handleValidation(ValidationException):","y":171},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":189},{"x":10,"text":"+ handleBusinessState(BusinessStateException):","y":207},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":225},{"x":10,"text":"+ handleInfrastructure(InfrastructureException):","y":243},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":261},{"x":10,"text":"+ handleMethodArgumentNotValid(...):","y":279},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":297},{"x":10,"text":"+ handleConstraintViolation(...):","y":315},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":333},{"x":10,"text":"+ handleFeignException(FeignException):","y":351},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":369},{"x":10,"text":"+ handleGeneric(Exception):","y":387},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":405}]},{"id":"ent0033","name":"CommonLibAutoConfiguration","x":476,"y":56,"width":280,"height":56,"title":["«Config»","CommonLibAutoConfiguration"],"titles":[23,41],"rules":[],"lines":[]},{"id":"ent0030","name":"ErrorResponse","x":476,"y":196,"width":280,"height":280,"title":["«Record»","ErrorResponse"],"titles":[23.7,41.7],"rules":[57.3,186.7],"lines":[{"x":10,"text":"code: String","y":81},{"x":10,"text":"type: String","y":99},{"x":10,"text":"details: String","y":117},{"x":10,"text":"traceId: String","y":135},{"x":10,"text":"timestamp: LocalDateTime","y":153},{"x":10,"text":"errors: List<FieldErrorDTO>","y":171},{"x":10,"text":"+ ErrorResponse(DonaTrackException)","y":210.3},{"x":10,"text":"+ ErrorResponse(DonaTrackException, String)","y":228.3},{"x":10,"text":"+ ErrorResponse(Exception, String, String)","y":246.3},{"x":10,"text":"− resolveTraceId(String): String","y":264.3}]},{"id":"ent0031","name":"FieldErrorDTO","x":840,"y":196,"width":168,"height":140,"title":["«Record»","FieldErrorDTO"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"field: String","y":86.5},{"x":10,"text":"message: String","y":104.5},{"x":10,"text":"rejectedValue: Object","y":122.5}]}],"links":[{"from":"ent0030","to":"ent0031","heads":[{"at":"from","kind":"diamond","isFull":true},{"at":"to","kind":"arrow","isFull":true}],"points":[[756,308],[840,308]],"labels":[{"text":"*","x":820.7,"y":304}]},{"from":"ent0032","to":"ent0030","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,294],[476,294]],"labels":[{"text":"crea","x":435.1,"y":298,"isOver":true}]},{"from":"ent0033","to":"ent0032","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[476,98],[392,98]],"labels":[{"text":"importa","x":431.2,"y":102,"isOver":true}]},{"from":"ent0032","to":"ent0018","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[378,476],[378,588]],"labels":[]},{"from":"ent0030","to":"ent0018","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[490,476],[490,588]],"labels":[]},{"from":"ent0047","to":"ent0030","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[630,588],[630,476]],"labels":[]}],"tags":[{"id":"ent0018","name":"DonaTrackException","package":"P_EXC","place":"Excepciones","title":["DonaTrackException"],"x":308,"y":588,"width":196,"height":42},{"id":"ent0047","name":"RespuestasDeSeguridad","package":"P_SEG","place":"Seguridad","title":["RespuestasDeSeguridad"],"x":532,"y":588,"width":196,"height":42}]},{"id":"P_SEG","name":"Seguridad","width":1288,"height":700,"classes":[{"id":"ent0041","name":"Permiso","kind":"abstract","x":56,"y":112,"width":336,"height":84,"title":["Permiso"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ name(): String","y":67}]},{"id":"ent0043","name":"Actores","x":56,"y":252,"width":336,"height":140,"title":["Actores"],"titles":[25.5],"rules":[43],"lines":[{"x":10,"text":"+ desde(Jwt): Actor","y":68.5},{"x":10,"text":"+ autoridades(Jwt): Collection<GrantedAuthority>","y":86.5},{"x":10,"text":"~ autenticacion(Jwt):","y":104.5},{"x":24,"text":"PreAuthenticatedAuthenticationToken","y":122.5}]},{"id":"ent0047","name":"RespuestasDeSeguridad","x":56,"y":448,"width":336,"height":140,"title":["«RestControllerAdvice»","RespuestasDeSeguridad"],"titles":[21,39],"rules":[52],"lines":[{"x":10,"text":"~ noAutenticado(AuthenticationException):","y":73},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":91},{"x":10,"text":"~ accesoDenegado(AccessDeniedException):","y":109},{"x":24,"text":"ResponseEntity<ErrorResponse>","y":127}]},{"id":"ent0042","name":"ActorActual","x":476,"y":56,"width":336,"height":56,"title":["«Annotation»","ActorActual"],"titles":[23,41],"rules":[],"lines":[]},{"id":"ent0038","name":"Actor","kind":"abstract","x":476,"y":168,"width":336,"height":112,"title":["«sealed»","Actor"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"+ puedeOperarSobre(UUID): boolean","y":79},{"x":10,"text":"+ tiene(Permiso): boolean","y":97}]},{"id":"ent0046","name":"SeguridadAutoConfiguration.Habilitada","x":476,"y":336,"width":336,"height":168,"title":["«Config»","SeguridadAutoConfiguration.Habilitada"],"titles":[23,41],"rules":[56,94],"lines":[{"x":10,"text":"− errores: HandlerExceptionResolver {final}","y":79},{"x":10,"text":"~ rutasDeInfraestructura(): ReglasDeAcceso","y":117},{"x":10,"text":"~ cadenaProtegida(HttpSecurity,","y":135},{"x":24,"text":"List<ReglasDeAcceso>): SecurityFilterChain","y":153}]},{"id":"ent0044","name":"ReglasDeAcceso","kind":"abstract","x":476,"y":560,"width":336,"height":84,"title":["ReglasDeAcceso"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ rutasPublicas(): List<String>","y":67}]},{"id":"ent0040","name":"Miembro","x":896,"y":140,"width":336,"height":112,"title":["«Record»","Miembro"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"personaId: UUID","y":79},{"x":10,"text":"permisos: Set<String>","y":97}]},{"id":"ent0039","name":"Administrador","x":896,"y":308,"width":336,"height":56,"title":["«Record»","Administrador"],"titles":[23,41],"rules":[],"lines":[]},{"id":"ent0045","name":"SeguridadAutoConfiguration","x":896,"y":420,"width":336,"height":140,"title":["«Config»","SeguridadAutoConfiguration"],"titles":[24.3,42.3],"rules":[58.7,99.3],"lines":[{"x":10,"text":"− PROPIEDAD: String = \"donatrack.seguridad.habilitada\"","y":83},{"x":10,"text":"~ cadenaAbierta(HttpSecurity): SecurityFilterChain","y":123.7}]}],"links":[{"from":"ent0039","to":"ent0038","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[896,322],[840,322],[840,266],[812,266]],"labels":[]},{"from":"ent0040","to":"ent0038","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[896,210],[812,210]],"labels":[]},{"from":"ent0038","to":"ent0041","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[476,182],[392,182]],"labels":[]},{"from":"ent0043","to":"ent0038","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,266],[476,266]],"labels":[{"text":"crea","x":435.1,"y":270,"isOver":true}]},{"from":"ent0042","to":"ent0038","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[644,112],[644,168]],"labels":[{"text":"«inyecta principal»","x":644,"y":144.5,"isOver":true}]},{"from":"ent0045","to":"ent0046","heads":[{"at":"from","kind":"ring"}],"points":[[896,448],[812,448]],"labels":[]},{"from":"ent0046","to":"ent0044","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[644,504],[644,560]],"labels":[]},{"from":"ent0046","to":"ent0047","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[476,476],[392,476]],"labels":[{"text":"importa","x":431.2,"y":480,"isOver":true}]},{"from":"ent0046","to":"ent0043","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[476,364],[392,364]],"labels":[]},{"from":"ent0045","to":"ent0039","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[1064,420],[1064,364]],"labels":[{"text":"crea (seguridad apagada)","x":1064,"y":395.5,"isOver":true}]},{"from":"ent0047","to":"ent0030","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[224,588],[224,756]],"labels":[]}],"tags":[{"id":"ent0030","name":"ErrorResponse","package":"P_RESP","place":"Respuestas y errores","title":["ErrorResponse"],"x":154,"y":756,"width":140,"height":42}]},{"id":"P_LOG","name":"Registros","width":1554,"height":672,"classes":[{"id":"ent0069","name":"ScheduledJobLoggingAspect","x":56,"y":154,"width":308,"height":140,"title":["«Aspect»","ScheduledJobLoggingAspect"],"titles":[24.3,42.3],"rules":[58.7,99.3],"lines":[{"x":10,"text":"− tracer: Tracer {final}","y":83},{"x":10,"text":"+ traceScheduledJob(ProceedingJoinPoint): Object","y":123.7}]},{"id":"ent0064","name":"TraceResponseHeaderFilter","x":56,"y":350,"width":308,"height":168,"title":["«Filter»","TraceResponseHeaderFilter"],"titles":[23,41],"rules":[56,130],"lines":[{"x":10,"text":"+ TRACE_HEADER: String = \"X-Trace-Id\"","y":79},{"x":10,"text":"+ REQUEST_ID_HEADER: String = \"X-Request-Id\"","y":97},{"x":10,"text":"+ MDC_TRACE_KEY: String = \"traceId\"","y":115},{"x":10,"text":"# doFilterInternal(...): void","y":153}]},{"id":"ent0066","name":"FeignTraceRequestInterceptor","x":434,"y":56,"width":336,"height":140,"title":["FeignTraceRequestInterceptor"],"titles":[24.3],"rules":[40.7,99.3],"lines":[{"x":10,"text":"+ TRACE_HEADER: String = \"X-Trace-Id\"","y":65},{"x":10,"text":"+ MDC_TRACE_KEY: String = \"traceId\"","y":83},{"x":10,"text":"+ apply(RequestTemplate): void","y":123.7}]},{"id":"ent0062","name":"LoggingAutoConfiguration","x":434,"y":252,"width":336,"height":140,"title":["«Config»","LoggingAutoConfiguration"],"titles":[25.5,43.5],"rules":[61],"lines":[{"x":10,"text":"+ serviceLoggingAspect(): ServiceLoggingAspect","y":86.5},{"x":10,"text":"+ traceResponseHeaderFilter():","y":104.5},{"x":24,"text":"TraceResponseHeaderFilter","y":122.5}]},{"id":"ent0065","name":"XTraceIdPropagator","x":434,"y":448,"width":336,"height":168,"title":["XTraceIdPropagator"],"titles":[23],"rules":[38,76],"lines":[{"x":10,"text":"− delegate: TextMapPropagator {final}","y":61},{"x":10,"text":"+ fields(): Collection<String>","y":99},{"x":10,"text":"+ inject(Context, C, TextMapSetter<C>): void","y":117},{"x":10,"text":"+ extract(Context, C, TextMapGetter<C>): Context","y":135},{"x":10,"text":"~ adoptarTraceId(Context, String): Context","y":153}]},{"id":"ent0071","name":"LoggingAsyncUncaughtExceptionHandler","x":840,"y":56,"width":336,"height":84,"title":["LoggingAsyncUncaughtExceptionHandler"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ handleUncaughtException(Throwable, Method,","y":53.5},{"x":24,"text":"Object...): void","y":71.5}]},{"id":"ent0067","name":"ControllerLoggingInterceptor","x":840,"y":196,"width":336,"height":112,"title":["ControllerLoggingInterceptor"],"titles":[23],"rules":[38],"lines":[{"x":10,"text":"+ preHandle(HttpServletRequest, HttpServletResponse,","y":61},{"x":24,"text":"Object): boolean","y":79},{"x":10,"text":"+ afterCompletion(...): void","y":97}]},{"id":"ent0068","name":"ServiceLoggingAspect","x":840,"y":364,"width":336,"height":112,"title":["«Aspect»","ServiceLoggingAspect"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"+ logServiceMethodSuccess(JoinPoint, Object): void","y":79},{"x":10,"text":"+ logServiceMethodError(JoinPoint, Throwable): void","y":97}]},{"id":"ent0070","name":"MdcTaskDecorator","x":840,"y":532,"width":336,"height":84,"title":["MdcTaskDecorator"],"titles":[25],"rules":[42],"lines":[{"x":10,"text":"+ decorate(Runnable): Runnable","y":67}]},{"id":"ent0072","name":"OtlpValoresPorDefecto","x":1246,"y":98,"width":252,"height":140,"title":["OtlpValoresPorDefecto"],"titles":[21.3],"rules":[34.7,105.3],"lines":[{"x":10,"text":"~ NOMBRE: String","y":56},{"x":10,"text":"~ CUBETAS_DE_LATENCIA: String","y":74},{"x":10,"text":"~ VALORES: Map<String, Object>","y":92},{"x":10,"text":"+ postProcessEnvironment(...): void","y":126.7}]},{"id":"ent0073","name":"InstanceIdPropertyDefiner","x":1246,"y":294,"width":252,"height":112,"title":["InstanceIdPropertyDefiner"],"titles":[22.7],"rules":[37.3,74.7],"lines":[{"x":10,"text":"− INSTANCE_ID: String","y":60},{"x":10,"text":"+ getPropertyValue(): String","y":97.3}]},{"id":"ent0063","name":"CommonAsyncAutoConfiguration","x":1246,"y":462,"width":252,"height":112,"title":["«Config»","CommonAsyncAutoConfiguration"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"+ mdcTaskDecorator(): TaskDecorator","y":79},{"x":10,"text":"+ taskExecutor(TaskDecorator): Executor","y":97}]}],"links":[{"from":"ent0062","to":"ent0064","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[434,364],[364,364]],"labels":[{"text":"crea","x":397.9,"y":368,"isOver":true}]},{"from":"ent0062","to":"ent0068","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[770,378],[840,378]],"labels":[{"text":"crea","x":806.1,"y":382,"isOver":true}]},{"from":"ent0062","to":"ent0069","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[434,280],[364,280]],"labels":[{"text":"crea","x":397.9,"y":284,"isOver":true}]},{"from":"ent0062","to":"ent0065","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[602,392],[602,448]],"labels":[{"text":"crea","x":602,"y":424.5,"isOver":true}]},{"from":"ent0062","to":"ent0066","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[602,252],[602,196]],"labels":[{"text":"crea","x":602,"y":227.5,"isOver":true}]},{"from":"ent0062","to":"ent0067","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[770,294],[840,294]],"labels":[]},{"from":"ent0063","to":"ent0070","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[1246,560],[1176,560]],"labels":[{"text":"crea","x":1209.9,"y":564,"isOver":true}]},{"from":"ent0065","to":"ent0064","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[434,490],[364,490]],"labels":[]},{"from":"ent0065","to":"ent0103","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[602,616],[602,728]],"labels":[]},{"from":"ent0065","to":"ent0103","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[588,616],[588,728]],"labels":[]},{"from":"ent0070","to":"ent0104","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[1008,616],[1008,728]],"labels":[]}],"tags":[{"id":"ent0103","name":"TextMapPropagator","package":"P_EXT","place":"Java, Spring y OpenTelemetry","title":["TextMapPropagator"],"x":504,"y":728,"width":196,"height":42},{"id":"ent0104","name":"TaskDecorator","package":"P_EXT","place":"Java, Spring y OpenTelemetry","title":["TaskDecorator"],"x":910,"y":728,"width":196,"height":42}]},{"id":"P_OTROS","name":"OpenAPI, ShedLock y pruebas","width":840,"height":476,"classes":[{"id":"ent0094","name":"DonaTrackOpenApiAutoConfiguration","x":56,"y":56,"width":336,"height":112,"title":["«Config»","DonaTrackOpenApiAutoConfiguration"],"titles":[23,41],"rules":[56],"lines":[{"x":10,"text":"+ donaTrackOpenApi(DonaTrackOpenApiProperties,","y":79},{"x":24,"text":"Environment): OpenAPI","y":97}]},{"id":"ent0097","name":"DisabledIfDockerUnavailable","x":56,"y":224,"width":336,"height":56,"title":["«Annotation»","DisabledIfDockerUnavailable"],"titles":[23,41],"rules":[],"lines":[]},{"id":"ent0098","name":"DisabledIfDockerUnavailableCondition","x":56,"y":336,"width":336,"height":84,"title":["DisabledIfDockerUnavailableCondition"],"titles":[20.5],"rules":[33],"lines":[{"x":10,"text":"+ evaluateExecutionCondition(ExtensionContext):","y":53.5},{"x":24,"text":"ConditionEvaluationResult","y":71.5}]},{"id":"ent0095","name":"DonaTrackOpenApiProperties","x":448,"y":70,"width":336,"height":140,"title":["DonaTrackOpenApiProperties"],"titles":[21],"rules":[34],"lines":[{"x":10,"text":"− title: String","y":55},{"x":10,"text":"− version: String = \"v1\"","y":73},{"x":10,"text":"− description: String","y":91},{"x":10,"text":"− serverUrl: String","y":109},{"x":10,"text":"− serverDescription: String","y":127}]},{"id":"ent0096","name":"ShedLockAutoConfiguration","x":448,"y":266,"width":336,"height":140,"title":["«Config»","ShedLockAutoConfiguration"],"titles":[21.3,39.3],"rules":[52.7,87.3],"lines":[{"x":10,"text":"− TABLA: String = \"shedlock\"","y":74},{"x":10,"text":"+ lockProvider(DataSource, Environment): LockProvider","y":108.7},{"x":10,"text":"~ tabla(Environment): String","y":126.7}]}],"links":[{"from":"ent0094","to":"ent0095","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[392,126],[448,126]],"labels":[]},{"from":"ent0097","to":"ent0098","isDashed":true,"heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[224,280],[224,336]],"labels":[]}],"tags":[]},{"id":"P_EXT","name":"Java, Spring y OpenTelemetry","isExternal":true,"width":280,"height":392,"classes":[{"id":"ent0104","name":"TaskDecorator","kind":"external","x":56,"y":56,"width":168,"height":56,"title":["TaskDecorator"],"titles":[32],"rules":[],"lines":[]},{"id":"ent0103","name":"TextMapPropagator","kind":"external","x":56,"y":168,"width":168,"height":56,"title":["TextMapPropagator"],"titles":[32],"rules":[],"lines":[]},{"id":"ent0102","name":"RuntimeException","kind":"external","x":56,"y":280,"width":168,"height":56,"title":["RuntimeException"],"titles":[32],"rules":[],"lines":[]}],"links":[{"from":"ent0018","to":"ent0102","heads":[{"at":"to","kind":"triangle"}],"points":[[336,308],[224,308]],"labels":[]},{"from":"ent0065","to":"ent0103","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[336,196],[224,196]],"labels":[]},{"from":"ent0065","to":"ent0103","heads":[{"at":"to","kind":"arrow","isFull":true}],"points":[[336,210],[224,210]],"labels":[]},{"from":"ent0070","to":"ent0104","isDashed":true,"heads":[{"at":"to","kind":"triangle"}],"points":[[336,84],[224,84]],"labels":[]}],"tags":[{"id":"ent0070","name":"MdcTaskDecorator","package":"P_LOG","place":"Registros","title":["MdcTaskDecorator"],"x":336,"y":70,"width":168,"height":42},{"id":"ent0065","name":"XTraceIdPropagator","package":"P_LOG","place":"Registros","title":["XTraceIdPropagator"],"x":336,"y":182,"width":168,"height":42},{"id":"ent0018","name":"DonaTrackException","package":"P_EXC","place":"Excepciones","title":["DonaTrackException"],"x":336,"y":294,"width":168,"height":42}]}],"map":{"width":994,"height":336,"places":[{"id":"P_OTROS","x":0,"y":0,"width":196,"height":140},{"id":"P_EVENTS","x":266,"y":0,"width":196,"height":140},{"id":"P_REPO","x":532,"y":0,"width":196,"height":140},{"id":"P_SEG","x":798,"y":0,"width":196,"height":140},{"id":"P_LOG","x":0,"y":196,"width":196,"height":140},{"id":"P_EXT","x":266,"y":196,"width":196,"height":140},{"id":"P_EXC","x":532,"y":196,"width":196,"height":140},{"id":"P_RESP","x":798,"y":196,"width":196,"height":140}],"lines":[{"from":"P_EVENTS","to":"P_REPO","points":[[462,70],[532,70]]},{"from":"P_REPO","to":"P_EXC","points":[[630,140],[630,196]]},{"from":"P_RESP","to":"P_EXC","points":[[798,266],[728,266]]},{"from":"P_SEG","to":"P_RESP","points":[[896,140],[896,196]]},{"from":"P_EXC","to":"P_EXT","points":[[532,266],[462,266]]},{"from":"P_LOG","to":"P_EXT","points":[[196,266],[266,266]]}]}}
+{
+  "packages": [
+    {
+      "id": "P_REPO",
+      "name": "Repositorios",
+      "width": 728,
+      "height": 504,
+      "classes": [
+        {
+          "id": "ent0004",
+          "name": "CrudRepositoryEnMemoria<T extends AggregateRoot>",
+          "kind": "abstract",
+          "x": 56,
+          "y": 56,
+          "width": 224,
+          "height": 112,
+          "title": ["«Abstract»", "CrudRepositoryEnMemoria<T", "extends AggregateRoot>"],
+          "titles": [23, 41, 59],
+          "rules": [74],
+          "lines": [{ "x": 10, "text": "# storage: Map<UUID, T> {final}", "y": 97 }]
+        },
+        {
+          "id": "ent0002",
+          "name": "AggregateRoot",
+          "kind": "abstract",
+          "x": 56,
+          "y": 224,
+          "width": 224,
+          "height": 84,
+          "title": ["AggregateRoot"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ getId(): UUID", "y": 67 }]
+        },
+        {
+          "id": "ent0006",
+          "name": "RecursoDTO",
+          "kind": "abstract",
+          "x": 56,
+          "y": 364,
+          "width": 224,
+          "height": 84,
+          "title": ["RecursoDTO"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ getId(): UUID", "y": 53.5 },
+            { "x": 10, "text": "+ setId(UUID): void", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0003",
+          "name": "CrudRepository<T extends AggregateRoot>",
+          "kind": "abstract",
+          "x": 336,
+          "y": 56,
+          "width": 336,
+          "height": 196,
+          "title": ["CrudRepository<T extends AggregateRoot>"],
+          "titles": [21.5],
+          "rules": [35],
+          "lines": [
+            { "x": 10, "text": "+ save(T): T", "y": 56.5 },
+            { "x": 10, "text": "+ saveAll(List<T>): List<T>", "y": 74.5 },
+            { "x": 10, "text": "+ findAll(): List<T>", "y": 92.5 },
+            { "x": 10, "text": "+ findById(UUID): Optional<T>", "y": 110.5 },
+            { "x": 10, "text": "+ delete(T): void", "y": 128.5 },
+            { "x": 10, "text": "+ existsById(UUID): boolean", "y": 146.5 },
+            { "x": 10, "text": "+ count(): long", "y": 164.5 },
+            { "x": 10, "text": "+ deleteAll(): void", "y": 182.5 }
+          ]
+        },
+        {
+          "id": "ent0005",
+          "name": "CrudRepositoryJpaAdapter<T extends AggregateRoot, E, R extends JpaRepository<E, UUID>>",
+          "kind": "abstract",
+          "x": 336,
+          "y": 308,
+          "width": 336,
+          "height": 140,
+          "title": [
+            "«Abstract»",
+            "CrudRepositoryJpaAdapter<T extends Aggregate",
+            "Root, E, R extends JpaRepository<E, UUID>>"
+          ],
+          "titles": [21, 39, 57],
+          "rules": [70],
+          "lines": [
+            { "x": 10, "text": "# springDataRepo: R {final}", "y": 91 },
+            { "x": 10, "text": "# toEntity: Function<T, E> {final}", "y": 109 },
+            { "x": 10, "text": "# toDomain: Function<E, T> {final}", "y": 127 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0003",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [336, 238],
+            [280, 238]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0004",
+          "to": "ent0003",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [280, 112],
+            [336, 112]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0005",
+          "to": "ent0003",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [504, 308],
+            [504, 252]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0015",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [-56, 266],
+            [56, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0004",
+          "to": "ent0019",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 112],
+            [-56, 112]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0019",
+          "name": "ValidationException",
+          "package": "P_EXC",
+          "place": "Excepciones",
+          "title": ["ValidationException"],
+          "x": -252,
+          "y": 98,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0015",
+          "name": "AgregadoConEventos<E extends EventoDeDominio>",
+          "package": "P_EVENTS",
+          "place": "Eventos",
+          "title": ["AgregadoConEventos<E", "extends EventoDe", "Dominio>"],
+          "x": -252,
+          "y": 224,
+          "width": 196,
+          "height": 84
+        }
+      ]
+    },
+    {
+      "id": "P_EVENTS",
+      "name": "Eventos",
+      "width": 742,
+      "height": 280,
+      "classes": [
+        {
+          "id": "ent0015",
+          "name": "AgregadoConEventos<E extends EventoDeDominio>",
+          "kind": "abstract",
+          "x": 56,
+          "y": 56,
+          "width": 224,
+          "height": 168,
+          "title": ["«Abstract»", "AgregadoConEventos<E", "extends EventoDeDominio>"],
+          "titles": [20, 38, 56],
+          "rules": [68, 100],
+          "lines": [
+            { "x": 10, "text": "− domainEvents: List<E> {final}", "y": 88 },
+            { "x": 10, "text": "+ registrarEvento(E): void", "y": 120 },
+            { "x": 10, "text": "+ getDomainEvents(): List<E>", "y": 138 },
+            { "x": 10, "text": "+ clearDomainEvents(): void", "y": 156 }
+          ]
+        },
+        {
+          "id": "ent0014",
+          "name": "EventoDeDominio",
+          "kind": "abstract",
+          "x": 406,
+          "y": 56,
+          "width": 280,
+          "height": 168,
+          "title": ["«Abstract»", "EventoDeDominio"],
+          "titles": [23, 41],
+          "rules": [56, 112],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 79 },
+            { "x": 10, "text": "− timestamp: LocalDateTime {final}", "y": 97 },
+            { "x": 10, "text": "# EventoDeDominio()", "y": 135 },
+            { "x": 10, "text": "# EventoDeDominio(UUID, LocalDateTime)", "y": 153 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0015",
+          "to": "ent0014",
+          "heads": [
+            { "at": "from", "kind": "diamond" },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [280, 140],
+            [406, 140]
+          ],
+          "labels": [
+            { "text": "*", "x": 386.7, "y": 136 },
+            { "text": "domainEvents", "x": 335.5, "y": 144, "isOver": true }
+          ]
+        },
+        {
+          "from": "ent0015",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [168, 224],
+            [168, 336]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0002",
+          "name": "AggregateRoot",
+          "package": "P_REPO",
+          "place": "Repositorios",
+          "title": ["AggregateRoot"],
+          "x": 98,
+          "y": 336,
+          "width": 140,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_EXC",
+      "name": "Excepciones",
+      "width": 812,
+      "height": 672,
+      "classes": [
+        {
+          "id": "ent0022",
+          "name": "RecursoNoEncontradoException",
+          "x": 56,
+          "y": 98,
+          "width": 308,
+          "height": 112,
+          "title": ["RecursoNoEncontradoException"],
+          "titles": [22.7],
+          "rules": [37.3, 74.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 60 },
+            { "x": 10, "text": "+ RecursoNoEncontradoException(UUID)", "y": 97.3 }
+          ]
+        },
+        {
+          "id": "ent0018",
+          "name": "DonaTrackException",
+          "kind": "abstract",
+          "x": 56,
+          "y": 266,
+          "width": 308,
+          "height": 168,
+          "title": ["«Abstract»", "DonaTrackException"],
+          "titles": [23, 41],
+          "rules": [56, 94],
+          "lines": [
+            { "x": 10, "text": "− error: ErrorCatalog {final}", "y": 79 },
+            { "x": 10, "text": "# DonaTrackException(ErrorCatalog)", "y": 117 },
+            { "x": 10, "text": "# DonaTrackException(ErrorCatalog, Throwable)", "y": 135 },
+            { "x": 10, "text": "+ getErrorCode(): String", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0019",
+          "name": "ValidationException",
+          "x": 56,
+          "y": 490,
+          "width": 308,
+          "height": 84,
+          "title": ["ValidationException"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ ValidationException(ErrorCatalog)", "y": 67 }]
+        },
+        {
+          "id": "ent0023",
+          "name": "ErrorCatalog",
+          "kind": "enum",
+          "x": 448,
+          "y": 56,
+          "width": 308,
+          "height": 280,
+          "title": ["«Enum»", "ErrorCatalog"],
+          "titles": [23.7, 41.7],
+          "rules": [57.3, 240.7],
+          "lines": [
+            { "x": 10, "text": "CSV_READ_ERROR", "y": 81 },
+            { "x": 10, "text": "RECURSO_NO_ENCONTRADO", "y": 99 },
+            { "x": 10, "text": "ARGUMENTO_NULO", "y": 117 },
+            { "x": 10, "text": "ARGUMENTO_INVALIDO", "y": 135 },
+            { "x": 10, "text": "NO_AUTENTICADO", "y": 153 },
+            { "x": 10, "text": "ACCESO_DENEGADO", "y": 171 },
+            { "x": 10, "text": "DEMASIADAS_SOLICITUDES", "y": 189 },
+            { "x": 10, "text": "ERROR_INTERNO", "y": 207 },
+            { "x": 10, "text": "...", "y": 225 },
+            { "x": 10, "text": "− code: String {final}", "y": 264.3 }
+          ]
+        },
+        {
+          "id": "ent0021",
+          "name": "InfrastructureException",
+          "x": 448,
+          "y": 392,
+          "width": 308,
+          "height": 84,
+          "title": ["InfrastructureException"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [
+            { "x": 10, "text": "+ InfrastructureException(ErrorCatalog, Throwable)", "y": 67 }
+          ]
+        },
+        {
+          "id": "ent0020",
+          "name": "BusinessStateException",
+          "x": 448,
+          "y": 532,
+          "width": 308,
+          "height": 84,
+          "title": ["BusinessStateException"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ BusinessStateException(ErrorCatalog)", "y": 67 }]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0019",
+          "to": "ent0018",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [210, 490],
+            [210, 434]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0020",
+          "to": "ent0018",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [448, 546],
+            [392, 546],
+            [392, 420],
+            [364, 420]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0021",
+          "to": "ent0018",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [448, 406],
+            [364, 406]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0022",
+          "to": "ent0018",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [210, 210],
+            [210, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0018",
+          "to": "ent0023",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [364, 294],
+            [448, 294]
+          ],
+          "labels": [
+            { "text": "1", "x": 384.4, "y": 290 },
+            { "text": "error", "x": 408.7, "y": 298, "isOver": true }
+          ]
+        },
+        {
+          "from": "ent0004",
+          "to": "ent0019",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 532],
+            [56, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0032",
+          "to": "ent0018",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 294],
+            [56, 294]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0030",
+          "to": "ent0018",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 350],
+            [56, 350]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0018",
+          "to": "ent0102",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [56, 420],
+            [-56, 420]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0032",
+          "name": "GlobalExceptionHandler",
+          "package": "P_RESP",
+          "place": "Respuestas y errores",
+          "title": ["GlobalExceptionHandler"],
+          "x": -252,
+          "y": 266,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0030",
+          "name": "ErrorResponse",
+          "package": "P_RESP",
+          "place": "Respuestas y errores",
+          "title": ["ErrorResponse"],
+          "x": -252,
+          "y": 336,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0102",
+          "name": "RuntimeException",
+          "package": "P_EXT",
+          "place": "Java, Spring y OpenTelemetry",
+          "title": ["RuntimeException"],
+          "x": -252,
+          "y": 406,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0004",
+          "name": "CrudRepositoryEnMemoria<T extends AggregateRoot>",
+          "package": "P_REPO",
+          "place": "Repositorios",
+          "title": ["CrudRepositoryEn", "Memoria<T extends", "AggregateRoot>"],
+          "x": -252,
+          "y": 490,
+          "width": 196,
+          "height": 84
+        }
+      ]
+    },
+    {
+      "id": "P_RESP",
+      "name": "Respuestas y errores",
+      "width": 1064,
+      "height": 532,
+      "classes": [
+        {
+          "id": "ent0032",
+          "name": "GlobalExceptionHandler",
+          "x": 56,
+          "y": 56,
+          "width": 336,
+          "height": 420,
+          "title": ["«RestControllerAdvice»", "GlobalExceptionHandler"],
+          "titles": [23, 41],
+          "rules": [56, 94],
+          "lines": [
+            { "x": 10, "text": "...", "y": 79 },
+            { "x": 10, "text": "+ handleRecursoNoEncontrado(", "y": 117 },
+            { "x": 24, "text": "RecursoNoEncontradoException): ResponseEntity<", "y": 135 },
+            { "x": 24, "text": "ErrorResponse>", "y": 153 },
+            { "x": 10, "text": "+ handleValidation(ValidationException):", "y": 171 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 189 },
+            { "x": 10, "text": "+ handleBusinessState(BusinessStateException):", "y": 207 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 225 },
+            { "x": 10, "text": "+ handleInfrastructure(InfrastructureException):", "y": 243 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 261 },
+            { "x": 10, "text": "+ handleMethodArgumentNotValid(...):", "y": 279 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 297 },
+            { "x": 10, "text": "+ handleConstraintViolation(...):", "y": 315 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 333 },
+            { "x": 10, "text": "+ handleFeignException(FeignException):", "y": 351 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 369 },
+            { "x": 10, "text": "+ handleGeneric(Exception):", "y": 387 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 405 }
+          ]
+        },
+        {
+          "id": "ent0033",
+          "name": "CommonLibAutoConfiguration",
+          "x": 476,
+          "y": 56,
+          "width": 280,
+          "height": 56,
+          "title": ["«Config»", "CommonLibAutoConfiguration"],
+          "titles": [23, 41],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0030",
+          "name": "ErrorResponse",
+          "x": 476,
+          "y": 196,
+          "width": 280,
+          "height": 280,
+          "title": ["«Record»", "ErrorResponse"],
+          "titles": [23.7, 41.7],
+          "rules": [57.3, 186.7],
+          "lines": [
+            { "x": 10, "text": "code: String", "y": 81 },
+            { "x": 10, "text": "type: String", "y": 99 },
+            { "x": 10, "text": "details: String", "y": 117 },
+            { "x": 10, "text": "traceId: String", "y": 135 },
+            { "x": 10, "text": "timestamp: LocalDateTime", "y": 153 },
+            { "x": 10, "text": "errors: List<FieldErrorDTO>", "y": 171 },
+            { "x": 10, "text": "+ ErrorResponse(DonaTrackException)", "y": 210.3 },
+            { "x": 10, "text": "+ ErrorResponse(DonaTrackException, String)", "y": 228.3 },
+            { "x": 10, "text": "+ ErrorResponse(Exception, String, String)", "y": 246.3 },
+            { "x": 10, "text": "− resolveTraceId(String): String", "y": 264.3 }
+          ]
+        },
+        {
+          "id": "ent0031",
+          "name": "FieldErrorDTO",
+          "x": 840,
+          "y": 196,
+          "width": 168,
+          "height": 140,
+          "title": ["«Record»", "FieldErrorDTO"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "field: String", "y": 86.5 },
+            { "x": 10, "text": "message: String", "y": 104.5 },
+            { "x": 10, "text": "rejectedValue: Object", "y": 122.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0030",
+          "to": "ent0031",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [756, 308],
+            [840, 308]
+          ],
+          "labels": [{ "text": "*", "x": 820.7, "y": 304 }]
+        },
+        {
+          "from": "ent0032",
+          "to": "ent0030",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 294],
+            [476, 294]
+          ],
+          "labels": [{ "text": "crea", "x": 435.1, "y": 298, "isOver": true }]
+        },
+        {
+          "from": "ent0033",
+          "to": "ent0032",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [476, 98],
+            [392, 98]
+          ],
+          "labels": [{ "text": "importa", "x": 431.2, "y": 102, "isOver": true }]
+        },
+        {
+          "from": "ent0032",
+          "to": "ent0018",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [378, 476],
+            [378, 588]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0030",
+          "to": "ent0018",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [490, 476],
+            [490, 588]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0047",
+          "to": "ent0030",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [630, 588],
+            [630, 476]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0018",
+          "name": "DonaTrackException",
+          "package": "P_EXC",
+          "place": "Excepciones",
+          "title": ["DonaTrackException"],
+          "x": 308,
+          "y": 588,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0047",
+          "name": "RespuestasDeSeguridad",
+          "package": "P_SEG",
+          "place": "Seguridad",
+          "title": ["RespuestasDeSeguridad"],
+          "x": 532,
+          "y": 588,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_SEG",
+      "name": "Seguridad",
+      "width": 1288,
+      "height": 700,
+      "classes": [
+        {
+          "id": "ent0041",
+          "name": "Permiso",
+          "kind": "abstract",
+          "x": 56,
+          "y": 112,
+          "width": 336,
+          "height": 84,
+          "title": ["Permiso"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ name(): String", "y": 67 }]
+        },
+        {
+          "id": "ent0043",
+          "name": "Actores",
+          "x": 56,
+          "y": 252,
+          "width": 336,
+          "height": 140,
+          "title": ["Actores"],
+          "titles": [25.5],
+          "rules": [43],
+          "lines": [
+            { "x": 10, "text": "+ desde(Jwt): Actor", "y": 68.5 },
+            { "x": 10, "text": "+ autoridades(Jwt): Collection<GrantedAuthority>", "y": 86.5 },
+            { "x": 10, "text": "~ autenticacion(Jwt):", "y": 104.5 },
+            { "x": 24, "text": "PreAuthenticatedAuthenticationToken", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0047",
+          "name": "RespuestasDeSeguridad",
+          "x": 56,
+          "y": 448,
+          "width": 336,
+          "height": 140,
+          "title": ["«RestControllerAdvice»", "RespuestasDeSeguridad"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "~ noAutenticado(AuthenticationException):", "y": 73 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 91 },
+            { "x": 10, "text": "~ accesoDenegado(AccessDeniedException):", "y": 109 },
+            { "x": 24, "text": "ResponseEntity<ErrorResponse>", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0042",
+          "name": "ActorActual",
+          "x": 476,
+          "y": 56,
+          "width": 336,
+          "height": 56,
+          "title": ["«Annotation»", "ActorActual"],
+          "titles": [23, 41],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0038",
+          "name": "Actor",
+          "kind": "abstract",
+          "x": 476,
+          "y": 168,
+          "width": 336,
+          "height": 112,
+          "title": ["«sealed»", "Actor"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "+ puedeOperarSobre(UUID): boolean", "y": 79 },
+            { "x": 10, "text": "+ tiene(Permiso): boolean", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0046",
+          "name": "SeguridadAutoConfiguration.Habilitada",
+          "x": 476,
+          "y": 336,
+          "width": 336,
+          "height": 168,
+          "title": ["«Config»", "SeguridadAutoConfiguration.Habilitada"],
+          "titles": [23, 41],
+          "rules": [56, 94],
+          "lines": [
+            { "x": 10, "text": "− errores: HandlerExceptionResolver {final}", "y": 79 },
+            { "x": 10, "text": "~ rutasDeInfraestructura(): ReglasDeAcceso", "y": 117 },
+            { "x": 10, "text": "~ cadenaProtegida(HttpSecurity,", "y": 135 },
+            { "x": 24, "text": "List<ReglasDeAcceso>): SecurityFilterChain", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0044",
+          "name": "ReglasDeAcceso",
+          "kind": "abstract",
+          "x": 476,
+          "y": 560,
+          "width": 336,
+          "height": 84,
+          "title": ["ReglasDeAcceso"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ rutasPublicas(): List<String>", "y": 67 }]
+        },
+        {
+          "id": "ent0040",
+          "name": "Miembro",
+          "x": 896,
+          "y": 140,
+          "width": 336,
+          "height": 112,
+          "title": ["«Record»", "Miembro"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "personaId: UUID", "y": 79 },
+            { "x": 10, "text": "permisos: Set<String>", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0039",
+          "name": "Administrador",
+          "x": 896,
+          "y": 308,
+          "width": 336,
+          "height": 56,
+          "title": ["«Record»", "Administrador"],
+          "titles": [23, 41],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0045",
+          "name": "SeguridadAutoConfiguration",
+          "x": 896,
+          "y": 420,
+          "width": 336,
+          "height": 140,
+          "title": ["«Config»", "SeguridadAutoConfiguration"],
+          "titles": [24.3, 42.3],
+          "rules": [58.7, 99.3],
+          "lines": [
+            {
+              "x": 10,
+              "text": "− PROPIEDAD: String = \"donatrack.seguridad.habilitada\"",
+              "y": 83
+            },
+            { "x": 10, "text": "~ cadenaAbierta(HttpSecurity): SecurityFilterChain", "y": 123.7 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0039",
+          "to": "ent0038",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [896, 322],
+            [840, 322],
+            [840, 266],
+            [812, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0040",
+          "to": "ent0038",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [896, 210],
+            [812, 210]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0038",
+          "to": "ent0041",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [476, 182],
+            [392, 182]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0043",
+          "to": "ent0038",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 266],
+            [476, 266]
+          ],
+          "labels": [{ "text": "crea", "x": 435.1, "y": 270, "isOver": true }]
+        },
+        {
+          "from": "ent0042",
+          "to": "ent0038",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [644, 112],
+            [644, 168]
+          ],
+          "labels": [{ "text": "«inyecta principal»", "x": 644, "y": 144.5, "isOver": true }]
+        },
+        {
+          "from": "ent0045",
+          "to": "ent0046",
+          "heads": [{ "at": "from", "kind": "ring" }],
+          "points": [
+            [896, 448],
+            [812, 448]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0044",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [644, 504],
+            [644, 560]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0047",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [476, 476],
+            [392, 476]
+          ],
+          "labels": [{ "text": "importa", "x": 431.2, "y": 480, "isOver": true }]
+        },
+        {
+          "from": "ent0046",
+          "to": "ent0043",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [476, 364],
+            [392, 364]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0045",
+          "to": "ent0039",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1064, 420],
+            [1064, 364]
+          ],
+          "labels": [{ "text": "crea (seguridad apagada)", "x": 1064, "y": 395.5, "isOver": true }]
+        },
+        {
+          "from": "ent0047",
+          "to": "ent0030",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [224, 588],
+            [224, 756]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0030",
+          "name": "ErrorResponse",
+          "package": "P_RESP",
+          "place": "Respuestas y errores",
+          "title": ["ErrorResponse"],
+          "x": 154,
+          "y": 756,
+          "width": 140,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_LOG",
+      "name": "Registros",
+      "width": 1554,
+      "height": 672,
+      "classes": [
+        {
+          "id": "ent0069",
+          "name": "ScheduledJobLoggingAspect",
+          "x": 56,
+          "y": 154,
+          "width": 308,
+          "height": 140,
+          "title": ["«Aspect»", "ScheduledJobLoggingAspect"],
+          "titles": [24.3, 42.3],
+          "rules": [58.7, 99.3],
+          "lines": [
+            { "x": 10, "text": "− tracer: Tracer {final}", "y": 83 },
+            { "x": 10, "text": "+ traceScheduledJob(ProceedingJoinPoint): Object", "y": 123.7 }
+          ]
+        },
+        {
+          "id": "ent0064",
+          "name": "TraceResponseHeaderFilter",
+          "x": 56,
+          "y": 350,
+          "width": 308,
+          "height": 168,
+          "title": ["«Filter»", "TraceResponseHeaderFilter"],
+          "titles": [23, 41],
+          "rules": [56, 130],
+          "lines": [
+            { "x": 10, "text": "+ TRACE_HEADER: String = \"X-Trace-Id\"", "y": 79 },
+            { "x": 10, "text": "+ REQUEST_ID_HEADER: String = \"X-Request-Id\"", "y": 97 },
+            { "x": 10, "text": "+ MDC_TRACE_KEY: String = \"traceId\"", "y": 115 },
+            { "x": 10, "text": "# doFilterInternal(...): void", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0066",
+          "name": "FeignTraceRequestInterceptor",
+          "x": 434,
+          "y": 56,
+          "width": 336,
+          "height": 140,
+          "title": ["FeignTraceRequestInterceptor"],
+          "titles": [24.3],
+          "rules": [40.7, 99.3],
+          "lines": [
+            { "x": 10, "text": "+ TRACE_HEADER: String = \"X-Trace-Id\"", "y": 65 },
+            { "x": 10, "text": "+ MDC_TRACE_KEY: String = \"traceId\"", "y": 83 },
+            { "x": 10, "text": "+ apply(RequestTemplate): void", "y": 123.7 }
+          ]
+        },
+        {
+          "id": "ent0062",
+          "name": "LoggingAutoConfiguration",
+          "x": 434,
+          "y": 252,
+          "width": 336,
+          "height": 140,
+          "title": ["«Config»", "LoggingAutoConfiguration"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "+ serviceLoggingAspect(): ServiceLoggingAspect", "y": 86.5 },
+            { "x": 10, "text": "+ traceResponseHeaderFilter():", "y": 104.5 },
+            { "x": 24, "text": "TraceResponseHeaderFilter", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0065",
+          "name": "XTraceIdPropagator",
+          "x": 434,
+          "y": 448,
+          "width": 336,
+          "height": 168,
+          "title": ["XTraceIdPropagator"],
+          "titles": [23],
+          "rules": [38, 76],
+          "lines": [
+            { "x": 10, "text": "− delegate: TextMapPropagator {final}", "y": 61 },
+            { "x": 10, "text": "+ fields(): Collection<String>", "y": 99 },
+            { "x": 10, "text": "+ inject(Context, C, TextMapSetter<C>): void", "y": 117 },
+            { "x": 10, "text": "+ extract(Context, C, TextMapGetter<C>): Context", "y": 135 },
+            { "x": 10, "text": "~ adoptarTraceId(Context, String): Context", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0071",
+          "name": "LoggingAsyncUncaughtExceptionHandler",
+          "x": 840,
+          "y": 56,
+          "width": 336,
+          "height": 84,
+          "title": ["LoggingAsyncUncaughtExceptionHandler"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ handleUncaughtException(Throwable, Method,", "y": 53.5 },
+            { "x": 24, "text": "Object...): void", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0067",
+          "name": "ControllerLoggingInterceptor",
+          "x": 840,
+          "y": 196,
+          "width": 336,
+          "height": 112,
+          "title": ["ControllerLoggingInterceptor"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "+ preHandle(HttpServletRequest, HttpServletResponse,", "y": 61 },
+            { "x": 24, "text": "Object): boolean", "y": 79 },
+            { "x": 10, "text": "+ afterCompletion(...): void", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0068",
+          "name": "ServiceLoggingAspect",
+          "x": 840,
+          "y": 364,
+          "width": 336,
+          "height": 112,
+          "title": ["«Aspect»", "ServiceLoggingAspect"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "+ logServiceMethodSuccess(JoinPoint, Object): void", "y": 79 },
+            { "x": 10, "text": "+ logServiceMethodError(JoinPoint, Throwable): void", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0070",
+          "name": "MdcTaskDecorator",
+          "x": 840,
+          "y": 532,
+          "width": 336,
+          "height": 84,
+          "title": ["MdcTaskDecorator"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ decorate(Runnable): Runnable", "y": 67 }]
+        },
+        {
+          "id": "ent0072",
+          "name": "OtlpValoresPorDefecto",
+          "x": 1246,
+          "y": 98,
+          "width": 252,
+          "height": 140,
+          "title": ["OtlpValoresPorDefecto"],
+          "titles": [21.3],
+          "rules": [34.7, 105.3],
+          "lines": [
+            { "x": 10, "text": "~ NOMBRE: String", "y": 56 },
+            { "x": 10, "text": "~ CUBETAS_DE_LATENCIA: String", "y": 74 },
+            { "x": 10, "text": "~ VALORES: Map<String, Object>", "y": 92 },
+            { "x": 10, "text": "+ postProcessEnvironment(...): void", "y": 126.7 }
+          ]
+        },
+        {
+          "id": "ent0073",
+          "name": "InstanceIdPropertyDefiner",
+          "x": 1246,
+          "y": 294,
+          "width": 252,
+          "height": 112,
+          "title": ["InstanceIdPropertyDefiner"],
+          "titles": [22.7],
+          "rules": [37.3, 74.7],
+          "lines": [
+            { "x": 10, "text": "− INSTANCE_ID: String", "y": 60 },
+            { "x": 10, "text": "+ getPropertyValue(): String", "y": 97.3 }
+          ]
+        },
+        {
+          "id": "ent0063",
+          "name": "CommonAsyncAutoConfiguration",
+          "x": 1246,
+          "y": 462,
+          "width": 252,
+          "height": 112,
+          "title": ["«Config»", "CommonAsyncAutoConfiguration"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "+ mdcTaskDecorator(): TaskDecorator", "y": 79 },
+            { "x": 10, "text": "+ taskExecutor(TaskDecorator): Executor", "y": 97 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0062",
+          "to": "ent0064",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [434, 364],
+            [364, 364]
+          ],
+          "labels": [{ "text": "crea", "x": 397.9, "y": 368, "isOver": true }]
+        },
+        {
+          "from": "ent0062",
+          "to": "ent0068",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [770, 378],
+            [840, 378]
+          ],
+          "labels": [{ "text": "crea", "x": 806.1, "y": 382, "isOver": true }]
+        },
+        {
+          "from": "ent0062",
+          "to": "ent0069",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [434, 280],
+            [364, 280]
+          ],
+          "labels": [{ "text": "crea", "x": 397.9, "y": 284, "isOver": true }]
+        },
+        {
+          "from": "ent0062",
+          "to": "ent0065",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [602, 392],
+            [602, 448]
+          ],
+          "labels": [{ "text": "crea", "x": 602, "y": 424.5, "isOver": true }]
+        },
+        {
+          "from": "ent0062",
+          "to": "ent0066",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [602, 252],
+            [602, 196]
+          ],
+          "labels": [{ "text": "crea", "x": 602, "y": 227.5, "isOver": true }]
+        },
+        {
+          "from": "ent0062",
+          "to": "ent0067",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [770, 294],
+            [840, 294]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0063",
+          "to": "ent0070",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1246, 560],
+            [1176, 560]
+          ],
+          "labels": [{ "text": "crea", "x": 1209.9, "y": 564, "isOver": true }]
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0064",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [434, 490],
+            [364, 490]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0103",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [602, 616],
+            [602, 728]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0103",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [588, 616],
+            [588, 728]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0070",
+          "to": "ent0104",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1008, 616],
+            [1008, 728]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0103",
+          "name": "TextMapPropagator",
+          "package": "P_EXT",
+          "place": "Java, Spring y OpenTelemetry",
+          "title": ["TextMapPropagator"],
+          "x": 504,
+          "y": 728,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0104",
+          "name": "TaskDecorator",
+          "package": "P_EXT",
+          "place": "Java, Spring y OpenTelemetry",
+          "title": ["TaskDecorator"],
+          "x": 910,
+          "y": 728,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_OTROS",
+      "name": "OpenAPI, ShedLock y pruebas",
+      "width": 840,
+      "height": 476,
+      "classes": [
+        {
+          "id": "ent0094",
+          "name": "DonaTrackOpenApiAutoConfiguration",
+          "x": 56,
+          "y": 56,
+          "width": 336,
+          "height": 112,
+          "title": ["«Config»", "DonaTrackOpenApiAutoConfiguration"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "+ donaTrackOpenApi(DonaTrackOpenApiProperties,", "y": 79 },
+            { "x": 24, "text": "Environment): OpenAPI", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0097",
+          "name": "DisabledIfDockerUnavailable",
+          "x": 56,
+          "y": 224,
+          "width": 336,
+          "height": 56,
+          "title": ["«Annotation»", "DisabledIfDockerUnavailable"],
+          "titles": [23, 41],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0098",
+          "name": "DisabledIfDockerUnavailableCondition",
+          "x": 56,
+          "y": 336,
+          "width": 336,
+          "height": 84,
+          "title": ["DisabledIfDockerUnavailableCondition"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ evaluateExecutionCondition(ExtensionContext):", "y": 53.5 },
+            { "x": 24, "text": "ConditionEvaluationResult", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0095",
+          "name": "DonaTrackOpenApiProperties",
+          "x": 448,
+          "y": 70,
+          "width": 336,
+          "height": 140,
+          "title": ["DonaTrackOpenApiProperties"],
+          "titles": [21],
+          "rules": [34],
+          "lines": [
+            { "x": 10, "text": "− title: String", "y": 55 },
+            { "x": 10, "text": "− version: String = \"v1\"", "y": 73 },
+            { "x": 10, "text": "− description: String", "y": 91 },
+            { "x": 10, "text": "− serverUrl: String", "y": 109 },
+            { "x": 10, "text": "− serverDescription: String", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0096",
+          "name": "ShedLockAutoConfiguration",
+          "x": 448,
+          "y": 266,
+          "width": 336,
+          "height": 140,
+          "title": ["«Config»", "ShedLockAutoConfiguration"],
+          "titles": [21.3, 39.3],
+          "rules": [52.7, 87.3],
+          "lines": [
+            { "x": 10, "text": "− TABLA: String = \"shedlock\"", "y": 74 },
+            {
+              "x": 10,
+              "text": "+ lockProvider(DataSource, Environment): LockProvider",
+              "y": 108.7
+            },
+            { "x": 10, "text": "~ tabla(Environment): String", "y": 126.7 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0094",
+          "to": "ent0095",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 126],
+            [448, 126]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0097",
+          "to": "ent0098",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [224, 280],
+            [224, 336]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "P_EXT",
+      "name": "Java, Spring y OpenTelemetry",
+      "isExternal": true,
+      "width": 280,
+      "height": 392,
+      "classes": [
+        {
+          "id": "ent0104",
+          "name": "TaskDecorator",
+          "kind": "external",
+          "x": 56,
+          "y": 56,
+          "width": 168,
+          "height": 56,
+          "title": ["TaskDecorator"],
+          "titles": [32],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0103",
+          "name": "TextMapPropagator",
+          "kind": "external",
+          "x": 56,
+          "y": 168,
+          "width": 168,
+          "height": 56,
+          "title": ["TextMapPropagator"],
+          "titles": [32],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0102",
+          "name": "RuntimeException",
+          "kind": "external",
+          "x": 56,
+          "y": 280,
+          "width": 168,
+          "height": 56,
+          "title": ["RuntimeException"],
+          "titles": [32],
+          "rules": [],
+          "lines": []
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0018",
+          "to": "ent0102",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [336, 308],
+            [224, 308]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0103",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [336, 196],
+            [224, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0103",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [336, 210],
+            [224, 210]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0070",
+          "to": "ent0104",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [336, 84],
+            [224, 84]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0070",
+          "name": "MdcTaskDecorator",
+          "package": "P_LOG",
+          "place": "Registros",
+          "title": ["MdcTaskDecorator"],
+          "x": 336,
+          "y": 70,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0065",
+          "name": "XTraceIdPropagator",
+          "package": "P_LOG",
+          "place": "Registros",
+          "title": ["XTraceIdPropagator"],
+          "x": 336,
+          "y": 182,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0018",
+          "name": "DonaTrackException",
+          "package": "P_EXC",
+          "place": "Excepciones",
+          "title": ["DonaTrackException"],
+          "x": 336,
+          "y": 294,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    }
+  ],
+  "map": {
+    "width": 994,
+    "height": 336,
+    "places": [
+      { "id": "P_OTROS", "x": 0, "y": 0, "width": 196, "height": 140 },
+      { "id": "P_EVENTS", "x": 266, "y": 0, "width": 196, "height": 140 },
+      { "id": "P_REPO", "x": 532, "y": 0, "width": 196, "height": 140 },
+      { "id": "P_SEG", "x": 798, "y": 0, "width": 196, "height": 140 },
+      { "id": "P_LOG", "x": 0, "y": 196, "width": 196, "height": 140 },
+      { "id": "P_EXT", "x": 266, "y": 196, "width": 196, "height": 140 },
+      { "id": "P_EXC", "x": 532, "y": 196, "width": 196, "height": 140 },
+      { "id": "P_RESP", "x": 798, "y": 196, "width": 196, "height": 140 }
+    ],
+    "lines": [
+      {
+        "from": "P_EVENTS",
+        "to": "P_REPO",
+        "points": [
+          [462, 70],
+          [532, 70]
+        ]
+      },
+      {
+        "from": "P_REPO",
+        "to": "P_EXC",
+        "points": [
+          [630, 140],
+          [630, 196]
+        ]
+      },
+      {
+        "from": "P_RESP",
+        "to": "P_EXC",
+        "points": [
+          [798, 266],
+          [728, 266]
+        ]
+      },
+      {
+        "from": "P_SEG",
+        "to": "P_RESP",
+        "points": [
+          [896, 140],
+          [896, 196]
+        ]
+      },
+      {
+        "from": "P_EXC",
+        "to": "P_EXT",
+        "points": [
+          [532, 266],
+          [462, 266]
+        ]
+      },
+      {
+        "from": "P_LOG",
+        "to": "P_EXT",
+        "points": [
+          [196, 266],
+          [266, 266]
+        ]
+      }
+    ]
+  }
+}
