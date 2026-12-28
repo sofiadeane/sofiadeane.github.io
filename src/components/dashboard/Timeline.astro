@@ -3,18 +3,22 @@
 // trabajo; la llena, lo elegido. Tocar un año, arrastrar sobre el gráfico o mover las dos
 // manijas elige un período. El `slot` es para el fondo que le quiera poner una skin.
 import { area, curve, xOf, yOf } from "../../charts/curve";
-import { count, monthOf, totalBy } from "../../data/dashboard/filter";
+import { monthOf, totalBy } from "../../data/dashboard/filter";
 import { months, rows, years } from "../../data/dashboard/summary";
-import { monthName } from "../../data/dashboard/dates";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import { monthTable } from "../../charts/months";
 import Card from "./Card.astro";
 import Figure from "./Figure.astro";
 
+const { language, t } = speak(Astro.currentLocale);
+const words = wordsIn(language);
+const { count, monthName } = words;
 const commits = totalBy(rows, "commits", {}, monthOf);
 const values = months.map((month) => commits[month] ?? 0);
 const highest = Math.max(...values);
 const peak = values.indexOf(highest);
-const table = monthTable(rows, months, {});
+const table = monthTable(rows, months, {}, words);
 
 /** Pone algo sobre un mes. Cuanto más a la derecha, más se corre su texto hacia la izquierda. */
 const at = (month: number) => {
@@ -34,7 +38,9 @@ const at = (month: number) => {
           <b>
             <Figure name="commits" year={name} />
           </b>{" "}
-          <span>en {name}</span>
+          <span>
+            {t("en")} {name}
+          </span>
         </button>
       </li>
     ))}
@@ -54,9 +60,7 @@ const at = (month: number) => {
     <div class="veil" data-veil="from"></div>
     <div class="veil" data-veil="to"></div>
     <div class="point" data-point style={`${at(peak)}; top: ${yOf(highest, highest)}%`}>
-      <span>
-        {count(highest, "commit")} en {monthName(months[peak])}
-      </span>
+      <span>{words.commitsIn(count(highest, "commit"), monthName(months[peak]))}</span>
     </div>
     <div class="handles">
       <input
@@ -64,7 +68,7 @@ const at = (month: number) => {
         min="0"
         max={months.length - 1}
         value="0"
-        aria-label="Desde"
+        aria-label={t("Desde")}
         aria-valuetext={monthName(months[0])}
       />
       <input
@@ -72,7 +76,7 @@ const at = (month: number) => {
         min="0"
         max={months.length - 1}
         value={months.length - 1}
-        aria-label="Hasta"
+        aria-label={t("Hasta")}
         aria-valuetext={monthName(months.at(-1)!)}
       />
     </div>
@@ -83,14 +87,14 @@ const at = (month: number) => {
     ))}
   </p>
   <details class="table">
-    <summary>Ver los meses en una tabla</summary>
+    <summary>{t("Ver los meses en una tabla")}</summary>
     <table>
       <thead>
         <tr>
-          <th scope="col">Mes</th>
+          <th scope="col">{t("Mes")}</th>
           <th scope="col">Commits</th>
-          <th scope="col">Líneas nuevas</th>
-          <th scope="col">Líneas borradas</th>
+          <th scope="col">{t("Líneas nuevas")}</th>
+          <th scope="col">{t("Líneas borradas")}</th>
         </tr>
       </thead>
       <tbody data-months>

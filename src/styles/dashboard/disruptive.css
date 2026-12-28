@@ -44,6 +44,12 @@
 
   .sentence {
     font-weight: 500;
+    letter-spacing: -0.02em;
+
+    /* En el celular ocupa cuatro renglones: el lugar está reservado desde el principio. */
+    @media (width < 25.5rem) {
+      min-height: 4lh;
+    }
   }
 
   .choice {

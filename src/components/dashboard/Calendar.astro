@@ -2,15 +2,18 @@
 // Los días con commits, durante un año. El tamaño del punto es la cantidad.
 import { calendar } from "../../charts/calendar";
 import { rows, today } from "../../data/dashboard/summary";
-import { format } from "../../data/dashboard/filter";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 
-const { cells, labels, days, busiest } = calendar(rows, today, {});
+const { language, t } = speak(Astro.currentLocale);
+const words = wordsIn(language);
+const { cells, labels, days, busiest } = calendar(rows, today, {}, words);
 ---
 
 <Card id="dias" title="Qué días">
   <Fragment slot="title">
-    <span data-days>{format(days)}</span> <span>días con commits</span>
+    <span data-days>{words.format(days)}</span> <span>{t("días con commits")}</span>
   </Fragment>
   <p data-busiest>{busiest}</p>
   <div class="calendar" data-calendar aria-hidden="true">

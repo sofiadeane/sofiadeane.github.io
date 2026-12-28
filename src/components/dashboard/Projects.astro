@@ -5,9 +5,11 @@ import { activity } from "../../data/dashboard";
 import { monthOf, totalBy, type Figure as FigureName } from "../../data/dashboard/filter";
 import { dashboardProjects, months, rows } from "../../data/dashboard/summary";
 import { projects as pages } from "../../data/projects";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 import Figure from "./Figure.astro";
 
+const { t } = speak(Astro.currentLocale);
 const figures: FigureName[] = ["commits", "pullsMerged", "reviews"];
 const standards = [
   { key: "tests", name: "Pruebas" },
@@ -32,17 +34,17 @@ const list = dashboardProjects.map(({ id, name }) => {
 ---
 
 <Card id="proyectos" title="En qué proyectos">
-  <p>Tocá uno y todo el tablero pasa a hablar de ese proyecto.</p>
+  <p>{t("Tocá uno y todo el tablero pasa a hablar de ese proyecto.")}</p>
   <table class="projects">
     <thead>
       <tr>
-        <th scope="col">Proyecto</th>
-        <td class="wide">Últimos 12 meses</td>
+        <th scope="col">{t("Proyecto")}</th>
+        <td class="wide">{t("Últimos 12 meses")}</td>
         <th scope="col">Commits</th>
         <th scope="col">PRs</th>
-        <th scope="col">Revisiones</th>
+        <th scope="col">{t("Revisiones")}</th>
         <th scope="col" class="wide">
-          Estándares
+          {t("Estándares")}
         </th>
       </tr>
     </thead>
@@ -51,7 +53,7 @@ const list = dashboardProjects.map(({ id, name }) => {
         <tr class="row">
           <th scope="row">
             <button type="button" data-choose="proyecto" value={id}>
-              {name}
+              {t(name)}
             </button>
           </th>
           <td class="wide">
@@ -68,15 +70,17 @@ const list = dashboardProjects.map(({ id, name }) => {
             {standards ? (
               <span
                 class="meter"
-                data-tip={`${standards.filter(({ href }) => href).length} de 4 estándares|${name}`}
+                data-tip={`${standards.filter(({ href }) => href).length} ${t("de 4 estándares")}|${t(name)}`}
               >
                 {standards.map(({ href }) => (
                   <i class:list={{ met: href }} />
                 ))}
-                <span class="sr">{standards.filter(({ href }) => href).length} de 4</span>
+                <span class="sr">
+                  {standards.filter(({ href }) => href).length} {t("de 4")}
+                </span>
               </span>
             ) : (
-              <span class="sr">No se miran</span>
+              <span class="sr">{t("No se miran")}</span>
             )}
           </td>
         </tr>
@@ -84,24 +88,30 @@ const list = dashboardProjects.map(({ id, name }) => {
           <td colspan="6">
             <div>
               <div class="sheet">
-                {page && <p>{page.problem}</p>}
+                {page && <p>{t(page.problem)}</p>}
                 {standards ? (
                   <ul>
                     {standards.map(({ name, href }) => (
                       <li class:list={{ met: href }}>
-                        {href ? <a href={href}>{name}</a> : `No tiene: ${name.toLowerCase()}`}
+                        {href ? (
+                          <a href={href}>{t(name)}</a>
+                        ) : (
+                          `${t("No tiene:")} ${t(name).toLowerCase()}`
+                        )}
                       </li>
                     ))}
                   </ul>
                 ) : (
                   <p>
-                    Prototipos y trabajos de la facultad. Suman commits, no líneas ni estándares.
+                    {t(
+                      "Prototipos y trabajos de la facultad. Suman commits, no líneas ni estándares.",
+                    )}
                   </p>
                 )}
                 {page && (
                   <p class="links">
                     {page.links.map(({ label, href }) => (
-                      <a href={href}>{label}</a>
+                      <a href={href}>{t(label)}</a>
                     ))}
                   </p>
                 )}

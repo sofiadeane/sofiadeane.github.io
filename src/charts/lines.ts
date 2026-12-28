@@ -1,9 +1,10 @@
 // Las líneas de código por mes. Muestra hasta doce meses; los que quedan fuera del período
 // elegido no se esconden: se atenúan, para poder comparar.
-import { count, format, monthOf, totalBy, type Row, type Scope } from "../data/dashboard/filter";
-import { monthName, shortMonth } from "../data/dashboard/dates";
+import { monthOf, totalBy, type Row, type Scope } from "../data/dashboard/filter";
+import type { Words } from "../data/dashboard/words";
 
-export function lineColumns(rows: Row[], months: string[], scope: Scope) {
+export function lineColumns(rows: Row[], months: string[], scope: Scope, words: Words) {
+  const { count, format, monthName, shortMonth } = words;
   const { from = "", to = "9999" } = scope;
   const anyMonth = { ...scope, from: undefined, to: undefined };
   const byMonth = (
@@ -37,7 +38,7 @@ export function lineColumns(rows: Row[], months: string[], scope: Scope) {
           old: (values[1] / up) * 100,
           gone: (values[2] / down) * 100,
         },
-        tip: `+${format(values[0] + values[1])} y −${count(values[2], "línea")}|${monthName(month)}`,
+        tip: `${words.linesIn(format(values[0] + values[1]), count(values[2], "line"))}|${monthName(month)}`,
       };
     }),
   };

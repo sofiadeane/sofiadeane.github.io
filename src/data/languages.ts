@@ -29,9 +29,6 @@ export function speak(locale = "es") {
   return { language, other: language === "es" ? "en" : "es", t, nameOf, to } as const;
 }
 
-/** El dashboard todavía está solo en español. Recibe la página o su dirección entera. */
-export const hasTranslation = (page = "") => !page.endsWith("dashboard/");
-
 interface Route {
   params: Record<string, string | undefined>;
   props?: Record<string, unknown>;

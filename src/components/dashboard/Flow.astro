@@ -2,10 +2,13 @@
 // De qué proyecto sale cada cambio, qué tipo de cambio es y cómo terminó.
 import { linkBlocks, ribbon, stackBlocks } from "../../charts/flow";
 import { countChanges, LEAST, stages, STAGE_X } from "../../charts/changes-flow";
-import { count } from "../../data/dashboard/filter";
 import { changeTypes, dashboardProjects, rows, states } from "../../data/dashboard/summary";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 
+const { language, t } = speak(Astro.currentLocale);
+const { count } = wordsIn(language);
 const columns = [
   { name: "Proyecto", choose: "proyecto", items: dashboardProjects },
   { name: "Tipo de cambio", choose: "tipo", items: changeTypes },
@@ -17,7 +20,9 @@ const blocks = totals.map((values) => stackBlocks(values, LEAST));
 ---
 
 <Card id="cambios" title="Qué tipo de cambios" origin="Analizado por IA">
-  <p>Claude leyó el código de cada uno y lo clasificó. El ancho de la cinta es la cantidad.</p>
+  <p>
+    {t("Claude leyó el código de cada uno y lo clasificó. El ancho de la cinta es la cantidad.")}
+  </p>
   <div class="flow" data-flow>
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {stages.map((stage) =>
@@ -35,7 +40,7 @@ const blocks = totals.map((values) => stackBlocks(values, LEAST));
       )}
     </svg>
     {columns.map(({ name, choose, items }, column) => (
-      <ul aria-label={name} data-column={column}>
+      <ul aria-label={t(name)} data-column={column}>
         {items.map(({ id, name }, i) => {
           const { top, height } = blocks[column][i];
           const Tag = choose ? "button" : "span";
@@ -44,13 +49,13 @@ const blocks = totals.map((values) => stackBlocks(values, LEAST));
               <Tag
                 class="block"
                 data-id={id}
-                data-name={name}
+                data-name={t(name)}
                 type={choose ? "button" : undefined}
                 data-choose={choose}
                 value={choose && id}
-                data-tip={`${count(totals[column][i], "cambio")}|${name}`}
+                data-tip={`${count(totals[column][i], "change")}|${t(name)}`}
               >
-                <span>{name}</span> <b>{totals[column][i]}</b>
+                <span>{t(name)}</span> <b>{totals[column][i]}</b>
               </Tag>
             </li>
           );
@@ -59,6 +64,6 @@ const blocks = totals.map((values) => stackBlocks(values, LEAST));
     ))}
   </div>
   <p class="empty" data-empty hidden>
-    No hay cambios clasificados con estos filtros.
+    {t("No hay cambios clasificados con estos filtros.")}
   </p>
 </Card>

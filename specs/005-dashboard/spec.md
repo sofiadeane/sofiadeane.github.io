@@ -141,7 +141,7 @@ Suman en las cifras generales, en una sola categoría: "Repos privados". No se m
 
 Los datos se actualizan solos todos los días a la mañana, y también cada vez que se publica un cambio en la web. La página muestra la fecha. Si GitHub no responde, quedan los últimos datos buenos.
 
-El tablero está solo en español. En la versión en inglés de la web, el menú abre el tablero en español.
+El tablero está en español y en inglés, como el resto de la web (spec 008).
 
 La clasificación no corre sola: necesita leer código con criterio. Un cambio nuevo aparece con el título de su commit y como "sin clasificar", hasta que Sofía le pida a Claude que lo lea.
 

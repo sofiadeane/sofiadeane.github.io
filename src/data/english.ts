@@ -1,6 +1,8 @@
 // Todos los textos en inglés, cada uno al lado de su original en español.
 // Si cambia el español, hay que cambiarlo también acá: si no, la web no se construye.
 
+import { changesEnglish } from "./dashboard/changes-english";
+
 /** Nombres propios y palabras que se dicen igual en los dos idiomas. */
 export const sameInEnglish = [
   "Dashboard",
@@ -19,6 +21,10 @@ export const sameInEnglish = [
   "UX/UI",
   "GitHub",
   "LinkedIn",
+  "Commits",
+  "Pull requests",
+  "PR 61",
+  "PR 70",
 ];
 
 export const english: Record<string, string> = {
@@ -351,4 +357,159 @@ export const english: Record<string, string> = {
     "Messaging: on the left, the list of conversations; on the right, the chat with someone who applied to a project.",
   "La mensajería entre organizaciones y colaboradores, con datos inventados.":
     "Messaging between organizations and volunteers, with made-up data.",
+
+  // El dashboard: los filtros
+  "Qué hice en cada proyecto, con qué tecnologías y cuándo, con datos de GitHub.":
+    "What I did on each project, with which technologies and when, using data from GitHub.",
+  "Esto hice en": "This is what I did on",
+  con: "with",
+  durante: "during",
+  mirando: "looking at",
+  "todos mis proyectos": "all my projects",
+  "todo mi stack": "my whole stack",
+  "todo el período": "the whole period",
+  "todos los cambios": "all changes",
+  "los últimos 3 meses": "the last 3 months",
+  "los últimos 12 meses": "the last 12 months",
+  Proyecto: "Project",
+  Tecnología: "Technology",
+  Período: "Period",
+  "Tipo de cambio": "Type of change",
+  "Ver todo": "Show everything",
+  "Otros públicos": "Other public work",
+
+  // El dashboard: los tipos de cambio y cómo terminaron
+  "Funciones creadas": "New features",
+  "las funciones creadas": "new features",
+  "Funciones modificadas": "Changed features",
+  "las funciones modificadas": "changed features",
+  Correcciones: "Fixes",
+  "las correcciones": "fixes",
+  Visuales: "Visual",
+  "los cambios visuales": "visual changes",
+  Pruebas: "Tests",
+  "las pruebas": "tests",
+  Internos: "Internal",
+  "los cambios internos": "internal changes",
+  "Sin clasificar": "Not classified",
+  "lo que falta clasificar": "what’s not classified yet",
+  Integrados: "Merged",
+  "En revisión": "In review",
+  "Sin integrar": "Not merged",
+  "Cómo terminó": "Outcome",
+
+  // El dashboard: las tarjetas
+  en: "in",
+  y: "and",
+  Desde: "From",
+  Hasta: "To",
+  Mes: "Month",
+  "Líneas nuevas": "Lines added",
+  "Líneas borradas": "Lines deleted",
+  "Ver los meses en una tabla": "See the months in a table",
+  "PRs integrados": "merged PRs",
+  "en revisión. Tocá cualquiera para verlo.": "in review. Pick any of them to see it.",
+  "en revisión": "in review",
+  integrado: "merged",
+  Revisiones: "Reviews",
+  revisiones: "reviews",
+  "a código de otras personas.": "of other people’s code.",
+  "Revisión del PR": "Review of PR",
+  "No se separan por tecnología ni por tipo.": "They can’t be split by technology or type.",
+  Contribuciones: "Contributions",
+  contribuciones: "contributions",
+  "en todo GitHub,": "across GitHub,",
+  "en repos públicos.": "in public repos.",
+  "No se separan por proyecto, tecnología ni tipo.":
+    "They can’t be split by project, technology or type.",
+  "En qué proyectos": "Which projects",
+  "Tocá uno y todo el tablero pasa a hablar de ese proyecto.":
+    "Pick one and the whole dashboard switches to that project.",
+  "Últimos 12 meses": "Last 12 months",
+  Estándares: "Standards",
+  "de 4 estándares": "of 4 standards",
+  "de 4": "of 4",
+  "No se miran": "Not checked",
+  "Verificación automática": "Automated checks",
+  "Revisión de otra persona": "Review by someone else",
+  Documentación: "Documentation",
+  "No tiene:": "Missing:",
+  "Prototipos y trabajos de la facultad. Suman commits, no líneas ni estándares.":
+    "Prototypes and university work. They count towards commits, not lines or standards.",
+  "Con qué tecnologías": "Which technologies",
+  "Cuanto más grande el círculo, en más commits aparece. Tocá uno para ver dónde la usé.":
+    "The bigger the circle, the more commits it appears in. Pick one to see where I used it.",
+  "Estos cambios no tocaron código.": "These changes didn’t touch any code.",
+  Lenguajes: "Languages",
+  "Frameworks y servicios": "Frameworks and services",
+  "Pruebas y entrega": "Testing and delivery",
+  "Figma y Google Analytics no dejan commits: por eso no están.":
+    "Figma and Google Analytics leave no commits, so they aren’t here.",
+  "Qué tipo de cambios": "What kind of changes",
+  "Claude leyó el código de cada uno y lo clasificó. El ancho de la cinta es la cantidad.":
+    "Claude read the code of each one and classified it. The wider the ribbon, the more changes.",
+  "No hay cambios clasificados con estos filtros.": "No classified changes match these filters.",
+  "Cuántas líneas": "How many lines",
+  "en archivos nuevos": "in new files",
+  "en archivos que ya existían": "in existing files",
+  borradas: "deleted",
+  'Acá no hay líneas para mostrar. "Otros públicos" suma commits, pero no líneas.':
+    "No lines to show here. “Other public work” counts commits, but not lines.",
+  "Sin dependencias, archivos generados, datos ni documentación.":
+    "Excludes dependencies, generated files, data and documentation.",
+  "Qué días": "Which days",
+  "días con commits": "days with commits",
+  "Cómo uso la IA": "How I use AI",
+  "Este proyecto todavía no tiene un caso contado.":
+    "I haven’t written up a case for this project yet.",
+  Cambios: "Changes",
+  "cambios, con su código": "changes, with their code",
+  "Ver más": "Show more",
+
+  // El dashboard: de dónde sale cada dato
+  "De dónde sale": "Where the data comes from",
+  "Automático, a menos que se exprese lo contrario": "Automatic, unless stated otherwise",
+  "Un programa lee mis repositorios de GitHub y cuenta. La tecnología sale de los archivos que tocó cada commit.":
+    "A program reads my GitHub repositories and counts. The technology comes from the files each commit touched.",
+  "Analizado por IA": "Analyzed by AI",
+  "Claude leyó el código de cada cambio y dijo de qué tipo es. Cada uno tiene su enlace para comprobarlo.":
+    "Claude read the code of each change and said what type it is. Each one has a link so you can check it.",
+  Declarado: "Self-reported",
+  "Lo escribo yo, con enlaces a la evidencia.": "I write it myself, with links to the evidence.",
+  "Se actualiza solo todos los días. Últimos datos:": "It updates itself every day. Latest data:",
+  "En los trabajos de equipo cuenta solo lo mío.": "For team projects, it only counts my work.",
+
+  // El dashboard: los dos casos de IA
+  "Las pruebas que nunca fallaban": "The tests that never failed",
+  "Qué pasó": "What happened",
+  "Con una entrega encima, la primera suite de pruebas se hizo con IA. En lugar de la base de datos, usaba reemplazos.":
+    "With a deadline looming, the first test suite was made with AI. Instead of the database, it used stand-ins.",
+  "Qué noté": "What I noticed",
+  "Yo cambiaba bastante código y ninguna prueba se rompía. Me pareció sospechoso, las abrí y vi que probaban los reemplazos, no el sistema.":
+    "I was changing a lot of code and no test ever broke. That seemed suspicious, so I opened them and saw they were testing the stand-ins, not the system.",
+  "Qué decidí": "What I decided",
+  "Rehacer la suite, también con IA, contra una base de datos real en memoria. Cuando llegó la autenticación la rehíce de nuevo: un servidor de prueba firma credenciales reales y el control de acceso no se simula.":
+    "To rebuild the suite, also with AI, against a real in-memory database. When authentication arrived I rebuilt it again: a test server signs real credentials and access control isn’t simulated.",
+  "Cómo lo verifiqué": "How I checked it",
+  "Hoy pasan más de 790 pruebas del backend. Antes de rehacerla fallaban 417. Solo se simulan dos servicios externos: el captcha y el envío de mails.":
+    "Today more than 790 backend tests pass. Before the rebuild, 417 were failing. Only two external services are simulated: the captcha and sending emails.",
+  "Primera suite": "First suite",
+  "Las pruebas, corridas en GitHub": "The tests, run on GitHub",
+  "Reglas antes que velocidad": "Rules before speed",
+  "El proyecto era muy grande y en el equipo sabíamos que íbamos a necesitar IA para llegar.":
+    "The project was very big, and as a team we knew we’d need AI to make it in time.",
+  "Qué decidimos en equipo": "What we decided as a team",
+  "Nos reunimos a acordar reglas para los agentes y un protocolo para las personas: primero se piensa el diseño, después se desarrolla con IA comparando alternativas, queda una bitácora que se puede auditar y alguien revisa el código a mano.":
+    "We met to agree on rules for the agents and a protocol for people: think through the design first, then develop with AI comparing alternatives, keep a log that can be audited, and have someone review the code by hand.",
+  "Trabajé con ese protocolo: dejé registradas mis decisiones y las alternativas que descarté, y en varias pantallas comparé tres versiones antes de elegir.":
+    "I worked with that protocol: I recorded my decisions and the alternatives I ruled out, and on several screens I compared three versions before choosing.",
+  "Cómo se verifica": "How it’s checked",
+  "Las reglas están en el repositorio y, en cada cambio, una verificación automática revisa que no queden desactualizadas.":
+    "The rules are in the repository and, on every change, an automated check makes sure they don’t go out of date.",
+  "Reglas del equipo": "Team rules",
+  Verificación: "Check",
+  "Bitácora del almacenamiento": "Storage log",
+  "Comparaciones de pantallas": "Screen comparisons",
+
+  ...changesEnglish,
 };

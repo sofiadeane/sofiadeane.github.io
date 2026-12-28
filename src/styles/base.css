@@ -41,6 +41,11 @@ a {
   color: inherit;
 }
 
+/* Un enlace dentro de un párrafo se toca en 24 px de alto, sin mover los renglones. */
+p > a {
+  padding-block: 0.25em;
+}
+
 /* El resaltador. Va detrás del texto, para no tapar el renglón de arriba. */
 :has(> mark) {
   isolation: isolate;

@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { aboutPage } from "../src/data/about";
 import { areas } from "../src/data/areas";
+import { changes } from "../src/data/dashboard";
 import { english, sameInEnglish } from "../src/data/english";
 import { speak } from "../src/data/languages";
 import { projectsPage } from "../src/data/projects";
@@ -11,7 +12,13 @@ import { skins } from "../src/data/skins";
 const site = "https://sofiadeane.github.io";
 const phone = { width: 360, height: 640 };
 const desktop = { width: 1280, height: 720 };
-const paths = ["", projectsPage.path, ...areas.map(({ path }) => path), aboutPage.path];
+const paths = [
+  "",
+  projectsPage.path,
+  ...areas.map(({ path }) => path),
+  "dashboard/",
+  aboutPage.path,
+];
 
 const switchTo = (page: Page, name: string) =>
   page.getByRole("link", { name, exact: true }).click();
@@ -116,12 +123,20 @@ for (const [id, skin] of Object.entries(skins)) {
       });
     }
 
-    test("CA9: el dashboard, que está solo en español, se abre en español", async ({ page }) => {
+    test("CA9: el dashboard sigue en inglés al filtrar", async ({ page }) => {
       await page.setViewportSize(desktop);
       await page.goto(`/en${skin.path}`);
-      const link = page.getByRole("navigation").getByRole("link", { name: "Dashboard" });
-      await expect(link).toHaveAttribute("href", `${skin.path}dashboard/`);
-      await expect(link).toHaveAttribute("hreflang", "es");
+      await page.getByRole("navigation").getByRole("link", { name: "Dashboard" }).click();
+      await expect(page).toHaveURL(`/en${skin.path}dashboard/`);
+
+      const filter = (name: string) => page.getByRole("combobox", { name });
+      await filter("Project").selectOption("donatrack");
+      await filter("Type of change").selectOption("fixed");
+      await expect(page.locator("#dias")).toContainText("Busiest day:");
+      await filter("Technology").selectOption("c");
+      await expect(page.locator("#dias")).toContainText("No commits match these filters.");
+      const texts = await textsOf(page);
+      expect(texts.filter((text) => text in english)).toEqual([]);
     });
 
     test("CA6: cada página dice su idioma y dónde está la otra", async ({ page }) => {
@@ -169,4 +184,12 @@ test("CA1: en la única, el botón de pausa habla inglés", async ({ page }) => 
 test("CA7: si falta una traducción, avisa cuál", () => {
   expect(() => speak("en").t("Un texto nuevo")).toThrow("Un texto nuevo");
   expect(speak("es").t("Un texto nuevo")).toBe("Un texto nuevo");
+});
+
+test("los cambios clasificados del dashboard tienen su texto en inglés", () => {
+  const texts = changes
+    .filter(({ type }) => type !== "unclassified")
+    .flatMap(({ text, note }) => (note ? [text, note] : [text]));
+  expect(texts.length).toBeGreaterThan(200);
+  expect(texts.filter((text) => !(text in english) && !sameInEnglish.includes(text))).toEqual([]);
 });

@@ -1,7 +1,7 @@
 // El fondo de la tarjeta de commits en la única. No son cifras al azar: son los cambios
 // de la lista del final, escritos en hexadecimal. Al filtrar cambia la lista, y entonces
 // cambia lo que se escribe. Con el mouse encima de la tarjeta, se detiene.
-import { findAll } from "./facts";
+import { findAll, words } from "./facts";
 
 const SIZE = 15; // el alto de una cifra, en píxeles
 const ROW = 1.6 * SIZE;
@@ -28,7 +28,7 @@ const toByte = (letter: string, writtenAt: number): Byte => ({
 /** El texto de uno de los cambios que están a la vista en la lista. */
 function pickText(): string {
   const texts = findAll(".changes .shown a").map((link) => link.textContent!.trim());
-  return `${texts[Math.floor(Math.random() * texts.length)] ?? "Sin commits"} `;
+  return `${texts[Math.floor(Math.random() * texts.length)] ?? words.noCommits} `;
 }
 
 export function createHex(canvas: HTMLCanvasElement) {

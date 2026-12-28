@@ -2,11 +2,11 @@
 // deja elegir un período arrastrando o con las manijas.
 import { area, curve, xOf, yOf } from "../../charts/curve";
 import { monthTable } from "../../charts/months";
-import { monthName } from "../../data/dashboard/dates";
-import { count, monthOf, totalBy, type Scope } from "../../data/dashboard/filter";
-import { find, findAll, months, rows, write } from "./facts";
+import { monthOf, totalBy, type Scope } from "../../data/dashboard/filter";
+import { find, findAll, months, rows, words, write } from "./facts";
 import { tween } from "./tween";
 
+const { count, monthName } = words;
 const plot = find<HTMLElement>("[data-timeline]");
 const point = find<HTMLElement>("[data-point]");
 const [fromVeil, toVeil] = findAll<HTMLElement>("[data-veil]", plot);
@@ -46,7 +46,10 @@ function pointAt(i: number) {
   point.style.left = `${x}%`;
   point.style.top = `${yOf(values[i], highest)}%`;
   point.style.setProperty("--shift", `${-x}%`); // la etiqueta no se sale por los costados
-  write(point.firstElementChild!, `${count(values[i], "commit")} en ${monthName(months[i])}`);
+  write(
+    point.firstElementChild!,
+    words.commitsIn(count(values[i], "commit"), monthName(months[i])),
+  );
 }
 
 /** Sin nadie señalando, marca el mes con más commits de lo elegido. */
@@ -61,7 +64,7 @@ export function updateTimeline(scope: Scope) {
   lineTo(values);
   showRange(range);
   pointAtPeak();
-  monthTable(rows, months, scope).forEach(({ cells, isShown }, i) => {
+  monthTable(rows, months, scope, words).forEach(({ cells, isShown }, i) => {
     tableRows[i].hidden = !isShown;
     cells.forEach((cell, j) => write(tableRows[i].cells[j + 1], cell));
   });

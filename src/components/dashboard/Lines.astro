@@ -2,10 +2,13 @@
 // Las líneas de código por mes: hacia arriba lo que escribió, hacia abajo lo que borró.
 import { lineColumns } from "../../charts/lines";
 import { months, rows } from "../../data/dashboard/summary";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 import Figure from "./Figure.astro";
 
-const { columns, upShare } = lineColumns(rows, months, {});
+const { language, t } = speak(Astro.currentLocale);
+const { columns, upShare } = lineColumns(rows, months, {}, wordsIn(language));
 const parts = [
   { key: "new", figure: "inNewFiles", name: "en archivos nuevos" },
   { key: "old", figure: "inExistingFiles", name: "en archivos que ya existían" },
@@ -21,7 +24,7 @@ const parts = [
         <b>
           <Figure name={figure} />
         </b>{" "}
-        {name}
+        {t(name)}
       </li>
     ))}
   </ul>
@@ -51,7 +54,7 @@ const parts = [
     ))}
   </div>
   <p class="empty" data-empty hidden>
-    Acá no hay líneas para mostrar. "Otros públicos" suma commits, pero no líneas.
+    {t('Acá no hay líneas para mostrar. "Otros públicos" suma commits, pero no líneas.')}
   </p>
-  <p class="note">Sin dependencias, archivos generados, datos ni documentación.</p>
+  <p class="note">{t("Sin dependencias, archivos generados, datos ni documentación.")}</p>
 </Card>

@@ -2,10 +2,12 @@
 // Los datos cambian todos los días: lo que se espera se calcula, no se escribe a mano.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { monthName } from "../src/data/dashboard/dates.ts";
-import { format, total, type Figure, type Scope } from "../src/data/dashboard/filter.ts";
+import { total, type Figure, type Scope } from "../src/data/dashboard/filter.ts";
 import { activity } from "../src/data/dashboard/index.ts";
 import { contributions, months, periods, rows, years } from "../src/data/dashboard/summary.ts";
+import { wordsIn } from "../src/data/dashboard/words.ts";
+
+const { format, monthName } = wordsIn("es");
 
 const skins = ["minimalista", "moderna", "unica"];
 const url = (query = "", skin = "moderna") => `/${skin}/dashboard/${query}`;

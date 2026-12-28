@@ -2,10 +2,11 @@
 // Lo común a todas las páginas: idioma, título, ícono, vista previa al compartir y menú.
 import "../styles/tokens.css";
 import "../styles/base.css";
+import unbounded from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url";
 import Analytics from "../components/Analytics.astro";
 import Menu from "../components/Menu.astro";
 import WandHint from "../components/WandHint.astro";
-import { hasTranslation, languages, speak } from "../data/languages";
+import { languages, speak } from "../data/languages";
 import { profile } from "../data/profile";
 import { skins, type SkinId } from "../data/skins";
 
@@ -35,10 +36,12 @@ const canonical = new URL(languages[language].prefix + main, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {hasTranslation(page?.path) &&
-      Object.entries(languages).map(([hreflang, { prefix }]) => (
-        <link rel="alternate" hreflang={hreflang} href={new URL(prefix + main, Astro.site)} />
-      ))}
+    {Object.entries(languages).map(([hreflang, { prefix }]) => (
+      <link rel="alternate" hreflang={hreflang} href={new URL(prefix + main, Astro.site)} />
+    ))}
+    {skin === "disruptive" && (
+      <link rel="preload" href={unbounded} as="font" type="font/woff2" crossorigin />
+    )}
     <link rel="icon" type="image/svg+xml" href={`/icons/${skin}.svg`} />
 
     <!-- Lo que muestran las redes al compartir el link -->

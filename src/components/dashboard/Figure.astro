@@ -1,8 +1,10 @@
 ---
 // Una cifra del tablero. Sale calculada en el HTML; al filtrar, la recalcula
 // scripts/dashboard/figures.ts.
-import { format, total, yearScope, type Figure } from "../../data/dashboard/filter";
+import { total, yearScope, type Figure } from "../../data/dashboard/filter";
 import { rows } from "../../data/dashboard/summary";
+import { wordsIn } from "../../data/dashboard/words";
+import { speak } from "../../data/languages";
 
 interface Props {
   name: Figure;
@@ -11,6 +13,7 @@ interface Props {
 }
 
 const { name, project, year } = Astro.props;
+const { format } = wordsIn(speak(Astro.currentLocale).language);
 const scope = { project, ...(year && yearScope(year)) };
 ---
 
