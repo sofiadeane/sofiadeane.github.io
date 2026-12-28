@@ -1,17 +1,27 @@
-// El camino del pez en el detalle de un proyecto, como lo dibujó Sofía.
-//
-// Todo pasa por la derecha, que es donde queda lugar:
+// El camino del pez en el detalle de un proyecto, como lo dibujó Sofía. Son curvas abiertas:
+// nunca vuelve a pasar por donde ya pasó.
 //   1. Cruza el agua que hay antes del recorrido y sale por la derecha.
-//   2. Al final del recorrido vuelve a entrar, hace un rulo y sale por la izquierda.
-//   3. Debajo del diagrama entra otra vez por la derecha, hace un rulo al costado de las
-//      palabras, baja, rodea "Todo lo demás" y termina en su nido, mirando al título.
-// Los diagramas ocupan todo el ancho: mientras se miran, el pez está afuera de la pantalla.
+//   2. Al final del recorrido entra por la derecha, baja en forma de S y sale por la izquierda.
+//   3. Debajo del diagrama vuelve a entrar por la derecha, cruza en una sola bajada y sale por
+//      la izquierda, antes de "Todo lo demás".
+//   4. En el cierre entra por la derecha y termina en su nido, mirando al título.
+// Lo que se lee ocupa todo el ancho: mientras tanto, el pez está afuera de la pantalla.
 import { HEIGHT, WIDTH } from "./fish";
 import type { Path } from "./path";
-import { findText, joinSpots, type Spot } from "./route";
+import { findText, joinSpots } from "./route";
 
-const ROOM = 1.4; // ancho libre que necesita el rulo, en largos del pez
+const ROOM = 2; // ancho libre que necesita para entrar, en largos del pez
 const LEAD = 0.25; // cuánto antes aparece y después se va, en partes de la ventana
+
+// La S del final del recorrido: a cuántos largos del menú y a qué parte del alto libre.
+const CURVE = [
+  [0.5, 0.13],
+  [1.15, 0.22],
+  [1.45, 0.37],
+  [1.2, 0.51],
+  [0.95, 0.63],
+  [1.15, 0.76],
+];
 
 // Lo que el pez no tapa. Los títulos que se despliegan no cuentan: los cruza de pasada.
 const TEXTS = "h2, h3, h4, p, li, a, button";
@@ -26,28 +36,11 @@ export function planDetail(detail: HTMLElement, nest: HTMLElement): Path {
 
   const [journey, diagrams, rest] = [...detail.querySelectorAll("article")].map(measure);
 
-  /**
-   * El lugar libre a la derecha de una parte: desde su último texto hasta el título que
-   * sigue. Con `from`, nunca más arriba de ahí.
-   */
-  function findRoom(part: Part, next: Part, width: number, from = part.top) {
-    const taken = part.content.filter(({ right }) => right > limit - width);
-    return { top: Math.max(from, ...taken.map(({ bottom }) => bottom)), bottom: next.top };
-  }
-
-  /** Un rulo: viene por arriba, baja por la izquierda y da la vuelta entera. */
-  function loop(room: { top: number; bottom: number }) {
-    const free = room.bottom - room.top;
-    const rise = Math.min(Math.max((free - height) / 3, length * 0.15), length * 0.35);
-    const reach = length * 0.33;
-    const x = limit - length * 0.42;
-    const y = room.top + height / 2 + rise * 2;
-    const spots: Spot[] = [{ x: x + reach * 0.4, y: y - rise * 1.8 }];
-    for (let degrees = 200; degrees >= -140; degrees -= 42.5) {
-      const angle = (degrees * Math.PI) / 180;
-      spots.push({ x: x + reach * Math.cos(angle), y: y + rise * Math.sin(angle) });
-    }
-    return { spots, left: x - reach * 1.4, bottom: y + rise };
+  /** El lugar libre a la derecha de una parte: desde su último texto hasta el título que sigue. */
+  function findRoom(part: Part, next: Part) {
+    const taken = part.content.filter(({ right }) => right > limit - length * ROOM);
+    const top = Math.max(part.top, ...taken.map(({ bottom }) => bottom));
+    return { top, bottom: next.top, free: next.top - top };
   }
 
   // 1. Antes del recorrido.
@@ -57,58 +50,45 @@ export function planDetail(detail: HTMLElement, nest: HTMLElement): Path {
     { x: outside.right, y: journey.top - height, at: journey.top + lead },
   ]);
 
-  // 2. Al final del recorrido.
-  const corner = findRoom(journey, diagrams, length * ROOM);
-  const turn = loop(corner);
-  const exit = Math.max((journey.bottom + diagrams.top) / 2, turn.bottom - height * 0.3);
+  // 2. Al final del recorrido. Sale por debajo de todo, también de la pantalla de la izquierda.
+  const corner = findRoom(journey, diagrams);
+  const exit = Math.max((journey.bottom + diagrams.top) / 2, corner.bottom - height * 1.2);
   const crossing = joinSpots([
-    { x: outside.right, y: corner.top + height / 2, at: Math.max(corner.top - lead, arrival.end) },
-    ...turn.spots,
-    { x: turn.left, y: (turn.bottom + exit) / 2 },
-    { x: innerWidth * 0.45, y: exit },
-    { x: innerWidth * 0.2, y: exit - height * 0.25 },
+    { x: outside.right, y: corner.top, at: Math.max(corner.top - lead, arrival.end) },
+    ...CURVE.map(([x, y]) => ({ x: limit - length * x, y: corner.top + corner.free * y })),
+    { x: limit - length * 2.4, y: exit },
+    { x: innerWidth * 0.3, y: exit },
     { x: outside.left, y: exit, at: exit + lead },
   ]);
 
-  // 3. Debajo del diagrama, hasta el nido. Si al lado de las palabras no entra el rulo pero
-  //    sí el pez, baja por ahí y lo hace después.
-  //    Al lado del diagrama no pasa nunca, aunque sea angosto y quede lugar.
+  // 3. Debajo del diagrama. Al costado no pasa nunca, aunque sea angosto y quede lugar.
   const below = Math.max(...diagrams.images.map(({ bottom }) => bottom));
-  const side = findRoom(diagrams, rest, height * 1.3, below);
-  const wide = findRoom(diagrams, rest, length * ROOM, below);
-  const isTight = wide.top - side.top > length * 1.5;
-  const descent = loop(wide);
-  const lane = limit - height * 0.6;
-  const start = side.top + height / 2;
+  const side = findRoom(diagrams, rest);
+  const top = Math.max(below, side.top);
+  const free = rest.top - top;
+  const leaving = joinSpots([
+    { x: outside.right, y: top, at: Math.max(top - lead, crossing.end) },
+    { x: limit - length * 0.55, y: top + free * 0.3 },
+    { x: innerWidth * 0.58, y: top + free * 0.6 },
+    { x: innerWidth * 0.3, y: top + free * 0.66 },
+    { x: outside.left, y: rest.top, at: rest.top + lead },
+  ]);
 
-  // Alrededor de "Todo lo demás". Si está desplegado y no queda lugar, sale de la pantalla.
-  const widest = Math.max(...rest.content.map(({ right }) => right));
-  const edge = widest + height * 1.1 < limit ? limit - height * 0.2 : outside.right;
-
-  const { left, top, bottom } = findBox(nest);
-  const home = { x: left + length / 2, y: (top + bottom) / 2 };
-  const descending = joinSpots([
-    { x: outside.right, y: start, at: Math.max(start - lead, crossing.end) },
-    ...(isTight
-      ? [
-          { x: lane, y: start + length * 0.6, at: start + length * 0.6 },
-          { x: lane, y: wide.top, at: wide.top },
-        ]
-      : []),
-    ...descent.spots,
-    { x: descent.left, y: descent.bottom, at: descent.bottom + height / 2 },
-    { x: edge, y: rest.start, at: rest.start },
-    { x: edge, y: rest.bottom, at: rest.bottom },
-    { x: home.x + length * 0.3, y: home.y - height * 0.8 },
+  // 4. En el cierre, hasta el nido.
+  const nestBox = findBox(nest);
+  const home = { x: nestBox.left + length / 2, y: (nestBox.top + nestBox.bottom) / 2 };
+  const closing = joinSpots([
+    { x: outside.right, y: home.y - height, at: Math.max(home.y - lead * 1.5, leaving.end) },
+    { x: home.x + length * 0.6, y: home.y - height * 0.5 },
     { x: home.x, y: home.y, at: home.y },
   ]);
 
   // Entre un tramo y otro está afuera de la pantalla: ahí cambia de costado sin que se vea.
-  const paths = [arrival, crossing, descending];
+  const paths = [arrival, crossing, leaving, closing];
   return {
     start: arrival.start,
-    end: descending.end,
-    find: (depth) => (paths.find(({ end }) => depth <= end) ?? descending).find(depth),
+    end: closing.end,
+    find: (depth) => (paths.find(({ end }) => depth <= end) ?? closing).find(depth),
   };
 }
 

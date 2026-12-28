@@ -32,11 +32,10 @@
   .facts {
     display: grid;
     width: fit-content;
-    max-width: none;
     margin-inline: auto;
     align-items: baseline;
     gap: var(--space-s) var(--space-l);
-    grid-template-columns: auto minmax(0, 68rem);
+    grid-template-columns: auto minmax(0, 1fr);
   }
 
   .facts :is(dt, dd) {
@@ -50,10 +49,8 @@
   }
 
   .lead {
-    max-width: 44em;
-    margin-inline: auto;
     text-align: center;
-    text-wrap: balance;
+    text-wrap: pretty; /* sin una palabra sola en el último renglón */
   }
 }
 
@@ -81,7 +78,6 @@
 
   .rest {
     display: grid;
-    max-width: 68rem;
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -58,6 +58,54 @@ for (const id of skinIds) {
       }
     });
 
+    test("CA15: los nombres entran en las tarjetas del mapa, sin cortarse", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const language of ["", "/en"]) {
+        await page.goto(language + path + detailPath("donatrack"));
+        await page.evaluate(() => document.fonts.ready);
+        for (const width of [1024, 1280, 1690]) {
+          await page.setViewportSize({ width, height: 900 });
+          const cut = await page.locator("#clases").evaluate((section) => {
+            for (const panel of section.querySelectorAll<HTMLElement>("[role=tabpanel]")) {
+              panel.hidden = false;
+            }
+            const names = [...section.querySelectorAll<HTMLElement>("[data-package] strong")];
+            const isCut = (name: HTMLElement) => {
+              const card = name.closest("button")!;
+              const range = document.createRange();
+              range.selectNodeContents(name);
+              const [text, box] = [range, card].map((each) => each.getBoundingClientRect());
+              const isInside = text.left > box.left + 2 && text.right < box.right - 2;
+              return !isInside || card.scrollHeight > card.clientHeight + 1;
+            };
+            return names.filter(isCut).map(({ innerText }) => innerText);
+          });
+          expect(cut, `${language || "/es"} a ${width} px`).toEqual([]);
+        }
+      }
+    });
+
+    test("CA16: los textos usan todo el ancho de su contenedor", async ({ page }) => {
+      await page.setViewportSize({ width: 1690, height: 900 });
+      for (const project of ["dashboard", "donatrack"]) {
+        await page.goto(path + detailPath(project));
+        const narrow = await page.locator("main").evaluate((main) => {
+          for (const fold of main.querySelectorAll("details")) fold.open = true;
+          const texts = ".summary p, .lead, .telling, .did, .rest, .inside > *, details > ul";
+          return [...main.querySelectorAll<HTMLElement>(texts)]
+            .filter((text) => {
+              const parent = getComputedStyle(text.parentElement!);
+              const sides = parseFloat(parent.paddingLeft) + parseFloat(parent.paddingRight);
+              const free = text.parentElement!.clientWidth - sides;
+              const isColumn = parent.gridTemplateColumns.includes(" "); // ahí lo reparte la grilla
+              return text.checkVisibility() && !isColumn && text.offsetWidth < free - 2;
+            })
+            .map(({ className, innerText }) => `${className}: ${innerText.slice(0, 40)}`);
+        });
+        expect(narrow, project).toEqual([]);
+      }
+    });
+
     test("CA6: si un diagrama no se descarga, se puede volver a intentar", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path + detailPath("donatrack"));

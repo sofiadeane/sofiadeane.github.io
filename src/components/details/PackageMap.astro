@@ -44,7 +44,12 @@ const list = packages.map((each) => ({
 }));
 ---
 
-<div class="map" style={{ "--ratio": `${map.width} / ${map.height}` }} data-map data-stop>
+<div
+  class="map"
+  style={{ "--ratio": `${map.width} / ${map.height}`, "--units": map.width }}
+  data-map
+  data-stop
+>
   <svg class="lines" aria-hidden="true">
     <defs>
       <marker
@@ -146,10 +151,15 @@ const list = packages.map((each) => ({
     list-style: none;
   }
 
+  /* Cada tarjeta es tan ancha como necesite su nombre. */
   .map ul {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-m);
-    grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  }
+
+  .map li {
+    flex: 1 1 10rem;
   }
 
   button {
@@ -166,7 +176,6 @@ const list = packages.map((each) => ({
     font: var(--size-small) / 1.3 var(--font-label);
     gap: var(--space-s);
     justify-items: center;
-    overflow-wrap: anywhere;
     text-align: center;
   }
 
@@ -207,7 +216,6 @@ const list = packages.map((each) => ({
 
   .words {
     display: grid;
-    max-width: 60rem;
     padding-block: var(--space-m);
     font-size: var(--size-small);
     gap: 0.7em;
@@ -219,6 +227,7 @@ const list = packages.map((each) => ({
     .map {
       width: min(100%, 85svh * var(--ratio));
       aspect-ratio: var(--ratio);
+      container-type: inline-size;
       justify-self: center;
     }
 
@@ -241,6 +250,9 @@ const list = packages.map((each) => ({
 
     button {
       padding: var(--space-s);
+      /* Si el mapa se achica, la letra también: así el nombre entra siempre en su tarjeta, que
+         tiene el ancho justo (LETTER, en scripts/arrange-map.mjs). */
+      font-size: min(var(--size-small), 17 / var(--units) * 100cqw);
       gap: 0.25rem;
       grid-template-rows: auto minmax(0, 1fr) auto;
     }
