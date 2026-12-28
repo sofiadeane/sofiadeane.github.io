@@ -7,10 +7,8 @@ import { speak } from "../../data/languages";
 import Card from "./Card.astro";
 import Figure from "./Figure.astro";
 
-const { language, t, nameOf } = speak(Astro.currentLocale);
+const { language, t, nameOf, langOf } = speak(Astro.currentLocale);
 const { dayName } = wordsIn(language);
-/** Un commit que todavía no se clasificó solo está en español: así lo sabe un lector de pantalla. */
-const langOf = (text: string) => (language !== "es" && nameOf(text) === text ? "es" : undefined);
 const nameIn = (list: { id: string; name: string }[], id: string) =>
   t(list.find((item) => item.id === id)?.name ?? "");
 ---

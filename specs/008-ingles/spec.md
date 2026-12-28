@@ -52,14 +52,15 @@ Al principio estaba en el menú. Se elige una sola vez, al llegar, y ahí le qui
 
 Valen los de las otras specs que hablan de todas las páginas. Además:
 
-| N.º | Dado                                              | Cuando                         | Entonces                                                      |
-| --- | ------------------------------------------------- | ------------------------------ | ------------------------------------------------------------- |
-| CA1 | Cualquier página en inglés                        | se lee entera                  | no queda ningún texto en español                              |
-| CA2 | Cualquier página de una skin                      | se cambia el idioma arriba     | se abre la misma página, en la misma skin y en el otro idioma |
-| CA3 | Cualquier página, en una computadora o un celular | se abre                        | el cambio de idioma se ve sin bajar ni abrir el menú          |
-| CA4 | Cualquier página en inglés                        | se toca un enlace interno      | se sigue en inglés                                            |
-| CA5 | La entrada                                        | se cambia el idioma            | se abre la entrada en el otro idioma                          |
-| CA6 | Cualquier página                                  | la lee un buscador o un lector | sabe en qué idioma está y cuál es la misma página en el otro  |
-| CA7 | Un texto nuevo en español                         | le falta la traducción         | la web no se construye y dice qué texto falta                 |
-| CA8 | Cualquier página en inglés                        | se abre a 360 y a 1280 px      | entra en la pantalla y no tiene errores de accesibilidad      |
-| CA9 | El dashboard en inglés                            | se filtra                      | los números, las fechas y los avisos siguen en inglés         |
+| N.º  | Dado                                              | Cuando                         | Entonces                                                      |
+| ---- | ------------------------------------------------- | ------------------------------ | ------------------------------------------------------------- |
+| CA1  | Cualquier página en inglés                        | se lee entera                  | no queda ningún texto en español                              |
+| CA2  | Cualquier página de una skin                      | se cambia el idioma arriba     | se abre la misma página, en la misma skin y en el otro idioma |
+| CA3  | Cualquier página, en una computadora o un celular | se abre                        | el cambio de idioma se ve sin bajar ni abrir el menú          |
+| CA4  | Cualquier página en inglés                        | se toca un enlace interno      | se sigue en inglés                                            |
+| CA5  | La entrada                                        | se cambia el idioma            | se abre la entrada en el otro idioma                          |
+| CA6  | Cualquier página                                  | la lee un buscador o un lector | sabe en qué idioma está y cuál es la misma página en el otro  |
+| CA7  | Un texto nuevo en español                         | le falta la traducción         | la web no se construye y dice qué texto falta                 |
+| CA8  | Cualquier página en inglés                        | se abre a 360 y a 1280 px      | entra en la pantalla y no tiene errores de accesibilidad      |
+| CA9  | El dashboard en inglés                            | se filtra                      | los números, las fechas y los avisos siguen en inglés         |
+| CA10 | Un cambio nuevo del dashboard, sin traducir       | se publica la web              | se ve en español, marcado como tal, y no frena la publicación |
