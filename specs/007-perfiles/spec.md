@@ -28,7 +28,7 @@ Tres páginas en cada skin, con los mismos proyectos en otro orden. Datos suma u
 | UX/UI      | `/moderna/proyectos/ux-ui/`      |
 
 - **Los proyectos** van ordenados por cuántas contribuciones tienen en esa área.
-- **Lo que hizo en esa área** queda a la vista. El resto sigue en un desplegable, "Otras contribuciones".
+- **Lo que hizo en esa área** va primero. El resto sigue abajo, hasta el alto de las capturas, y completo en el detalle de cada proyecto.
 - **La experiencia y la formación** del área van al final.
 - **Cuatro enlaces** debajo del título, "Todos", "Datos", "Full stack" y "UX/UI", también en la página de todos los proyectos.
 
@@ -72,7 +72,7 @@ Valen los de la [spec 003](../003-proyectos/spec.md) que hablan de la página de
 | --- | ---------------------- | ---------------------------- | ----------------------------------------------------------------------------------- |
 | CA1 | La página de proyectos | se toca un área              | se abre la página de esa área, en la misma skin, y queda marcada                    |
 | CA2 | La página de un área   | se miran los proyectos       | están los cuatro, más el propio en Datos, y primero va el que tiene más de esa área |
-| CA3 | La página de un área   | se mira un proyecto          | lo que Sofía hizo en esa área se ve sin desplegar nada                              |
+| CA3 | La página de un área   | se mira un proyecto          | lo que Sofía hizo en esa área va antes que el resto                                 |
 | CA4 | La página de un área   | se toca otra manera de verla | se abre la misma área en la otra skin                                               |
 | CA5 | La página de un área   | se mira el menú              | "Proyectos" está marcado                                                            |
 | CA6 | Cualquier área         | se llega al final            | están la experiencia y los estudios de esa área                                     |

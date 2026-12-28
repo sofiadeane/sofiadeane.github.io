@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { sections } from "../src/data/sections";
 import { skins, type SkinId } from "../src/data/skins";
+import { removeLeftovers } from "./leftovers";
 
 const phone = { width: 360, height: 640 };
 const desktop = { width: 1280, height: 720 };
@@ -44,6 +45,7 @@ for (const [id, skin] of Object.entries(skins) as [SkinId, (typeof skins)[SkinId
         await page.setViewportSize({ width, height });
         for (const url of urls) {
           await page.goto(url);
+          await removeLeftovers(page);
           const list = await boxOf(menuOf(page).locator("ul:visible"));
           expect(list.y).toBeGreaterThanOrEqual(0);
 

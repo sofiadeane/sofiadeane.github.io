@@ -79,8 +79,7 @@
 }
 
 /* Los botones: al pasar el mouse se hunden sobre su sombra, sin cambiar de color. */
-[data-skin="medium"]
-  :is(.audience a, .contact a, .featured .more, .area-nav a, .project-detail .links a) {
+[data-skin="medium"] :is(.audience a, .contact a, .featured .more, .area-nav a, .project-links a) {
   box-shadow: var(--shadow) var(--shadow) 0 var(--color-text);
 
   &,

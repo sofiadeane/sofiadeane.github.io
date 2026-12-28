@@ -1,7 +1,7 @@
 // La zambullida del pez. Los criterios están en specs/002-skins.
 import { expect, test, type Page } from "@playwright/test";
 import { skins } from "../src/data/skins";
-import { fishBox } from "./fish";
+import { coveredText, fishBox, greenPixels } from "./fish";
 
 const { path } = skins.disruptive;
 const pauseButton = (page: Page) => page.getByRole("button", { name: "Pausar" });
@@ -45,6 +45,66 @@ test("CA3: al bajar, el pez se hunde y desaparece; al subir, vuelve", async ({ p
   await page.evaluate(() => scrollTo(0, 0));
   await expect.poll(() => visibleFish(page)).toBeGreaterThan(5000);
 });
+
+test("CA17: ya hundido, el pez no aparece debajo del código, tampoco bajando rápido", async ({
+  page,
+}) => {
+  await page.goto(path);
+  await expect(pauseButton(page)).toBeVisible();
+  await expect.poll(async () => (await fishBox(page)).left).toBeLessThan(Infinity);
+
+  const depths = page.locator("[data-depths]");
+  for (const block of ["end", "start"] as const) {
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await expect.poll(async () => (await fishBox(page)).left).toBeLessThan(Infinity);
+    // De un salto, como quien baja rápido: no se dibuja ni un píxel, ni siquiera tapado.
+    await depths.evaluate(
+      (depths, block) => depths.scrollIntoView({ block, behavior: "instant" }),
+      block,
+    );
+    expect((await fishBox(page)).left).toBe(Infinity);
+  }
+});
+
+for (const [url, width, height] of [
+  [path, 1440, 900],
+  [`/en${path}`, 1280, 720],
+  [path, 360, 760],
+] as const) {
+  test(`CA18: en ${url}, a ${width} px, el pez cruza entre los proyectos sin tocar un texto`, async ({
+    page,
+  }) => {
+    test.slow(); // espera a que llegue nadando a cada lugar
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    await expect(page.getByRole("button", { name: /Pausar|Pause/ })).toBeVisible();
+
+    const waters = await page.locator("[data-water]").all();
+    expect(waters.length).toBeGreaterThan(1);
+    const goTo = async (y: number) => {
+      await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), y - height / 2);
+      await page.waitForTimeout(1500);
+    };
+    const places = await page.locator("[data-water]").evaluateAll((waters) =>
+      waters.map((water) => {
+        const { top, height } = water.getBoundingClientRect();
+        return { top: top + scrollY, height };
+      }),
+    );
+
+    for (const [i, { top, height }] of places.entries()) {
+      for (const share of [-0.5, 0, 0.5, 1, 1.5]) {
+        await goTo(top + height * share);
+        const fish = await fishBox(page);
+        if (fish.left === Infinity) continue; // está afuera de la pantalla
+        for (const area of [".featured", ".audience"]) {
+          expect(await coveredText(page, fish, area), `agua ${i}, a ${share}`).toBe(0);
+        }
+        if (share === 0.5) expect(await greenPixels(page, waters[i])).toBeGreaterThan(300);
+      }
+    }
+  });
+}
 
 test("CA13: el pez se inclina hacia el mouse, sin achicarse ni tapar el título", async ({
   page,

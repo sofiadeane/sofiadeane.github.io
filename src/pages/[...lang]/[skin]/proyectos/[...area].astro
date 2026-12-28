@@ -65,11 +65,11 @@ const hasImages = ({ images }: Project) => images.length > 0;
               <ProjectImages
                 images={project.images}
                 stamped={hasStamps ? coverOf(project) : undefined}
-                sizes="(orientation: landscape) 42vw, 100vw"
+                sizes="(orientation: landscape) 45vw, 100vw"
               />
             </div>
           )}
-          <ProjectStory project={project} area={area} />
+          <ProjectStory skin={skin} project={project} area={area} />
         </article>
       </>
     ))}
@@ -119,22 +119,21 @@ const hasImages = ({ images }: Project) => images.length > 0;
     gap: var(--space-l);
   }
 
-  /* La captura de un lado y el texto del otro; en el proyecto siguiente, al revés. */
+  /* La captura de un lado y el texto del otro; en el proyecto siguiente, al revés. El texto
+     nunca es más alto que las capturas: lo que no entra queda en el detalle (ProjectStory). */
   @media (orientation: landscape) and (min-width: 50rem) {
     article {
       --images: 1;
       --text: 2;
 
-      column-gap: clamp(2rem, 6vw, 8rem);
-      grid-template-columns: 5fr 6fr;
+      column-gap: clamp(1.5rem, 5vw, 8rem);
+      grid-template-columns: 1fr 1fr;
       grid-template-rows: auto auto 1fr;
     }
 
     article:nth-of-type(even) {
       --images: 2;
       --text: 1;
-
-      grid-template-columns: 6fr 5fr;
     }
 
     article > :global(*) {

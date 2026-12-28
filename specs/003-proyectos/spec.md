@@ -35,10 +35,12 @@ Cada proyecto muestra siempre lo mismo, en este orden:
 | Nombre      | ¿Cómo se llama y de qué área es?                                   |
 | Problema    | ¿Qué le pasaba a quién?                                            |
 | Imágenes    | ¿Cómo se ve? Una o dos capturas, en las tres skins                 |
-| Qué hizo    | ¿Qué hizo Sofía? Seis puntos con su evidencia, en un desplegable   |
+| Qué hizo    | ¿Qué hizo Sofía? Los puntos que entran al lado de las capturas     |
 | Contexto    | ¿Sola o en equipo? ¿De cuántas personas? ¿Dónde? ¿En qué estado?   |
 | Tecnologías | ¿Con qué se hizo? Solo lo que ella usó                             |
 | Enlaces     | ¿Dónde se ve? El código y, si existe, la versión que se puede usar |
+
+**El texto nunca es más alto que las capturas.** Lo que no entra se lee en "Ver más", que lleva al [detalle del proyecto](../009-detalle/spec.md): ahí está todo lo que hizo, con su evidencia. En una pantalla más ancha entran más puntos; después de los puntos van el contexto y las tecnologías. En el celular, donde el texto va abajo de las capturas, quedan los dos primeros puntos.
 
 Al final de la página están los tres botones de públicos. Llevan a la misma página en otra skin, así la prueba de concepto se ve también con contenido más largo.
 
@@ -138,7 +140,7 @@ Cada captura demuestra un punto del relato y lleva un epígrafe. Son dos como m�
 | ---------------------------- | ----------------------------------------- | -------------------------------------------------------- |
 | UTN.BA Helper                | Antes: el plan por nivel, solo para mirar | Después: una materia mientras se arrastra de 2027 a 2028 |
 | Rediseño Red por la Infancia | Antes: la portada actual                  | Después: el concepto de la portada nueva                 |
-| DonaTrack                    | El recorrido de una donación              | No lleva                                                 |
+| DonaTrack                    | El recorrido de una donación              | El panel de camiones, con datos inventados               |
 | Código a Voluntad            | La portada                                | La mensajería, con datos inventados                      |
 | Guía de estudio de AM2       | La portada                                | Un ejercicio con su gráfico en 3D                        |
 
@@ -181,8 +183,8 @@ Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002
 | N.º  | Dado                                                       | Cuando                                    | Entonces                                                                                 |
 | ---- | ---------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------- |
 | CA1  | Cualquiera de las tres portadas                            | se toca el enlace a proyectos             | se abre la página de proyectos de esa misma skin                                         |
-| CA2  | La página de proyectos                                     | se lee un proyecto                        | están el problema, qué hizo Sofía, el contexto y los enlaces                             |
-| CA3  | Un proyecto en equipo                                      | se lee qué hizo Sofía                     | dice "Algunas de mis contribuciones" y cada punto enlaza su evidencia                    |
+| CA2  | La página de proyectos, en una pantalla muy ancha          | se lee un proyecto                        | están el problema, qué hizo Sofía, el contexto y los enlaces                             |
+| CA3  | Un proyecto en equipo                                      | se lee qué hizo Sofía                     | dice "Algunas de mis contribuciones" y su evidencia está enlazada en el detalle          |
 | CA4  | Cualquier proyecto                                         | se lee su contexto                        | dice si fue individual o de cuántas personas, y en qué estado está                       |
 | CA5  | La página de proyectos en cualquier skin                   | se toca otro público                      | se abre la misma página en la otra skin                                                  |
 | CA6  | Los enlaces de evidencia                                   | corre la revisión de enlaces              | todos abren                                                                              |
@@ -199,11 +201,13 @@ Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002
 | CA17 | Cualquier página de una skin                               | se llega a los botones de públicos        | una línea los separa de lo anterior                                                      |
 | CA18 | Los proyectos o un área en la única, en una pantalla ancha | el pez termina de cruzar un tramo de agua | queda detrás de las capturas del proyecto que sigue o, si no tiene, fuera de la pantalla |
 | CA19 | Cualquier página interna de la única                       | se mira un texto                          | va delante del pez y no tiene un fondo propio                                            |
+| CA20 | Los proyectos o un área, con las capturas al lado          | se mira un proyecto                       | el texto termina antes que las capturas, sin puntos cortados ni títulos solos            |
+| CA21 | Los proyectos o un área, en el celular                     | se mira un proyecto                       | se ven los dos primeros puntos                                                           |
 
 ## Decidido por Sofía
 
 - Los proyectos van también en la portada, y alternan los lados.
-- Lo que hizo en cada uno va en un desplegable, para que la página no quede tan larga.
+- El texto de cada proyecto nunca sobrepasa sus capturas. Lo que sobra queda en su detalle. Reemplaza al desplegable.
 - En la única, el tipo de proyecto va siempre resaltado y la pausa es un botón redondo.
 - Seis puntos por proyecto, y se aclara que son solo algunas de las contribuciones. En AM2, que es individual, son cinco y dice "Qué hice".
 - Los proyectos abiertos primero; después, del más reciente al más viejo.

@@ -1,54 +1,37 @@
 ---
-// El detalle de un proyecto, igual en todas las skins: qué hizo Sofía, en qué
-// contexto y con qué. En la página de un área, lo de esa área queda a la vista. Los colores y las letras los pone cada skin.
+// Lo que cuenta cada proyecto en la página de proyectos, igual en todas las skins: qué hizo
+// Sofía, en qué contexto y con qué. Es un resumen: al lado de las capturas nunca es más alto
+// que ellas. Lo que no entra se lee en "Ver más", con los enlaces a la evidencia. En la página
+// de un área, lo de esa área va primero. Los colores y las letras los pone cada skin.
 import { contributionsIn, type Area } from "../data/areas";
 import { speak } from "../data/languages";
 import type { Project } from "../data/projects";
+import type { SkinId } from "../data/skins";
 import Contributions from "./Contributions.astro";
+import ProjectFacts from "./ProjectFacts.astro";
+import ProjectLinks from "./ProjectLinks.astro";
 
 interface Props {
+  skin: SkinId;
   project: Project;
   area?: Area;
 }
 
-const { project, area } = Astro.props;
+const { skin, project, area } = Astro.props;
 const { t } = speak(Astro.currentLocale);
-const { contributionsTitle, contributions, context, technologies, links } = project;
+const { contributionsTitle, contributions, images } = project;
 const featured = area ? contributionsIn(area.id, project) : [];
 const others = contributions.filter((contribution) => !featured.includes(contribution));
+const list = [...featured, ...others].map(({ text }) => ({ text }));
 ---
 
 <div class="project-detail">
-  {area && featured.length > 0 && (
-    <div>
-      <h3>{`${t("Lo que hice en")} ${t(area.title)}`}</h3>
-      <Contributions list={featured} />
-    </div>
-  )}
-
-  {others.length > 0 && (
-    <details>
-      <summary>{t(featured.length > 0 ? "Otras contribuciones" : contributionsTitle)}</summary>
-      <Contributions list={others} />
-    </details>
-  )}
-
-  <dl>
-    <dt>{t("Contexto")}</dt>
-    <dd>{t(context)}</dd>
-    <dt>{t("Tecnologías")}</dt>
-    <dd>{technologies.map((name) => (name.includes("Chrome") ? t(name) : name)).join(", ")}</dd>
-  </dl>
-
-  {links.length > 0 && (
-    <ul class="links">
-      {links.map(({ label, href }) => (
-        <li>
-          <a href={href}>{t(label)}</a>
-        </li>
-      ))}
-    </ul>
-  )}
+  <div class:list={["summary", { limited: images.length > 0 }]}>
+    <h3>{t(contributionsTitle)}</h3>
+    <Contributions list={list} />
+    <ProjectFacts project={project} />
+  </div>
+  <ProjectLinks skin={skin} project={project} />
 </div>
 
 <style>
@@ -58,77 +41,52 @@ const others = contributions.filter((contribution) => !featured.includes(contrib
     gap: var(--space-l);
   }
 
-  /* Lo que hizo Sofía se despliega: así la página se recorre rápido. */
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 44px;
-    border-block: var(--line);
-    cursor: pointer;
-    font: 700 var(--size-text) / 1.3 var(--font-label);
-    gap: var(--space-m);
-    list-style: none; /* sin el triángulo del navegador */
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary::after {
-    padding-right: var(--space-s);
-    content: "+" / "";
-    font-size: 1.5em;
-    line-height: 1;
-  }
-
-  [open] summary::after {
-    content: "–" / "";
-  }
-
-  h3,
-  dt {
-    margin: 0 0 var(--space-s);
+  h3 {
+    margin: 0;
     font: 700 var(--size-small) / 1.4 var(--font-label);
   }
 
-  dl {
-    max-width: 44em;
-    margin: 0;
+  .summary > :global(dl) {
+    padding-top: var(--space-l);
   }
 
-  dd {
-    margin: 0;
+  /* Las capturas arriba y el texto abajo: alcanza con lo principal. */
+  @media (orientation: portrait) or (max-width: 49.99rem) {
+    .limited :global(li:nth-child(n + 3)),
+    .limited > :global(dl) {
+      display: none;
+    }
   }
 
-  dd + dt {
-    margin-top: var(--space-m);
-  }
+  /* Las capturas al lado: su alto es el límite. Funciona como las columnas de un diario: el
+     punto que no entra pasa entero a una segunda columna, que queda fuera de la vista. */
+  @media (orientation: landscape) and (min-width: 50rem) {
+    .project-detail {
+      grid-template-rows: 1fr auto;
+      gap: 0;
+    }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-m);
-    list-style: none;
-  }
+    .limited {
+      columns: 1;
+      column-fill: auto;
+      container-type: size; /* toma el alto que dejan las capturas, sin estirarlo */
+      overflow: clip;
+    }
 
-  .links a {
-    display: grid;
-    min-height: 44px;
-    padding: 0 var(--space-m);
-    border: var(--line);
-    font: 700 var(--size-small) var(--font-label);
-    place-items: center;
-    text-decoration: none;
-  }
+    .limited :global(ul) {
+      display: block; /* Safari no sabe repartir una grilla en columnas */
+    }
 
-  :is(a, summary):hover {
-    background: var(--color-hover);
-    color: var(--color-on-hover);
-  }
+    .limited :global(:is(li, dl)) {
+      padding-bottom: 0.7em; /* así el último queda separado de los botones */
+      break-inside: avoid;
+    }
 
-  :is(a, summary):focus-visible {
-    outline-color: currentColor;
-    outline-offset: 2px;
+    /* Si no hay lugar para el título y un punto, va solo el problema. */
+    @container (max-height: 10em) {
+      .limited > :global(:is(h3, ul, dl)) {
+        display: none;
+      }
+    }
   }
 </style>

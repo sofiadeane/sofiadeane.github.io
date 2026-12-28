@@ -19,3 +19,4 @@ Salen del [plan](plan.md). Cada una deja el sitio funcionando.
 - [x] 15. Los textos de la única, sin fondo negro
 - [x] 16. Sofía revisa los cambios
 - [x] 17. AM2 pasa a ser un proyecto formal, con su problema y dos capturas
+- [x] 18. El texto nunca es más alto que las capturas: lo que sobra queda en el detalle. DonaTrack suma el panel de camiones

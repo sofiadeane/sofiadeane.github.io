@@ -107,9 +107,13 @@ export async function startDive(
       }
     }
 
-    // 4. El líquido se dibuja encima: lo que queda debajo no se ve.
+    // 4. El líquido se dibuja encima: lo que queda debajo no se ve. Mientras el pez se
+    //    hunde, tapa hasta el final de la ventana, porque es más largo que la sección. Ya
+    //    hundido deja de dibujarse: más abajo aparece el que acompaña.
+    const isDiving = progress < 1;
+    diver.visible = isDiving;
     liquid.step(delta, surface);
-    liquid.draw(surface);
+    liquid.draw(surface, isDiving);
   }
 
   /** La postura para mirar al puntero desde ese lugar. Sin mouse, mira derecho. */

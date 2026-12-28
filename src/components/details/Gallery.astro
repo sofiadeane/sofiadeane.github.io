@@ -1,0 +1,330 @@
+---
+// Las pantallas de un proyecto y, si hay, su video. La del centro se ve grande y las de al
+// lado se asoman (scripts/details/gallery.ts). Sin JavaScript es una tira que se desliza, y
+// el video se abre en YouTube.
+import type { Detail } from "../../data/details/types";
+import type { ProjectImage } from "../../data/projects";
+import Screenshot from "../Screenshot.astro";
+
+interface Props {
+  name: string;
+  images: ProjectImage[];
+  video?: Detail["video"];
+}
+
+const { name, images, video } = Astro.props;
+const slides = [
+  ...(video ? [{ file: video.poster, alt: "", caption: video.label, isVideo: true }] : []),
+  ...images.map((image) => ({ ...image, isVideo: false })),
+];
+---
+
+<section class="gallery" aria-label={`Pantallas de ${name}`} data-gallery>
+  <ul class="track" tabindex="0" aria-label="Pantallas" data-track>
+    {slides.map(({ file, alt, caption, isVideo }, i) => {
+      const picture = (
+        <Screenshot
+          file={file}
+          alt={alt}
+          sizes="(min-width: 50rem) 62vw, 88vw"
+          loading={i < 2 ? "eager" : "lazy"}
+        />
+      );
+      return (
+        <li>
+          <figure>
+            <div class="screen">
+              {isVideo && video ? (
+                <a
+                  class="video"
+                  href={`https://www.youtube.com/watch?v=${video.id}`}
+                  aria-label="Ver el video (YouTube)"
+                  data-video={video.id}
+                  data-title={`${name}: ${caption}`}
+                >
+                  {picture}
+                  <span class="play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                    Ver el video
+                  </span>
+                </a>
+              ) : (
+                picture
+              )}
+            </div>
+            <figcaption>{caption}</figcaption>
+          </figure>
+        </li>
+      );
+    })}
+  </ul>
+
+  {slides.length > 1 && (
+    <div class="controls">
+      <button type="button" data-step aria-label="Pantalla anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <ul class="thumbs">
+        {slides.map(({ file, caption, isVideo }) => (
+          <li>
+            <button type="button" data-thumb aria-label={caption}>
+              <Screenshot file={file} alt="" sizes="5rem" />
+              {isVideo && (
+                <svg class="play-small" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button type="button" data-step aria-label="Pantalla siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  )}
+</section>
+
+<script>
+  import { startGallery } from "../../scripts/details/gallery";
+
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach(startGallery);
+</script>
+
+<style>
+  .gallery {
+    /* La captura entra en la primera pantalla, debajo del título. */
+    --slide: min(0.8 * var(--page-width), 54svh * 5 / 3);
+    --side: calc((var(--page-width) - var(--slide)) / 2);
+
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    padding: var(--space-m) calc(var(--side) + var(--room)) var(--space-s) var(--side);
+    gap: var(--space-l);
+    list-style: none;
+    scroll-padding-inline: var(--side) calc(var(--side) + var(--room));
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .track:focus-visible {
+    outline-color: currentColor;
+  }
+
+  .track > li {
+    flex: none;
+    width: var(--slide);
+    scroll-snap-align: center;
+  }
+
+  /* Con JavaScript, las de los costados se achican y se apagan. */
+  .track:has(.is-current) > li {
+    cursor: pointer;
+  }
+
+  .track > .is-current {
+    cursor: auto;
+  }
+
+  .track:has(.is-current) > li:not(.is-current) .screen {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+
+  .track:has(.is-current) > li:not(.is-current) figcaption {
+    visibility: hidden;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .screen {
+    overflow: hidden;
+    border: var(--line);
+    aspect-ratio: 5 / 3;
+    background: var(--color-background);
+  }
+
+  .screen :global(:is(img, iframe)) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  figcaption {
+    padding-top: var(--space-m);
+    font: var(--size-small) / 1.4 var(--font-label);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .video:not([hidden]) {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+
+  .play {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    padding: 0.5em 1.1em 0.5em 0.6em;
+    border: var(--line);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    font: 700 var(--size-text) var(--font-label);
+    gap: 0.3em;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  .play svg {
+    width: 2em;
+    fill: currentColor;
+  }
+
+  .video:hover .play {
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+
+  .controls {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 calc(var(--space-l) + var(--room)) 0 var(--space-l);
+    gap: var(--space-m);
+  }
+
+  .gallery:has(.is-current) .controls {
+    display: flex;
+  }
+
+  .thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+    list-style: none;
+  }
+
+  button {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 3px;
+  }
+
+  [data-step] {
+    display: grid;
+    width: 48px;
+    flex: none;
+    border: var(--line);
+    aspect-ratio: 1;
+    background: var(--color-background);
+    place-items: center;
+  }
+
+  [data-step] svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+  }
+
+  [data-step]:not(:disabled):hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  [data-step]:disabled {
+    cursor: default;
+    opacity: 0.3;
+  }
+
+  [data-thumb] {
+    overflow: hidden;
+    width: 4.75rem;
+    aspect-ratio: 5 / 3;
+    opacity: 0.6;
+  }
+
+  [data-thumb]:is(:hover, [aria-current="true"]) {
+    opacity: 1;
+  }
+
+  [data-thumb][aria-current="true"] {
+    outline: 3px solid;
+    outline-offset: 2px;
+  }
+
+  [data-thumb] :global(img) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .play-small {
+    position: absolute;
+    width: 1.75rem;
+    background: var(--color-highlight);
+    border-radius: 50%;
+    fill: var(--color-on-highlight);
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* En el celular alcanza con las flechas: las miniaturas ocuparían dos filas. */
+  @media (max-width: 40rem) {
+    .gallery {
+      --slide: 0.84 * var(--page-width);
+    }
+
+    .track {
+      gap: var(--space-m);
+    }
+
+    .thumbs {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .screen {
+      transition: 300ms;
+      transition-property: opacity, transform;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

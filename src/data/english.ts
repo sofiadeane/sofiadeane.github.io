@@ -120,12 +120,12 @@ export const english: Record<string, string> = {
   "Qué hice": "What I did",
   "Algunas de mis contribuciones": "Some of my contributions",
   "Lo que hice en": "What I did in",
-  "Otras contribuciones": "Other contributions",
   Contexto: "Context",
   Tecnologías: "Technologies",
   Cambio: "Commit",
   Código: "Code",
   Probar: "Try it (in Spanish)",
+  "Ver más": "See more (in Spanish)",
   "Caso de estudio": "Case study (in Spanish)",
   Proceso: "Process (in Spanish)",
 
@@ -229,6 +229,9 @@ export const english: Record<string, string> = {
   "Página “Cómo funciona”, con los cinco pasos de una donación: llevás, se asigna, se prepara, viaja y la confirman.":
     "“How it works” page, with the five steps of a donation: you drop it off, it’s assigned, prepared, shipped and confirmed.",
   "El recorrido de una donación, paso a paso.": "The journey of a donation, step by step.",
+  "Panel de camiones: la capacidad de la flota, un buscador, una tarjeta por camión y, al lado, la ficha del que está en ruta con su carga y sus paradas.":
+    "Truck dashboard: fleet capacity, a search box, one card per truck and, beside them, the details of the one on the road with its load and its stops.",
+  "El panel de camiones, con datos inventados.": "The truck dashboard, with made-up data.",
 
   // Guía de estudio de AM2
   "Guía de estudio de AM2": "Calculus II study guide",
@@ -236,7 +239,7 @@ export const english: Record<string, string> = {
   "En la facultad nos compartimos los apuntes, pero cuesta estudiar de un PDF eterno. Y en Análisis Matemático 2 hay temas que un gráfico fijo no alcanza a explicar.":
     "At university we share our notes, but it’s hard to study from an endless PDF. And in Calculus II, some topics need more than a static graph.",
   "Los apuntes, escritos como si se los explicara a otra persona: así aprendo mejor yo y se entiende qué hay que saber en cada paso.":
-    "The notes, written as if I were explaining them to someone else: that’s how I learn best, and it makes clear what you need to know at each step.",
+    "The notes, written as if I were explaining them to someone: I learn best that way, and each step says what you need to know.",
   "Gráficos en 3D para girar y explorar, dentro de los ejercicios resueltos.":
     "3D graphs to rotate and explore, inside the worked examples.",
   "Exploradores de los teoremas de Green, Stokes y Gauss, que muestran el cálculo mientras se mueve la figura.":

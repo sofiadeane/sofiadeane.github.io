@@ -1,0 +1,75 @@
+---
+// Todo lo que hizo Sofía en un proyecto, cambio por cambio y con su código. Son los mismos
+// datos del dashboard: se actualizan solos cada vez que se publica la web. Si el dashboard
+// todavía no tiene cambios de ese proyecto, no se ve.
+import { changes } from "../../data/dashboard";
+import { dayName } from "../../data/dashboard/dates";
+import { changeTypes, states } from "../../data/dashboard/summary";
+import Fold from "../Fold.astro";
+
+interface Props {
+  project: string;
+}
+
+const own = changes.filter(({ project }) => project === Astro.props.project);
+const groups = changeTypes
+  .map(({ id, name }) => ({ name, list: own.filter(({ type }) => type === id) }))
+  .filter(({ list }) => list.length > 0);
+const stateOf = (id: string) => states.find((state) => state.id === id)?.name;
+---
+
+{own.length > 0 && (
+  <Fold title={`Mis ${own.length} cambios, con su código`}>
+    <div class="groups">
+      <p>Los clasificó una IA leyendo el código. Cada uno lleva al cambio original en GitHub.</p>
+      {groups.map(({ name, list }) => (
+        <Fold title={`${name} (${list.length})`}>
+          <ul>
+            {list.map(({ text, href, note, date, state }) => (
+              <li>
+                <a href={href}>{text}</a>
+                <small>
+                  {[dayName(date), state !== "merged" && stateOf(state), note]
+                    .filter(Boolean)
+                    .join(", ")}
+                </small>
+              </li>
+            ))}
+          </ul>
+        </Fold>
+      ))}
+    </div>
+  </Fold>
+)}
+
+<style>
+  .groups {
+    padding: var(--space-m) 0 var(--space-m) var(--space-l);
+  }
+
+  p {
+    padding-bottom: var(--space-m);
+  }
+
+  ul {
+    display: grid;
+    padding-block: var(--space-m);
+    gap: var(--space-m);
+    list-style: none;
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 2px;
+  }
+
+  small {
+    display: block;
+    font: var(--size-small) / 1.4 var(--font-label);
+  }
+</style>

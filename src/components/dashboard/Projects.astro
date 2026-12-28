@@ -4,10 +4,17 @@ import { curve } from "../../charts/curve";
 import { activity } from "../../data/dashboard";
 import { monthOf, totalBy, type Figure as FigureName } from "../../data/dashboard/filter";
 import { dashboardProjects, months, rows } from "../../data/dashboard/summary";
-import { projects as pages } from "../../data/projects";
+import { details } from "../../data/details";
+import { detailPath, projects as pages } from "../../data/projects";
+import { skins, type SkinId } from "../../data/skins";
 import Card from "./Card.astro";
 import Figure from "./Figure.astro";
 
+interface Props {
+  skin: SkinId;
+}
+
+const { path } = skins[Astro.props.skin];
 const figures: FigureName[] = ["commits", "pullsMerged", "reviews"];
 const standards = [
   { key: "tests", name: "Pruebas" },
@@ -26,6 +33,7 @@ const list = dashboardProjects.map(({ id, name }) => {
     name,
     spark: curve(values, Math.max(...values, 1)),
     page: pages.find((project) => project.id === id),
+    more: details[id] && path + detailPath(id),
     standards: found && standards.map(({ key, name }) => ({ name, href: found[key] })),
   };
 });
@@ -46,13 +54,18 @@ const list = dashboardProjects.map(({ id, name }) => {
         </th>
       </tr>
     </thead>
-    {list.map(({ id, name, spark, page, standards }) => (
+    {list.map(({ id, name, spark, page, more, standards }) => (
       <tbody data-project={id}>
         <tr class="row">
           <th scope="row">
             <button type="button" data-choose="proyecto" value={id}>
               {name}
             </button>
+            {more && (
+              <a class="more" href={more} aria-label={`Ver más: ${name}`}>
+                Ver más
+              </a>
+            )}
           </th>
           <td class="wide">
             <svg class="spark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

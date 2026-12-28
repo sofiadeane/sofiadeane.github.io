@@ -10,9 +10,10 @@ import { skins, type SkinId } from "../data/skins";
 interface Props {
   skin: SkinId;
   title: string;
+  isLong?: boolean; // un nombre de varias palabras, en letra más chica
 }
 
-const { skin, title } = Astro.props;
+const { skin, title, isLong } = Astro.props;
 const { t, to } = speak(Astro.currentLocale);
 ---
 
@@ -24,7 +25,7 @@ const { t, to } = speak(Astro.currentLocale);
     </a>
     <LanguageLink />
   </div>
-  <h1>{t(title)}</h1>
+  <h1 class:list={{ long: isLong }}>{t(title)}</h1>
   <slot />
 </header>
 
@@ -68,5 +69,10 @@ const { t, to } = speak(Astro.currentLocale);
     font: var(--weight-display) var(--size-page, var(--size-display)) / 1.1 var(--font-display);
     letter-spacing: var(--tracking-display, normal);
     text-transform: var(--case-display, none);
+  }
+
+  .long {
+    font-size: var(--size-section);
+    text-wrap: balance;
   }
 </style>

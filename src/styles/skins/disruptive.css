@@ -83,8 +83,8 @@
   --color-on-hover: var(--color-liquid);
 }
 
-/* Delante del pez y del líquido. */
-[data-skin="disruptive"] :is(.featured, .audience > :not(.nest)) {
+/* Delante del pez y del líquido. El fondo queda detrás: si no, taparía al pez. */
+[data-skin="disruptive"] :is(.featured > *, .audience > :not(.nest)) {
   position: relative;
   z-index: 3;
 }
@@ -234,6 +234,13 @@
     font-size: clamp(1.125rem, 0.8rem + 1vw, 2.25rem);
     font-weight: 700;
     line-height: 1.35;
+  }
+
+  /* Al lado de las capturas, en una pantalla chica, tiene que entrar en su alto. */
+  @media (orientation: landscape) and (min-width: 50rem) {
+    .problem {
+      font-size: clamp(1rem, 2vw, 2.25rem);
+    }
   }
 
   /* Sin pez, no hace falta tanto lugar. */

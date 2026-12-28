@@ -101,8 +101,11 @@ const { lead, detail, highlights } = profile.intro;
       depths,
       binary: find("binary"),
     });
-    // Más abajo vuelve a aparecer, al lado del título de los públicos.
-    await startGuide(stage, { waters: [], nest: find("nest") });
+    // Más abajo vuelve a aparecer, más chico: cruza el agua entre un proyecto y otro.
+    await startGuide(stage, {
+      waters: [...document.querySelectorAll<HTMLElement>("[data-water]")],
+      nest: find("nest"),
+    });
     stage.setMoving(true);
     return stage.setMoving;
   });
@@ -178,6 +181,28 @@ const { lead, detail, highlights } = profile.intro;
     letter-spacing: -0.05em;
     line-height: 1.1;
     text-transform: uppercase;
+  }
+
+  /* El pez que acompaña es más chico que en las otras páginas: acá solo está de paso. */
+  :global(:is(.featured, .audience)) {
+    --size-fish: min(34vw, 26svh);
+  }
+
+  @media (orientation: landscape) and (min-width: 50rem) {
+    :global(:is(.featured, .audience)) {
+      --size-fish: min(14vw, 28svh);
+    }
+  }
+
+  /* Agua libre antes de cada proyecto: ahí se lo ve entero. */
+  :global(.featured .water) {
+    height: calc(0.9 * var(--size-fish));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.featured .water) {
+      display: none;
+    }
   }
 
   .fish {

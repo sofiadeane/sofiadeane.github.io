@@ -49,7 +49,7 @@ tests/dive.spec.ts              pruebas de la zambullida
 2. **Los datos están una sola vez.** Las tres páginas leen `profile.ts`.
 3. **El avance de la zambullida lo marca quien baja la página.** No hay tiempos fijos, así que nadie espera una animación y se puede volver atrás.
 4. **El líquido es una fila de resortes.** Cuando el pez empuja uno, ese tira de sus vecinos y la ola se propaga sola. Por eso cada zambullida salpica distinto. El empuje es más fuerte en el centro y, si una ola se pasa del máximo, bajan todas en proporción: así la cresta queda redonda.
-5. **El pez desaparece porque el líquido se dibuja encima.** Son dos capas: atrás el pez, adelante el líquido.
+5. **El pez desaparece porque el líquido se dibuja encima.** Son dos capas: atrás el pez, adelante el líquido. Cuando ya está hundido del todo, deja de dibujarse: si no, al bajar rápido se lo veía por debajo del código.
 6. **Las estampillas son CSS, no imágenes.** Una máscara recorta los agujeros del borde y un filtro dibuja el contorno y la sombra siguiendo esa forma. Se adaptan a cualquier tamaño.
 7. **Los sliders no se publican.** Aparecen con `npm run dev`, en `/unica/?ajustes`. Usan lil-gui, que ya viene con Three.js. Cuando un valor convence, se escribe en `settings.ts`.
 8. **Para los buscadores, la skin principal es la moderna.** Las otras tienen el mismo contenido.

@@ -7,6 +7,7 @@ import { english, sameInEnglish } from "../src/data/english";
 import { speak } from "../src/data/languages";
 import { projectsPage } from "../src/data/projects";
 import { skins } from "../src/data/skins";
+import { removeLeftovers } from "./leftovers";
 
 const site = "https://sofiadeane.github.io";
 const phone = { width: 360, height: 640 };
@@ -150,6 +151,7 @@ for (const [id, skin] of Object.entries(skins)) {
         await page.setViewportSize(viewport);
         for (const path of paths) {
           await page.goto(`/en${skin.path}${path}`);
+          await removeLeftovers(page);
           const width = await page.evaluate(() => document.documentElement.scrollWidth);
           expect(width).toBe(viewport.width);
           const { violations } = await new AxeBuilder({ page }).analyze();

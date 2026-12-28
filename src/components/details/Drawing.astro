@@ -1,0 +1,84 @@
+---
+// Un diagrama entero y a todo el ancho: uno hecho a mano (charts/diagram.ts) o uno que ya
+// estaba dibujado. Al tocarlo se abre a pantalla completa. Debajo está escrito en palabras.
+import { describe, toSheet, type Diagram } from "../../charts/diagram";
+import { drawSheet } from "../../charts/sheet";
+import type { Original } from "../../data/details/types";
+import Fold from "../Fold.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  diagram?: Diagram;
+  original?: Original;
+}
+
+const { id, title, diagram, original } = Astro.props;
+const files = import.meta.glob<string>("../../assets/projects/*.svg", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const pieces = diagram ? describe(diagram) : (original?.pieces ?? []);
+---
+
+<div class="drawing" data-drawing={id} data-name={title} data-stop>
+  {diagram && <Fragment set:html={drawSheet(toSheet(id, title, diagram))} />}
+  {original && (
+    <svg
+      class="original"
+      viewBox={`0 0 ${original.width} ${original.height}`}
+      role="img"
+      aria-label={original.alt}
+    >
+      <image
+        href={files[`../../assets/projects/${original.file}`]}
+        width={original.width}
+        height={original.height}
+      />
+    </svg>
+  )}
+</div>
+<button type="button" class="action" data-open={id}>
+  Abrir a pantalla completa
+</button>
+
+<Fold title="El diagrama en palabras">
+  <ul>
+    {pieces.map(({ name, content, relations }) => (
+      <li>
+        <strong>{name}</strong>
+        {content && `: ${content}`}.{relations.length > 0 && ` ${relations.join("; ")}.`}
+      </li>
+    ))}
+  </ul>
+</Fold>
+
+<style>
+  .drawing {
+    border: var(--line);
+    background: var(--sheet);
+    color: var(--ink);
+    container-type: inline-size;
+    cursor: zoom-in;
+  }
+
+  .drawing > :global(svg) {
+    display: block;
+    width: 100%;
+    max-height: 85svh;
+  }
+
+  .action {
+    justify-self: center;
+  }
+
+  ul {
+    display: grid;
+    max-width: 60rem;
+    padding-block: var(--space-m);
+    font-size: var(--size-small);
+    gap: 0.7em;
+    list-style: none;
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+// Los botones de un proyecto. El primero es "Ver más", que lleva a su página de detalle.
+import { details } from "../data/details";
+import { speak } from "../data/languages";
+import { detailPath, type Link, type Project } from "../data/projects";
+import { skins, type SkinId } from "../data/skins";
+
+interface Props {
+  project: Project;
+  skin: SkinId;
+  isDetail?: boolean; // en la página de detalle no va "Ver más": ya está ahí
+  extra?: Link; // uno más, adelante de todos
+}
+
+const { project, skin, isDetail, extra } = Astro.props;
+const { language, t, to } = speak(Astro.currentLocale);
+const links = [extra, ...project.links].filter((link) => link !== undefined);
+// El detalle está solo en español: desde el inglés, el enlace lo avisa.
+const more = !isDetail &&
+  details[project.id] && {
+    href: skins[skin].path + detailPath(project.id),
+    hreflang: language === "es" ? undefined : "es",
+  };
+
+/** Los enlaces a otra página de esta web siguen en la misma skin y en el mismo idioma. */
+const linkTo = (href: string) => (href.startsWith("https://") ? href : to(skins[skin].path + href));
+---
+
+{(more || links.length > 0) && (
+  <ul class="project-links">
+    {more && (
+      <li>
+        <a {...more} aria-label={`${t("Ver más")}: ${t(project.name)}`}>
+          {t("Ver más")}
+        </a>
+      </li>
+    )}
+    {links.map(({ label, href }) => (
+      <li>
+        <a href={linkTo(href)}>{t(label)}</a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    min-height: 44px;
+    padding: 0 var(--space-m);
+    border: var(--line);
+    font: 700 var(--size-small) var(--font-label);
+    place-items: center;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 2px;
+  }
+</style>

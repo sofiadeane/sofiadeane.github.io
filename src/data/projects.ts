@@ -3,7 +3,7 @@
 
 import type { AreaId } from "./areas";
 
-interface Link {
+export interface Link {
   label: string;
   href: string;
 }
@@ -44,21 +44,24 @@ export const projectsPage = {
   description: "Qué problema resuelve cada proyecto y qué hice en cada uno.",
 };
 
+/** La página con el detalle de un proyecto: /moderna/proyectos/donatrack/ */
+export const detailPath = (id: string) => `${projectsPage.path}${id}/`;
+
 /** Enlace a un pull request o a un cambio de un repositorio de GitHub. */
-const pullRequest = (repo: string, number: number): Link => ({
+export const pullRequest = (repo: string, number: number): Link => ({
   label: `PR ${number}`,
   href: `https://github.com/${repo}/pull/${number}`,
 });
-const commit = (repo: string, id: string): Link => ({
+export const commit = (repo: string, id: string): Link => ({
   label: `Cambio ${id}`,
   href: `https://github.com/${repo}/commit/${id}`,
 });
 
-const helper = "pablomatiasgomez/utn.ba-helper";
-const donaTrack = "tsorren/DonaTrack-TP-DDS";
-const codigo = "FMartineezz/Tp-dds-CodigoAVoluntad";
-const am2 = "sofiadeane/AM2-ApuntesInteractivos";
-const redesign = "https://sofiadeane.github.io/redesign-Red-por-la-Infancia/";
+export const helper = "pablomatiasgomez/utn.ba-helper";
+export const donaTrack = "tsorren/DonaTrack-TP-DDS";
+export const codigo = "FMartineezz/Tp-dds-CodigoAVoluntad";
+export const am2 = "sofiadeane/AM2-ApuntesInteractivos";
+export const redesign = "https://sofiadeane.github.io/redesign-Red-por-la-Infancia/";
 
 const unordered: Project[] = [
   {
@@ -245,6 +248,11 @@ const unordered: Project[] = [
         file: "donatrack.png",
         alt: "Página “Cómo funciona”, con los cinco pasos de una donación: llevás, se asigna, se prepara, viaja y la confirman.",
         caption: "El recorrido de una donación, paso a paso.",
+      },
+      {
+        file: "donatrack-flota.png",
+        alt: "Panel de camiones: la capacidad de la flota, un buscador, una tarjeta por camión y, al lado, la ficha del que está en ruta con su carga y sus paradas.",
+        caption: "El panel de camiones, con datos inventados.",
       },
     ],
   },

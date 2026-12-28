@@ -43,6 +43,8 @@ No hay menú de skins. En cada portada, una sección tiene tres botones que dice
 
 En la skin única, el pez nada en la primera pantalla y gira 360 grados para seguir al mouse. Se inclina hasta donde le da el lugar, sin achicarse ni tapar el título, y el ojo termina de seguir al mouse. Al bajar aparece la segunda: un líquido negro con código binario verde en el fondo. El pez salta, se zambulle y desaparece adentro. Al subir, se da vuelta y vuelve a salir de frente. La segunda pantalla mide el 74 % de la ventana. Sofía eligió los valores del agua con los sliders, y después bajó las gotas a un cuarto.
 
+Más abajo, el pez acompaña en chico: cruza la franja libre que hay antes de cada proyecto y termina en los botones de públicos. Nunca pasa por detrás de un texto. Solo se esconde detrás de las capturas.
+
 El código es el que Sofía escribió en su logo minimalista. Dice "no functionality without design".
 
 ## Qué no incluye
@@ -72,3 +74,5 @@ Los de la [spec 001](../001-primera-pagina/spec.md) valen para las tres skins. A
 | CA14 | Los botones de públicos no entran en una fila               | se miran                            | el último ocupa todo el ancho que queda                                                         |
 | CA15 | Los botones de la moderna                                   | se les pasa el mouse por encima     | se hunden sobre su sombra, sin cambiar de color                                                 |
 | CA16 | El texto que presenta los botones de públicos               | se mira                             | ocupa el mismo ancho que los botones                                                            |
+| CA17 | La skin única, con el pez ya hundido                        | se sigue bajando, también rápido    | el pez no se ve debajo del código; al subir, vuelve                                             |
+| CA18 | La portada de la única, debajo del código                   | se recorre                          | un pez chico cruza el espacio libre antes de cada proyecto, sin tocar un texto                  |

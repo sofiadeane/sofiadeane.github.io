@@ -66,15 +66,16 @@ El orden se calcula con `isOpen` y `updated`: nadie tiene que acordarse de acomo
 
 ## Cómo se comprueba cada criterio
 
-| Criterio  | Cómo                                                                                       |
-| --------- | ------------------------------------------------------------------------------------------ |
-| CA1, CA5  | Una prueba toca los enlaces en cada skin y mira a qué página llegó                         |
-| CA2, CA4  | Una prueba busca las partes de cada proyecto en las tres páginas                           |
-| CA3       | Una prueba cuenta seis puntos y revisa que, en los trabajos en equipo, todos tengan enlace |
-| CA6       | `npm run check:links`                                                                      |
-| CA7       | Una prueba compara el orden en pantalla con el de la spec                                  |
-| CA8       | Una prueba abre cada página a 360, 768, 1280 y 2560 px                                     |
-| CA9, CA10 | Una prueba revisa la descripción y el epígrafe de cada captura                             |
+| Criterio  | Cómo                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------- |
+| CA1, CA5  | Una prueba toca los enlaces en cada skin y mira a qué página llegó                           |
+| CA2, CA4  | Una prueba busca las partes de cada proyecto en las tres páginas                             |
+| CA20      | Una prueba mide el texto y las capturas en siete anchos, en las tres skins y los dos idiomas |
+| CA3       | Una prueba cuenta seis puntos y revisa que, en los trabajos en equipo, todos tengan enlace   |
+| CA6       | `npm run check:links`                                                                        |
+| CA7       | Una prueba compara el orden en pantalla con el de la spec                                    |
+| CA8       | Una prueba abre cada página a 360, 768, 1280 y 2560 px                                       |
+| CA9, CA10 | Una prueba revisa la descripción y el epígrafe de cada captura                               |
 
 Las pruebas de accesibilidad y de teclado que ya existen suman las tres páginas nuevas. El aspecto lo mira Sofía.
 
@@ -99,7 +100,7 @@ Las pruebas de accesibilidad y de teclado que ya existen suman las tres páginas
 ### Después de la primera revisión de Sofía
 
 - **`FeaturedProjects.astro` es la sección de las portadas.** La estructura es una sola; los colores de cada skin están en `styles/skins/`.
-- **El desplegable es `<details>`**, que ya viene en HTML: funciona con teclado y sin JavaScript.
+- **El recorte del texto es CSS**, sin JavaScript: funciona como las columnas de un diario. El punto que no entra pasa entero a una segunda columna, que queda fuera de la vista. Un lector de pantalla igual lee todos.
 - **El pez sigue un camino, en lugar de ir de lado a lado** (reemplaza a la decisión 4). `guide.ts` lo arma con las columnas de capturas y los tramos de agua. La postura sale de su velocidad: por eso al subir se da vuelta solo. En la portada, `dive.ts` hace lo mismo al salir del agua.
 - **Los textos no llevan fondo.** Al principio cada uno tenía un recuadro negro, para que el pez no les quitara contraste, pero lo cortaba y quedaba feo. Ahora el pez se esconde solo detrás de las capturas; donde no hay, sale de la pantalla. Los epígrafes llevan una sombra, porque son lo único que lo tiene detrás.
 - **El pez y el logo son dos dibujos.** El pez está en `public/fish.svg`; el logo, en `public/logos/disruptive.svg`.
