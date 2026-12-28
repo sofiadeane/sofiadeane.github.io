@@ -13,13 +13,15 @@ Sofía apunta a puestos distintos, y un solo estilo no les habla a todos. Hay qu
 
 ## Qué incluye
 
-Tres skins con los mismos datos. **No se mezclan:** el logo, los colores, la letra, la composición y el mensaje son de cada una.
+Tres skins con los mismos datos. **No se mezclan:** el logo, los colores, la letra y la composición son de cada una.
 
-| Skin        | Dirección       | Logo                                       | Estilo                                                                      | Mensaje principal                                               |
-| ----------- | --------------- | ------------------------------------------ | --------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Minimalista | `/minimalista/` | Iniciales con serifa y una línea de código | Blanco y negro, una sola letra, líneas finas, aire                          | Convierto problemas complejos en herramientas simples de usar.  |
-| Moderna     | `/moderna/`     | Iniciales gruesas sobre una banda verde    | Neobrutalista y de correo: contornos gruesos, sombras duras, colores planos | Datos, software y diseño para que lo complejo se vuelva simple. |
-| Única       | `/unica/`       | Las iniciales; el pez es la mascota        | Blanco que se hunde en negro, verde, letra gigante                          | Menos fricción. Más sentido.                                    |
+El título es el mismo en las tres: "Datos, software y diseño para que lo complejo se vuelva simple.". Hasta el 28/12/2026 cada una tenía el suyo.
+
+| Skin        | Dirección       | Logo                                       | Estilo                                                                      |
+| ----------- | --------------- | ------------------------------------------ | --------------------------------------------------------------------------- |
+| Minimalista | `/minimalista/` | Iniciales con serifa y una línea de código | Blanco y negro, una sola letra, líneas finas, aire                          |
+| Moderna     | `/moderna/`     | Iniciales gruesas sobre una banda verde    | Neobrutalista y de correo: contornos gruesos, sombras duras, colores planos |
+| Única       | `/unica/`       | Las iniciales; el pez es la mascota        | Blanco que se hunde en negro, verde, letra gigante                          |
 
 La paleta de la moderna la eligió Sofía: verde `#CAFFA6`, petróleo `#204654`, crema `#F7F9E1` y negro `#212121`. Las estampillas cumplen el papel que tienen los tickets en Código a Voluntad, y tienen el mismo límite: **son solo para los proyectos**. Van en una pila, con una captura de cada uno y un sello que dice "Ver proyectos". El texto va sin recuadro. Los botones son cuadrados y de color pleno, y los de públicos ocupan todo el ancho.
 

@@ -14,7 +14,7 @@ const skinIds = Object.keys(skins) as SkinId[];
 const contactLink = (page: Page, href: string) => page.locator(`a[href="${href}"]`).first();
 
 for (const id of skinIds) {
-  const { path, message } = skins[id];
+  const { path } = skins[id];
 
   test.describe(`skin ${id}`, () => {
     test("001-CA2: en un celular, nombre, mensaje y enlaces se ven sin desplazarse", async ({
@@ -24,7 +24,7 @@ for (const id of skinIds) {
       await page.goto(path);
 
       await expect(page.getByRole("heading", { name: profile.name })).toBeInViewport({ ratio: 1 });
-      await expect(page.getByText(message)).toBeInViewport({ ratio: 1 });
+      await expect(page.getByText(profile.message)).toBeInViewport({ ratio: 1 });
       await expect(page.getByText(profile.headline)).toBeInViewport({ ratio: 1 });
       await expect(page.getByText(profile.availability)).toBeInViewport({ ratio: 1 });
       for (const link of profile.links) {
@@ -119,9 +119,11 @@ for (const id of skinIds) {
 
 test("002-CA1: cada skin tiene su letra", async ({ page }) => {
   const fonts = new Set<string>();
-  for (const { path, message } of Object.values(skins)) {
+  for (const { path } of Object.values(skins)) {
     await page.goto(path);
-    fonts.add(await page.getByText(message).evaluate((text) => getComputedStyle(text).fontFamily));
+    fonts.add(
+      await page.getByText(profile.message).evaluate((text) => getComputedStyle(text).fontFamily),
+    );
   }
   expect(fonts.size).toBe(skinIds.length);
 });
@@ -139,9 +141,9 @@ test("002-CA7: la primera frase de la presentación se destaca del resto", async
 test("002-CA9: el resaltador va en la moderna y la única, no en la minimalista", async ({
   page,
 }) => {
-  for (const { path, highlight } of [skins.medium, skins.disruptive]) {
+  for (const { path } of [skins.medium, skins.disruptive]) {
     await page.goto(path);
-    await expect(page.locator("mark")).toHaveText([highlight, ...profile.intro.highlights]);
+    await expect(page.locator("mark")).toHaveText([profile.highlight, ...profile.intro.highlights]);
   }
   await page.goto(skins.sober.path);
   await expect(page.locator("mark")).toHaveCount(0);
@@ -225,10 +227,10 @@ test.describe("sin JavaScript", () => {
 
   test("001-CA5: la entrada y cada skin se leen completas", async ({ page }) => {
     const entry = { ...skins.disruptive, path: "/" };
-    for (const { path, message } of [entry, ...Object.values(skins)]) {
+    for (const { path } of [entry, ...Object.values(skins)]) {
       await page.goto(path);
       await expect(page.locator("[data-wand-hint]")).toBeHidden();
-      await expect(page.getByText(message)).toBeVisible();
+      await expect(page.getByText(profile.message)).toBeVisible();
       await expect(page.getByText(profile.intro.lead)).toBeVisible();
       await expect(page.getByText(profile.intro.detail)).toBeVisible();
       await expect(page.locator('img[src^="/logos/"]')).toBeVisible();

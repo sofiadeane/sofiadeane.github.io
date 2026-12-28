@@ -19,7 +19,7 @@ export const getStaticPaths = () => inEveryLanguage();
 
 const { t, to } = speak(Astro.currentLocale);
 const { lead, detail } = profile.intro;
-const words = t(skins.sober.message).split(" ");
+const words = t(profile.message).split(" ");
 ---
 
 <BaseLayout skin="sober">

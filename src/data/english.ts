@@ -31,14 +31,10 @@ export const sameInEnglish = [
 ];
 
 export const english: Record<string, string> = {
-  // El mensaje de cada skin. Lo que va con resaltador se repite aparte.
-  "Convierto problemas complejos en herramientas simples de usar.":
-    "I turn complex problems into tools that are simple to use.",
+  // El título de las portadas. Lo que va con resaltador se repite aparte.
   "Datos, software y diseño para que lo complejo se vuelva simple.":
     "Data, software and design so that complex things become simple.",
   "se vuelva simple": "become simple",
-  "Menos fricción. Más sentido.": "Less friction. More purpose.",
-  "Más sentido.": "More purpose.",
 
   // La presentación
   Presentación: "Introduction",

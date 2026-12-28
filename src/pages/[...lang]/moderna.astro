@@ -19,8 +19,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 export const getStaticPaths = () => inEveryLanguage();
 
 const { t, to } = speak(Astro.currentLocale);
-const { message, highlight } = skins.medium;
-const { lead, detail, highlights } = profile.intro;
+const { message, highlight, intro } = profile;
+const { lead, detail, highlights } = intro;
 const buttonColors = [
   { background: "var(--color-green)", color: "var(--color-text)" },
   { background: "var(--color-night)", color: "var(--color-green)" },

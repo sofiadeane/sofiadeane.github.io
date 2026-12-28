@@ -14,7 +14,7 @@ test("CA8: la entrada abre directo en la única", async ({ page }) => {
   await expect(page).toHaveURL("/");
   await expect(page.locator("html")).toHaveAttribute("data-skin", "disruptive");
   await expect(page.getByRole("heading", { name: profile.name })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText(skins.disruptive.message)).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText(profile.message)).toBeInViewport({ ratio: 1 });
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
     "content",
     "https://sofiadeane.github.io/",
