@@ -6,6 +6,7 @@
 
 <script>
   import { createBinary } from "../../scripts/dashboard/binary";
+  import { lightLantern } from "../../scripts/dashboard/lantern";
   import { fillTank } from "../../scripts/dashboard/tank";
   import { bringToLife, find } from "../../scripts/dive/motion";
 
@@ -13,10 +14,12 @@
 
   bringToLife(async () => {
     const tank = fillTank(document.querySelector<HTMLElement>("#prs")!);
+    const lantern = lightLantern(document.querySelector<HTMLElement>("#revisiones")!);
     const setMoving = (moving: boolean) => {
       binary.setMoving(moving);
       tank.setMoving(moving);
-      // El agua, los globos y las burbujas los mueve el CSS (styles/dashboard/disruptive.css).
+      lantern.setMoving(moving);
+      // El agua y las burbujas los mueve el CSS (styles/dashboard/disruptive.css).
       find("dashboard").classList.toggle("is-moving", moving);
     };
     setMoving(true);

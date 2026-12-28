@@ -1,6 +1,7 @@
 // Los pull requests de la única nadan en una pecera: van y vienen de lado a lado, despacio.
 // Con el mouse en la tarjeta, o al llegar con el teclado, se ordenan en la grilla que arma
 // el CSS: ahí se cuentan y se tocan mejor. Sin este script, están siempre en la grilla.
+import { whileSeen } from "./loop";
 
 const SPEED = { far: 7, near: 15 }; // píxeles por segundo
 const SIZE = { far: 0.72, near: 1.08 }; // los de atrás se ven más chicos y nadan más lento
@@ -77,25 +78,16 @@ export function fillTank(card: HTMLElement) {
   }
 
   let isMoving = false;
-  let frame = 0;
-  let lastTime = 0;
-  function step(time: number): void {
-    frame = requestAnimationFrame(step);
-    const seconds = Math.min((time - lastTime) / 1000, 0.1);
-    lastTime = time;
+  whileSeen(card, (seconds) => {
     if (isMoving) clock += seconds;
     const direction = card.matches(":hover, :focus-within") ? 1 : -1;
     order = Math.min(Math.max(order + (direction * seconds) / ORDER_TIME, 0), 1);
     draw();
-  }
+  });
 
   const observer = new ResizeObserver(measure);
   observer.observe(card);
   observer.observe(text);
-  new IntersectionObserver(([{ isIntersecting }]) => {
-    cancelAnimationFrame(frame);
-    if (isIntersecting) frame = requestAnimationFrame(step);
-  }).observe(card);
 
   return {
     setMoving(moving: boolean): void {

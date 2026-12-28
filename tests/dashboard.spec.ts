@@ -1,7 +1,7 @@
 // El tablero en un navegador. Spec 005.
 // Los datos cambian todos los días: lo que se espera se calcula, no se escribe a mano.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { monthName } from "../src/data/dashboard/dates.ts";
 import { format, total, type Figure, type Scope } from "../src/data/dashboard/filter.ts";
 import { activity } from "../src/data/dashboard/index.ts";
@@ -222,6 +222,14 @@ const countMoving = (page: Page) =>
     () => document.getAnimations().filter(({ playState }) => playState === "running").length,
   );
 
+/** Dónde está la luz de la linterna, en píxeles, dentro del código de las revisiones. */
+const light = (page: Page) =>
+  page
+    .locator("#revisiones .dots")
+    .evaluate((code) =>
+      ["--x", "--y"].map((name) => parseFloat(getComputedStyle(code).getPropertyValue(name))),
+    );
+
 /** Dónde está cada pez de la pecera. */
 const fishPlaces = (page: Page) =>
   page.locator("#prs li").evaluateAll((all) =>
@@ -237,15 +245,21 @@ test("CA17: en la única, el botón de pausa detiene todo lo que se mueve solo",
   await expect(pause).toBeVisible();
   const before = await drawing(page);
   await expect.poll(() => drawing(page)).not.toBe(before);
-  expect(await countMoving(page)).toBeGreaterThan(20); // el agua, las burbujas y los globos
+  expect(await countMoving(page)).toBeGreaterThan(20); // el agua y las burbujas
   const swimming = await fishPlaces(page);
   await expect.poll(() => fishPlaces(page)).not.toEqual(swimming);
+  await page.locator("#revisiones").scrollIntoViewIfNeeded();
+  const walking = await light(page);
+  await expect.poll(() => light(page)).not.toEqual(walking);
 
   await pause.click();
   await expect.poll(() => countMoving(page)).toBe(0);
   const still = await drawing(page);
   const resting = await fishPlaces(page);
+  await page.waitForTimeout(1000); // la luz frena de a poco
+  const parked = await light(page);
   await page.waitForTimeout(400);
+  expect(await light(page)).toEqual(parked);
   expect(await drawing(page)).toBe(still);
   expect(await fishPlaces(page)).toEqual(resting);
 
@@ -301,6 +315,26 @@ test("CA19: con el mouse encima, el código binario se detiene", async ({ page }
 
   await page.mouse.move(0, 0);
   await expect.poll(() => drawing(page)).not.toBe(still);
+});
+
+test("CA20: la linterna ilumina la revisión señalada, con el mouse o el teclado", async ({
+  page,
+}) => {
+  await page.goto(url("", "unica"));
+  const reviews = page.locator("#revisiones").getByRole("link");
+  await page.locator("#revisiones").scrollIntoViewIfNeeded();
+  /** A cuántos píxeles está la luz del centro de una revisión. */
+  const distanceTo = async (review: Locator) => {
+    const { x, y, width, height } = (await review.boundingBox())!;
+    const code = (await page.locator("#revisiones .dots").boundingBox())!;
+    const [left, top] = await light(page);
+    return Math.hypot(code.x + left - x - width / 2, code.y + top - y - height / 2);
+  };
+
+  await reviews.first().hover();
+  await expect.poll(() => distanceTo(reviews.first())).toBeLessThan(2);
+  await reviews.last().focus();
+  await expect.poll(() => distanceTo(reviews.last())).toBeLessThan(2);
 });
 
 for (const width of [390, 1280, 1920]) {

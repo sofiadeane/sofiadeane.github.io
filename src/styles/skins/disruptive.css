@@ -171,6 +171,9 @@
     position: relative;
     z-index: 2;
     background: var(--color-background);
+    /* No se nota, y hace falta: sin placa de video, si el encabezado es opaco del todo,
+       Chrome da por tapado al pez y no lo dibuja. */
+    opacity: 0.999;
   }
 
   main {

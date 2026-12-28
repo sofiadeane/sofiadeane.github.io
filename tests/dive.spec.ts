@@ -73,9 +73,8 @@ test("CA4: el movimiento se puede pausar", async ({ page }) => {
   await page.goto(path);
   await expect(pauseButton(page)).toBeVisible();
 
-  const moving = await page.screenshot();
-  await page.waitForTimeout(300);
-  expect(await page.screenshot()).not.toEqual(moving);
+  const before = await page.screenshot();
+  await expect.poll(async () => before.equals(await page.screenshot())).toBe(false);
 
   await pauseButton(page).click();
   await page.mouse.move(0, 0);

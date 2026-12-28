@@ -239,9 +239,8 @@ test("002-CA4: el pez que acompaña se puede pausar", async ({ page }) => {
   await page.goto(pathOf("disruptive"));
   await expect(pauseButton(page)).toBeVisible();
 
-  const moving = await page.screenshot();
-  await page.waitForTimeout(300);
-  expect(await page.screenshot()).not.toEqual(moving);
+  const before = await page.screenshot();
+  await expect.poll(async () => before.equals(await page.screenshot())).toBe(false);
 
   await pauseButton(page).click();
   await page.mouse.move(0, 0);

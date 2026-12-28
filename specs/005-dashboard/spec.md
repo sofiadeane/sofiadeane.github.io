@@ -65,7 +65,7 @@ En la única:
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Commits         | Detrás del número se escribe código binario que va cambiando. No es al azar: son los cambios de la lista del final. Va muy tenue y se detiene al pasar el mouse |
 | PRs             | Una pecera donde los peces van y vienen, despacio. Al pasar el mouse se ordenan en una grilla. Los que están en revisión son huecos                             |
-| Revisiones      | Globos de comentario, con los tres puntos de quien está escribiendo                                                                                             |
+| Revisiones      | Código a oscuras que ilumina una linterna: cada palabra es una revisión                                                                                         |
 | Contribuciones  | Un tanque con agua hasta la parte pública                                                                                                                       |
 | Tecnologías     | Burbujas con brillo, con un color por familia                                                                                                                   |
 | Días            | El año en una vuelta, como un sonar: cada semana es un rayo y cada día, un punto                                                                                |
@@ -212,6 +212,7 @@ Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002
 | CA17 | La única, donde hay cosas que se mueven solas  | se toca la pausa, o el sistema pide menos movimiento          | todo queda quieto y se ve completo                                                                               |
 | CA18 | La pecera de los PRs, en la única              | se pasa el mouse o se llega con el teclado                    | los peces dejan de nadar y se ordenan en una grilla, sin superponerse                                            |
 | CA19 | El código binario, en la única                 | se pasa el mouse por la tarjeta                               | se detiene, y sigue al sacarlo                                                                                   |
+| CA20 | La linterna de las revisiones, en la única     | se señala una con el mouse o el teclado                       | la luz va hasta ella; al soltarla, sigue recorriendo el código sola                                              |
 
 ## Decidido por Sofía
 

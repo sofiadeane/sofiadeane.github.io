@@ -1,5 +1,5 @@
 /* Única: todo pasa bajo el agua. Cada dato tiene la forma de lo que cuenta: los pull
-   requests nadan en una pecera; las revisiones son globos de comentario; las contribuciones, un tanque
+   requests nadan en una pecera; las revisiones, código que ilumina una linterna; las contribuciones, un tanque
    que se llena; las tecnologías, burbujas, y el año, un sonar.
    Al verde de la skin se le suman tres colores, que significan lo mismo en todo el tablero.
    Se distinguen también con daltonismo: por eso no hay amarillo, que se confunde con el verde. */
@@ -169,51 +169,114 @@
   }
 }
 
-/* Las revisiones: globos de comentario en los que alguien está escribiendo. */
+/* Las revisiones: código a oscuras y una linterna. Cada palabra del código es una revisión.
+   La luz la lleva de un lado a otro scripts/dashboard/lantern.ts. */
 [data-skin="disruptive"] #revisiones {
   --surface: var(--coral);
   --ink: #000000;
 
-  border-radius: var(--radius) var(--radius) var(--radius) 0;
+  overflow: clip;
+  border-radius: var(--radius) var(--radius) 0 0; /* abajo se funde con el negro de la página */
 
   .dots {
-    margin: auto -4px 0;
+    --light: 48px; /* el radio de la luz */
+
+    position: relative;
+    flex: 1;
+    align-content: space-evenly;
+    padding: 0.5rem calc(var(--pad) - 6px);
+    margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad));
+    background: #000000;
+    isolation: isolate;
+  }
+
+  /* Lo que la luz no toca queda a media sombra; adentro, el haz aclara un poco el negro. */
+  .dots::after {
+    position: absolute;
+    background: radial-gradient(
+      circle at var(--x, 32%) var(--y, 45%),
+      rgb(255 255 255 / 22%),
+      rgb(255 255 255 / 10%) calc(var(--light) - 1px),
+      rgb(0 0 0 / 50%) var(--light)
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* El borde de la linterna. */
+  .dots::before {
+    position: absolute;
+    z-index: 1;
+    top: var(--y, 45%);
+    left: var(--x, 32%);
+    width: calc(2 * var(--light));
+    height: calc(2 * var(--light));
+    border: 4px solid var(--coral);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    translate: -50% -50%;
+  }
+
+  /* Dos palabras por renglón, de distinto largo, como en un código de verdad. */
+  li {
+    width: 58%;
+  }
+
+  li:nth-child(6n + 2) {
+    width: 34%;
+  }
+
+  li:nth-child(6n + 3) {
+    width: 30%;
+  }
+
+  li:nth-child(6n + 4) {
+    width: 62%;
+  }
+
+  li:nth-child(6n + 5) {
+    width: 46%;
+  }
+
+  li:nth-child(6n) {
+    width: 44%;
   }
 
   .dot {
-    width: 42px;
-    height: 36px;
-    grid-template-areas: "note";
+    width: 100%;
+    height: 24px;
+    padding-inline: 6px;
   }
 
   .dot::before {
-    width: 36px;
-    height: 27px;
-    grid-area: note;
-    background: #ffffff;
-    border: 2px solid #000000;
-    border-radius: 14px 14px 14px 3px;
+    width: 100%;
+    height: 9px;
+    background: var(--color-accent);
+    border: 0;
+    border-radius: 5px;
+    transform-origin: left;
     transition:
-      background-color var(--quick),
+      height var(--quick),
       scale var(--spring);
   }
 
-  /* Los tres puntos son un punto y sus dos sombras. */
-  .dot::after {
-    width: 4px;
-    height: 4px;
-    grid-area: note;
-    background: #000000;
-    border-radius: 50%;
-    box-shadow:
-      -8px 0 #000000,
-      8px 0 #000000;
-    content: "";
+  li:nth-child(3n) .dot::before {
+    background: var(--lilac);
   }
 
   .dot:is(:hover, :focus-visible)::before {
-    background: var(--color-accent);
-    scale: 1.25;
+    height: 14px;
+  }
+
+  /* Las que no se eligieron quedan como una palabra corta. */
+  .off {
+    scale: none;
+  }
+
+  .off .dot::before {
+    scale: 0.12 1;
   }
 }
 
@@ -582,7 +645,7 @@
   }
 }
 
-/* Lo que se mueve solo: el agua, los globos y el brillo de las burbujas. Con el botón de
+/* Lo que se mueve solo: el agua y el brillo de las burbujas. Con el botón de
    pausa se quedan donde están. Se mueve el dibujo y no el botón: así no se escapa del mouse. */
 [data-skin="disruptive"].is-alive .dashboard {
   --play: paused;
@@ -597,19 +660,6 @@
 
   .bubble::before {
     animation: shine 5s ease-in-out infinite alternate var(--play);
-  }
-
-  /* Quien escribe hace una pausa, y no todos a la vez. */
-  #revisiones .dot::after {
-    animation: type 2.4s ease-in-out infinite var(--play);
-  }
-
-  #revisiones li:nth-child(3n + 1) > .dot::after {
-    animation-delay: -0.8s;
-  }
-
-  #revisiones li:nth-child(3n + 2) > .dot::after {
-    animation-delay: -1.7s;
   }
 }
 
@@ -626,38 +676,5 @@
 @keyframes drift {
   to {
     translate: -120px 0;
-  }
-}
-
-/* Los tres puntos suben de a uno, como una ola. */
-@keyframes type {
-  0%,
-  60%,
-  100% {
-    box-shadow:
-      -8px 0 #000000,
-      8px 0 #000000;
-    translate: 0 0;
-  }
-
-  15% {
-    box-shadow:
-      -8px -4px #000000,
-      8px 0 #000000;
-    translate: 0 0;
-  }
-
-  30% {
-    box-shadow:
-      -8px 4px #000000,
-      8px 4px #000000;
-    translate: 0 -4px;
-  }
-
-  45% {
-    box-shadow:
-      -8px 0 #000000,
-      8px -4px #000000;
-    translate: 0 0;
   }
 }
