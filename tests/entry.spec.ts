@@ -64,6 +64,15 @@ test.describe("la pista de la varita", () => {
     await expect(hintOf(page)).toBeHidden();
   });
 
+  test("CA18: se va al bajar más de una pantalla", async ({ page }) => {
+    await page.goto("/");
+    await page.mouse.wheel(0, 100);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(100);
+    await expect(hintOf(page)).toBeVisible();
+    await page.mouse.wheel(0, 1500);
+    await expect(hintOf(page)).toBeHidden();
+  });
+
   test("CA18: no frena lo que se toca detrás", async ({ page }) => {
     await page.setViewportSize(desktop);
     await page.goto("/");

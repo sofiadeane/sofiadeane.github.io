@@ -231,6 +231,11 @@
     height: 38svh;
   }
 
+  /* Al entrar, lo justo para el pez: así el primer proyecto ya asoma. */
+  main > .water:first-child {
+    height: calc(0.6 * var(--size-fish));
+  }
+
   article {
     padding-block: 0;
     border: 0;

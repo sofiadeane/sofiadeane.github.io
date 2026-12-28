@@ -131,6 +131,8 @@ export const english: Record<string, string> = {
   "Algunas de mis contribuciones": "Some of my contributions",
   "Lo que hice en": "What I did in",
   Contexto: "Context",
+  "En cuántos commits míos está cada una. Al tocarla se abren en el dashboard.":
+    "How many of my commits use each one. Pick one to open them in the dashboard.",
   Tecnologías: "Technologies",
   Cambio: "Commit",
   Código: "Code",

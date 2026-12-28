@@ -229,6 +229,29 @@ for (const id of skinIds) {
   });
 }
 
+test("CA22: en la única, el primer proyecto asoma apenas se abre la página", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(skins.disruptive.path + projectsPage.path);
+  await expect(page.getByRole("heading", { level: 2 }).first()).toBeInViewport({ ratio: 1 });
+});
+
+for (const id of ["sober", "disruptive"] as const) {
+  test(`CA1: en la portada ${id}, los proyectos están a un toque apenas se abre`, async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { width: 360, height: 640 },
+      { width: 1280, height: 720 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto(skins[id].path);
+      const link = page.getByRole("main").getByRole("link", { name: "Ver proyectos" });
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await expect(link).toHaveAttribute("href", skins[id].path + projectsPage.path);
+    }
+  });
+}
+
 test("CA3: los trabajos en equipo lo aclaran y enlazan la evidencia de cada punto", () => {
   for (const { name, contributionsTitle, contributions, context } of projects) {
     const isTeam = /^(Equipo de|Trabajo en equipo)/.test(context);

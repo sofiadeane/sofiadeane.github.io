@@ -23,6 +23,10 @@ export const skins = {
 
 export type SkinId = keyof typeof skins;
 
+/** Las tres skins dicen lo mismo: para los buscadores, la principal es la única, y su
+ *  portada es la entrada de la web. */
+export const mainAddress = (path = "") => (path ? skins.disruptive.path + path : "/");
+
 /** Publica una misma página en las tres skins. La usan las páginas de `pages/[skin]/`. */
 export const skinPaths = () =>
   Object.entries(skins).map(([skin, { path }]) => ({

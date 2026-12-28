@@ -23,7 +23,6 @@
   --space-end: max(var(--space-l), var(--room) + var(--space-m));
   --page-width: calc(100vw - var(--room));
 
-  --font-system: system-ui, sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
 }
 

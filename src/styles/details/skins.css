@@ -29,6 +29,26 @@
     justify-content: center;
   }
 
+  .facts {
+    display: grid;
+    width: fit-content;
+    max-width: none;
+    margin-inline: auto;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-l);
+    grid-template-columns: auto minmax(0, 68rem);
+  }
+
+  .facts :is(dt, dd) {
+    margin: 0;
+  }
+
+  @media (max-width: 50rem) {
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .lead {
     max-width: 44em;
     margin-inline: auto;
@@ -63,18 +83,6 @@
     display: grid;
     max-width: 68rem;
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .rest > dl {
-    display: grid;
-    max-width: none;
-    padding-bottom: var(--space-l);
-    gap: var(--space-s) var(--space-l);
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .rest > dl :is(dt, dd) {
-    margin: 0;
   }
 
   .inside {

@@ -3,7 +3,7 @@
 import { STEP } from "./router.ts";
 import { widthOf, wrapLine, wrapName } from "./text.ts";
 
-export interface CardLine {
+interface CardLine {
   text: string;
   isItalic?: boolean; // un método abstracto, como en UML
 }
@@ -23,7 +23,7 @@ export interface Card {
   lines: ({ x: number; y: number } & CardLine)[];
 }
 
-export const TEXT = 12;
+const TEXT = 12;
 export const TITLE = 13;
 const LINE = 18; // alto de un renglón
 const SIDE = 10; // aire a los costados
@@ -84,11 +84,11 @@ export function createCard({ name, stereotype, sections }: CardText, width: numb
 }
 
 /** Una etiqueta del borde: el nombre de la otra clase y, abajo, el de su paquete. */
-export interface TagText {
+interface TagText {
   name: string;
   place: string;
 }
-export const PLACE = 11;
+const PLACE = 11;
 const TAG = 170; // un nombre más largo ocupa dos renglones
 
 export function narrowestTag({ name, place }: TagText) {

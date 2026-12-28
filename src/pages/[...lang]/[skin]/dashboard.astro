@@ -24,6 +24,7 @@ import Stack from "../../../components/dashboard/Stack.astro";
 import Stories from "../../../components/dashboard/Stories.astro";
 import Timeline from "../../../components/dashboard/Timeline.astro";
 import PageHeader from "../../../components/PageHeader.astro";
+import { dashboardPage } from "../../../data/dashboard/page";
 import { contributions, months, rows, today } from "../../../data/dashboard/summary";
 import { inEveryLanguage } from "../../../data/languages";
 import { skinPaths, type SkinId } from "../../../data/skins";
@@ -43,15 +44,10 @@ interface Props {
 
 const { skin } = Astro.props;
 const isDeep = skin === "disruptive"; // la única está bajo el agua: ahí hay cosas vivas
-const page = {
-  path: "dashboard/",
-  title: "Dashboard",
-  description: "Qué hice en cada proyecto, con qué tecnologías y cuándo, con datos de GitHub.",
-};
 ---
 
-<BaseLayout skin={skin} page={page}>
-  <PageHeader skin={skin} title={page.title} />
+<BaseLayout skin={skin} page={dashboardPage}>
+  <PageHeader skin={skin} title={dashboardPage.title} />
 
   <main class="dashboard" data-dashboard>
     <Filters />
@@ -82,6 +78,6 @@ const page = {
 
   {isDeep && <Alive />}
 
-  <Audience current={skin} page={page.path} />
+  <Audience current={skin} page={dashboardPage.path} />
   <Contact />
 </BaseLayout>

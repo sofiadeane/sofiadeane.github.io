@@ -46,6 +46,18 @@ for (const id of skinIds) {
       await expect(page).toHaveURL(`/en${path}${detail}`);
     });
 
+    test("CA11: cada tecnología abre en el dashboard los commits que dice", async ({ page }) => {
+      for (const language of ["", "/en"]) {
+        await page.goto(language + path + detailPath("donatrack"));
+        const java = page.getByRole("link", { name: /^Java \d+ commits$/ });
+        const commits = (await java.innerText()).match(/\d+/)![0];
+        await java.click();
+
+        await expect(page).toHaveURL(/dashboard\/\?proyecto=donatrack&tecnologia=java$/);
+        await expect(page.locator('#tiempo h2 [data-figure="commits"]')).toHaveText(commits);
+      }
+    });
+
     test("CA6: si un diagrama no se descarga, se puede volver a intentar", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path + detailPath("donatrack"));
@@ -161,6 +173,15 @@ for (const id of skinIds) {
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.goto(path + detailPath(project.id));
         const journey = page.locator("#recorrido");
+        // Los nombres de los pasos no se pisan, tampoco donde no entran todos juntos.
+        for (const width of [360, 1024, 1280]) {
+          await page.setViewportSize({ width, height: 800 });
+          const wide = await journey
+            .getByRole("tab")
+            .evaluateAll((tabs) => tabs.filter((tab) => tab.scrollWidth > tab.clientWidth).length);
+          expect(wide).toBe(0);
+          await expect(journey.getByRole("heading", { name: steps[0].title })).toHaveCount(1);
+        }
         for (const [i, { title, spot }] of steps.entries()) {
           await expect(journey.getByRole("tab", { selected: true })).toHaveText(title);
           await expect(journey.getByRole("tabpanel")).toHaveCount(1);

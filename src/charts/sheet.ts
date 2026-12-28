@@ -6,7 +6,7 @@ import type { Label } from "./labels";
 import type { Area } from "./router";
 import { wordsOf } from "./text.ts";
 
-export interface SheetClass extends Area, Card {
+interface SheetClass extends Area, Card {
   id: string;
   name: string;
   kind?: string; // qué es, para el color: abstract, enum o external
@@ -19,7 +19,7 @@ export interface Head {
   isFull?: boolean;
 }
 
-export interface SheetLink {
+interface SheetLink {
   from: string;
   to: string;
   isDashed?: boolean;
@@ -29,7 +29,7 @@ export interface SheetLink {
 }
 
 /** Una clase de otro paquete, del lado de afuera del borde. Al tocarla se abre ese paquete. */
-export interface SheetTag extends Area {
+interface SheetTag extends Area {
   id: string;
   name: string;
   title: string[]; // el nombre, en los renglones que ocupa
@@ -54,7 +54,7 @@ const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
 /** Lo que ocupa la lámina entera, con las etiquetas de afuera. */
-export function boundsOf({ width, height, tags, links }: Sheet): Area {
+function boundsOf({ width, height, tags, links }: Sheet): Area {
   const points = links.flatMap(({ points }) => points);
   const left = Math.min(0, ...tags.map(({ x }) => x), ...points.map(([x]) => x)) - MARGIN;
   const top = Math.min(0, ...tags.map(({ y }) => y), ...points.map(([, y]) => y)) - MARGIN;

@@ -29,11 +29,11 @@ La presentación es la misma en las tres, en dos niveles. Primero, destacada: "C
 
 `/` abre directo en la única: es la portada más fuerte y la primera impresión. Hasta el 27/12/2026 era una pantalla dividida en tres para elegir la skin, y Sofía la sacó: obligaba a decidir antes de ver nada.
 
-Para los buscadores, la versión principal de cada página es la de la única.
+Para los buscadores, la versión principal de cada página es la de la única. `sitemap.xml` les dice cuáles son, y cada portada cuenta de quién es la web con datos que ellos entienden.
 
 ### Pista de la varita
 
-La primera vez que alguien entra, un cartel translúcido al lado del menú le cuenta que la varita cambia el estilo. Se va con un clic en cualquier lado, con Escape o con "Entendido", y no vuelve a salir. No frena la página: lo que se toca detrás funciona con el mismo clic. En el celular señala el botón del menú, que es donde está la varita.
+La primera vez que alguien entra, un cartel translúcido al lado del menú le cuenta que la varita cambia el estilo. Se va con un clic en cualquier lado, con Escape, con "Entendido" o al bajar más de una pantalla, y no vuelve a salir. No frena la página: lo que se toca detrás funciona con el mismo clic. En el celular señala el botón del menú, que es donde está la varita.
 
 ### Visitas
 
@@ -90,3 +90,5 @@ Los de la [spec 001](../001-primera-pagina/spec.md) valen para las tres skins. A
 | CA21 | Una dirección que no existe                      | se abre                             | dice que no existe, en los dos idiomas, y lleva a la portada y a los proyectos                  |
 | CA22 | La skin única, con el pez ya hundido             | se sigue bajando, también rápido    | el pez no se ve debajo del código; al subir, vuelve                                             |
 | CA23 | La portada de la única, debajo del código        | se recorre                          | un pez chico cruza el espacio libre antes de cada proyecto, sin tocar un texto                  |
+| CA24 | Un buscador                                      | lee `robots.txt`                    | llega a `sitemap.xml`, que tiene la dirección principal de cada página, en los dos idiomas      |
+| CA25 | Un buscador                                      | lee una portada                     | sabe de quién es la web, qué busca y cuáles son su GitHub y su LinkedIn                         |

@@ -11,6 +11,7 @@ import LanguageLink from "../../components/LanguageLink.astro";
 import { aboutPage } from "../../data/about";
 import { inEveryLanguage, speak } from "../../data/languages";
 import { profile } from "../../data/profile";
+import { projectsPage } from "../../data/projects";
 import { skins } from "../../data/skins";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -39,7 +40,11 @@ const words = t(skins.sober.message).split(" ");
           {t(lead)}
         </p>
         <p class="detail" style={`--order: ${words.length + 5}`}>
-          {t(detail)} <a href={to(skins.sober.path + aboutPage.path)}>{t("Más sobre mí")}</a>
+          {t(detail)}{" "}
+          <span class="links">
+            <a href={to(skins.sober.path + projectsPage.path)}>{t("Ver proyectos")}</a>
+            <a href={to(skins.sober.path + aboutPage.path)}>{t("Más sobre mí")}</a>
+          </span>
         </p>
       </div>
       <ContactLinks />
@@ -129,6 +134,11 @@ const words = t(skins.sober.message).split(" ");
   .detail {
     max-width: 38em;
     color: var(--color-text-soft);
+  }
+
+  .links a {
+    margin-right: 1em;
+    white-space: nowrap;
   }
 
   @media (orientation: landscape) {

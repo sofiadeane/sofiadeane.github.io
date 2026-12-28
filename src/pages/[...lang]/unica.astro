@@ -13,6 +13,7 @@ import { aboutPage } from "../../data/about";
 import { binary } from "../../data/binary";
 import { inEveryLanguage, speak } from "../../data/languages";
 import { profile } from "../../data/profile";
+import { projectsPage } from "../../data/projects";
 import { skins } from "../../data/skins";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { settings } from "../../scripts/dive/settings";
@@ -47,6 +48,7 @@ const { lead, detail, highlights } = profile.intro;
       </p>
       <div class="who">
         <Headline />
+        <a href={to(skins.disruptive.path + projectsPage.path)}>{t("Ver proyectos")}</a>
       </div>
       <div class="fish">
         <img src="/fish.svg" alt="" width="180" height="78" data-fish />
@@ -210,8 +212,41 @@ const { lead, detail, highlights } = profile.intro;
   }
 
   .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     padding: 0 var(--space-end) 0 var(--space-l);
     font-weight: 500;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  .who a {
+    display: grid;
+    min-height: 44px;
+    flex: none;
+    padding: 0 var(--space-m);
+    background: var(--color-text);
+    color: var(--color-accent);
+    font-size: var(--size-small);
+    font-weight: 700;
+    place-items: center;
+    text-decoration: none;
+  }
+
+  @media (orientation: landscape) and (min-width: 50rem) {
+    .who {
+      flex-wrap: nowrap; /* al lado, para no sacarle lugar al pez */
+    }
+
+    .who > :global(.headline) {
+      flex: 0 1 46em;
+      text-wrap: balance;
+    }
+  }
+
+  .who a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
   }
 
   .fish {

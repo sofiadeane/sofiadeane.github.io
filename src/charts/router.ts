@@ -18,16 +18,16 @@ export interface Area extends Point {
 export interface Stop extends Area {
   id: string;
 }
-export interface Wire {
+interface Wire {
   from: string;
   to: string;
 }
-export interface Obstacles {
+interface Obstacles {
   frame?: Area; // el borde del paquete: se atraviesa derecho
   groups?: Area[]; // bordes que se pueden atravesar, también derecho
   walls?: Area[]; // por acá no se pasa: por ejemplo, el nombre de un grupo
 }
-export interface Routing {
+interface Routing {
   paths: Point[][];
   cost: number;
   clashes: number; // tramos encimados: tiene que dar cero
@@ -90,31 +90,32 @@ function createQueue() {
   };
 }
 
-export function route(
-  stops: Stop[],
-  wires: Wire[],
-  { frame, groups = [], walls = [] }: Obstacles = {},
-  rounds = 8,
-): Routing {
+interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+/** La grilla: qué hay en cada punto antes de tender ningún cable. */
+function createGrid(stops: Stop[], { frame, groups = [], walls = [] }: Obstacles) {
   const areas = [...stops, ...(frame ? [frame] : []), ...groups];
   const left = Math.min(...areas.map(({ x }) => x)) / STEP - MARGIN;
   const top = Math.min(...areas.map(({ y }) => y)) / STEP - MARGIN;
   const cols = Math.max(...areas.map(({ x, width }) => x + width)) / STEP + MARGIN - left + 1;
   const rows = Math.max(...areas.map(({ y, height }) => y + height)) / STEP + MARGIN - top + 1;
   const count = cols * rows;
-  const moves = [1, cols, -1, -cols];
 
   /** Las esquinas de un rectángulo, en pasos de la grilla. */
-  const cornersOf = ({ x, y, width, height }: Area) => ({
+  const cornersOf = ({ x, y, width, height }: Area): Box => ({
     x0: Math.round(x / STEP - left),
     y0: Math.round(y / STEP - top),
     x1: Math.round((x + width) / STEP - left),
     y1: Math.round((y + height) / STEP - top),
   });
   const boxes = stops.map(cornersOf);
-  const indexOf = new Map(stops.map(({ id }, i) => [id, i]));
 
-  // Qué hay en cada punto: de quién es, en qué sentido se puede pasar y si está cerca de una caja.
+  // De quién es cada punto, en qué sentido se puede pasar y si está cerca de una caja.
   const owner = new Int16Array(count).fill(-1);
   const noRow = new Uint8Array(count); // no se puede pasar en horizontal
   const noCol = new Uint8Array(count); // ni en vertical
@@ -133,13 +134,11 @@ export function route(
     mark(noRow, x0, y1 + 1, x1, y1 + 1);
     mark(near, x0 - 3, y0 - 3, x1 + 3, y1 + 3);
   });
-  for (const wall of walls) {
-    const { x0, y0, x1, y1 } = cornersOf(wall);
+  for (const { x0, y0, x1, y1 } of walls.map(cornersOf)) {
     mark(noRow, x0, y0, x1, y1);
     mark(noCol, x0, y0, x1, y1);
   }
-  for (const group of groups) {
-    const { x0, y0, x1, y1 } = cornersOf(group);
+  for (const { x0, y0, x1, y1 } of groups.map(cornersOf)) {
     for (const x of [x0, x1]) mark(noCol, x, y0, x, y1);
     for (const y of [y0, y1]) mark(noRow, x0, y, x1, y);
   }
@@ -151,6 +150,36 @@ export function route(
     mark(noRow, 0, 0, cols, y0);
     mark(noRow, 0, y1, cols, rows);
   }
+
+  return {
+    cols,
+    count,
+    boxes,
+    owner,
+    noRow,
+    noCol,
+    near,
+    columnOf: (cell: number) => cell % cols,
+    rowOf: (cell: number) => Math.floor(cell / cols),
+    pointOf: (cell: number): Point => ({
+      x: ((cell % cols) + left) * STEP,
+      y: (Math.floor(cell / cols) + top) * STEP,
+    }),
+  };
+}
+
+const isHorizontal = (way: number) => way % 2 === 0;
+
+export function route(
+  stops: Stop[],
+  wires: Wire[],
+  obstacles: Obstacles = {},
+  rounds = 8,
+): Routing {
+  const grid = createGrid(stops, obstacles);
+  const { cols, count, boxes, owner, noRow, noCol, near, columnOf, rowOf } = grid;
+  const moves = [1, cols, -1, -cols];
+  const indexOf = new Map(stops.map(({ id }, i) => [id, i]));
 
   // Por dónde ya pasa un cable.
   const inRow = new Uint8Array(count);
@@ -169,15 +198,34 @@ export function route(
     BEND + (inRow[cell] || inCol[cell] || inTurn[cell] ? CLASH : 0);
 
   /** Salir o llegar por el medio de un lado es lo más prolijo. */
-  const costOfPort = (cell: number, box: (typeof boxes)[number], isRow: boolean) => {
-    const at = isRow ? Math.floor(cell / cols) : cell % cols;
+  const costOfPort = (cell: number, box: Box, isRow: boolean) => {
+    const at = isRow ? rowOf(cell) : columnOf(cell);
     const middle = isRow ? (box.y0 + box.y1) / 2 : (box.x0 + box.x1) / 2;
     return Math.abs(at - middle) * OFF_CENTER + costOfPassing(cell, isRow);
   };
-  const isCorner = (cell: number, { x0, y0, x1, y1 }: (typeof boxes)[number]) => {
-    const [x, y] = [cell % cols, Math.floor(cell / cols)];
+  const isCorner = (cell: number, { x0, y0, x1, y1 }: Box) => {
+    const [x, y] = [columnOf(cell), rowOf(cell)];
     return (x === x0 || x === x1) && (y === y0 || y === y1);
   };
+
+  /** De dónde puede salir un cable y hacia dónde: por los costados, por abajo o por arriba. */
+  function* portsOf({ x0, y0, x1, y1 }: Box): Generator<[cell: number, way: number]> {
+    for (let y = y0 + 1; y < y1; y++) {
+      yield [y * cols + x1, RIGHT];
+      yield [y * cols + x0, LEFT];
+    }
+    for (let x = x0 + 1; x < x1; x++) {
+      yield [y1 * cols + x, DOWN];
+      yield [y0 * cols + x, UP];
+    }
+  }
+
+  /** Hacia dónde se puede seguir. Para doblar hay que poder pasar en los dos sentidos. */
+  const waysFrom = (cell: number, way: number) =>
+    owner[cell] >= 0 || noRow[cell] || noCol[cell] ? [way] : [way, (way + 1) & 3, (way + 3) & 3];
+
+  const isInGrid = (cell: number, from: number) =>
+    cell >= 0 && cell < count && Math.abs(columnOf(cell) - columnOf(from)) <= 1;
 
   const best = new Float64Array(count * 4);
   const before = new Int32Array(count * 4);
@@ -185,12 +233,13 @@ export function route(
   /** El camino más barato entre dos cajas, punto por punto. */
   function search({ from, to }: Wire): number[] {
     const [start, end] = [indexOf.get(from)!, indexOf.get(to)!];
-    const [a, b] = [boxes[start], boxes[end]];
-    best.fill(Infinity);
+    const target = boxes[end];
     const queue = createQueue();
+    best.fill(Infinity);
+
     const distance = (cell: number) => {
-      const [x, y] = [cell % cols, Math.floor(cell / cols)];
-      return Math.max(b.x0 - x, 0, x - b.x1) + Math.max(b.y0 - y, 0, y - b.y1);
+      const [x, y] = [columnOf(cell), rowOf(cell)];
+      return Math.max(target.x0 - x, 0, x - target.x1) + Math.max(target.y0 - y, 0, y - target.y1);
     };
     const reach = (cell: number, way: number, cost: number, from: number) => {
       const state = cell * 4 + way;
@@ -199,83 +248,73 @@ export function route(
       before[state] = from;
       queue.push(cost + distance(cell), state);
     };
-    for (let y = a.y0 + 1; y < a.y1; y++) {
-      for (const [x, way] of [
-        [a.x1, RIGHT],
-        [a.x0, LEFT],
-      ]) {
-        const cell = y * cols + x;
-        reach(cell, way, costOfPort(cell, a, true), -1);
-      }
-    }
-    for (let x = a.x0 + 1; x < a.x1; x++) {
-      for (const [y, way] of [
-        [a.y1, DOWN],
-        [a.y0, UP],
-      ]) {
-        const cell = y * cols + x;
-        reach(cell, way, costOfPort(cell, a, false), -1);
-      }
-    }
+    /** Lo que cuesta dejar un punto: nada si es la caja de la que sale. */
+    const costOfLeaving = (cell: number, way: number, next: number) => {
+      if (owner[cell] >= 0) return 0;
+      return next === way ? costOfPassing(cell, isHorizontal(next)) : costOfTurning(cell);
+    };
+    /** Lo que cuesta entrar a un punto. Infinito, si no se puede. */
+    const costOfEntering = (cell: number, way: number, isLeaving: boolean) => {
+      const isArrival = owner[cell] === end && !(isLeaving && start === end);
+      if (isArrival && !isCorner(cell, target)) return costOfPort(cell, target, isHorizontal(way));
+      const isFree = owner[cell] < 0 && !(isHorizontal(way) ? noRow : noCol)[cell];
+      return isFree ? 0 : Infinity;
+    };
 
+    for (const [cell, way] of portsOf(boxes[start])) {
+      reach(cell, way, costOfPort(cell, boxes[start], isHorizontal(way)), -1);
+    }
     const done = new Uint8Array(count * 4);
     while (queue.size > 0) {
       const state = queue.pop();
       if (done[state]) continue;
       done[state] = 1;
       const [cell, way] = [state >> 2, state & 3];
-      if (owner[cell] === end && before[state] >= 0) {
-        const path = [];
-        for (let at = state; at >= 0; at = before[at]) path.push(at >> 2);
-        return path.reverse();
-      }
-      const isPort = owner[cell] >= 0;
-      for (const next of isPort ? [way] : [way, (way + 1) & 3, (way + 3) & 3]) {
-        const isRow = next % 2 === 0;
-        const isTurn = next !== way;
-        // Para doblar hay que poder pasar en los dos sentidos.
-        if (isTurn && (noRow[cell] || noCol[cell])) continue;
-        const target = cell + moves[next];
-        const x = target % cols;
-        if (target < 0 || target >= count || Math.abs(x - (cell % cols)) > 1) continue;
-        const cost =
-          best[state] +
-          1 +
-          (isPort ? 0 : isTurn ? costOfTurning(cell) : costOfPassing(cell, isRow));
-        if (owner[target] === end && !(isPort && start === end)) {
-          if (isCorner(target, b)) continue;
-          reach(target, next, cost + costOfPort(target, b, isRow), state);
-        } else if (owner[target] < 0 && !(isRow ? noRow : noCol)[target]) {
-          reach(target, next, cost, state);
-        }
+      if (owner[cell] === end && before[state] >= 0) return trace(state);
+
+      for (const next of waysFrom(cell, way)) {
+        const step = cell + moves[next];
+        if (!isInGrid(step, cell)) continue;
+        const cost = best[state] + 1 + costOfLeaving(cell, way, next);
+        reach(step, next, cost + costOfEntering(step, next, owner[cell] >= 0), state);
       }
     }
     throw new Error(`No hay camino de ${from} a ${to}`);
   }
 
-  /** Pone un cable en la grilla (o lo levanta). */
-  function lay(path: number[], amount: 1 | -1) {
-    path.forEach((cell, i) => {
-      const [arrives, leaves] = [
-        i > 0 ? Math.abs(cell - path[i - 1]) : Math.abs(path[1] - cell),
-        i < path.length - 1 ? Math.abs(path[i + 1] - cell) : Math.abs(cell - path[i - 1]),
-      ];
-      const use = arrives !== leaves ? inTurn : arrives === 1 ? inRow : inCol;
-      use[cell] += amount;
-    });
+  /** Vuelve sobre sus pasos hasta la salida. */
+  function trace(state: number) {
+    const path = [];
+    for (let at = state; at >= 0; at = before[at]) path.push(at >> 2);
+    return path.reverse();
   }
+
+  /** Cómo pasa un cable por uno de sus puntos: derecho, en uno de los dos sentidos, o doblando. */
+  function useAt(path: number[], i: number) {
+    const arrives = Math.abs(path[i] - (path[i - 1] ?? path[i + 1]));
+    const leaves = Math.abs(path[i] - (path[i + 1] ?? path[i - 1]));
+    if (arrives !== leaves) return inTurn;
+    return arrives === 1 ? inRow : inCol;
+  }
+
+  /** Pone un cable en la grilla (o lo levanta). */
+  const lay = (path: number[], amount: 1 | -1) =>
+    path.forEach((cell, i) => {
+      useAt(path, i)[cell] += amount;
+    });
 
   /** Lo que cuesta un cable con los demás ya puestos. */
   function priceOf(path: number[], { from, to }: Wire) {
+    const ends = new Map([
+      [0, from],
+      [path.length - 1, to],
+    ]);
     let cost = path.length - 1;
     path.forEach((cell, i) => {
-      if (i === 0 || i === path.length - 1) {
-        const isRow = Math.abs((i === 0 ? path[1] : path[i - 1]) - cell) === 1;
-        cost += costOfPort(cell, boxes[indexOf.get(i === 0 ? from : to)!], isRow);
-        return;
-      }
-      const [arrives, leaves] = [Math.abs(cell - path[i - 1]), Math.abs(path[i + 1] - cell)];
-      cost += arrives !== leaves ? costOfTurning(cell) : costOfPassing(cell, arrives === 1);
+      const use = useAt(path, i);
+      const end = ends.get(i);
+      if (end) cost += costOfPort(cell, boxes[indexOf.get(end)!], use === inRow);
+      else cost += use === inTurn ? costOfTurning(cell) : costOfPassing(cell, use === inRow);
     });
     return cost;
   }
@@ -351,10 +390,7 @@ export function route(
     const isTurn = (at: number) => path[at] - path[at - 1] !== path[at + 1] - path[at];
     result.paths[i] = path
       .filter((_, at) => at === 0 || at === path.length - 1 || isTurn(at))
-      .map((cell) => ({
-        x: ((cell % cols) + left) * STEP,
-        y: (Math.floor(cell / cols) + top) * STEP,
-      }));
+      .map(grid.pointOf);
   });
   return result;
 }

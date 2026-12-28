@@ -17,7 +17,7 @@ export interface Spot {
 }
 
 /** Un paso del recorrido: qué hice ahí y qué se decidió. */
-export interface Step {
+interface Step {
   title: string;
   did: string;
   evidence?: Link[];
@@ -27,7 +27,7 @@ export interface Step {
 }
 
 /** Un servicio con su propio diagrama de clases, separado en paquetes. */
-export interface Service {
+interface Service {
   id: string; // el archivo en data/diagrams/donatrack/
   name: string;
 }

@@ -1,6 +1,6 @@
 ---
-// El detalle de un proyecto (/moderna/proyectos/donatrack/). Primero las pantallas; después
-// el recorrido con lo que hice y lo que se decidió, los diagramas y, al final, todo lo demás.
+// El detalle de un proyecto (/moderna/proyectos/donatrack/). Primero las pantallas y con qué
+// se hizo; después el recorrido con lo que hice y lo que se decidió, los diagramas y, al final, todo lo demás.
 // Se llega con "Ver más".
 // Es una sola página para las tres skins: lo que cambia es el CSS (styles/).
 import "../../../../styles/skins/sober.css";
@@ -80,6 +80,7 @@ const hasFish = skin === "disruptive"; // cruza el agua entre una parte y otra
       <ProjectLinks skin={skin} project={project} isDetail />
     </div>
     <Gallery name={t(project.name)} images={images} video={video} />
+    <ProjectFacts project={project} evidenceIn={skin} />
   </PageHeader>
 
   <main class="detail">
@@ -93,7 +94,6 @@ const hasFish = skin === "disruptive"; // cruza el agua entre una parte y otra
     <article id="mas">
       <h2>{t("Todo lo demás")}</h2>
       <div class="rest">
-        <ProjectFacts project={project} />
         <Fold title={t(project.contributionsTitle)}>
           <div class="inside">
             <Contributions list={project.contributions} />

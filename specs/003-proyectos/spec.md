@@ -219,6 +219,7 @@ Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002
 | CA19 | Cualquier página interna de la única                       | se mira un texto                          | va delante del pez y no tiene un fondo propio                                            |
 | CA20 | Los proyectos o un área, con las capturas al lado          | se mira un proyecto                       | el texto termina antes que las capturas, sin puntos cortados ni títulos solos            |
 | CA21 | Los proyectos o un área, en el celular                     | se mira un proyecto                       | se ven los dos primeros puntos                                                           |
+| CA22 | La página de proyectos de la única, en una computadora     | se abre                                   | el nombre del primer proyecto ya se ve, sin bajar                                        |
 
 ## Decidido por Sofía
 

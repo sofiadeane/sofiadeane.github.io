@@ -21,7 +21,7 @@ export interface Group {
   boxes: string[];
 }
 
-export interface Arrow {
+interface Arrow {
   from: string;
   to: string;
   label: string; // un verbo: "publica", "usa"
@@ -120,7 +120,7 @@ const edgesOf = ({ x, y, width, height }: Area): Area[] => [
 ];
 
 /** El diagrama ya resuelto, y qué tan prolijo quedó. */
-export function solve(diagram: Diagram) {
+function solve(diagram: Diagram) {
   const boxes = placeBoxes(diagram);
   const stops = boxes.map(({ box, card, x, y }) => ({
     id: box.id,

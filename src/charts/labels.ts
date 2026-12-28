@@ -4,7 +4,7 @@
 import { STEP, type Area, type Point } from "./router.ts";
 import { widthOf } from "./text.ts";
 
-export interface LabelText {
+interface LabelText {
   text: string;
   at: "from" | "to" | "middle";
 }
@@ -14,7 +14,7 @@ export interface Label extends Point {
   link: number;
 }
 
-export const LABEL = 12;
+const LABEL = 12;
 const TALL = 9; // lo que ocupa una letra hacia arriba
 const COVERED = 200; // lo que cuesta tapar algo
 const HEAD = 17; // lo que ocupa una punta
@@ -39,6 +39,14 @@ interface Option {
   cost: number;
 }
 
+/** Un lugar cada medio paso, dejando libres las puntas de un tramo. */
+function* along([a, b]: Part, free: number): Generator<Point & { at: number }> {
+  const length = lengthOf([a, b]);
+  for (let at = free; at <= length - free; at += STEP / 2) {
+    yield { at, x: a.x + ((b.x - a.x) * at) / length, y: a.y + ((b.y - a.y) * at) / length };
+  }
+}
+
 /** Los lugares para el nombre: a lo largo de cada tramo, mejor cerca del medio. */
 function* alongside(path: Point[], width: number): Generator<Option> {
   const parts = partsOf(path);
@@ -46,30 +54,25 @@ function* alongside(path: Point[], width: number): Generator<Option> {
   let walked = 0;
   for (const part of parts) {
     const [a, b] = part;
-    const length = lengthOf(part);
     const isRow = a.y === b.y;
-    const needed = isRow ? width + 2 * HEAD : TALL + 2 * HEAD;
-    for (let at = needed / 2; at <= length - needed / 2; at += STEP / 2) {
-      const [x, y] = [a.x + ((b.x - a.x) * at) / length, a.y + ((b.y - a.y) * at) / length];
-      const far = Math.abs(walked + at - total / 2) / STEP;
-      yield { x, y: y + 4, isOver: true, cost: far * 0.5 + (isRow ? 0 : 6) };
+    const costOf = (at: number) => (Math.abs(walked + at - total / 2) / STEP) * 0.5;
+
+    for (const { at, x, y } of along(part, (isRow ? width : TALL) / 2 + HEAD)) {
+      yield { x, y: y + 4, isOver: true, cost: costOf(at) + (isRow ? 0 : 6) };
     }
-    if (!isRow && length >= TALL) {
+    if (isRow) {
+      const x = (a.x + b.x) / 2;
+      yield { x, y: a.y - 5, cost: 14 };
+      yield { x, y: a.y + 5 + TALL, cost: 15 };
+    } else {
       // Al costado de un tramo vertical también se entiende de cuál es.
-      for (let at = TALL; at <= length - TALL; at += STEP / 2) {
-        const y = a.y + ((b.y - a.y) * at) / length + 4;
-        const far = Math.abs(walked + at - total / 2) / STEP;
+      for (const { at, x, y } of along(part, TALL)) {
         for (const side of [-1, 1]) {
-          yield { x: a.x + side * (width / 2 + 6), y, cost: far * 0.5 + 9 };
+          yield { x: x + side * (width / 2 + 6), y: y + 4, cost: costOf(at) + 9 };
         }
       }
     }
-    if (isRow) {
-      const y = a.y - 5;
-      yield { x: (a.x + b.x) / 2, y, cost: 14 };
-      yield { x: (a.x + b.x) / 2, y: a.y + 5 + TALL, cost: 15 };
-    }
-    walked += length;
+    walked += lengthOf(part);
   }
 }
 

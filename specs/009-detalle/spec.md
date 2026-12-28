@@ -22,9 +22,10 @@ La página de proyectos cuenta lo principal, para leerla rápido. Quien quiere s
 - **Un botón "Ver más"** en cada proyecto de la página de proyectos y en cada fila de la tabla del dashboard.
 - **Una página por proyecto**, en las tres skins, por ejemplo `/moderna/proyectos/donatrack/`:
   1. **Las pantallas**, en una galería que entra en la primera pantalla. En DonaTrack empieza con el video de la demo.
-  2. **Un recorrido**, que es el hilo conductor. En DonaTrack sigue a una donación: se carga, se asigna, viaja y se ve. Se avanza de a un paso, y cada uno dice qué hice, qué se decidió y dónde está en el diagrama.
-  3. **Los diagramas**, de a uno: clases o despliegue. Dos proyectos no tienen clases: ahí es un diagrama de módulos o de estructuras, y la página lo dice. El de componentes de DonaTrack es el original de la entrega.
-  4. **Todo lo demás**, plegado: contexto, tecnologías, mis contribuciones, las otras decisiones y todos los cambios, uno por uno. Son los datos del dashboard y se actualizan solos.
+  2. **El contexto y las tecnologías.** Cada tecnología dice en cuántos commits míos está y los abre en el dashboard, para que se pueda comprobar.
+  3. **Un recorrido**, que es el hilo conductor. En DonaTrack sigue a una donación: se carga, se asigna, viaja y se ve. Se avanza de a un paso, y cada uno dice qué hice, qué se decidió y dónde está en el diagrama.
+  4. **Los diagramas**, de a uno: clases o despliegue. Dos proyectos no tienen clases: ahí es un diagrama de módulos o de estructuras, y la página lo dice. El de componentes de DonaTrack es el original de la entrega.
+  5. **Todo lo demás**, plegado: mis contribuciones, las otras decisiones y todos los cambios, uno por uno. Son los datos del dashboard y se actualizan solos.
 - **Un explorador de diagramas** a pantalla completa:
   - En DonaTrack primero se ve el mapa de paquetes de cada servicio. Tocar un paquete lo abre y muestra sus clases.
   - Lo que se conecta con otro paquete atraviesa el borde y termina en una etiqueta con el nombre de esa clase. Tocarla abre su paquete.
@@ -52,15 +53,16 @@ La página de proyectos cuenta lo principal, para leerla rápido. Quien quiere s
 
 ## Criterios de aceptación
 
-| N.º  | Dado                                               | Cuando                        | Entonces                                                                                                                      |
-| ---- | -------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| CA1  | La página de proyectos                             | se toca "Ver más"             | se abre el detalle de ese proyecto, en la misma skin                                                                          |
-| CA2  | La tabla del dashboard                             | se toca "Ver más"             | se abre el detalle, sin elegir la fila                                                                                        |
-| CA3  | El detalle de un proyecto                          | se lee                        | están todos los cambios que cuenta el dashboard, con su enlace                                                                |
-| CA4  | Una decisión                                       | se lee                        | dice en lugar de qué se tomó y por qué                                                                                        |
-| CA5  | La galería y el recorrido                          | se avanza                     | se ve una pantalla o un paso por vez, y "Verlo en el diagrama" abre la clase indicada                                         |
-| CA6  | Un diagrama                                        | se toca                       | se abre a pantalla completa; de un paquete se salta a otro y se vuelve, también con teclado                                   |
-| CA7  | El detalle de un proyecto                          | se cambia el idioma o la skin | los dos llevan al mismo detalle                                                                                               |
-| CA8  | El detalle de un proyecto                          | se abre a 360 y a 1280 px     | entra en la pantalla y no tiene errores de accesibilidad                                                                      |
-| CA9  | El detalle de un proyecto                          | no hay JavaScript             | se ve todo, y los diagramas están escritos en palabras                                                                        |
-| CA10 | Cualquier diagrama de clases, módulos o despliegue | se mira                       | los nombres entran en su caja; las líneas van en ángulo recto, no se enciman ni pasan por detrás de nada, y casi no se cruzan |
+| N.º  | Dado                                               | Cuando                        | Entonces                                                                                                                                                                           |
+| ---- | -------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CA1  | La página de proyectos                             | se toca "Ver más"             | se abre el detalle de ese proyecto, en la misma skin                                                                                                                               |
+| CA2  | La tabla del dashboard                             | se toca "Ver más"             | se abre el detalle, sin elegir la fila                                                                                                                                             |
+| CA3  | El detalle de un proyecto                          | se lee                        | están todos los cambios que cuenta el dashboard, con su enlace                                                                                                                     |
+| CA4  | Una decisión                                       | se lee                        | dice en lugar de qué se tomó y por qué                                                                                                                                             |
+| CA5  | La galería y el recorrido                          | se avanza                     | se ve una pantalla o un paso por vez, y "Verlo en el diagrama" abre la clase indicada. Los nombres de los pasos no se pisan: donde no entran todos, se ve solo el del paso abierto |
+| CA6  | Un diagrama                                        | se toca                       | se abre a pantalla completa; de un paquete se salta a otro y se vuelve, también con teclado                                                                                        |
+| CA7  | El detalle de un proyecto                          | se cambia el idioma o la skin | los dos llevan al mismo detalle                                                                                                                                                    |
+| CA8  | El detalle de un proyecto                          | se abre a 360 y a 1280 px     | entra en la pantalla y no tiene errores de accesibilidad                                                                                                                           |
+| CA9  | El detalle de un proyecto                          | no hay JavaScript             | se ve todo, y los diagramas están escritos en palabras                                                                                                                             |
+| CA10 | Cualquier diagrama de clases, módulos o despliegue | se mira                       | los nombres entran en su caja; las líneas van en ángulo recto, no se enciman ni pasan por detrás de nada, y casi no se cruzan                                                      |
+| CA11 | Una tecnología del detalle que dejó commits        | se toca                       | el dashboard muestra esos commits, y son los que decía                                                                                                                             |
