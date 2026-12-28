@@ -78,7 +78,10 @@ export async function startGuide(
 
   addEventListener("resize", measure);
   // El alto también cambia al cargar la letra o al desplegar un proyecto.
-  new ResizeObserver(measure).observe(document.body);
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(document.body);
+  // En el detalle, dos pasos pueden medir lo mismo de alto y dejar libre otro lugar.
+  detail?.querySelectorAll("[role=tabpanel], details").forEach((element) => sizes.observe(element));
   stage.add(guide, draw);
   measure();
 }

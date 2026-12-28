@@ -26,10 +26,13 @@ export function planDetail(detail: HTMLElement, nest: HTMLElement): Path {
 
   const [journey, diagrams, rest] = [...detail.querySelectorAll("article")].map(measure);
 
-  /** El lugar libre a la derecha de una parte: desde su último texto hasta el título que sigue. */
-  function findRoom(part: Part, next: Part, width: number) {
+  /**
+   * El lugar libre a la derecha de una parte: desde su último texto hasta el título que
+   * sigue. Con `from`, nunca más arriba de ahí.
+   */
+  function findRoom(part: Part, next: Part, width: number, from = part.top) {
     const taken = part.content.filter(({ right }) => right > limit - width);
-    return { top: Math.max(...taken.map(({ bottom }) => bottom)), bottom: next.top };
+    return { top: Math.max(from, ...taken.map(({ bottom }) => bottom)), bottom: next.top };
   }
 
   /** Un rulo: viene por arriba, baja por la izquierda y da la vuelta entera. */
@@ -69,8 +72,10 @@ export function planDetail(detail: HTMLElement, nest: HTMLElement): Path {
 
   // 3. Debajo del diagrama, hasta el nido. Si al lado de las palabras no entra el rulo pero
   //    sí el pez, baja por ahí y lo hace después.
-  const side = findRoom(diagrams, rest, height * 1.3);
-  const wide = findRoom(diagrams, rest, length * ROOM);
+  //    Al lado del diagrama no pasa nunca, aunque sea angosto y quede lugar.
+  const below = Math.max(...diagrams.images.map(({ bottom }) => bottom));
+  const side = findRoom(diagrams, rest, height * 1.3, below);
+  const wide = findRoom(diagrams, rest, length * ROOM, below);
   const isTight = wide.top - side.top > length * 1.5;
   const descent = loop(wide);
   const lane = limit - height * 0.6;
@@ -114,8 +119,11 @@ function measure(article: HTMLElement) {
   const visible = (selector: string) =>
     [...article.querySelectorAll(selector)].filter((element) => element.checkVisibility());
   const title = findText(article.querySelector("h2")!);
+  const images = visible(IMAGES).map(findBox);
+  const texts = visible(TEXTS).filter((element) => !element.closest(IMAGES));
   return {
-    content: [...visible(TEXTS).map(findText), ...visible(IMAGES).map(findBox)],
+    images,
+    content: [...texts.map(findText), ...images],
     top: title.top,
     start: title.bottom, // donde empieza lo que hay debajo del título
     bottom: findBox(article).bottom - parseFloat(getComputedStyle(article).paddingBottom),

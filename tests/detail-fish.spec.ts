@@ -1,17 +1,19 @@
 // El recorrido del pez en el detalle de un proyecto: specs/009-detalle, CA14.
 import { expect, test } from "@playwright/test";
-import { detailPath } from "../src/data/projects";
+import { detailPath, projects } from "../src/data/projects";
 import { skins } from "../src/data/skins";
 import { coveredText, fishBox } from "./fish";
 
 const ARRIVES = 1500; // lo que tarda en llegar nadando
 
-for (const [project, width, height] of [
+const cases: [project: string, width: number, height: number][] = [
+  ...projects.map(({ id }): [string, number, number] => [id, 1690, 900]),
   ["dashboard", 1280, 720],
-  ["dashboard", 1690, 900],
   ["donatrack", 1440, 900],
   ["am2", 1024, 700],
-] as const) {
+];
+
+for (const [project, width, height] of cases) {
   test.describe(`${project} a ${width} px`, () => {
     test.use({ viewport: { width, height } });
 
@@ -69,3 +71,34 @@ for (const [project, width, height] of [
     });
   });
 }
+
+test.describe("al cambiar de paso", () => {
+  test.use({ viewport: { width: 1690, height: 900 } });
+
+  test("CA14: el camino se rehace aunque la página mida lo mismo", async ({ page }) => {
+    await page.goto(skins.disruptive.path + detailPath("red-por-la-infancia"));
+    await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible();
+
+    // Los dos pasos miden lo mismo de alto, pero el texto termina en otro lado.
+    const tabs = page.locator("#recorrido").getByRole("tab");
+    const pageHeight = () => page.evaluate(() => document.body.offsetHeight);
+    await tabs.nth(2).click();
+    const before = await pageHeight();
+    await tabs.nth(3).click();
+    expect(await pageHeight()).toBe(before);
+
+    await page.locator("#recorrido").evaluate((element) => {
+      const bottom = element.getBoundingClientRect().bottom + scrollY;
+      scrollTo({ top: bottom - innerHeight, behavior: "instant" });
+    });
+    await page.waitForTimeout(ARRIVES * 2);
+    const fish = await fishBox(page);
+
+    // Al cambiar el tamaño de la ventana se rehace siempre: tiene que quedar donde estaba.
+    await page.evaluate(() => dispatchEvent(new Event("resize")));
+    await page.waitForTimeout(ARRIVES * 2);
+    const again = await fishBox(page);
+    expect(Math.abs(fish.top - again.top)).toBeLessThan(30);
+    expect(Math.abs(fish.left - again.left)).toBeLessThan(30);
+  });
+});
