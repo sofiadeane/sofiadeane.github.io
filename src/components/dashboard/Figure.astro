@@ -1,0 +1,17 @@
+---
+// Una cifra del tablero. Sale calculada en el HTML; al filtrar, la recalcula
+// scripts/dashboard/figures.ts.
+import { format, total, yearScope, type Figure } from "../../data/dashboard/filter";
+import { rows } from "../../data/dashboard/summary";
+
+interface Props {
+  name: Figure;
+  project?: string; // en una fila de un proyecto, solo cuenta ese
+  year?: string; // en un año, solo cuenta ese
+}
+
+const { name, project, year } = Astro.props;
+const scope = { project, ...(year && yearScope(year)) };
+---
+
+<span data-figure={name}>{format(total(rows, name, scope))}</span>

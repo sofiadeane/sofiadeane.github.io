@@ -25,3 +25,10 @@ export const skins = {
 };
 
 export type SkinId = keyof typeof skins;
+
+/** Publica una misma página en las tres skins. La usan las páginas de `pages/[skin]/`. */
+export const skinPaths = () =>
+  Object.entries(skins).map(([skin, { path }]) => ({
+    params: { skin: path.replaceAll("/", "") },
+    props: { skin: skin as SkinId },
+  }));

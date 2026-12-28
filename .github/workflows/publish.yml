@@ -1,4 +1,5 @@
 # Verifica cada cambio. Si todo sale bien y el cambio está en `main`, lo publica.
+# Además, todos los días vuelve a publicar la web con los datos nuevos del dashboard.
 name: Verificar y publicar
 
 on:
@@ -6,6 +7,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch: # permite correrlo a mano desde GitHub
+  schedule:
+    - cron: "17 9 * * *" # todos los días a las 6:17 de Argentina
 
 permissions:
   contents: read
@@ -21,11 +24,25 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Usa la clave que GitHub crea para esta corrida: solo lee, y vence al terminar.
+      # Si falla en la corrida diaria, no se publica nada y queda en línea lo de ayer.
+      # Si falla al subir un cambio, se publica igual, con los últimos datos guardados.
+      - name: Traer los datos del dashboard
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        run: npm run update:dashboard
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run verify
       # Guarda la misma carpeta que se acaba de probar.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'schedule'
+        with:
+          name: datos
+          path: src/data/dashboard/activity.json
 
   publish:
     name: Publicar
@@ -42,3 +59,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # GitHub apaga las tareas diarias de un repositorio sin movimiento en 60 días.
+  # Si hace un mes que nadie sube nada, se guardan los datos: es un movimiento, y útil.
+  save:
+    name: Guardar los datos una vez por mes
+    needs: publish
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: datos
+          path: src/data/dashboard
+      # Lo firma el robot de GitHub, para que no sume en las cifras de Sofía.
+      - run: |
+          if [ -n "$(git log -1 --since='30 days ago' --format=%h)" ]; then exit; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --all --message "Datos del dashboard al $(date +%d/%m/%Y)"
+          git push

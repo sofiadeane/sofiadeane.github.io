@@ -6,6 +6,30 @@
   --space-l: clamp(1.25rem, 3vw, 2.5rem);
   --space-links: clamp(0.75rem, 2vw, 2.5rem);
 
+  /* El menú (components/Menu.astro). */
+  --menu-button: 64px;
+  --menu-bar: 108px;
+  --menu-margin: 20px;
+  --menu-width: var(--menu-button);
+  --menu-corner: calc(var(--menu-button) + 2 * var(--menu-margin)); /* lo que tapa plegado */
+
+  /* De dónde sale el círculo al cambiar de skin: la varita del menú abierto. */
+  --wand: calc(100% - var(--menu-margin) - var(--menu-bar) / 2)
+    calc(100% - var(--menu-margin) - var(--menu-button) - 2.5rem);
+
+  /* El costado que el contenido le deja libre al menú, y lo que queda para el contenido.
+     Es el mismo con el menú plegado: así, al plegarlo, la página no se mueve. */
+  --room: 0px;
+  --space-end: max(var(--space-l), var(--room) + var(--space-m));
+  --page-width: calc(100vw - var(--room));
+
   --font-system: system-ui, sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Donde el menú arranca abierto (la misma medida que en components/Menu.astro). */
+@media (orientation: landscape) and (min-width: 64rem) and (min-height: 36rem) {
+  :root {
+    --room: calc(var(--menu-bar) + var(--menu-margin));
+  }
 }

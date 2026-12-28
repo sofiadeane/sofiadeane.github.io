@@ -1,0 +1,47 @@
+---
+// El pez que acompaña una página de la skin única, con su botón de pausa. Nada por los
+// tramos marcados con data-water y por debajo de los títulos de data-columns, y termina en
+// data-nest (scripts/dive/guide.ts).
+// Lo suma Audience.astro, que es donde está el nido.
+import PauseButton from "./PauseButton.astro";
+---
+
+<canvas aria-hidden="true" data-swimmer></canvas>
+<PauseButton />
+
+<script>
+  import { bringToLife, find } from "../scripts/dive/motion";
+
+  bringToLife(async () => {
+    // Three.js pesa: se descarga aparte, cuando la página ya se ve.
+    const [{ createStage }, { startGuide }] = await Promise.all([
+      import("../scripts/dive/stage"),
+      import("../scripts/dive/guide"),
+    ]);
+    const stage = createStage(find<HTMLCanvasElement>("swimmer"));
+    await startGuide(stage, {
+      waters: [...document.querySelectorAll<HTMLElement>("[data-water]")],
+      titles: [...document.querySelectorAll<HTMLElement>("[data-columns] h2")],
+      nest: find("nest"),
+    });
+    stage.setMoving(true);
+    return stage.setMoving;
+  });
+</script>
+
+<style>
+  /* Ocupa la pantalla y no molesta al hacer clic. */
+  canvas {
+    position: fixed;
+    z-index: 1;
+    visibility: hidden;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  :global(.is-alive) canvas {
+    visibility: visible;
+  }
+</style>

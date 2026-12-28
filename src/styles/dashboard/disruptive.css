@@ -1,0 +1,663 @@
+/* Única: todo pasa bajo el agua. Cada dato tiene la forma de lo que cuenta: los pull
+   requests nadan en una pecera; las revisiones son globos de comentario; las contribuciones, un tanque
+   que se llena; las tecnologías, burbujas, y el año, un sonar.
+   Al verde de la skin se le suman tres colores, que significan lo mismo en todo el tablero.
+   Se distinguen también con daltonismo: por eso no hay amarillo, que se confunde con el verde. */
+[data-skin="disruptive"] .dashboard {
+  --coral: #ff4f7b;
+  --blue: #4d7dff;
+  --deep: #1f35e0; /* el azul, más hondo: para fondos con texto blanco */
+  --lilac: #c9a6ff;
+
+  --surface: var(--color-liquid);
+  --ink: var(--color-on-liquid);
+  --edge: 2px solid currentcolor;
+  --card-edge: 0;
+  --radius: clamp(1.25rem, 2.2vw, 2.5rem);
+  --radius-small: 2em;
+  --radius-year: 1rem;
+  --letter-width: 0.86;
+  --title-width: 0.86;
+  --size-sentence: clamp(0.875rem, 0.0115 * var(--page-width), 1.375rem);
+  --stroke: 5px;
+  --rule: 3px;
+  --point: 20px;
+  --bar-radius: 0.75rem;
+  --block-radius: 5px;
+  --fill-a: var(--color-accent);
+  --ink-a: #000000;
+  --fill-b: #ffffff;
+  --ink-b: #000000;
+  --stripe: currentcolor;
+  --size-heading: clamp(1.25rem, 0.0185 * var(--page-width), 2rem);
+  --size-figure: clamp(2.5rem, 0.055 * var(--page-width), 6rem);
+  --size-note: clamp(0.75rem, 0.68rem + 0.2vw, 1.125rem);
+  --size-body: clamp(0.8125rem, 0.75rem + 0.22vw, 1.25rem);
+  --tip: #ffffff;
+  --on-tip: #000000;
+
+  /* La superficie del agua: una onda que se repite y, abajo, todo lleno. */
+  --waves:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6C15 0 45 0 60 6S105 12 120 6V12H0Z'/%3E%3C/svg%3E")
+      0 0 / 120px 12px repeat-x,
+    linear-gradient(#000 0 0) 0 11px / 100% 100% no-repeat;
+
+  .sentence {
+    font-weight: 500;
+  }
+
+  .choice {
+    background-image: linear-gradient(var(--color-accent) 0 0);
+  }
+
+  .sentence .value {
+    font-weight: 800;
+  }
+}
+
+@media (min-width: 70rem) {
+  [data-skin="disruptive"] .board {
+    grid-template-areas:
+      "tiempo tiempo tiempo tiempo tiempo tiempo tiempo tiempo prs prs prs prs"
+      "tiempo tiempo tiempo tiempo tiempo tiempo tiempo tiempo revisiones revisiones contribuciones contribuciones"
+      "proyectos proyectos proyectos proyectos proyectos proyectos proyectos dias dias dias dias dias"
+      "stack stack stack stack stack stack stack stack stack stack stack stack"
+      "cambios cambios cambios cambios cambios cambios cambios lineas lineas lineas lineas lineas"
+      "ia ia ia ia ia ia ia ia ia ia ia ia"
+      "detalle detalle detalle detalle detalle detalle detalle detalle fuentes fuentes fuentes fuentes";
+  }
+}
+
+[data-skin="disruptive"] {
+  :is(#proyectos, #cambios, #detalle) {
+    border: 2px solid var(--outline);
+  }
+
+  #proyectos {
+    --outline: var(--lilac);
+    --color-highlight: var(--lilac);
+  }
+
+  #cambios {
+    --outline: #ffffff;
+    --ribbon-opacity: 0.45;
+  }
+
+  #detalle {
+    --outline: var(--color-accent);
+  }
+}
+
+/* Los commits: detrás de todo se escriben, en binario, los cambios de la lista del final. */
+[data-skin="disruptive"] #tiempo {
+  --surface: var(--color-accent);
+  --ink: #000000;
+  --area: #000000;
+  --preview: #ffffff;
+  --color-highlight: #000000;
+  --color-on-highlight: var(--color-accent);
+
+  overflow: clip;
+
+  .binary {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-mono);
+    inset: 0;
+  }
+
+  > :not(.binary) {
+    position: relative;
+  }
+
+  /* Los textos chicos tapan el código, para que se lean bien. */
+  :is(h2 > :last-child, .by-year button, .axis span, summary) {
+    background-color: var(--surface);
+    box-shadow: 0 0 0 0.2em var(--surface);
+  }
+
+  .by-year :is(button:hover, .chosen) {
+    background-color: var(--year, #000000);
+  }
+}
+
+/* Sobre un color lleno, el gris de las notas no se lee: van con la tinta de la tarjeta. */
+[data-skin="disruptive"] :is(#prs, #revisiones, #contribuciones) {
+  --soft: currentcolor;
+}
+
+/* Los pull requests: una pecera. El que está en revisión es un pez hueco. Acá están en una
+   grilla; los hace nadar scripts/dashboard/tank.ts. */
+[data-skin="disruptive"] #prs {
+  --surface: var(--deep);
+  --fish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cpath fill-rule='evenodd' d='M34 10C29 2 18 0 11 7L2 2c2 5 2 11 0 16l9-5c7 7 18 5 23-3ZM26 6.5a1.7 1.7 0 1 0 .1 0Z'/%3E%3C/svg%3E");
+
+  .dots {
+    margin: auto -6px 0;
+  }
+
+  .dot {
+    width: 38px;
+    height: 27px;
+  }
+
+  .dot::before {
+    width: 34px;
+    height: 19px;
+    border: 0;
+    background: var(--color-accent);
+    border-radius: 0;
+    mask: var(--fish) center / contain no-repeat;
+  }
+
+  .open {
+    --fish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' d='M34 10C29 2 18 0 11 7L2 2c2 5 2 11 0 16l9-5c7 7 18 5 23-3Z'/%3E%3C/svg%3E");
+  }
+
+  .open::before {
+    background: #ffffff;
+  }
+
+  /* Los que no se eligieron se achican en su lugar, como si estuvieran lejos. */
+  .off {
+    scale: none;
+  }
+
+  .off .dot::before {
+    scale: 0.45;
+  }
+}
+
+/* Las revisiones: globos de comentario en los que alguien está escribiendo. */
+[data-skin="disruptive"] #revisiones {
+  --surface: var(--coral);
+  --ink: #000000;
+
+  border-radius: var(--radius) var(--radius) var(--radius) 0;
+
+  .dots {
+    margin: auto -4px 0;
+  }
+
+  .dot {
+    width: 42px;
+    height: 36px;
+    grid-template-areas: "note";
+  }
+
+  .dot::before {
+    width: 36px;
+    height: 27px;
+    grid-area: note;
+    background: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 14px 14px 14px 3px;
+    transition:
+      background-color var(--quick),
+      scale var(--spring);
+  }
+
+  /* Los tres puntos son un punto y sus dos sombras. */
+  .dot::after {
+    width: 4px;
+    height: 4px;
+    grid-area: note;
+    background: #000000;
+    border-radius: 50%;
+    box-shadow:
+      -8px 0 #000000,
+      8px 0 #000000;
+    content: "";
+  }
+
+  .dot:is(:hover, :focus-visible)::before {
+    background: var(--color-accent);
+    scale: 1.25;
+  }
+}
+
+/* Las contribuciones: un tanque. El agua llega hasta la parte que está en repos públicos. */
+[data-skin="disruptive"] #contribuciones {
+  --surface: #ffffff;
+  --ink: #000000;
+
+  justify-content: center;
+  padding-block: calc(2.25 * var(--pad));
+  overflow: clip;
+  border-radius: 10rem;
+  text-align: center;
+
+  .card-top,
+  h2 {
+    justify-content: center;
+  }
+
+  > :not(.share) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .share {
+    position: absolute;
+    height: auto;
+    border: 0;
+    margin: 0;
+    border-radius: 0;
+    inset: 0;
+  }
+
+  [data-share] {
+    position: absolute;
+    bottom: 0;
+    width: calc(100% + 120px);
+    height: calc(100% * var(--share));
+    background: var(--lilac);
+    mask: var(--waves);
+  }
+}
+
+/* El stack: burbujas sueltas en el agua, con el texto a un costado. */
+[data-skin="disruptive"] #stack {
+  padding-inline: 0;
+
+  @media (min-width: 70rem) {
+    display: grid;
+    column-gap: var(--space-l);
+    grid-template-columns: 4fr 8fr;
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+
+    .bubbles {
+      min-height: clamp(24rem, 34vw, 40rem);
+      grid-area: 1 / 2 / 7 / 2;
+    }
+
+    .card-top {
+      grid-row: 2;
+    }
+
+    p {
+      grid-row: 3;
+    }
+
+    .legend {
+      grid-row: 4;
+    }
+
+    .note {
+      grid-row: 5;
+    }
+
+    .legend {
+      flex-direction: column;
+      font-size: var(--size-body);
+    }
+  }
+
+  .bubble {
+    border: 0;
+  }
+
+  /* El brillo: gira alrededor del centro de la burbuja. */
+  .bubble::before {
+    position: absolute;
+    top: 7%;
+    left: 37%;
+    width: 26%;
+    height: 11%;
+    background: #ffffff;
+    border-radius: 50%;
+    content: "";
+    opacity: 0.75;
+    rotate: -40deg;
+    transform-origin: 50% 390%;
+  }
+}
+
+[data-skin="disruptive"] .dashboard {
+  [data-group="language"] {
+    --tone: var(--blue);
+
+    background: var(--blue);
+  }
+
+  [data-group="framework"] {
+    --tone: var(--lilac);
+
+    background: var(--lilac);
+    color: #000000;
+  }
+
+  [data-group="quality"] {
+    --tone: var(--coral);
+
+    background: var(--coral);
+    color: #000000;
+  }
+}
+
+/* Los tipos de cambio, con el mismo color en las cintas, en los bloques y en la lista. */
+[data-skin="disruptive"] {
+  :is([data-from="created"], [data-to="created"], [data-id="created"], [data-type="created"]) {
+    --type: var(--color-accent);
+  }
+
+  :is([data-from="modified"], [data-to="modified"], [data-id="modified"], [data-type="modified"]) {
+    --type: #ffffff;
+  }
+
+  :is([data-from="fixed"], [data-to="fixed"], [data-id="fixed"], [data-type="fixed"]) {
+    --type: var(--coral);
+  }
+
+  :is([data-from="visual"], [data-to="visual"], [data-id="visual"], [data-type="visual"]) {
+    --type: var(--lilac);
+  }
+
+  :is([data-from="tests"], [data-to="tests"], [data-id="tests"], [data-type="tests"]) {
+    --type: var(--blue);
+  }
+
+  :is([data-from="internal"], [data-to="internal"], [data-id="internal"], [data-type="internal"]) {
+    --type: #8d8d8d;
+  }
+
+  .flow path {
+    fill: var(--type, #ffffff);
+  }
+
+  [data-column="1"] .block::before {
+    background: var(--type, #ffffff);
+  }
+
+  #detalle .tag {
+    background: var(--type, #ffffff);
+    border-color: transparent;
+    color: #000000;
+  }
+}
+
+/* Las líneas: lo escrito asoma sobre el agua y lo borrado se hunde. */
+[data-skin="disruptive"] #lineas {
+  --surface: var(--lilac);
+  --ink: #000000;
+  --bar-edge: 2px solid #000000;
+
+  overflow: clip;
+  isolation: isolate; /* el agua queda delante del fondo y detrás de las barras */
+
+  > * {
+    position: relative;
+  }
+
+  .up {
+    border-bottom: 0;
+  }
+
+  .columns::before {
+    position: absolute;
+    z-index: -1;
+    top: calc((100% - 1.75em) * var(--up));
+    right: calc(-1 * var(--pad));
+    bottom: -20rem;
+    left: calc(-1 * var(--pad));
+    background: var(--deep);
+    content: "";
+    transition: top var(--move);
+  }
+
+  .down i {
+    --bar-edge: 2px solid #ffffff;
+
+    color: #ffffff;
+  }
+
+  .month {
+    color: #ffffff;
+  }
+
+  /* La nota lleva su propia agua: si no hay líneas para mostrar, el gráfico no se ve. */
+  .note {
+    padding: 0.5rem var(--pad) var(--pad);
+    margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad));
+    background: var(--deep);
+    color: #ffffff;
+  }
+}
+
+/* Los días: el año entero en una vuelta, como un sonar. Cada semana es un rayo. */
+[data-skin="disruptive"] #dias {
+  --day: var(--color-accent);
+
+  display: grid;
+  padding: 0;
+  align-content: center;
+  grid-template-areas: "year" "note";
+  justify-items: center;
+
+  .calendar {
+    position: relative;
+    grid-area: year;
+    display: block;
+    width: min(100% - 1.5rem, 40rem); /* deja lugar para los nombres de los meses */
+    aspect-ratio: 1;
+  }
+
+  /* La vuelta no se cierra: el hueco de arriba separa hoy de hace un año. */
+  .calendar > * {
+    --angle: calc(-82deg + var(--week) * 6.6deg);
+
+    position: absolute;
+    top: calc(50% + sin(var(--angle)) * var(--ring));
+    left: calc(50% + cos(var(--angle)) * var(--ring));
+    translate: -50% -50%;
+  }
+
+  .calendar > :nth-child(n) {
+    display: block; /* en una vuelta el año entra completo también en el celular */
+  }
+
+  i {
+    width: 3.6%;
+  }
+
+  .label {
+    --ring: 48%;
+
+    width: auto;
+    height: auto;
+  }
+
+  .calendar > :nth-child(8n + 2) {
+    --ring: 23%;
+  }
+
+  .calendar > :nth-child(8n + 3) {
+    --ring: 26.6%;
+  }
+
+  .calendar > :nth-child(8n + 4) {
+    --ring: 30.2%;
+  }
+
+  .calendar > :nth-child(8n + 5) {
+    --ring: 33.8%;
+  }
+
+  .calendar > :nth-child(8n + 6) {
+    --ring: 37.4%;
+  }
+
+  .calendar > :nth-child(8n + 7) {
+    --ring: 41%;
+  }
+
+  .calendar > :nth-child(8n + 8) {
+    --ring: 44.6%;
+  }
+
+  /* La cifra va en el centro de la vuelta. */
+  .card-top {
+    z-index: 1;
+    display: grid;
+    width: 34cqw;
+    max-width: 13.5rem;
+    aspect-ratio: 1;
+    grid-area: year;
+    text-align: center;
+    place-content: center;
+    place-self: center;
+  }
+
+  h2 {
+    display: grid;
+    font-size: min(1.25rem, 3.4cqw);
+    justify-items: center;
+  }
+
+  h2 [data-days] {
+    font-size: min(4.5rem, 13cqw);
+  }
+
+  [data-busiest] {
+    grid-area: note;
+    text-align: center;
+  }
+}
+
+/* Los casos de IA: cada paso está un poco más hondo que el anterior. */
+[data-skin="disruptive"] #ia {
+  --edge: 3px solid;
+
+  padding-inline: 0;
+
+  li {
+    border-color: var(--step);
+  }
+
+  li:nth-child(1) {
+    --step: var(--coral);
+  }
+
+  li:nth-child(2) {
+    --step: var(--lilac);
+  }
+
+  li:nth-child(3) {
+    --step: var(--blue);
+  }
+
+  li:nth-child(4) {
+    --step: var(--color-accent);
+  }
+
+  li::before {
+    background: var(--step);
+  }
+
+  @container (min-width: 56rem) {
+    li {
+      top: calc(var(--deep-by) * 1.75rem);
+    }
+
+    ol {
+      padding-bottom: 5.25rem;
+    }
+
+    li:nth-child(1) {
+      --deep-by: 0;
+    }
+
+    li:nth-child(2) {
+      --deep-by: 1;
+    }
+
+    li:nth-child(3) {
+      --deep-by: 2;
+    }
+
+    li:nth-child(4) {
+      --deep-by: 3;
+    }
+  }
+}
+
+/* Lo que se mueve solo: el agua, los globos y el brillo de las burbujas. Con el botón de
+   pausa se quedan donde están. Se mueve el dibujo y no el botón: así no se escapa del mouse. */
+[data-skin="disruptive"].is-alive .dashboard {
+  --play: paused;
+
+  &.is-moving {
+    --play: running;
+  }
+
+  [data-share] {
+    animation: drift 7s linear infinite var(--play);
+  }
+
+  .bubble::before {
+    animation: shine 5s ease-in-out infinite alternate var(--play);
+  }
+
+  /* Quien escribe hace una pausa, y no todos a la vez. */
+  #revisiones .dot::after {
+    animation: type 2.4s ease-in-out infinite var(--play);
+  }
+
+  #revisiones li:nth-child(3n + 1) > .dot::after {
+    animation-delay: -0.8s;
+  }
+
+  #revisiones li:nth-child(3n + 2) > .dot::after {
+    animation-delay: -1.7s;
+  }
+}
+
+@keyframes shine {
+  from {
+    rotate: -52deg;
+  }
+
+  to {
+    rotate: -24deg;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: -120px 0;
+  }
+}
+
+/* Los tres puntos suben de a uno, como una ola. */
+@keyframes type {
+  0%,
+  60%,
+  100% {
+    box-shadow:
+      -8px 0 #000000,
+      8px 0 #000000;
+    translate: 0 0;
+  }
+
+  15% {
+    box-shadow:
+      -8px -4px #000000,
+      8px 0 #000000;
+    translate: 0 0;
+  }
+
+  30% {
+    box-shadow:
+      -8px 4px #000000,
+      8px 4px #000000;
+    translate: 0 -4px;
+  }
+
+  45% {
+    box-shadow:
+      -8px 0 #000000,
+      8px -4px #000000;
+    translate: 0 0;
+  }
+}

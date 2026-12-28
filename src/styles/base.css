@@ -7,13 +7,15 @@
 }
 
 :root {
-  --navbar: space-between; /* el logo de un lado y el nombre del otro */
+  --logo-push: auto; /* el logo de un lado; el nombre y el idioma, del otro */
+  --bar-grow: 1;
 }
 
-/* En el celular, el logo y el nombre van centrados. */
+/* En el celular va todo centrado. */
 @media not ((orientation: landscape) and (min-width: 50rem)) {
   :root {
-    --navbar: center;
+    --logo-push: 0;
+    --bar-grow: 0;
   }
 }
 
@@ -72,10 +74,30 @@ mark {
   outline-offset: -6px;
 }
 
-/* Al cambiar de skin, una página se funde con la otra. */
+/* Al cambiar de página, una se funde con la otra: el navegador junta las que tienen el
+   mismo `view-transition-name`, que es uno por skin. Al cambiar de skin la página nueva
+   queda sola (`only-child`), y entonces aparece como un círculo que crece desde la varita. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
+  }
+}
+
+::view-transition-old(*):only-child {
+  animation: none;
+}
+
+::view-transition-new(*):only-child {
+  animation: expand 800ms ease-in-out;
+}
+
+@keyframes expand {
+  from {
+    clip-path: circle(0 at var(--wand));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--wand));
   }
 }
 
@@ -86,5 +108,6 @@ html:has(#publicos:target) {
 }
 
 #publicos {
+  scroll-margin-bottom: var(--menu-corner); /* que el menú plegado no tape los botones */
   scroll-snap-align: end;
 }

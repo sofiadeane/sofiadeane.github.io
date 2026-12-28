@@ -22,7 +22,7 @@ Versiones consultadas el 25/12/2026.
 
 Todavía **no** entran, porque esta página no los necesita:
 
-- **React:** llega con el dashboard.
+- **React:** el dashboard lo iba a sumar y al final no hizo falta. Ver la decisión 9 del [plan 005](../005-dashboard/plan.md).
 - **ESLint:** llega con la primera lógica propia. Por ahora alcanza con el verificador de Astro.
 - **Tipografías externas:** se eligen en la spec de skins.
 

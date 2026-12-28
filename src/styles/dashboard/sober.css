@@ -1,0 +1,66 @@
+/* Minimalista: sin tarjetas. Líneas finas, tramas, círculos huecos y mucho aire. */
+[data-skin="sober"] .dashboard {
+  --gap: 0px;
+  --radius-small: 2em;
+  --stroke: 1.5px;
+  --stripe: #7d8d73;
+  --soft: var(--color-text-soft);
+  --size-figure: clamp(3rem, 0.062 * var(--page-width), 7rem);
+  --area: url("#trama");
+  --bar-edge: 1px solid var(--color-text);
+
+  .board {
+    border-top: var(--line);
+  }
+
+  /* Las líneas salen de la separación entre piezas. */
+  .card {
+    padding: clamp(1.25rem, 2.2vw, 2.5rem) clamp(1rem, 2vw, 2.25rem);
+    border-bottom: var(--line);
+  }
+
+  .sentence {
+    font-style: italic;
+  }
+
+  .choice .value {
+    font-style: normal;
+  }
+
+  h2:has([data-figure], [data-contributions], [data-days]) > :first-child {
+    font-weight: 300;
+    letter-spacing: -0.05em;
+  }
+
+  .origin {
+    font-style: italic;
+  }
+
+  .where {
+    font-style: italic;
+  }
+
+  @media (min-width: 70rem) {
+    :is(#tiempo, #proyectos, #cambios, #detalle, #dias, #ia) {
+      padding-left: 0;
+    }
+
+    :is(#tiempo, #proyectos, #cambios, #detalle, #revisiones) {
+      border-right: var(--line);
+    }
+
+    :is(#prs, #contribuciones, #stack, #lineas, #fuentes, #dias, #ia) {
+      padding-right: 0;
+    }
+  }
+
+  h2:has([data-figure], [data-contributions], [data-days]) {
+    line-height: 1.2;
+  }
+
+  @media (max-width: 69.99rem) {
+    .card {
+      padding-inline: 0;
+    }
+  }
+}

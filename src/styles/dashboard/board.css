@@ -1,0 +1,1517 @@
+/* La estructura del tablero: la grilla y la forma de cada gráfico. Los colores, los
+   contornos y el carácter de cada skin están en los otros tres archivos de esta carpeta,
+   que completan las variables que se usan acá. */
+
+body:has(.dashboard) {
+  --size-page: clamp(2.25rem, 0.055 * var(--page-width), 5.5rem);
+
+  > header {
+    padding-bottom: var(--space-m);
+    gap: var(--space-m);
+  }
+}
+
+.dashboard {
+  /* Cuatro rellenos que se distinguen también sin color: pleno, suave, hueco y rayado. */
+  --fill-a: var(--color-text);
+  --ink-a: var(--color-background);
+  --fill-b: var(--color-highlight);
+  --ink-b: var(--color-on-highlight);
+  --fill-c: transparent;
+  --ink-c: currentcolor;
+  --stripe: currentcolor;
+  --fill-d: repeating-linear-gradient(-45deg, var(--stripe) 0 1px, transparent 1px 5px);
+  --ink-d: currentcolor;
+  --edge: 1px solid currentcolor;
+  --soft: color-mix(in srgb, currentcolor 65%, transparent);
+  --surface: var(--color-background);
+  --ribbon: var(--color-highlight);
+
+  --gap: clamp(0.75rem, 1.4vw, 1.5rem);
+  --pad: clamp(1rem, 1.6vw, 1.75rem);
+  --radius: 0;
+  --size-note: clamp(0.8125rem, 0.75rem + 0.2vw, 1.125rem);
+  --size-body: clamp(0.9375rem, 0.85rem + 0.25vw, 1.375rem);
+  --size-sentence: clamp(1.0625rem, 0.0152 * var(--page-width), 1.75rem);
+  --size-figure: clamp(2.25rem, 0.045 * var(--page-width), 5rem);
+  --size-hero: calc(1.9 * var(--size-figure)); /* la cifra principal */
+  --size-heading: clamp(1.25rem, 0.02 * var(--page-width), 2rem);
+  --letter-width: 0.62; /* el ancho medio de una letra: con eso se ajustan los textos */
+
+  --quick: 0.2s cubic-bezier(0.2, 0, 0, 1);
+  --move: 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Un resorte: se pasa apenas y vuelve. */
+  --spring: 0.8s linear(0, 0.24 9%, 0.79 22%, 1.03 32%, 1.075 40%, 1.03 53%, 0.995 70%, 1);
+
+  padding: 0 var(--space-end) var(--space-l) var(--space-l);
+  font-size: var(--size-body);
+  line-height: 1.45;
+
+  :focus-visible {
+    outline: 3px solid currentcolor;
+    outline-offset: 2px;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  ul,
+  ol,
+  dl,
+  dd {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .sr {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .note,
+  .origin {
+    color: var(--soft);
+    font-size: var(--size-note);
+  }
+
+  .empty {
+    margin: auto 0;
+  }
+
+  [data-figure],
+  [data-contributions],
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Los filtros: una frase que se queda arriba mientras se recorre el tablero. */
+.filters {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  margin-bottom: var(--space-m);
+  background: var(--surface);
+  gap: 0.5rem 1.5rem;
+
+  .sentence {
+    font: var(--weight-display) var(--size-sentence) / 1.8 var(--font-text);
+    text-wrap: pretty;
+  }
+
+  /* El control nativo está encima del texto, transparente: así anda en cualquier equipo. */
+  .choice {
+    position: relative;
+    display: inline-block;
+    padding: 0 1.1em 0 0.2em;
+    background: linear-gradient(currentcolor 0 0) 0 100% / 100% var(--rule, 1px) no-repeat;
+    line-height: 1.35;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
+  }
+
+  .choice::after {
+    position: absolute;
+    top: 50%;
+    right: 0.3em;
+    width: 0.4em;
+    height: 0.4em;
+    border: solid currentcolor;
+    border-width: 0 max(1.5px, 0.08em) max(1.5px, 0.08em) 0;
+    content: "";
+    rotate: 45deg;
+    translate: 0 -75%;
+    transition: translate var(--quick);
+  }
+
+  .choice:hover::after {
+    translate: 0 -45%;
+  }
+
+  .choice:has(.chosen),
+  .choice:hover {
+    background-color: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  .choice:has(:focus-visible) {
+    outline: 3px solid currentcolor;
+    outline-offset: 2px;
+  }
+
+  select {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    inset: 0;
+    opacity: 0;
+  }
+
+  option {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  [data-reset] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 0.35em 0.8em;
+    border: var(--edge);
+    border-radius: var(--radius-small, var(--radius));
+    font-size: var(--size-note);
+    gap: 0.5em;
+    transition:
+      background-color var(--quick),
+      color var(--quick),
+      opacity var(--quick),
+      visibility var(--quick);
+  }
+
+  /* Deja su lugar reservado: así la frase no salta cuando aparece. */
+  [data-reset][hidden] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-reset]:hover {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  svg {
+    width: 0.7em;
+    height: 0.7em;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    transition: rotate var(--quick);
+  }
+
+  [data-reset]:hover svg {
+    rotate: 90deg;
+  }
+}
+
+/* La grilla */
+.board {
+  display: grid;
+  gap: var(--gap);
+  grid-template-areas:
+    "tiempo"
+    "prs"
+    "revisiones"
+    "contribuciones"
+    "proyectos"
+    "stack"
+    "cambios"
+    "lineas"
+    "dias"
+    "ia"
+    "detalle"
+    "fuentes";
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .board {
+    grid-template-areas:
+      "tiempo tiempo"
+      "prs prs"
+      "revisiones contribuciones"
+      "proyectos proyectos"
+      "stack stack"
+      "cambios cambios"
+      "lineas lineas"
+      "dias dias"
+      "ia ia"
+      "detalle detalle"
+      "fuentes fuentes";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 70rem) {
+  .board {
+    grid-template-areas:
+      "tiempo tiempo tiempo tiempo tiempo tiempo tiempo tiempo prs prs prs prs"
+      "tiempo tiempo tiempo tiempo tiempo tiempo tiempo tiempo revisiones revisiones contribuciones contribuciones"
+      "proyectos proyectos proyectos proyectos proyectos proyectos proyectos stack stack stack stack stack"
+      "cambios cambios cambios cambios cambios cambios cambios lineas lineas lineas lineas lineas"
+      "dias dias dias dias dias dias dias dias dias dias dias dias"
+      "ia ia ia ia ia ia ia ia ia ia ia ia"
+      "detalle detalle detalle detalle detalle detalle detalle detalle fuentes fuentes fuentes fuentes";
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: var(--pad);
+  border: var(--card-edge, 0);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink, var(--color-text));
+  container-type: inline-size;
+  gap: 0.75rem;
+
+  h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    font: var(--weight-display) min(var(--size-heading), 7cqw / var(--title-width, 0.55)) / 1.15
+      var(--font-display); /* "contribuciones" entra entera en la tarjeta más angosta */
+    gap: 0 0.3em;
+    letter-spacing: var(--tracking-display, normal);
+    text-transform: var(--case-display, none);
+  }
+
+  /* En las tarjetas de una cifra, el número es el título. */
+  h2:has([data-figure], [data-contributions], [data-days]) > :first-child {
+    font-size: min(var(--size-figure), 26cqw / var(--title-width, 0.55));
+    line-height: 1;
+  }
+}
+
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.is-empty :is(.bubbles, .flow, .columns, .legend) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.is-empty .empty {
+  position: absolute;
+  top: 50%;
+  right: var(--pad);
+  left: var(--pad);
+  text-align: center;
+}
+
+/* Los commits: el total bien grande y cada año. */
+#tiempo h2 [data-figure] {
+  font-size: min(var(--size-hero), 38cqw / var(--title-width, 0.55));
+  line-height: 0.9;
+}
+
+/* La curva ocupa toda la tarjeta y las cifras van en el hueco que deja. No se pisan: la
+   escala es fija, y los primeros años, que son los de la izquierda, no van a crecer. */
+@media (min-width: 40rem) {
+  #tiempo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(8rem, 1fr);
+
+    .plot {
+      grid-area: 1 / 1 / 4 / 1;
+    }
+
+    .card-top {
+      z-index: 1;
+      grid-area: 1 / 1;
+      pointer-events: none;
+    }
+
+    .by-year {
+      z-index: 1;
+      grid-area: 2 / 1;
+    }
+
+    .point {
+      z-index: 2;
+    }
+  }
+}
+
+.by-year {
+  .dashboard & {
+    display: flex;
+    width: fit-content;
+    margin-left: -0.6rem;
+    font-size: var(--size-note);
+    gap: clamp(0rem, 1cqw, 1rem);
+  }
+
+  button {
+    display: grid;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-year, var(--radius));
+    text-align: left;
+    transition:
+      background-color var(--quick),
+      color var(--quick),
+      opacity var(--quick);
+  }
+
+  b {
+    font: var(--weight-display) min(0.62 * var(--size-figure), 13cqw / var(--title-width, 0.55)) / 1
+      var(--font-display);
+    letter-spacing: var(--tracking-display, normal);
+  }
+
+  .dim:not(:hover, :focus-visible) {
+    opacity: 0.65;
+  }
+
+  :is(button:hover, .chosen) {
+    background: var(--year, var(--color-highlight));
+    color: var(--on-year, var(--color-on-highlight));
+  }
+}
+
+/* La curva de commits */
+.plot {
+  position: relative;
+  min-height: 14rem;
+  flex: 1;
+  margin-top: 1rem; /* lugar para la etiqueta del mes */
+  border-bottom: var(--edge);
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+
+  svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+  }
+
+  path {
+    fill: none;
+    stroke: currentcolor;
+    stroke-linejoin: round;
+    stroke-width: var(--stroke, 2px);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .area {
+    fill: var(--area, var(--color-highlight));
+    stroke: none;
+  }
+
+  .ghost {
+    opacity: 0.45;
+    stroke-dasharray: 2 5;
+    stroke-width: 1.5px;
+  }
+
+  .preview {
+    opacity: 0;
+    stroke: var(--preview, currentcolor);
+    stroke-dasharray: 7 5;
+    transition: opacity var(--quick);
+  }
+
+  &.previewing .preview {
+    opacity: 1;
+  }
+
+  /* Lo que queda fuera del período elegido. */
+  .veil {
+    position: absolute;
+    width: 0;
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    inset: 0 auto 0 0;
+    pointer-events: none;
+    transition: width var(--quick);
+  }
+
+  .veil + .veil {
+    inset: 0 0 0 auto;
+  }
+}
+
+.point {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition:
+    left var(--move),
+    top var(--move); /* al filtrar, acompaña a la curva; al señalar, sigue al mouse */
+
+  .plot:hover & {
+    transition-duration: 0.2s;
+  }
+
+  &::before {
+    position: absolute;
+    width: var(--point, 11px);
+    height: var(--point, 11px);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--ink, currentcolor);
+    content: "";
+    translate: -50% -50%;
+  }
+
+  span {
+    position: absolute;
+    bottom: 0.9rem;
+    padding: 0.25em 0.6em;
+    border-radius: var(--radius-small, var(--radius));
+    background: var(--ink, var(--color-text));
+    color: var(--surface);
+    font-size: var(--size-note);
+    transition: translate var(--quick);
+    translate: var(--shift, -97%) 0;
+    white-space: nowrap;
+  }
+}
+
+/* Dos manijas sobre la línea del cero: el borde del período. */
+.handles input {
+  position: absolute;
+  bottom: -14px;
+  left: -14px;
+  width: calc(100% + 28px);
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+
+  &::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+    border: 7px solid transparent;
+    appearance: none;
+    background: var(--ink, var(--color-text)) padding-box;
+    border-radius: 50%;
+    cursor: ew-resize;
+    pointer-events: auto;
+    transition: scale var(--quick);
+  }
+
+  &::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 7px solid transparent;
+    background: var(--ink, var(--color-text)) padding-box;
+    border-radius: 50%;
+    cursor: ew-resize;
+    pointer-events: auto;
+    transition: scale var(--quick);
+  }
+
+  &:is(:hover, :active)::-webkit-slider-thumb {
+    scale: 1.3;
+  }
+
+  &:is(:hover, :active)::-moz-range-thumb {
+    scale: 1.3;
+  }
+
+  &:focus-visible {
+    outline: 0;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 3px solid currentcolor;
+    outline-offset: -4px;
+    scale: 1.3;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    outline: 3px solid currentcolor;
+    outline-offset: -4px;
+    scale: 1.3;
+  }
+}
+
+.axis {
+  position: relative;
+  height: 1.5em;
+  margin-top: 0.25rem;
+  color: var(--soft);
+  font-size: var(--size-note);
+
+  span {
+    position: absolute;
+    translate: var(--shift); /* un año que recién empieza no se sale por el costado */
+  }
+}
+
+.table {
+  font-size: var(--size-note);
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 0.75rem;
+    border-collapse: collapse;
+  }
+
+  :is(th, td) {
+    padding: 0.35em 0.5em 0.35em 0;
+    border-bottom: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+    font-weight: inherit;
+    text-align: left;
+  }
+
+  :is(th, td):not(:first-child) {
+    text-align: right;
+  }
+}
+
+/* Un punto por pull request y por revisión */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  margin: auto -5px 0;
+
+  li {
+    transition:
+      opacity var(--quick),
+      scale var(--spring);
+  }
+
+  .off {
+    opacity: 0.3;
+    scale: 0.35;
+  }
+}
+
+.dot {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+
+  &::before {
+    width: 16px;
+    height: 16px;
+    border: var(--dot-edge, var(--edge));
+    border-radius: var(--dot-radius, 50%);
+    background: var(--dot, var(--fill-a));
+    content: "";
+    transition: scale var(--spring);
+  }
+
+  &.open::before {
+    background: none;
+  }
+
+  &:is(:hover, :focus-visible)::before {
+    scale: 1.4;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.share {
+  overflow: hidden;
+  height: 1rem;
+  border: var(--edge);
+  border-radius: var(--radius-small, var(--radius));
+  margin-top: auto;
+
+  div {
+    width: calc(100% * var(--share));
+    height: 100%;
+    background: var(--fill-a);
+  }
+}
+
+/* Los proyectos: la fila elegida se abre */
+.projects {
+  width: 100%;
+  border-collapse: collapse;
+
+  :is(th, td) {
+    padding: 0.75em 0 0.75em 0.75em;
+    font-weight: inherit;
+    text-align: right;
+  }
+
+  :is(th, td):first-child {
+    padding-left: 0.6em;
+    text-align: left;
+  }
+
+  :is(th, td):last-child {
+    padding-right: 0.6em;
+  }
+
+  /* En un celular entra justo: se achican los espacios antes que las letras. */
+  @media (max-width: 30rem) {
+    :is(th, td) {
+      padding-left: 0.4em;
+    }
+
+    :is(th, td):first-child {
+      padding-left: 0.3em;
+    }
+
+    :is(th, td):nth-last-child(2) {
+      padding-right: 0.3em; /* la última está escondida */
+    }
+
+    thead {
+      letter-spacing: -0.02em;
+    }
+  }
+
+  thead {
+    color: var(--soft);
+    font-size: var(--size-note);
+  }
+
+  tbody {
+    border-top: var(--edge);
+    transition: opacity var(--quick);
+  }
+
+  tbody.dim:not(:hover, :focus-within) {
+    opacity: 0.65; /* menos que esto no llega al contraste mínimo, y se puede elegir */
+  }
+
+  .row {
+    position: relative;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
+  }
+
+  :is(.row:hover, .chosen .row) {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  /* Toda la fila responde, no solo el nombre. */
+  button {
+    font-weight: 700;
+    text-align: left;
+  }
+
+  button::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+  }
+
+  button:focus-visible {
+    outline: 0;
+  }
+
+  button:focus-visible::after {
+    outline: 3px solid currentcolor;
+    outline-offset: -3px;
+  }
+
+  .fold > td {
+    padding: 0;
+    text-align: left;
+
+    > div {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--move);
+    }
+  }
+
+  .chosen .fold > td > div {
+    grid-template-rows: 1fr;
+  }
+
+  .sheet {
+    display: grid;
+    overflow: hidden;
+    padding: 0 0.6em;
+    gap: 0.75rem;
+    transition: visibility 0.7s;
+    visibility: hidden;
+  }
+
+  .chosen .sheet {
+    visibility: visible;
+  }
+
+  .sheet > :first-child {
+    padding-top: 0.75rem;
+  }
+
+  .sheet > :last-child {
+    padding-bottom: 1rem;
+  }
+
+  .sheet ul {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--size-note);
+    gap: 0.4em 1.25em;
+  }
+
+  .sheet li::before {
+    display: inline-block;
+    width: 0.65em;
+    height: 0.65em;
+    border: 1px solid currentcolor;
+    border-radius: var(--dot-radius, 50%);
+    margin-right: 0.45em;
+    content: "";
+  }
+
+  .sheet li.met::before {
+    background: currentcolor;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  @container (min-width: 36rem) {
+    .wide {
+      display: table-cell;
+    }
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--size-note);
+  gap: 0.25em 1.25em;
+}
+
+.spark {
+  display: block;
+  overflow: visible;
+  width: 7rem;
+  height: 1.5rem;
+  margin-left: auto;
+
+  path {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.meter {
+  display: inline-flex;
+  gap: 3px;
+
+  i {
+    width: 0.65em;
+    height: 0.65em;
+    border: 1px solid currentcolor;
+    border-radius: var(--dot-radius, 50%);
+  }
+
+  .met {
+    background: currentcolor;
+  }
+}
+
+/* El stack: el área de cada círculo es su cantidad de commits */
+.bubbles {
+  position: relative;
+  min-height: 24rem;
+  flex: 1;
+  transition: opacity var(--quick);
+
+  li {
+    position: absolute;
+    aspect-ratio: 1;
+    container-type: inline-size;
+    transition:
+      left var(--spring),
+      top var(--spring),
+      width var(--spring),
+      visibility 0.4s;
+    translate: -50% -50%;
+  }
+
+  .gone {
+    visibility: hidden;
+  }
+}
+
+.bubble {
+  --name-size: min(1.375rem, 82cqw / (var(--letters) * var(--letter-width)));
+
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-align: center;
+  transition:
+    background-color var(--quick),
+    color var(--quick),
+    scale var(--spring),
+    box-shadow var(--quick);
+
+  .dashboard & {
+    padding: 0 5cqw;
+    border: var(--bubble-edge, var(--edge));
+    font: 600 var(--name-size) / 1.1 var(--font-text);
+  }
+
+  b {
+    font-size: max(0.6875rem, 0.75em);
+    font-weight: 400;
+  }
+
+  &:hover {
+    scale: 1.08;
+  }
+
+  &:active {
+    scale: 0.96;
+  }
+
+  /* Se apaga el relleno, no el nombre: los demás se siguen pudiendo leer y elegir. */
+  .dashboard &.dim:not(:hover, :focus-visible) {
+    border-color: var(--soft);
+    background: color-mix(in srgb, var(--tone, var(--surface)) 20%, var(--surface));
+    color: inherit;
+  }
+
+  &.chosen {
+    box-shadow:
+      0 0 0 3px var(--surface),
+      0 0 0 6px var(--ink, currentcolor);
+  }
+
+  /* En un círculo chico el número, o hasta el nombre, no se podría leer. */
+  @container (max-width: 3.25rem) {
+    b {
+      display: none;
+    }
+  }
+
+  /* Escondido solo para la vista: el lector de pantalla lo sigue diciendo. */
+  &.nameless > * {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+.dashboard :is([data-group="data"], [data-line="new"]) {
+  --tone: var(--fill-a);
+
+  background: var(--fill-a);
+  color: var(--ink-a);
+}
+
+.dashboard :is([data-group="language"], [data-line="old"]) {
+  --tone: var(--fill-b);
+
+  background: var(--fill-b);
+  color: var(--ink-b);
+}
+
+.dashboard [data-group="framework"] {
+  background: var(--fill-c);
+  color: var(--ink-c);
+}
+
+.dashboard :is([data-group="quality"], [data-line="gone"]) {
+  background: var(--fill-d);
+  color: var(--ink-d);
+}
+
+/* El rayado se despeja en el centro, para que el nombre y el número se lean. */
+.dashboard .bubble[data-group="quality"] {
+  background: radial-gradient(closest-side, var(--surface) 55%, transparent), var(--fill-d);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--size-note);
+  gap: 0.3em 1.25em;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+  }
+
+  i {
+    width: 0.9em;
+    height: 0.9em;
+    flex: none;
+    border: var(--edge);
+    border-radius: var(--dot-radius, 50%);
+  }
+
+  .dashboard &.figures {
+    display: grid;
+    gap: 0.2em;
+  }
+}
+
+/* El flujo: proyecto, tipo de cambio y cómo terminó */
+.flow {
+  position: relative;
+  min-height: 27rem;
+  flex: 1;
+  transition: opacity var(--quick);
+
+  svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+  }
+
+  path {
+    fill: var(--ribbon);
+    opacity: var(--ribbon-opacity, 0.75);
+    stroke: var(--surface);
+    stroke-width: 1px;
+    transition: opacity var(--quick);
+    vector-effect: non-scaling-stroke;
+  }
+
+  path.dim {
+    opacity: 0.18;
+  }
+
+  path.gone {
+    display: none;
+  }
+
+  li {
+    position: absolute;
+    display: flex;
+    transition:
+      opacity var(--quick),
+      visibility 0.4s;
+  }
+
+  .gone {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-column="0"] li {
+    left: 0;
+  }
+
+  [data-column="1"] li {
+    left: calc(50% - 5px);
+  }
+
+  [data-column="2"] li {
+    right: 0;
+  }
+}
+
+.block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  text-align: left;
+  transition: opacity var(--quick);
+
+  .dashboard .flow & {
+    font-size: var(--size-note);
+    line-height: 1.1;
+  }
+
+  /* La barra es fina; el blanco para tocar es más alto que ella. */
+  &::before {
+    width: 10px;
+    flex: none;
+    align-self: stretch;
+    border-radius: var(--block-radius, 0);
+    background: var(--ink, currentcolor);
+    content: "";
+    transition: scale var(--quick);
+  }
+
+  &::after {
+    position: absolute;
+    min-height: 26px;
+    content: "";
+    inset: 0;
+    top: 50%;
+    height: 100%;
+    translate: 0 -50%;
+  }
+
+  b {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+
+  [data-column="2"] & {
+    text-align: right;
+  }
+
+  [data-column="2"] &::before {
+    order: 1;
+  }
+
+  button&:hover::before {
+    scale: 1.6 1;
+  }
+
+  &.dim:not(:hover, :focus-visible) {
+    opacity: 0.65;
+  }
+
+  &.chosen span {
+    background: var(--ink, var(--color-text));
+    box-shadow: 0 0 0 0.25em var(--ink, var(--color-text));
+    color: var(--surface);
+  }
+}
+
+/* En una tarjeta angosta no entran tres columnas de nombres: queda el primer tramo, a
+   todo el ancho. Cómo terminó cada cambio está en la lista del final. */
+@container (max-width: 34rem) {
+  .flow {
+    overflow: clip;
+    overflow-clip-margin: 4px;
+
+    svg {
+      width: 200%;
+    }
+
+    [data-stage="1"],
+    [data-column="2"] {
+      display: none;
+    }
+
+    [data-column="1"] li {
+      right: 0;
+      left: auto;
+    }
+
+    span {
+      max-width: 7.5rem;
+    }
+
+    [data-column="1"] .block {
+      text-align: right;
+    }
+
+    [data-column="1"] .block::before {
+      order: 1;
+    }
+  }
+}
+
+/* Las líneas: lo escrito hacia arriba, lo borrado hacia abajo */
+.columns {
+  display: flex;
+  min-height: 17rem;
+  flex: 1;
+  gap: clamp(3px, 1cqw, 10px);
+  transition: opacity var(--quick);
+
+  button {
+    display: flex;
+    min-width: 0;
+    max-width: 5rem;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  .out:not(:hover, :focus-visible) {
+    :is(.up, .down) {
+      opacity: 0.3;
+    }
+
+    .month {
+      color: var(--soft);
+    }
+  }
+
+  :is(.up, .down) {
+    display: flex;
+    flex-direction: column;
+    transition:
+      height var(--move),
+      opacity var(--quick);
+  }
+
+  .up {
+    height: calc((100% - 1.75em) * var(--up));
+    justify-content: flex-end;
+    border-bottom: var(--edge);
+    gap: 2px;
+  }
+
+  .down {
+    height: calc((100% - 1.75em) * (1 - var(--up)));
+    padding-top: 2px;
+  }
+
+  i {
+    width: 100%;
+    border: var(--bar-edge, var(--edge));
+    transition: height var(--move);
+  }
+
+  i[style*="height: 0%"] {
+    border: 0;
+  }
+
+  .up i:first-child {
+    border-radius: var(--bar-radius, 0) var(--bar-radius, 0) 0 0;
+  }
+
+  .down i {
+    border-radius: 0 0 var(--bar-radius, 0) var(--bar-radius, 0);
+  }
+
+  .month {
+    margin-top: auto;
+    font-size: var(--size-note);
+    text-align: center;
+  }
+
+  button:hover .month,
+  .chosen .month {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+}
+
+/* Los días: una columna por semana */
+.calendar {
+  display: grid;
+  gap: clamp(1px, 0.25cqw, 4px);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-template-rows: auto repeat(7, auto);
+
+  .label {
+    width: 0;
+    height: 1.4em;
+    color: var(--soft);
+    font-size: var(--size-note);
+    white-space: nowrap;
+  }
+
+  i {
+    position: relative;
+    aspect-ratio: 1;
+    transition: opacity var(--quick);
+  }
+
+  /* Un punto chico siempre; encima, uno que crece con los commits de ese día. */
+  i::before,
+  i::after {
+    position: absolute;
+    border-radius: var(--day-radius, 50%);
+    background: currentcolor;
+    content: "";
+    inset: 0;
+  }
+
+  i::before {
+    opacity: 0.35;
+    scale: 0.2;
+  }
+
+  i::after {
+    background: var(--day, currentcolor);
+    scale: var(--level);
+    transition: scale var(--spring);
+    transition-delay: calc(var(--week) * 6ms);
+  }
+
+  .out {
+    opacity: 0.25;
+  }
+
+  @container (max-width: 40rem) {
+    > :nth-child(-n + 216) {
+      display: none;
+    }
+  }
+}
+
+/* Los dos casos de IA, paso a paso */
+#ia {
+  gap: var(--space-l);
+}
+
+.case {
+  display: grid;
+  gap: 0.35rem;
+
+  h3 {
+    margin: 0;
+    font: var(--weight-display) var(--size-heading) / 1.2 var(--font-display);
+    letter-spacing: var(--tracking-display, normal);
+    text-transform: var(--case-display, none);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  .where {
+    color: var(--soft);
+  }
+
+  ol {
+    display: grid;
+    margin: 1rem 0;
+    gap: 1.25rem;
+  }
+
+  li {
+    padding-left: 1.25rem;
+    border-left: var(--edge);
+  }
+
+  h4 {
+    margin: 0 0 0.35rem;
+    font: 700 var(--size-body) / 1.3 var(--font-text);
+  }
+
+  @container (min-width: 56rem) {
+    ol {
+      gap: 1.5rem;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    /* Una línea con un punto por paso: es un proceso, en orden. */
+    li {
+      position: relative;
+      padding: 1.25rem 0 0;
+      border-top: var(--edge);
+      border-left: 0;
+    }
+
+    li::before {
+      position: absolute;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: var(--dot-radius, 50%);
+      background: var(--ink, currentcolor);
+      content: "";
+      translate: 0 -50%;
+    }
+  }
+}
+
+/* Los cambios, uno por uno */
+.changes {
+  li {
+    padding: 0.7rem 0;
+    border-top: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+    transition: opacity 0.4s;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  small {
+    display: block;
+    font-size: var(--size-note);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-top: 0.35rem;
+    color: var(--soft);
+    font-size: var(--size-note);
+    gap: 0.25em 1em;
+  }
+
+  .tag {
+    padding: 0.1em 0.55em;
+    border: 1px solid currentcolor;
+    border-radius: var(--radius-small, var(--radius));
+    color: var(--ink, var(--color-text));
+  }
+}
+
+.more {
+  width: fit-content;
+
+  .dashboard & {
+    padding: 0.5em 1.1em;
+    border: var(--edge);
+    border-radius: var(--radius-small, var(--radius));
+    transition:
+      background-color var(--quick),
+      color var(--quick);
+  }
+
+  .dashboard &:hover {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@media (scripting: enabled) {
+  .changes li:not(.shown) {
+    display: none;
+  }
+}
+
+#fuentes {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  font-size: var(--size-note);
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* El cartelito de cada marca */
+.tip {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  display: grid;
+  max-width: 18rem;
+  padding: 0.45em 0.75em;
+  border: var(--tip-edge, 0);
+  border-radius: var(--radius-small, var(--radius));
+  background: var(--tip, var(--color-text));
+  color: var(--on-tip, var(--color-background));
+  font-size: var(--size-note);
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--quick),
+    translate var(--quick);
+
+  &.shown {
+    opacity: 1;
+  }
+}
+
+/* Sin JavaScript no hay nada para elegir: se ven todas las fichas abiertas. */
+@media (scripting: none) {
+  .filters,
+  .handles {
+    display: none;
+  }
+
+  .projects .fold > td > div {
+    grid-template-rows: 1fr;
+  }
+
+  .projects .sheet {
+    visibility: visible;
+  }
+}
+
+/* La entrada: una sola vez, la curva se dibuja y los círculos brotan del centro. */
+@media (prefers-reduced-motion: no-preference) {
+  .plot svg {
+    animation: draw 1.4s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .bubble {
+    animation: grow 0.8s linear(0, 0.24 9%, 0.79 22%, 1.03 32%, 1.075 40%, 1.03 53%, 1) backwards;
+    animation-delay: calc(0.2s + var(--order) * 25ms);
+  }
+
+  @keyframes draw {
+    from {
+      clip-path: inset(-10% 100% -10% 0);
+    }
+
+    to {
+      clip-path: inset(-10% 0 -10% 0);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      scale: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard,
+  .dashboard *,
+  .dashboard *::before,
+  .dashboard *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Con pocos píxeles de ancho, los filtros no pueden ocupar media pantalla fija. */
+@media (max-width: 40rem) {
+  .filters {
+    position: static;
+    flex-wrap: wrap;
+  }
+}

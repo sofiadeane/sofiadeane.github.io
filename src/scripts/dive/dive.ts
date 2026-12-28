@@ -3,39 +3,43 @@
 // El avance lo marca quien baja por la página. Al bajar, el líquido sube, el pez
 // salta y se hunde; al subir, vuelve a salir. No hay tiempos fijos.
 import { Group, Quaternion, Vector3 } from "three";
-import { HEIGHT, loadFish, WIDTH } from "./fish";
+import { HEIGHT, loadFish, topAt, WIDTH } from "./fish";
 import { createLiquid } from "./liquid";
 import { poseTowards } from "./pose";
 import { settings } from "./settings";
-import { createStage } from "./stage";
+import type { Stage } from "./stage";
 
 const DIVE_END = 0.85; // el pez termina de hundirse al 85 % del recorrido
 const NOSE_UP = 0.4; // inclinación al saltar, en radianes
 const NOSE_DOWN = 1.45; // inclinación al caer
+// Cuánto puede bajar para inclinarse más, en partes de su lugar. Al mirar hacia abajo es
+// menos, para no meter el ojo en el agua.
+const SINK = { up: 0.2, down: 0.06 };
 const STRAIGHT = new Quaternion(); // sin girar: la nariz a la derecha
 
-interface Stage {
-  swimmer: HTMLCanvasElement;
+interface Page {
   liquid: HTMLCanvasElement;
   drawing: HTMLImageElement;
   depths: HTMLElement;
   binary: HTMLElement;
 }
 
-/** Pone todo en marcha. Devuelve una función para pausar o seguir. */
-export async function startDive({ swimmer, liquid: canvas, drawing, depths, binary }: Stage) {
+/** Suma la zambullida al escenario. */
+export async function startDive(
+  stage: Stage,
+  { liquid: canvas, drawing, depths, binary }: Page,
+): Promise<void> {
   const fish = await loadFish(drawing.src);
   const liquid = createLiquid(canvas, canvas.dataset.code!);
   fish.body.rotation.set(0.12, -0.35, 0); // apenas de costado, para que se note el volumen
   const watcher = new Group().add(fish.body); // mira al puntero
   const diver = new Group().add(watcher); // salta y cae
-  const stage = createStage(swimmer, draw);
-  stage.scene.add(diver);
   let pointer: { x: number; y: number } | null = null; // null si no hay mouse en la página
   let facing = 1; // 1 si mira a la derecha, -1 si mira a la izquierda
   let gaze = STRAIGHT; // la última postura hacia el puntero
 
   let home = { x: 0, y: 0, length: 0, height: 1 }; // el lugar del pez en la primera pantalla
+  let steepest = { up: 0, down: 0 }; // hasta dónde se inclina sin tapar el título
   let seaLevel = 0; // dónde está el líquido antes de bajar
   let travel = 1; // cuánto hay que bajar para ver la segunda pantalla entera
   let lastDepth = 0;
@@ -48,6 +52,7 @@ export async function startDive({ swimmer, liquid: canvas, drawing, depths, bina
     liquid.resize(depths.offsetHeight, binary.offsetTop);
 
     home = findHome(drawing);
+    steepest = { up: findSteepest(1, SINK.up), down: findSteepest(-1, SINK.down) };
     seaLevel = depths.getBoundingClientRect().top + scrollY;
     travel = Math.max(1, seaLevel + depths.offsetHeight - innerHeight);
     diver.scale.setScalar(home.length / WIDTH);
@@ -62,7 +67,8 @@ export async function startDive({ swimmer, liquid: canvas, drawing, depths, bina
     const x = home.x + progress * innerWidth * 0.08;
     const submerged = surface + home.length * 0.7;
     const y =
-      mix(home.y, submerged, smooth(0.35, 1, progress)) -
+      mix(home.y, submerged, smooth(0.35, 1, progress)) +
+      findSag() -
       Math.sin(progress * Math.PI) * innerHeight * settings.jump +
       Math.sin(time * 1.3) * home.length * 0.015;
     const tiltDown =
@@ -77,13 +83,13 @@ export async function startDive({ swimmer, liquid: canvas, drawing, depths, bina
     diver.position.set(x - innerWidth / 2, innerHeight / 2 - y, 0);
     diver.rotation.z = tilt;
 
-    // 2. El cuerpo nada y sigue al puntero en todas las direcciones. Al zambullirse
-    //    deja de mirarlo: ahí manda el salto.
+    // 2. El cuerpo nada y se inclina hacia el puntero hasta donde le da el lugar; el
+    //    resto lo sigue el ojo. Al zambullirse, el cuerpo deja de seguirlo: manda el salto.
     fish.swim(time);
     const attention = 1 - smooth(0, 0.25, progress);
     const target = STRAIGHT.clone().slerp(lookFrom(x, y), attention);
     watcher.quaternion.slerp(target, 1 - Math.exp(-5 * delta));
-    watcher.scale.setScalar(fitHeight());
+    fish.look(pointer && toWorld(pointer), 1 - Math.exp(-12 * delta));
 
     // 3. Si el pez está cruzando la superficie, la empuja y salpica.
     const depth = y - surface;
@@ -114,21 +120,23 @@ export async function startDive({ swimmer, liquid: canvas, drawing, depths, bina
     // Muy cerca, cualquier temblor del mouse lo haría dar vueltas: sigue como estaba.
     if (Math.hypot(toX, toY) < home.length * 0.15) return gaze;
     if (Math.abs(toX) > home.length * 0.1) facing = Math.sign(toX);
-    gaze = poseTowards(toX, toY, facing);
+    const angle = clamp(Math.atan2(toY, Math.abs(toX)), -steepest.down, steepest.up);
+    gaze = poseTowards(Math.cos(angle) * facing, Math.sin(angle), facing);
     return gaze;
   }
 
-  /** Cuanto más vertical está, más se achica: así nunca tapa el título. */
-  function fitHeight(): number {
-    const steepness = Math.abs(new Vector3(1, 0, 0).applyQuaternion(watcher.quaternion).y);
-    const height = home.length * mix(HEIGHT / WIDTH, 1, steepness);
-    return Math.min(1, home.height / height);
+  /** La mayor inclinación que entra debajo del título, hacia arriba (1) o abajo (-1). */
+  function findSteepest(direction: 1 | -1, sink: number): number {
+    const room = home.height * (0.5 + sink);
+    let degrees = 90;
+    while (degrees > 0 && topAt(direction * radians(degrees)) * home.length > room) degrees--;
+    return radians(degrees);
   }
 
-  let moving = true;
-  function setMoving(value: boolean): void {
-    moving = value;
-    stage.setMoving(moving);
+  /** Cuánto baja, en este momento, para que la parte más alta no llegue al título. */
+  function findSag(): number {
+    const nose = new Vector3(1, 0, 0).applyQuaternion(watcher.quaternion);
+    return Math.max(0, topAt(Math.asin(clamp(nose.y, -1))) * home.length - home.height / 2);
   }
 
   addEventListener("pointermove", ({ clientX, clientY, movementY, pointerType }) => {
@@ -137,17 +145,14 @@ export async function startDive({ swimmer, liquid: canvas, drawing, depths, bina
     // Pasar el puntero por el líquido también hace olas.
     const isTouching = clientY > depths.getBoundingClientRect().top;
     const force = clamp(movementY / 20, -1) * settings.touch;
-    if (moving && isTouching) liquid.push(clientX, 48, force);
+    if (stage.isMoving() && isTouching) liquid.push(clientX, 48, force);
   });
   document.documentElement.addEventListener("pointerleave", () => (pointer = null));
-  // En pausa no hay animación, pero la página se sigue pudiendo recorrer.
-  addEventListener("scroll", () => !moving && stage.paint(), { passive: true });
   addEventListener("resize", resize);
 
   await document.fonts.ready; // la letra cambia el alto del título y, con eso, el lugar del pez
+  stage.add(diver, draw);
   resize();
-  setMoving(true);
-  return setMoving;
 }
 
 /** El dibujo plano marca el lugar: el pez 3D aparece justo donde estaba. */
@@ -162,6 +167,11 @@ function findHome(drawing: HTMLImageElement) {
   };
 }
 
+/** De un punto de la ventana al mundo 3D, que tiene el centro en el medio. */
+const toWorld = ({ x, y }: { x: number; y: number }) =>
+  new Vector3(x - innerWidth / 2, innerHeight / 2 - y, 0);
+
+const radians = (degrees: number) => (degrees * Math.PI) / 180;
 const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
 const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
 

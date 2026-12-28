@@ -1,6 +1,7 @@
 ---
 // Los proyectos en la portada: captura, nombre y tipo, alternando los lados. Cada uno
 // lleva a su relato. Los colores de cada skin están en styles/skins/.
+import { speak } from "../data/languages";
 import { coverOf, projects, projectsPage } from "../data/projects";
 import { skins, type SkinId } from "../data/skins";
 import Screenshot from "./Screenshot.astro";
@@ -9,11 +10,12 @@ interface Props {
   skin: SkinId;
 }
 
-const page = skins[Astro.props.skin].path + projectsPage.path;
+const { t, to } = speak(Astro.currentLocale);
+const page = to(skins[Astro.props.skin].path + projectsPage.path);
 ---
 
 <section class="featured" aria-labelledby="proyectos">
-  <h2 id="proyectos">Proyectos</h2>
+  <h2 id="proyectos">{t("Proyectos")}</h2>
 
   {projects.map((project) => (
     <a class="project" href={`${page}#${project.id}`}>
@@ -25,22 +27,23 @@ const page = skins[Astro.props.skin].path + projectsPage.path;
         />
       </div>
       <div class="label">
-        <h3>{project.name}</h3>
-        <p class="area">{project.area}</p>
+        <h3>{t(project.name)}</h3>
+        <p class="area">{t(project.area)}</p>
       </div>
     </a>
   ))}
 
   <a class="more" href={page}>
-    Ver qué hice en cada proyecto
+    {t("Ver qué hice en cada proyecto")}
   </a>
 </section>
 
 <style>
   h2 {
-    padding: clamp(2.5rem, 9svh, 6rem) var(--space-l) var(--space-l);
+    padding: clamp(2.5rem, 9svh, 6rem) var(--space-end) var(--space-l) var(--space-l);
     font: var(--weight-display) var(--size-section) / 1.2 var(--font-display);
     letter-spacing: var(--tracking-display, normal);
+    text-align: center;
     text-transform: var(--case-display, none);
   }
 
@@ -48,7 +51,7 @@ const page = skins[Astro.props.skin].path + projectsPage.path;
     --shift: 14%;
 
     display: grid;
-    padding: var(--space-l);
+    padding: var(--space-l) var(--space-end) var(--space-l) var(--space-l);
     gap: var(--space-m) clamp(2rem, 6vw, 8rem);
     text-decoration: none;
   }
@@ -74,10 +77,22 @@ const page = skins[Astro.props.skin].path + projectsPage.path;
     text-wrap: balance;
   }
 
-  .project:is(:hover, :focus-visible) h3 {
+  /* La flecha dice que el nombre es un enlace. Ocupa su lugar siempre, para que el nombre
+     no se mueva al aparecer. El segundo texto vacío evita que se lea en voz alta. */
+  h3::after {
+    content: "\a0↗\fe0e" / "";
+    opacity: 0;
+  }
+
+  /* Con el mouse, al pasar por encima. En una pantalla táctil, al tocar. */
+  .project:is(:hover, :active, :focus-visible) h3 {
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
     text-underline-offset: 0.14em;
+  }
+
+  .project:is(:hover, :active, :focus-visible) h3::after {
+    opacity: 1;
   }
 
   .project:focus-visible {
@@ -85,12 +100,14 @@ const page = skins[Astro.props.skin].path + projectsPage.path;
   }
 
   .more {
+    position: relative;
+    left: calc(var(--room) / -2); /* centrado en el lugar que deja el menú */
     display: grid;
     width: fit-content;
     min-height: 44px;
     padding: var(--space-s) var(--space-m);
     border: var(--line);
-    margin: var(--space-l) var(--space-l) clamp(2.5rem, 9svh, 6rem);
+    margin: var(--space-l) auto clamp(2.5rem, 9svh, 6rem);
     font: 700 var(--size-text) / 1.3 var(--font-label);
     place-items: center;
     text-decoration: none;

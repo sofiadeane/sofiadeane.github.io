@@ -2,7 +2,10 @@
 // La prueba de concepto: el mismo contenido según lo que busca cada persona. Los tres
 // botones cambian la skin y vuelven a este mismo lugar, para comparar. Son
 // enlaces, así que funcionan sin JavaScript. Lo propio de cada skin está en styles/skins/.
+// En la única, a la derecha del título queda el nido: el hueco donde termina el pez.
+import { speak } from "../data/languages";
 import { skins, type SkinId } from "../data/skins";
+import FishGuide from "./FishGuide.astro";
 
 interface Props {
   current: SkinId;
@@ -10,26 +13,36 @@ interface Props {
 }
 
 const { current, page = "" } = Astro.props;
+const { t, to } = speak(Astro.currentLocale);
+const hasFish = current === "disruptive";
 ---
 
 <section id="publicos" class="audience" aria-labelledby="audience-title">
-  <h2 id="audience-title">Un mismo contenido, tres maneras de recorrerlo.</h2>
-  <p>No todas las personas buscan lo mismo en una web. Elegí qué querés vos y mirá cómo cambia.</p>
+  {hasFish && <div class="nest" data-nest />}
+  <h2 id="audience-title">{t("Un mismo contenido, tres maneras de recorrerlo.")}</h2>
+  <p>
+    {t(
+      "No todas las personas buscan lo mismo en una web. Elegí qué querés vos y mirá cómo cambia.",
+    )}
+  </p>
   <ul>
     {Object.entries(skins).map(([id, { audience, path }]) => (
       <li>
-        <a href={`${path}${page}#publicos`} aria-current={id === current ? "page" : undefined}>
-          {audience}
+        <a href={to(`${path}${page}#publicos`)} aria-current={id === current ? "page" : undefined}>
+          {t(audience)}
         </a>
       </li>
     ))}
   </ul>
 </section>
 
+<!-- En la portada, el pez ya está: es el de la zambullida (pages/unica.astro). -->
+{hasFish && page && <FishGuide />}
+
 <style>
   section {
     display: grid;
-    padding: clamp(2.5rem, 9svh, 6rem) var(--space-l);
+    padding: clamp(2.5rem, 9svh, 6rem) var(--space-end) clamp(2.5rem, 9svh, 6rem) var(--space-l);
     gap: var(--space-m);
   }
 
@@ -41,15 +54,21 @@ const { current, page = "" } = Astro.props;
   }
 
   p {
-    max-width: 42em;
+    text-wrap: pretty; /* sin una palabra sola en el último renglón */
   }
 
+  /* Si no entran los tres en una fila, el último ocupa todo el ancho que queda. */
   ul {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     margin-top: var(--space-m);
     gap: var(--space-m);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     list-style: none;
+  }
+
+  li {
+    display: grid;
+    flex: 1 1 15rem;
   }
 
   a {

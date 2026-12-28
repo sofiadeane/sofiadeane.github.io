@@ -1,6 +1,6 @@
 # sofiadeane.github.io
 
-Portfolio de Sofía Deane. En construcción.
+Portfolio de Sofía Deane: https://sofiadeane.github.io/
 
 ## Cómo se trabaja acá
 
@@ -17,20 +17,26 @@ Cada paso se revisa antes de empezar el siguiente.
 
 ## Specs
 
-| N.º | Nombre                                             | Estado                                |
-| --- | -------------------------------------------------- | ------------------------------------- |
-| 001 | [Primera página](specs/001-primera-pagina/spec.md) | Construida, falta publicar            |
-| 002 | [Skins](specs/002-skins/spec.md)                   | Construida, falta que Sofía la revise |
-| 003 | [Proyectos](specs/003-proyectos/spec.md)           | Construida, falta que Sofía la revise |
+| N.º | Nombre                                             | Estado    |
+| --- | -------------------------------------------------- | --------- |
+| 001 | [Primera página](specs/001-primera-pagina/spec.md) | Publicada |
+| 002 | [Skins](specs/002-skins/spec.md)                   | Publicada |
+| 003 | [Proyectos](specs/003-proyectos/spec.md)           | Publicada |
+| 004 | [Sobre mí y contacto](specs/004-sobre-mi/spec.md)  | Publicada |
+| 005 | [Dashboard](specs/005-dashboard/spec.md)           | Publicada |
+| 006 | [Menú](specs/006-menu/spec.md)                     | Publicada |
+| 007 | [Proyectos por área](specs/007-perfiles/spec.md)   | Publicada |
+| 008 | [Versión en inglés](specs/008-ingles/spec.md)      | Publicada |
 
 ## Cómo correrlo
 
 Hace falta Node 22.23.4 o posterior y Google Chrome.
 
-| Comando               | Qué hace                                                       |
-| --------------------- | -------------------------------------------------------------- |
-| `npm install`         | Instala las herramientas                                       |
-| `npm run dev`         | Abre la web y la actualiza con cada cambio                     |
-| `npm run format`      | Ordena el formato del código                                   |
-| `npm run verify`      | Corre todo lo que tiene que pasar antes de publicar            |
-| `npm run check:links` | Abre cada enlace del sitio ya construido y avisa cuáles fallan |
+| Comando                    | Qué hace                                                       |
+| -------------------------- | -------------------------------------------------------------- |
+| `npm install`              | Instala las herramientas                                       |
+| `npm run dev`              | Abre la web y la actualiza con cada cambio                     |
+| `npm run format`           | Ordena el formato del código                                   |
+| `npm run verify`           | Corre todo lo que tiene que pasar antes de publicar            |
+| `npm run check:links`      | Abre cada enlace del sitio ya construido y avisa cuáles fallan |
+| `npm run update:dashboard` | Trae de GitHub los datos del tablero. Al publicar corre solo   |

@@ -1,0 +1,108 @@
+---
+// Los commits: el total, cada año y mes a mes. En la curva, la línea punteada es todo el
+// trabajo; la llena, lo elegido. Tocar un año, arrastrar sobre el gráfico o mover las dos
+// manijas elige un período. El `slot` es para el fondo que le quiera poner una skin.
+import { area, curve, xOf, yOf } from "../../charts/curve";
+import { count, monthOf, totalBy } from "../../data/dashboard/filter";
+import { months, rows, years } from "../../data/dashboard/summary";
+import { monthName } from "../../data/dashboard/dates";
+import { monthTable } from "../../charts/months";
+import Card from "./Card.astro";
+import Figure from "./Figure.astro";
+
+const commits = totalBy(rows, "commits", {}, monthOf);
+const values = months.map((month) => commits[month] ?? 0);
+const highest = Math.max(...values);
+const peak = values.indexOf(highest);
+const table = monthTable(rows, months, {});
+
+/** Pone algo sobre un mes. Cuanto más a la derecha, más se corre su texto hacia la izquierda. */
+const at = (month: number) => {
+  const x = xOf(month, months.length);
+  return `left: ${x}%; --shift: ${-x}%`;
+};
+---
+
+<Card id="tiempo" title="Commits">
+  <Fragment slot="title">
+    <Figure name="commits" /> <span>commits</span>
+  </Fragment>
+  <ul class="by-year">
+    {years.map(({ name, from, to }) => (
+      <li data-year={name}>
+        <button type="button" data-choose="periodo" value={`${from}..${to}`}>
+          <b>
+            <Figure name="commits" year={name} />
+          </b>{" "}
+          <span>en {name}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <slot />
+  <div class="plot" data-timeline>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <!-- La trama de la minimalista. Las otras dos pintan el área con un color. -->
+      <pattern id="trama" width="0.8" height="1.6" patternUnits="userSpaceOnUse">
+        <path d="M0,1.6L0.8,0"></path>
+      </pattern>
+      <path class="area" d={area(values, highest)}></path>
+      <path class="ghost" d={curve(values, highest)}></path>
+      <path class="preview" d={curve(values, highest)}></path>
+      <path class="line" d={curve(values, highest)}></path>
+    </svg>
+    <div class="veil" data-veil="from"></div>
+    <div class="veil" data-veil="to"></div>
+    <div class="point" data-point style={`${at(peak)}; top: ${yOf(highest, highest)}%`}>
+      <span>
+        {count(highest, "commit")} en {monthName(months[peak])}
+      </span>
+    </div>
+    <div class="handles">
+      <input
+        type="range"
+        min="0"
+        max={months.length - 1}
+        value="0"
+        aria-label="Desde"
+        aria-valuetext={monthName(months[0])}
+      />
+      <input
+        type="range"
+        min="0"
+        max={months.length - 1}
+        value={months.length - 1}
+        aria-label="Hasta"
+        aria-valuetext={monthName(months.at(-1)!)}
+      />
+    </div>
+  </div>
+  <p class="axis" aria-hidden="true">
+    {years.map(({ name, from }) => (
+      <span style={at(months.indexOf(from))}>{name}</span>
+    ))}
+  </p>
+  <details class="table">
+    <summary>Ver los meses en una tabla</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Mes</th>
+          <th scope="col">Commits</th>
+          <th scope="col">Líneas nuevas</th>
+          <th scope="col">Líneas borradas</th>
+        </tr>
+      </thead>
+      <tbody data-months>
+        {table.map(({ name, cells, isShown }) => (
+          <tr hidden={!isShown}>
+            <th scope="row">{name}</th>
+            {cells.map((cell) => (
+              <td>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</Card>

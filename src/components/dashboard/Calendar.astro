@@ -1,0 +1,28 @@
+---
+// Los días con commits, durante un año. El tamaño del punto es la cantidad.
+import { calendar } from "../../charts/calendar";
+import { rows, today } from "../../data/dashboard/summary";
+import { format } from "../../data/dashboard/filter";
+import Card from "./Card.astro";
+
+const { cells, labels, days, busiest } = calendar(rows, today, {});
+---
+
+<Card id="dias" title="Qué días">
+  <Fragment slot="title">
+    <span data-days>{format(days)}</span> <span>días con commits</span>
+  </Fragment>
+  <p data-busiest>{busiest}</p>
+  <div class="calendar" data-calendar aria-hidden="true">
+    {cells.map(({ level, tip }, i) => (
+      <>
+        {i % 7 === 0 && (
+          <span class="label" style={`--week: ${i / 7}`}>
+            {labels[i / 7]}
+          </span>
+        )}
+        <i style={`--level: ${level}; --week: ${Math.floor(i / 7)}`} data-tip={tip} />
+      </>
+    ))}
+  </div>
+</Card>

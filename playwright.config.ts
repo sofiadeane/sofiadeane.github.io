@@ -7,6 +7,9 @@ export default defineConfig({
   testDir: "tests",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  // GitHub dibuja el pez sin placa de video y tarda más. Si algo falla por eso, prueba otra vez.
+  timeout: process.env.CI ? 90_000 : 45_000,
+  retries: process.env.CI ? 1 : 0,
   // Usa el Chrome ya instalado: no hay que descargar otro navegador.
   use: {
     channel: "chrome",

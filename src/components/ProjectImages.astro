@@ -1,22 +1,32 @@
 ---
 // Las capturas de un proyecto, cada una con su epígrafe. Se ven todas a la vez.
+import { speak } from "../data/languages";
 import type { ProjectImage } from "../data/projects";
 import Screenshot from "./Screenshot.astro";
+import Stamp from "./Stamp.astro";
 
 interface Props {
   images: ProjectImage[];
   sizes: string;
+  stamped?: ProjectImage; // la que va en una estampilla, si hay
 }
 
-const { images, sizes } = Astro.props;
+const { images, sizes, stamped } = Astro.props;
+const { t } = speak(Astro.currentLocale);
 ---
 
-{images.map(({ file, alt, caption }) => (
-  <figure>
-    <Screenshot file={file} alt={alt} sizes={sizes} />
-    <figcaption>{caption}</figcaption>
-  </figure>
-))}
+{images.map((image) => {
+  const Frame = image === stamped ? Stamp : Fragment;
+
+  return (
+    <figure class:list={{ stamped: image === stamped }}>
+      <Frame>
+        <Screenshot file={image.file} alt={t(image.alt)} sizes={sizes} />
+        <figcaption>{t(image.caption)}</figcaption>
+      </Frame>
+    </figure>
+  );
+})}
 
 <style>
   figure {

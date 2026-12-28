@@ -1,7 +1,9 @@
 ---
-// Lo común a todas las páginas: idioma, título, ícono y vista previa al compartir.
+// Lo común a todas las páginas: idioma, título, ícono, vista previa al compartir y menú.
 import "../styles/tokens.css";
 import "../styles/base.css";
+import Menu from "../components/Menu.astro";
+import { hasTranslation, languages, speak } from "../data/languages";
 import { profile } from "../data/profile";
 import { skins, type SkinId } from "../data/skins";
 
@@ -11,33 +13,41 @@ interface Props {
 }
 
 const { skin, page } = Astro.props;
-const title = page ? `${page.title} · ${profile.name}` : profile.name;
-const description = page?.description ?? (skin ? skins[skin].message : profile.intro.lead);
-const addressIn = (id: SkinId) => new URL(skins[id].path + (page?.path ?? ""), Astro.site);
-const url = skin ? addressIn(skin) : new URL("/", Astro.site);
+const { language, t, to } = speak(Astro.currentLocale);
+const title = page ? `${t(page.title)} · ${profile.name}` : profile.name;
+const description = t(page?.description ?? (skin ? skins[skin].message : profile.intro.lead));
+
+const pathIn = (id?: SkinId) => (id ? skins[id].path + (page?.path ?? "") : "/");
+const url = new URL(to(pathIn(skin)), Astro.site);
 // Las tres skins dicen lo mismo: para los buscadores, la principal es la moderna.
-const canonical = skin ? addressIn("medium") : url;
+const main = pathIn(skin && "medium");
+const canonical = new URL(to(main), Astro.site);
 ---
 
 <!doctype html>
-<html lang="es-AR" data-skin={skin}>
+<html lang={languages[language].tag} data-skin={skin}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hasTranslation(page?.path) &&
+      Object.entries(languages).map(([hreflang, { prefix }]) => (
+        <link rel="alternate" hreflang={hreflang} href={new URL(prefix + main, Astro.site)} />
+      ))}
     <link rel="icon" type="image/svg+xml" href={`/icons/${skin ?? "medium"}.svg`} />
 
     <!-- Lo que muestran las redes al compartir el link -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale" content={languages[language].tag.replace("-", "_")} />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
   </head>
-  <body>
+  <body class:list={{ inner: page }}>
+    {skin && <Menu skin={skin} page={page?.path} />}
     <slot />
   </body>
 </html>

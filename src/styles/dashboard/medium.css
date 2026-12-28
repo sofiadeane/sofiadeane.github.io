@@ -1,0 +1,85 @@
+/* Moderna: bloques de color plano, contorno grueso y sombra dura. Todo cuadrado, salvo
+   lo que es una cantidad en círculo. */
+[data-skin="medium"] .dashboard {
+  --edge: 2px solid currentcolor;
+  --card-edge: var(--line);
+  --letter-width: 0.62;
+  --title-width: 0.5;
+  --size-sentence: clamp(0.9375rem, 0.0121 * var(--page-width), 1.375rem);
+  --stroke: 3px;
+  --rule: 3px;
+  --point: 17px;
+  --dot-radius: 0;
+  --day-radius: 0;
+  --size-figure: clamp(3rem, 0.066 * var(--page-width), 7.5rem);
+  --size-heading: clamp(1.5rem, 0.026 * var(--page-width), 2.75rem);
+  --size-note: clamp(0.75rem, 0.68rem + 0.2vw, 1.125rem);
+  --size-body: clamp(0.875rem, 0.78rem + 0.25vw, 1.25rem);
+  --gap: clamp(1rem, 1.8vw, 1.75rem);
+  --tip-edge: 2px solid var(--color-paper);
+  --on-tip: var(--color-green);
+
+  .card {
+    --surface: var(--color-paper);
+
+    box-shadow: var(--shadow) var(--shadow) 0 var(--color-text);
+  }
+
+  .filters {
+    border-bottom: var(--line);
+    margin-inline: calc(-1 * var(--space-l)) calc(-1 * var(--space-end));
+    padding-inline: var(--space-l) var(--space-end);
+  }
+
+  .sentence .value {
+    font-weight: 700;
+  }
+
+  :is(#tiempo, #lineas) {
+    --surface: var(--color-green);
+    --area: var(--color-night);
+    --preview: #ffffff;
+    --color-highlight: var(--color-paper);
+    --fill-a: var(--color-night);
+    --fill-b: var(--color-paper);
+  }
+
+  :is(#stack, #revisiones, #detalle .tag[data-type="created"]) {
+    --surface: var(--color-night);
+    --ink: var(--color-paper);
+    --fill-a: var(--color-green);
+    --ink-a: var(--color-text);
+    /* El blanco de la skin casi no se distingue de su verde: acá va más gris. */
+    --fill-b: color-mix(in srgb, var(--color-paper) 65%, var(--color-night));
+    --ink-b: var(--color-text);
+    --stripe: rgb(255 254 244 / 45%);
+  }
+
+  #revisiones {
+    --dot-edge: 2px solid var(--color-green);
+  }
+
+  #contribuciones {
+    --surface: var(--color-text);
+    --ink: var(--color-green);
+    --fill-a: var(--color-green);
+  }
+
+  #dias {
+    --day: var(--color-night);
+  }
+
+  #ia {
+    --surface: var(--color-background);
+  }
+
+  #fuentes {
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  #cambios {
+    --ribbon-opacity: 1;
+  }
+}

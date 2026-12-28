@@ -1,7 +1,7 @@
 // Lo que tienen que cumplir las tres skins por igual.
 // Los criterios están en specs/001-primera-pagina y specs/002-skins.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { profile } from "../src/data/profile";
 import { projectsPage } from "../src/data/projects";
 import { skins, type SkinId } from "../src/data/skins";
@@ -10,7 +10,8 @@ const phone = { width: 360, height: 640 };
 const desktop = { width: 1280, height: 720 };
 const skinIds = Object.keys(skins) as SkinId[];
 
-const contactLink = (page: Page, href: string) => page.locator(`a[href="${href}"]`);
+/** El de la primera pantalla: el contacto del final repite los enlaces. */
+const contactLink = (page: Page, href: string) => page.locator(`a[href="${href}"]`).first();
 
 for (const id of skinIds) {
   const { path, message } = skins[id];
@@ -31,10 +32,10 @@ for (const id of skinIds) {
       expect(contentWidth).toBe(phone.width);
     });
 
-    test("001-CA3: con Tab se llega a todos los enlaces y se ve el foco", async ({ page }) => {
+    test("001-CA3: con Tab se llega a todo y se ve el foco", async ({ page }) => {
       await page.goto(path);
 
-      for (const link of await page.getByRole("link").all()) {
+      for (const link of await page.locator("a:visible, summary:visible").all()) {
         await page.keyboard.press("Tab");
         await expect(link).toBeFocused();
         await expect(link).toHaveCSS("outline", /3px solid/);
@@ -149,17 +150,63 @@ test("002-CA10: en la minimalista el texto entra animado, salvo que se pidan men
   expect(await animations()).toBe(0);
 });
 
+for (const id of ["sober", "disruptive"] as const) {
+  test(`002-CA14: en la skin ${id}, si los botones no entran en una fila, el último ocupa el resto`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 700, height: 800 });
+    await page.goto(skins[id].path);
+
+    const buttons = page.locator(".audience a");
+    const [first, , last] = await Promise.all([0, 1, 2].map((i) => buttons.nth(i).boundingBox()));
+    const list = (await page.locator(".audience ul").boundingBox())!;
+    expect(last!.y).toBeGreaterThan(first!.y);
+    expect(last!.width).toBeCloseTo(list.width, 0);
+  });
+}
+
 test("002-CA11: los botones de la moderna son cuadrados", async ({ page }) => {
   for (const viewport of [phone, desktop]) {
     await page.setViewportSize(viewport);
     await page.goto(skins.medium.path);
 
-    for (const button of await page.locator("li a").all()) {
+    for (const button of await page.locator("li:not(.menu li) > a").all()) {
       const box = (await button.boundingBox())!;
       expect(Math.abs(box.width - box.height)).toBeLessThan(1);
       const textFits = await button.evaluate((a) => a.scrollHeight <= a.clientHeight);
       expect(textFits).toBe(true);
     }
+  }
+});
+
+test("002-CA15: en la moderna, los botones se hunden sin cambiar de color", async ({ page }) => {
+  await page.setViewportSize(desktop);
+  const look = (button: Locator) =>
+    button.evaluate((element) => {
+      const { backgroundColor, color } = getComputedStyle(element);
+      return { backgroundColor, color };
+    });
+
+  for (const path of ["", projectsPage.path]) {
+    await page.goto(skins.medium.path + path);
+    const buttons = page.locator(":is(li:not(.menu li, .contributions li) > a, .more):visible");
+    expect(await buttons.count()).toBeGreaterThan(6);
+    for (const button of await buttons.all()) {
+      const before = await look(button);
+      await button.hover();
+      await expect(button).toHaveCSS("transform", /matrix\(1, 0, 0, 1, [4-8]/);
+      expect(await look(button)).toEqual(before);
+    }
+  }
+});
+
+test("002-CA16: el texto de los públicos ocupa todo el ancho", async ({ page }) => {
+  await page.setViewportSize(desktop);
+  for (const { path } of Object.values(skins)) {
+    await page.goto(path);
+    const widthOf = async (part: string) =>
+      (await page.locator(`.audience ${part}`).boundingBox())!.width;
+    expect(await widthOf("p")).toBe(await widthOf("ul"));
   }
 });
 

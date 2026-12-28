@@ -1,0 +1,265 @@
+---
+// El menú: una barra que flota sobre el costado derecho y se pliega en un botón redondo.
+// Hay dos copias y siempre se ve una: la de la computadora arranca abierta y la del
+// celular, plegada. Los colores y las formas de cada skin están en styles/skins/.
+import { hasTranslation, speak } from "../data/languages";
+import { sections } from "../data/sections";
+import { skins, type SkinId } from "../data/skins";
+
+interface Props {
+  skin: SkinId;
+  page?: string; // la página interna en la que está; vacía en las portadas
+}
+
+const { skin, page = "" } = Astro.props;
+const { t, to } = speak(Astro.currentLocale);
+const links = sections.map(({ path, ...section }) => ({
+  ...section,
+  // Lo que no está traducido se abre en español.
+  isSpanish: !hasTranslation(path),
+  href: path.startsWith("#")
+    ? path
+    : hasTranslation(path)
+      ? to(skins[skin].path + path)
+      : skins[skin].path + path,
+  // Las páginas por área cuentan como "Proyectos".
+  isCurrent: path === page || (path !== "" && page.startsWith(path)),
+}));
+const copies = [
+  { screen: "wide", open: true },
+  { screen: "narrow", open: false },
+];
+
+// La varita lleva a esta misma página en la skin que sigue. Después de la última, la primera.
+const ids = Object.keys(skins) as SkinId[];
+const nextSkin = skins[ids[(ids.indexOf(skin) + 1) % ids.length]];
+
+const wand = "M4 20 14 10M17 2.5v5M14.5 5h5M20 11.5v4M18 13.5h4M8 3.5v4M6 5.5h4";
+---
+
+<nav class="menu" aria-label={t("Secciones")}>
+  {copies.map(({ screen, open }) => (
+    <details class={screen} open={open}>
+      <summary aria-label={t("Menú")}>
+        <svg class="unfold" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="fold" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </summary>
+      <ul>
+        {links.map(({ name, icon, href, isCurrent, isSpanish }) => (
+          <li>
+            <a
+              href={href}
+              hreflang={isSpanish ? "es" : undefined}
+              aria-current={isCurrent ? "page" : undefined}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={icon} />
+              </svg>
+              {t(name)}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href={to(nextSkin.path + page)}
+            aria-label={t("Estilo: ver el siguiente")}
+            data-same-place
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={wand} />
+            </svg>
+            {t("Estilo")}
+          </a>
+        </li>
+      </ul>
+    </details>
+  ))}
+</nav>
+
+<!-- Dos comodidades. Sin JavaScript, todos los enlaces funcionan igual. -->
+<script is:inline>
+  {
+    const menu = document.querySelector(".menu");
+    const narrow = menu.querySelector(".narrow");
+
+    // 1. En el celular, el menú se pliega al ir a una sección de esta misma página.
+    narrow.querySelector('[href^="#"]').addEventListener("click", () => (narrow.open = false));
+
+    // 2. Al cambiar de estilo, se sigue en la misma sección y con el menú abierto.
+    if (sessionStorage.getItem("keep-menu-open")) narrow.open = true;
+    sessionStorage.removeItem("keep-menu-open");
+
+    const topOf = (element) => element.getBoundingClientRect().top;
+    const findSection = () => {
+      const target = document.querySelector(":target");
+      if (target && topOf(target) > -2 && topOf(target) < innerHeight) return target.id;
+      const sections = [...document.querySelectorAll(":is(main, section) [id], section[id]")];
+      return scrollY > 0 && sections.findLast((section) => topOf(section) < innerHeight * 0.4)?.id;
+    };
+
+    for (const link of menu.querySelectorAll("[data-same-place]")) {
+      link.addEventListener("click", () => {
+        link.hash = findSection() || "";
+        sessionStorage.setItem("keep-menu-open", "yes");
+      });
+    }
+  }
+</script>
+
+<style>
+  nav {
+    position: fixed;
+    z-index: 15; /* delante de todo, también de los filtros del dashboard */
+    right: var(--menu-margin);
+    bottom: var(--menu-margin);
+    color: var(--menu-color);
+    font-family: var(--font-label);
+  }
+
+  /* El desplegable mide lo mismo que el botón: la lista sale de atrás, hacia arriba. */
+  details {
+    position: relative;
+    width: var(--menu-button);
+    height: var(--menu-button);
+  }
+
+  summary {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    height: 100%;
+    background: var(--menu-background);
+    border-radius: 50%;
+    box-shadow: var(--menu-shadow, none);
+    cursor: pointer;
+    list-style: none;
+    place-items: center;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :focus-visible {
+    outline-color: var(--menu-color);
+  }
+
+  svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: var(--menu-stroke-end, round);
+    stroke-linejoin: var(--menu-stroke-corner, round);
+    stroke-width: var(--menu-stroke);
+  }
+
+  .fold {
+    width: 2.75rem;
+    padding: 0.625rem;
+    background: var(--menu-color);
+    border-radius: var(--menu-fold-radius, 50%);
+    color: var(--menu-background);
+  }
+
+  details:not([open]) .fold,
+  [open] .unfold {
+    display: none;
+  }
+
+  /* Abierto, el botón pasa a ser el pie de la barra. */
+  [open] summary {
+    right: calc((var(--menu-bar) - var(--menu-button)) / 2);
+    background: none;
+    box-shadow: none;
+  }
+
+  ul {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    width: var(--menu-bar);
+    padding: var(--menu-top, 1.25rem) 0 calc(var(--menu-button) + var(--space-s));
+    background: var(--menu-background);
+    border-radius: var(--menu-radius, 0);
+    box-shadow: var(--menu-shadow, none);
+    gap: clamp(0px, (100svh - 38rem) / 5, var(--menu-gap)); /* se junta si la ventana es baja */
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    min-height: 2.75rem;
+    align-content: center;
+    font-size: var(--menu-size);
+    font-weight: var(--menu-weight, 400);
+    gap: 0.2rem;
+    justify-items: center;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  a svg {
+    width: 2.75rem;
+    padding: 0.55rem;
+    border-radius: 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .narrow[open] ul {
+      animation: unfold 220ms ease-out;
+    }
+  }
+
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  /* Qué copia se ve y cuánto mide: el botón de pausa se corre según --menu-width. */
+  .wide {
+    display: none;
+  }
+
+  @media not ((orientation: landscape) and (min-width: 64rem) and (min-height: 36rem)) {
+    :global(:root:has(.menu .narrow[open])) {
+      --menu-width: var(--menu-bar);
+    }
+  }
+
+  /* Un celular acostado: no hay alto para los íconos, y la lista va en dos columnas. */
+  @media (max-height: 36rem) {
+    a svg {
+      display: none;
+    }
+
+    ul {
+      width: var(--menu-width);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    :global(:root:has(.menu .narrow[open])) {
+      --menu-width: calc(2 * var(--menu-bar));
+    }
+  }
+
+  @media (orientation: landscape) and (min-width: 64rem) and (min-height: 36rem) {
+    .wide {
+      display: block;
+    }
+
+    .narrow {
+      display: none;
+    }
+
+    :global(:root:has(.menu .wide[open])) {
+      --menu-width: var(--menu-bar);
+    }
+  }
+</style>

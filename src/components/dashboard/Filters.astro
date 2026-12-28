@@ -1,0 +1,66 @@
+---
+// Los filtros, escritos como una frase: cada parte subrayada es un control. Sin
+// JavaScript no pueden hacer nada, así que quedan escondidos.
+import { changeTypes, dashboardProjects, periods, stack } from "../../data/dashboard/summary";
+
+const byName = stack.toSorted((a, b) => a.name.localeCompare(b.name));
+const choices = [
+  {
+    before: "Esto hice en",
+    name: "proyecto",
+    label: "Proyecto",
+    all: "todos mis proyectos",
+    options: dashboardProjects.map(({ id, name }) => ({ value: id, text: name })),
+  },
+  {
+    before: "con",
+    name: "tecnologia",
+    label: "Tecnología",
+    all: "todo mi stack",
+    options: byName.map(({ id, name }) => ({ value: id, text: name })),
+  },
+  {
+    before: "durante",
+    name: "periodo",
+    label: "Período",
+    all: "todo el período",
+    options: periods.map(({ name, from, to }) => ({ value: `${from}..${to}`, text: name })),
+  },
+  {
+    before: "mirando",
+    name: "tipo",
+    label: "Tipo de cambio",
+    all: "todos los cambios",
+    options: changeTypes.map(({ id, phrase }) => ({ value: id, text: phrase })),
+  },
+];
+---
+
+<form class="filters" data-filters autocomplete="off">
+  <p class="sentence">
+    {choices.map(({ before, name, label, all, options }) => (
+      <>
+        {before}{" "}
+        <label class="choice">
+          <span class="sr">{label}</span>
+          <span class="value" data-value={name} aria-hidden="true">
+            {all}
+          </span>
+          <select name={name}>
+            <option value="">{all}</option>
+            {options.map(({ value, text }) => (
+              <option value={value}>{text}</option>
+            ))}
+          </select>
+        </label>{" "}
+      </>
+    ))}
+  </p>
+  <button type="reset" data-reset hidden>
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2 2l8 8M10 2l-8 8"></path>
+    </svg>
+    Ver todo
+  </button>
+  <p class="sr" role="status" data-status></p>
+</form>

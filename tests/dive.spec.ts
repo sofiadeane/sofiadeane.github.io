@@ -1,6 +1,7 @@
 // La zambullida del pez. Los criterios están en specs/002-skins.
 import { expect, test, type Page } from "@playwright/test";
 import { skins } from "../src/data/skins";
+import { fishBox } from "./fish";
 
 const { path } = skins.disruptive;
 const pauseButton = (page: Page) => page.getByRole("button", { name: "Pausar" });
@@ -38,11 +39,34 @@ test("CA3: al bajar, el pez se hunde y desaparece; al subir, vuelve", async ({ p
   await expect(drawing(page)).toBeHidden();
   await expect.poll(() => visibleFish(page)).toBeGreaterThan(5000);
 
-  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.locator("[data-depths]").evaluate((depths) => depths.scrollIntoView({ block: "end" }));
   await expect.poll(() => visibleFish(page)).toBe(0);
 
   await page.evaluate(() => scrollTo(0, 0));
   await expect.poll(() => visibleFish(page)).toBeGreaterThan(5000);
+});
+
+test("CA13: el pez se inclina hacia el mouse, sin achicarse ni tapar el título", async ({
+  page,
+}) => {
+  await page.goto(path);
+  await expect(pauseButton(page)).toBeVisible();
+  const title = (await page.locator(".message mark").boundingBox())!;
+  const { left, right } = await fishBox(page);
+
+  for (const [x, y] of [
+    [640, 5],
+    [5, 5],
+    [5, 700],
+    [640, 700],
+    [1270, 700],
+  ]) {
+    await page.mouse.move(x, y);
+    await page.waitForTimeout(1200); // lo que tarda en darse vuelta
+    const fish = await fishBox(page);
+    expect(fish.top).toBeGreaterThan(title.y + title.height);
+    expect(fish.right - fish.left).toBeGreaterThan((right - left) * 0.75);
+  }
 });
 
 test("CA4: el movimiento se puede pausar", async ({ page }) => {

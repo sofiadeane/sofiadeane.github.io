@@ -1,5 +1,9 @@
 ---
-// El encabezado de las páginas internas: el logo lleva a la portada de la skin.
+// El encabezado de las páginas internas: el logo lleva a la portada de la skin y al lado
+// está el otro idioma.
+// Debajo del título puede llevar algo más, como los enlaces a cada área.
+import LanguageLink from "./LanguageLink.astro";
+import { speak } from "../data/languages";
 import { profile } from "../data/profile";
 import { skins, type SkinId } from "../data/skins";
 
@@ -9,40 +13,54 @@ interface Props {
 }
 
 const { skin, title } = Astro.props;
+const { t, to } = speak(Astro.currentLocale);
 ---
 
 <header>
-  <a href={skins[skin].path}>
-    <img src={`/logos/${skin}.svg`} alt="" />
-    <span>{profile.name}</span>
-  </a>
-  <h1>{title}</h1>
+  <div class="bar">
+    <a href={to(skins[skin].path)}>
+      <img src={`/logos/${skin}.svg`} alt="" />
+      <span>{profile.name}</span>
+    </a>
+    <LanguageLink />
+  </div>
+  <h1>{t(title)}</h1>
+  <slot />
 </header>
 
 <style>
   header {
     display: grid;
-    padding: var(--space-m) var(--space-l) var(--space-l);
+    padding: var(--space-m) var(--space-end) var(--space-l) var(--space-l);
     gap: clamp(1.5rem, 8svh, 6rem);
     grid-template-columns: minmax(0, 1fr); /* un título ancho no corre el logo de lugar */
   }
 
-  a {
+  .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: var(--navbar);
+    justify-content: center;
+    gap: 0 var(--space-l);
+  }
+
+  .bar > a:first-child {
+    display: flex;
+    flex-grow: var(--bar-grow);
+    align-items: center;
     font: var(--weight-display) var(--size-title) / 1.2 var(--font-display);
     gap: var(--space-l);
     text-decoration: none;
     text-transform: var(--case-display, none);
   }
 
-  a:focus-visible {
+  .bar > a:first-child:focus-visible {
     outline-offset: 2px;
   }
 
   img {
     width: auto;
+    margin-right: var(--logo-push);
     height: clamp(2.25rem, 7svh, 4.5rem);
   }
 

@@ -120,11 +120,13 @@ export function createLiquid(canvas: HTMLCanvasElement, code: string) {
       (Math.sin(i * 0.05 + swayTime * 1.4) + Math.sin(i * 0.021 - swayTime)) * settings.sway;
 
     context.clearRect(0, 0, width, height);
+    if (surface + depth < 0) return; // ya quedó arriba
     context.fillStyle = liquidColor;
+    const bottom = Math.min(height, surface + depth); // hasta donde llega su sección
     context.beginPath();
-    context.moveTo(0, height);
+    context.moveTo(0, bottom);
     for (let i = 0; i < waves.length; i++) context.lineTo(i * GAP, surface + waveAt(i));
-    context.lineTo(width, height);
+    context.lineTo(width, bottom);
     context.fill();
 
     for (const { x, y, size, speedY } of drops) {

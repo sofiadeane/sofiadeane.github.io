@@ -1,0 +1,162 @@
+---
+// La página de proyectos: todos (/proyectos/) o empezando por un área (/proyectos/datos/).
+// Es una sola para las tres skins y lo único que cambia es el CSS (styles/skins/). La
+// única suma el agua y el pez; la moderna, una estampilla en la captura principal.
+import "../../../../styles/skins/sober.css";
+import "../../../../styles/skins/medium.css";
+import "../../../../styles/skins/disruptive.css";
+import AreaNav from "../../../../components/AreaNav.astro";
+import Audience from "../../../../components/Audience.astro";
+import Contact from "../../../../components/Contact.astro";
+import PageHeader from "../../../../components/PageHeader.astro";
+import ProjectImages from "../../../../components/ProjectImages.astro";
+import ProjectStory from "../../../../components/ProjectStory.astro";
+import Studies from "../../../../components/Studies.astro";
+import { backgroundIn } from "../../../../data/about";
+import { areas, projectsBy, type Area } from "../../../../data/areas";
+import { inEveryLanguage, speak } from "../../../../data/languages";
+import { coverOf, projects, projectsPage, type Project } from "../../../../data/projects";
+import { skinPaths, type SkinId } from "../../../../data/skins";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+
+/** En cada skin y en cada idioma, la página con todos los proyectos y una por área. */
+export const getStaticPaths = () =>
+  inEveryLanguage(
+    skinPaths().flatMap(({ params, props }) =>
+      [undefined, ...areas].map((area) => ({
+        params: { ...params, area: area?.id },
+        props: { ...props, area },
+      })),
+    ),
+  );
+
+interface Props {
+  skin: SkinId;
+  area?: Area;
+}
+
+const { skin, area } = Astro.props;
+const { t } = speak(Astro.currentLocale);
+const page = area ?? projectsPage;
+const list = area ? projectsBy(area.id) : projects;
+const hasFish = skin === "disruptive";
+const hasStamps = skin === "medium";
+const hasImages = ({ images }: Project) => images.length > 0;
+---
+
+<BaseLayout skin={skin} page={page}>
+  <PageHeader skin={skin} title={page.title}>
+    {area && <p class="lead">{t(area.lead)}</p>}
+    <AreaNav skin={skin} page={page.path} />
+  </PageHeader>
+
+  <main>
+    {list.map((project) => (
+      <>
+        {hasFish && <div class="water" data-water />}
+        <article id={project.id} class:list={{ "text-only": !hasImages(project) }}>
+          <div class="name">
+            <h2>{t(project.name)}</h2>
+            <p class="area">{t(project.area)}</p>
+          </div>
+          <p class="problem">{t(project.problem)}</p>
+          {hasImages(project) && (
+            <div class="images" data-stop>
+              <ProjectImages
+                images={project.images}
+                stamped={hasStamps ? coverOf(project) : undefined}
+                sizes="(orientation: landscape) 42vw, 100vw"
+              />
+            </div>
+          )}
+          <ProjectStory project={project} area={area} />
+        </article>
+      </>
+    ))}
+    {area && <Studies title="Experiencia y formación" studies={backgroundIn(area)} />}
+  </main>
+
+  <Audience current={skin} page={page.path} />
+  <Contact />
+</BaseLayout>
+
+<style>
+  .lead {
+    max-width: 34em;
+    font-size: var(--size-label);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  article {
+    display: grid;
+    padding: clamp(2rem, 8svh, 5rem) var(--space-end) clamp(2rem, 8svh, 5rem) var(--space-l);
+    border-top: var(--line);
+    gap: var(--space-l);
+  }
+
+  h2 {
+    font: var(--weight-display) var(--size-name) / 1.1 var(--font-display);
+    letter-spacing: var(--tracking-display, normal);
+    text-transform: var(--case-display, none);
+    text-wrap: balance;
+  }
+
+  .area {
+    padding-top: var(--space-s);
+  }
+
+  .problem {
+    max-width: 30em;
+    font-size: var(--size-label);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .images {
+    display: grid;
+    align-content: start;
+    gap: var(--space-l);
+  }
+
+  /* La captura de un lado y el texto del otro; en el proyecto siguiente, al revés. */
+  @media (orientation: landscape) and (min-width: 50rem) {
+    article {
+      --images: 1;
+      --text: 2;
+
+      column-gap: clamp(2rem, 6vw, 8rem);
+      grid-template-columns: 5fr 6fr;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    article:nth-of-type(even) {
+      --images: 2;
+      --text: 1;
+
+      grid-template-columns: 6fr 5fr;
+    }
+
+    article > :global(*) {
+      grid-column: var(--text);
+    }
+
+    .images {
+      grid-column: var(--images);
+      grid-row: 1 / span 3;
+    }
+
+    /* Sin capturas: de un lado, el nombre y el problema; del otro, lo que hizo. */
+    article.text-only {
+      --text: 1;
+
+      grid-template-columns: 5fr 6fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .text-only > :global(.project-detail) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>

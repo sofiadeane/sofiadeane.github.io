@@ -1,0 +1,52 @@
+---
+// El stack: un círculo por tecnología. El área es en cuántos commits aparece.
+import { pack } from "../../charts/bubbles";
+import { count, totalBy } from "../../data/dashboard/filter";
+import { rows, stack } from "../../data/dashboard/summary";
+import { techGroups } from "../../data/dashboard/technologies";
+import Card from "./Card.astro";
+
+const commits = totalBy(rows, "commits", {}, ({ tech }) => tech);
+const spots = pack(
+  stack.map(({ id }) => commits[id]),
+  1.5,
+);
+// Cuánto ocupa el renglón más largo del nombre, en letras: con eso el CSS calcula qué
+// tamaño entra en el círculo. Una mayúscula ocupa un poco más.
+const widthOf = (word: string) => word.length + 0.3 * (word.match(/[A-Z]/g)?.length ?? 0);
+const lettersIn = (name: string) => Math.max(...name.split(" ").map(widthOf), 3.5);
+---
+
+<Card id="stack" title="Con qué tecnologías">
+  <p>Cuanto más grande el círculo, en más commits aparece. Tocá uno para ver dónde la usé.</p>
+  <ul class="bubbles" data-bubbles>
+    {stack.map(({ id, name, group }, i) => (
+      <li style={`left: ${spots[i].x}%; top: ${spots[i].y}%; width: ${spots[i].size}%`}>
+        <button
+          type="button"
+          class="bubble"
+          data-choose="tecnologia"
+          data-group={group}
+          value={id}
+          style={`--order: ${i}; --letters: ${lettersIn(name)}`}
+          data-name={name}
+          data-tip={`${count(commits[id], "commit")}|${name}`}
+        >
+          <span>{name}</span> <b>{commits[id]}</b>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p class="empty" data-empty hidden>
+    Estos cambios no tocaron código.
+  </p>
+  <ul class="legend">
+    {techGroups.map(({ id, name }) => (
+      <li>
+        <i data-group={id} />
+        {name}
+      </li>
+    ))}
+  </ul>
+  <p class="note">Figma y Google Analytics no dejan commits: por eso no están.</p>
+</Card>

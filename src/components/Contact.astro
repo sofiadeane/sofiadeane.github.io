@@ -1,0 +1,94 @@
+---
+// El cierre de todas las páginas: qué busca Sofía y cómo escribirle. El correo va primero,
+// porque acá el objetivo es escribir. Cada skin le da un fondo propio y un título enorme,
+// para que se note que la página terminó y que ahora toca hablar (styles/skins/).
+import { speak } from "../data/languages";
+import { profile } from "../data/profile";
+
+const { t } = speak(Astro.currentLocale);
+
+// Si no entra en un renglón, el correo se corta antes de la arroba.
+const links = profile.links
+  .toReversed()
+  .map((link) => ({ ...link, parts: link.detail.split("@") }));
+---
+
+<section class="contact" aria-labelledby="contacto">
+  <h2 id="contacto">{t("¿Hablamos?")}</h2>
+  <p>{t(profile.search)}</p>
+  <ul>
+    {links.map(({ label, href, parts: [user, domain] }) => (
+      <li>
+        <a href={href}>
+          <span class="label">{t(label)}</span>
+          <span class="detail">
+            {user}
+            {domain && (
+              <>
+                <wbr />@{domain}
+              </>
+            )}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    display: grid;
+    padding: clamp(2.5rem, 9svh, 6rem) var(--space-end) var(--menu-corner) var(--space-l);
+    border-top: var(--line);
+    gap: var(--space-m);
+  }
+
+  h2 {
+    font: var(--weight-display) var(--size-contact) / 1.05 var(--font-display);
+    letter-spacing: var(--tracking-display, normal);
+    text-transform: var(--case-display, none);
+  }
+
+  /* Igual que los botones de públicos: el último ocupa el ancho que queda. */
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--space-m);
+    gap: var(--space-m);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    flex: 1 1 15rem;
+  }
+
+  a {
+    display: grid;
+    min-height: 4rem;
+    align-content: center;
+    padding: var(--space-m);
+    border: var(--line);
+    font-family: var(--font-label);
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  a:focus-visible {
+    outline-color: currentColor;
+  }
+
+  .label {
+    font-size: var(--size-label, var(--size-text));
+    font-weight: 700;
+  }
+
+  .detail {
+    font-size: var(--size-small);
+    overflow-wrap: anywhere;
+  }
+</style>

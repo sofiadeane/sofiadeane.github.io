@@ -1,0 +1,64 @@
+---
+// Una lista de contribuciones. Cada una termina con los enlaces a su evidencia.
+import { speak } from "../data/languages";
+import type { Contribution } from "../data/projects";
+
+interface Props {
+  list: Contribution[];
+}
+
+const { t } = speak(Astro.currentLocale);
+---
+
+<ul class="contributions">
+  {Astro.props.list.map(({ text, evidence = [] }) => (
+    <li>
+      {`${t(text)} `}
+      {evidence.map(({ label, href }) => (
+        <a href={href}>{label.replace("Cambio", t("Cambio"))}</a>
+      ))}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    max-width: 44em;
+    padding-top: var(--space-m);
+    gap: 0.7em;
+    list-style: none;
+  }
+
+  li {
+    padding-left: 1.7em;
+    text-indent: -1.7em;
+  }
+
+  li::before {
+    display: inline-block;
+    width: 1.7em;
+    content: "—";
+    text-indent: 0;
+  }
+
+  /* El enlace a la evidencia va al final de cada punto, sin cortarse. */
+  a {
+    display: inline-block;
+    padding: 0.15em 0;
+    margin-right: 0.4em;
+    font: var(--size-small) / 1.4 var(--font-label);
+    text-indent: 0;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 2px;
+  }
+</style>

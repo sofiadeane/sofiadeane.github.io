@@ -1,0 +1,282 @@
+// Todos los textos en inglés, cada uno al lado de su original en español.
+// Si cambia el español, hay que cambiarlo también acá: si no, la web no se construye.
+
+/** Nombres propios y palabras que se dicen igual en los dos idiomas. */
+export const sameInEnglish = [
+  "Dashboard",
+  "UTN.BA Helper",
+  "DonaTrack",
+  "Código a Voluntad",
+  "Fundación Red por la Infancia",
+  "UTN FRBA",
+  "ITBA",
+  "DataCamp",
+  "Associate Data Analyst in SQL",
+  "Google Cybersecurity Professional Certificate",
+  "Google UX Design Professional Certificate",
+  "Full stack",
+  "UX/UI",
+  "GitHub",
+  "LinkedIn",
+];
+
+export const english: Record<string, string> = {
+  // La entrada
+  "¿Cómo querés ver mi portfolio?": "How would you like to see my portfolio?",
+  "Minimalista, limpia y formal.": "Minimal, clean and formal.",
+  "Moderna, creativa y colorida.": "Modern, creative and colorful.",
+  "Única, nueva y memorable.": "Unique, new and memorable.",
+  "Entrar →": "Enter →",
+
+  // El mensaje de cada skin. Lo que va con resaltador se repite aparte.
+  "Convierto problemas complejos en herramientas simples de usar.":
+    "I turn complex problems into tools that are simple to use.",
+  "Datos, software y diseño para que lo complejo se vuelva simple.":
+    "Data, software and design so that complex things become simple.",
+  "se vuelva simple": "become simple",
+  "Menos fricción. Más sentido.": "Less friction. More purpose.",
+  "Más sentido.": "More purpose.",
+
+  // La presentación
+  Presentación: "Introduction",
+  "Creo sistemas con sentido, pensados desde quienes los usan.":
+    "I build systems with purpose, designed around the people who use them.",
+  "Mi nombre es Sofía María Deane, tengo 26 años, estudio Ingeniería en Sistemas en la UTN FRBA y me especializo en desarrollo web e ingeniería de datos.":
+    "My name is Sofía María Deane. I’m 26, I study Information Systems Engineering at UTN FRBA, in Buenos Aires, and I specialize in web development and data engineering.",
+  "desarrollo web": "web development",
+  "ingeniería de datos": "data engineering",
+  "Más sobre mí": "More about me",
+
+  // El menú y los botones
+  Secciones: "Sections",
+  Menú: "Menu",
+  Inicio: "Home",
+  Proyectos: "Projects",
+  "Sobre mí": "About me",
+  Contacto: "Contact",
+  Estilo: "Style",
+  "Estilo: ver el siguiente": "Style: see the next one",
+  Pausar: "Pause",
+  Seguir: "Resume",
+
+  // Los públicos
+  "Un mismo contenido, tres maneras de recorrerlo.": "Same content, three ways to explore it.",
+  "No todas las personas buscan lo mismo en una web. Elegí qué querés vos y mirá cómo cambia.":
+    "Not everyone wants the same thing from a website. Pick what you want and watch it change.",
+  "Quiero ir al grano": "I want the essentials",
+  "Quiero recorrer con color": "I want to explore in color",
+  "Quiero que me sorprendan": "I want to be surprised",
+
+  // El contacto
+  "¿Hablamos?": "Let’s talk",
+  "Busco una pasantía o mi primer trabajo en sistemas, en desarrollo, datos o UX/UI.":
+    "I’m looking for an internship or my first job in tech, in development, data or UX/UI.",
+  Correo: "Email",
+
+  // Sobre mí
+  "Qué me mueve, cómo llegué a sistemas y mi experiencia.":
+    "What drives me, how I got into tech and my work experience.",
+  "Me mueve ayudar.": "Helping people is what drives me.",
+  "Por eso empecé Bioingeniería. En una materia, Introducción a la Informática, me enamoré de programar y me pasé a Sistemas: encontré otra forma de hacer lo mismo.":
+    "What drove me to bioengineering right out of school has remained constant: a need to help and add value using my skills in STEM. While taking my bioengineering classes, I simultaneously fell out of love with biology and medicine and IN love with computing and programming. In an intro to programming class, I found the feeling of being a mini-god: able to create systems out of nothing, build things that are used daily to ease our lives, and work towards progress and improvement (without the need for organic chemistry or advanced anatomy).",
+  "Trabajo en la Fundación Red por la Infancia desde 2019. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.":
+    "Since 2019 I’ve been part of Fundación Red por la Infancia, an Argentine nonprofit that works to prevent violence against children. I came in as a graphic designer and now I coordinate projects. Along the way, I also taught math, physics and chemistry.",
+  "Lo que más disfruto es diseñar herramientas que se entienden sin explicación.":
+    "What I enjoy most is designing tools that just make sense, no instructions needed.",
+  Recorrido: "Experience",
+  hoy: "present",
+  "Coordinadora de proyectos": "Project Coordinator",
+  "Conecto a las áreas de la fundación con desarrollo y lidero el rediseño del sitio.":
+    "I’m the link between the foundation’s teams and development, and I lead the website redesign.",
+  "Profesora de matemática y fisicoquímica": "Math, Physics and Chemistry Teacher",
+  "Dos colegios": "Two schools",
+  "Armé un seguimiento con datos para detectar a tiempo quién necesitaba ayuda.":
+    "I tracked student progress with data to catch early on who needed help.",
+  "Coordinadora de comunicación": "Communications Coordinator",
+  "Coordiné la comunicación de la fundación.": "I coordinated the foundation’s communications.",
+  "Diseñadora gráfica": "Graphic Designer",
+  "Diseñé piezas gráficas y contenidos digitales.": "I designed graphics and digital content.",
+
+  // Los estudios
+  Formación: "Education",
+  "Experiencia y formación": "Experience and education",
+  "Ingeniería en Sistemas de Información": "Information Systems Engineering",
+  "Desde 2023, cursando 4.º año": "Since 2023, currently in 4th year",
+  Bioingeniería: "Bioengineering",
+  "De 2019 a 2022, sin terminar": "2019 to 2022, not completed",
+  "Inteligencia Artificial y Python": "Artificial Intelligence and Python",
+  "IBM y Guayerd": "IBM and Guayerd",
+  "En curso": "In progress",
+  "Inglés C2": "English, C2 level",
+  "Certificado por Cambridge": "Certified by Cambridge",
+
+  // La página de proyectos
+  "Qué problema resuelve cada proyecto y qué hice en cada uno.":
+    "The problem each project solves and what I did in it.",
+  "Ver proyectos": "See projects",
+  "Ver qué hice en cada proyecto": "See what I did in each project",
+  "Proyectos por área": "Projects by area",
+  Todos: "All",
+  "Qué hice": "What I did",
+  "Algunas de mis contribuciones": "Some of my contributions",
+  "Lo que hice en": "What I did in",
+  "Otras contribuciones": "Other contributions",
+  Contexto: "Context",
+  Tecnologías: "Technologies",
+  Cambio: "Commit",
+  Código: "Code",
+  Probar: "Try it (in Spanish)",
+  "Caso de estudio": "Case study (in Spanish)",
+  Proceso: "Process (in Spanish)",
+
+  // Las áreas
+  Datos: "Data",
+  "Mis proyectos, empezando por mi trabajo con datos.":
+    "My projects, starting with my work in data.",
+  "Cada decisión sale de una necesidad real. Para Red por la Infancia, con 12 meses de datos de uso y una entrevista, escribí más de 30 historias de sus distintos públicos. De ahí sale cada sección que creo o cambio de lugar.":
+    "Every decision comes from a real need. For Red por la Infancia, I used 12 months of usage data and an interview to write more than 30 user stories for its different audiences. Every section I create or move comes from them.",
+  "Mis proyectos, empezando por mi trabajo en front y backend.":
+    "My projects, starting with my front-end and back-end work.",
+  "Hago la pantalla y lo que pasa detrás. En Código a Voluntad armé casi todo el front, sumé endpoints y rehíce las pruebas del backend.":
+    "I build the screen and what happens behind it. For Código a Voluntad I built almost all of the front end, added endpoints and rebuilt the back-end tests.",
+  "Mis proyectos, empezando por mi trabajo de investigación y diseño.":
+    "My projects, starting with my research and design work.",
+  "Primero entiendo a quién le sirve. Para Red por la Infancia documenté 21 problemas, entrevisté a la directora ejecutiva y comparé otras 18 organizaciones.":
+    "First I understand who it’s for. For Red por la Infancia I documented 21 problems, interviewed the executive director and compared 18 other organizations.",
+
+  // Seguimiento de estudiantes
+  "Seguimiento de estudiantes y tablero en Power BI": "Student tracking and Power BI dashboard",
+  "En un aula es difícil ver a tiempo quién necesita ayuda. El seguimiento lo muestra con datos.":
+    "In a classroom, it’s hard to see in time who needs help. Tracking shows it with data.",
+  "Un seguimiento del rendimiento en Excel y Power BI, para detectar dificultades a tiempo.":
+    "Performance tracking in Excel and Power BI, to spot difficulties early.",
+  "Con esos datos vi que el rendimiento de una parte del curso venía bajando en las materias STEM. Por eso le dimos más lugar al repaso de temas anteriores antes de empezar cada unidad.":
+    "With that data, I saw that part of the class was slipping in STEM subjects. So we put more emphasis on reviewing earlier topics before starting each unit.",
+  "En curso: anonimizar los datos del tablero para poder publicarlo.":
+    "In progress: anonymizing the dashboard’s data so I can publish it.",
+  "Trabajo como profesora de matemática en un colegio, 2024.":
+    "Work as a math teacher at a school, 2024.",
+
+  // UTN.BA Helper
+  "Código abierto": "Open source",
+  "Planificar la carrera en la UTN obliga a cruzar a mano el plan, las correlativas y lo aprobado.":
+    "Planning a degree at UTN, a public university in Argentina, means cross-checking the curriculum, the prerequisites and the courses already passed by hand.",
+  "Un planificador para elegir cuándo cursar cada materia y ver cómo queda la carrera.":
+    "A planner to choose when to take each course and see how the whole degree looks.",
+  "Avisos de lo que falta para cursar una materia y de cuáles atrasarían el título.":
+    "Alerts for what’s missing to take a course and for which ones would delay graduation.",
+  "Las correlativas a la vista en cada materia, en lugar de escondidas.":
+    "Prerequisites visible on each course instead of hidden.",
+  "Lo que falta para el título intermedio y las certificaciones.":
+    "What’s left to earn the intermediate degree and the certifications.",
+  "El plan para descargar en PDF, imagen o Excel, sin sumar dependencias.":
+    "The plan as a PDF, image or Excel download, with no added dependencies.",
+  "Privacidad: lo planificado queda en el navegador y los archivos no llevan nombre ni legajo.":
+    "Privacy: plans stay in the browser, and files carry no name or student ID.",
+  "Aporte individual a una extensión de Chrome de código abierto con 10.000 usuarios, hecha y mantenida por estudiantes que la usan. Mis cuatro cambios esperan revisión.":
+    "Individual contribution to an open source Chrome extension with 10K users, built and maintained by the students who use it. My four changes are awaiting review.",
+  "Extensiones de Chrome": "Chrome extensions",
+  "Las materias en columnas por nivel, cada una con su código y su estado.":
+    "Courses in columns by level, each with its code and status.",
+  "Antes: las materias por nivel, solo para mirar.": "Before: courses by level, view only.",
+  "Las materias en columnas por año. El puntero arrastra Legislación de 2027 al segundo cuatrimestre de 2028.":
+    "Courses in columns by year. The pointer drags Legislación from 2027 to the second term of 2028.",
+  "Después: cada materia se arrastra al año en que se va a cursar. Es el prototipo, con una carrera inventada.":
+    "After: each course is dragged to the year it will be taken. This is the prototype, with a made-up student record.",
+
+  // Rediseño Red por la Infancia
+  "Rediseño Red por la Infancia": "Red por la Infancia redesign",
+  "El sitio de la fundación no acompaña a quien llega desde el celular o necesita ayuda urgente. Solo el 4 % llega a la página “Necesito ayuda”.":
+    "The foundation’s website fails people who arrive on a phone or need urgent help. Only 4% reach the “Necesito ayuda” (I need help) page.",
+  "Una auditoría del sitio, con 21 problemas documentados.":
+    "A website audit, with 21 documented problems.",
+  "El análisis de 12 meses de Google Analytics.":
+    "The analysis of 12 months of Google Analytics data.",
+  "Una entrevista con la directora ejecutiva, que sumó dos públicos nuevos.":
+    "An interview with the executive director, which added two new audiences.",
+  "La comparación con otras 18 organizaciones.": "A comparison with 18 other organizations.",
+  "Más de 30 historias de usuario. De ahí salen las secciones nuevas y las que cambian de lugar: ayuda fija en todas las pantallas, primero el celular y una entrada para cada público.":
+    "More than 30 user stories. New and relocated sections come from them: help pinned on every screen, mobile first and an entry point for each audience.",
+  "El sitio que cuenta el proceso, programado sin frameworks.":
+    "The website that tells the process, coded without frameworks.",
+  "Trabajo individual para la fundación. Prototipo en curso, etapa 4 de 5.":
+    "Individual work for the foundation. Prototype in progress, stage 4 of 5.",
+  "Portada con un título, dos párrafos largos y una foto. El botón Quiero Colaborar queda cortado.":
+    "Home page with a heading, two long paragraphs and a photo. The Quiero Colaborar (I want to help) button is cut off.",
+  "Antes: la portada actual.": "Before: the current home page.",
+  "Portada con una foto a todo el ancho, un título, un párrafo corto y el menú “Yo soy…”.":
+    "Home page with a full-width photo, a heading, a short paragraph and the “Yo soy…” (I am…) menu.",
+  "Después: el concepto de la portada nueva.": "After: the concept for the new home page.",
+
+  // DonaTrack
+  "Backend, datos y diseño": "Back end, data and design",
+  "Quien dona no sabe si su donación llegó, y a las organizaciones les cuesta seguirla. DonaTrack registra el recorrido completo.":
+    "Donors don’t know whether their donation arrived, and organizations struggle to track it. DonaTrack records the whole journey.",
+  "El prototipo navegable del sitio, con datos de ejemplo.":
+    "The clickable prototype of the site, with sample data.",
+  "La estética final de las pantallas, con guías para quien entra por primera vez.":
+    "The final look of the screens, with guides for first-time visitors.",
+  "Un almacenamiento privado para planillas y fotos. De paso, cerré una falla que permitía leer cualquier archivo del servidor.":
+    "Private storage for spreadsheets and photos. Along the way, I closed a flaw that allowed anyone to read any file on the server.",
+  "El pedido de entregas: si un transporte lo rechaza, pasa al siguiente; si no responde, reintenta.":
+    "Delivery requests: if a carrier rejects one, it goes to the next; if it doesn’t answer, it retries.",
+  "Una importación que ya no carga a todas las personas por cada fila para encontrar duplicados.":
+    "An import that no longer loads every person for each row to find duplicates.",
+  "Una sola consulta con GraphQL en lugar de dos, que pide solo lo que la pantalla muestra.":
+    "A single GraphQL query instead of two, asking only for what the screen shows.",
+  "Equipo de nueve personas para Diseño de Sistemas, UTN FRBA, 2026. Terminado, con ajustes en revisión.":
+    "Team of nine for the Systems Design course, UTN FRBA, 2026. Finished, with adjustments under review.",
+  "Página “Cómo funciona”, con los cinco pasos de una donación: llevás, se asigna, se prepara, viaja y la confirman.":
+    "“How it works” page, with the five steps of a donation: you drop it off, it’s assigned, prepared, shipped and confirmed.",
+  "El recorrido de una donación, paso a paso.": "The journey of a donation, step by step.",
+
+  // Guía de estudio de AM2
+  "Guía de estudio de AM2": "Calculus II study guide",
+  "Apuntes interactivos": "Interactive notes",
+  "En la facultad nos compartimos los apuntes, pero cuesta estudiar de un PDF eterno. Y en Análisis Matemático 2 hay temas que un gráfico fijo no alcanza a explicar.":
+    "At university we share our notes, but it’s hard to study from an endless PDF. And in Calculus II, some topics need more than a static graph.",
+  "Los apuntes, escritos como si se los explicara a otra persona: así aprendo mejor yo y se entiende qué hay que saber en cada paso.":
+    "The notes, written as if I were explaining them to someone else: that’s how I learn best, and it makes clear what you need to know at each step.",
+  "Gráficos en 3D para girar y explorar, dentro de los ejercicios resueltos.":
+    "3D graphs to rotate and explore, inside the worked examples.",
+  "Exploradores de los teoremas de Green, Stokes y Gauss, que muestran el cálculo mientras se mueve la figura.":
+    "Explorers for Green’s, Stokes’ and Gauss’s theorems that show the calculation as you move the figure.",
+  "Cuestionarios que corrigen al instante y un cronómetro de examen. El avance queda guardado en el navegador.":
+    "Quizzes with instant feedback and an exam timer. Progress is saved in the browser.",
+  "Todo en un solo lugar: las doce unidades, los apuntes para descargar y parciales de otros años.":
+    "Everything in one place: the twelve units, downloadable notes and past midterms.",
+  "Trabajo individual para Análisis Matemático 2, UTN FRBA, 2026. Terminado. En un cuatrimestre llegó a 43 usuarios de forma orgánica, con solo compartirlo en dos grupos.":
+    "Individual work for Calculus II, UTN FRBA, 2026. Finished. In one term it reached 43 users organically, after sharing it in just two groups.",
+  "Portada con el título “Resolvé cualquier ejercicio” y, abajo, una tarjeta de color por unidad.":
+    "Home page with the heading “Resolvé cualquier ejercicio” (Solve any exercise) and, below, a colored card for each unit.",
+  "La portada, con una tarjeta por unidad.": "The home page, with a card for each unit.",
+  "Un ejercicio resuelto: el enunciado, un cuerpo dibujado en tres dimensiones sobre los ejes y los primeros pasos.":
+    "A worked example: the problem, a solid drawn in three dimensions on its axes and the first steps.",
+  "Un ejercicio con su gráfico en 3D, que se puede girar.":
+    "A worked example with its 3D graph, which you can rotate.",
+
+  // Código a Voluntad
+  "Hay organizaciones sociales que necesitan software y no pueden pagarlo, y personas de sistemas que quieren ayudar. La plataforma las conecta.":
+    "Some nonprofits need software and can’t afford it, and some people in tech want to help. The platform connects them.",
+  "Casi todo el front: las 26 pantallas de la maqueta y su conexión con el backend.":
+    "Almost all of the front end: the 26 screens of the mockup and their connection to the back end.",
+  "La suite de pruebas del backend, rehecha para correr contra una base de datos real en memoria.":
+    "The back-end test suite, rebuilt to run against a real in-memory database.",
+  "Endpoints nuevos: los proyectos de cada organización, el equipo de cada proyecto y el historial de cada persona que colabora.":
+    "New endpoints: each organization’s projects, each project’s team and each volunteer’s history.",
+  "Opciones de accesibilidad que cada persona activa y guarda: texturas en los gráficos, íconos en los estados, texto más grande y menos animaciones.":
+    "Accessibility options each person can turn on and save: textures in charts, icons for statuses, larger text and fewer animations.",
+  "Menos consultas a la base: de una por cada habilidad a una sola para todas.":
+    "Fewer database queries: from one per skill to a single one for all.",
+  "Dependencias armadas en un solo lugar y validación de datos con zod.":
+    "Dependencies wired in one place and data validation with zod.",
+  "Equipo de cinco personas para Desarrollo de Software, UTN FRBA, 2026. Terminado.":
+    "Team of five for the Software Development course, UTN FRBA, 2026. Finished.",
+  "Portada con el título “Tu código puede cambiar algo” y los botones para colaborar o sumar una organización.":
+    "Home page with the heading “Tu código puede cambiar algo” (Your code can change something) and buttons to volunteer or add an organization.",
+  "La portada.": "The home page.",
+  "Mensajería: a la izquierda, la lista de conversaciones; a la derecha, el chat con una persona que se postuló a un proyecto.":
+    "Messaging: on the left, the list of conversations; on the right, the chat with someone who applied to a project.",
+  "La mensajería entre organizaciones y colaboradores, con datos inventados.":
+    "Messaging between organizations and volunteers, with made-up data.",
+};

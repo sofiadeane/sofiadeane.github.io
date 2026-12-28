@@ -1,0 +1,270 @@
+---
+// Skin única: el pez nada en la primera pantalla y, al bajar, se zambulle
+// en la segunda, que es líquida. Lo que se mueve está en src/scripts/dive/.
+import "../../styles/skins/disruptive.css";
+import Audience from "../../components/Audience.astro";
+import Contact from "../../components/Contact.astro";
+import FeaturedProjects from "../../components/FeaturedProjects.astro";
+import Highlight from "../../components/Highlight.astro";
+import LanguageLink from "../../components/LanguageLink.astro";
+import PauseButton from "../../components/PauseButton.astro";
+import { aboutPage } from "../../data/about";
+import { binary } from "../../data/binary";
+import { inEveryLanguage, speak } from "../../data/languages";
+import { profile } from "../../data/profile";
+import { skins } from "../../data/skins";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { settings } from "../../scripts/dive/settings";
+
+export const getStaticPaths = () => inEveryLanguage();
+
+const { t, to } = speak(Astro.currentLocale);
+const { message, highlight } = skins.disruptive;
+const { lead, detail, highlights } = profile.intro;
+---
+
+<BaseLayout skin="disruptive">
+  <div class="surface">
+    <header>
+      <div class="brand">
+        <img src="/logos/disruptive.svg" alt="" width="161" height="81" />
+        <h1>{profile.name}</h1>
+      </div>
+      <ul>
+        {profile.links.map(({ label, href }) => (
+          <li>
+            <a href={href}>{t(label)}</a>
+          </li>
+        ))}
+      </ul>
+      <LanguageLink />
+    </header>
+
+    <main>
+      <p class="message">
+        <Highlight text={t(message)} phrases={[t(highlight)]} />
+      </p>
+      <div class="fish">
+        <img src="/fish.svg" alt="" width="180" height="78" data-fish />
+      </div>
+    </main>
+  </div>
+
+  <section
+    class="depths"
+    aria-label={t("Presentación")}
+    style={`min-height: ${settings.height}svh`}
+    data-depths
+  >
+    <div class="intro">
+      <p class="lead">{t(lead)}</p>
+      <p class="detail">
+        <Highlight text={t(detail)} phrases={highlights.map(t)} />{" "}
+        <a href={to(skins.disruptive.path + aboutPage.path)}>{t("Más sobre mí")}</a>
+      </p>
+    </div>
+    <div class="binary" aria-hidden="true" data-binary>
+      {`${binary} `.repeat(16)}
+    </div>
+  </section>
+
+  <FeaturedProjects skin="disruptive" />
+  <Audience current="disruptive" />
+  <Contact />
+
+  <canvas class="swimmer" aria-hidden="true" data-swimmer></canvas>
+  <canvas class="liquid" aria-hidden="true" data-liquid data-code={binary}></canvas>
+  <PauseButton />
+</BaseLayout>
+
+<script>
+  import { bringToLife, find } from "../../scripts/dive/motion";
+
+  bringToLife(async () => {
+    // Three.js pesa: se descarga aparte, cuando la página ya se ve.
+    const [{ createStage }, { startDive }, { startGuide }] = await Promise.all([
+      import("../../scripts/dive/stage"),
+      import("../../scripts/dive/dive"),
+      import("../../scripts/dive/guide"),
+    ]);
+    const depths = find("depths");
+
+    // Los sliders existen solo al desarrollar, en /unica/?ajustes
+    if (import.meta.env.DEV && new URLSearchParams(location.search).has("ajustes")) {
+      const { openPanel } = await import("../../scripts/dive/panel");
+      openPanel(depths);
+    }
+    const stage = createStage(find<HTMLCanvasElement>("swimmer"));
+    await startDive(stage, {
+      liquid: find<HTMLCanvasElement>("liquid"),
+      drawing: find<HTMLImageElement>("fish"),
+      depths,
+      binary: find("binary"),
+    });
+    // Más abajo vuelve a aparecer, al lado del título de los públicos.
+    await startGuide(stage, { waters: [], nest: find("nest") });
+    stage.setMoving(true);
+    return stage.setMoving;
+  });
+</script>
+
+<style>
+  /* La primera pantalla deja asomar el líquido: invita a bajar. */
+  .surface {
+    display: flex;
+    min-height: calc(100svh - 3.5rem);
+    flex-direction: column;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-s) var(--space-end) var(--space-s) var(--space-l);
+    gap: 0 var(--space-l);
+  }
+
+  .brand {
+    display: flex;
+    margin-right: var(--logo-push);
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .brand img {
+    width: auto;
+    height: clamp(2.25rem, 7svh, 4.5rem);
+  }
+
+  h1 {
+    font-size: var(--size-title);
+    font-weight: 800;
+  }
+
+  ul {
+    display: flex;
+    margin-inline: calc(-1 * var(--space-s));
+    list-style: none;
+  }
+
+  li a {
+    display: grid;
+    min-height: 44px;
+    padding: 0 var(--space-s);
+    font-size: var(--size-small);
+    font-weight: 700;
+    place-items: center;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  main {
+    display: grid;
+    flex: 1;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .message {
+    --highlight-height: 88%;
+
+    padding: var(--space-s) var(--space-end) var(--space-s) var(--space-l);
+    font-size: var(--size-display);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .fish {
+    position: relative;
+    margin: var(--space-s) var(--space-end) var(--space-l) var(--space-m);
+  }
+
+  /* Suelto, el pez se adapta al lugar que queda en vez de agrandar la página. */
+  .fish img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .depths {
+    position: relative;
+    display: grid;
+    background: var(--color-liquid);
+    color: var(--color-on-liquid);
+    grid-template-rows: auto minmax(8rem, 1fr);
+  }
+
+  .intro {
+    position: relative;
+    z-index: 3; /* delante del líquido */
+    display: grid;
+    padding: calc(var(--space-l) + 2rem) var(--space-end) var(--space-m) var(--space-l);
+    gap: var(--space-l);
+  }
+
+  .lead {
+    max-width: 22em;
+    color: var(--color-accent);
+    font-size: var(--size-lead);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .detail {
+    max-width: 50em;
+    font-size: var(--size-text);
+    text-wrap: pretty;
+    line-height: 1.5;
+  }
+
+  /* El código, quieto. Si hay animación, lo dibuja el líquido en este mismo lugar. */
+  .binary {
+    overflow: hidden;
+    height: 0;
+    min-height: 100%; /* ocupa lo que deja libre el texto, sin agrandar la sección */
+    color: var(--color-accent);
+    font: 700 clamp(0.875rem, 1.6vw, 1.75rem) / 1.5 var(--font-mono);
+    mask-image: linear-gradient(transparent, black);
+    word-break: break-all;
+  }
+
+  /* Las dos capas ocupan la pantalla y no molestan al hacer clic. */
+  canvas {
+    position: fixed;
+    visibility: hidden;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .swimmer {
+    z-index: 1;
+  }
+
+  .liquid {
+    z-index: 2; /* tapa al pez: por eso desaparece al hundirse */
+  }
+
+  :global(.is-alive) canvas {
+    visibility: visible;
+  }
+
+  :global(.is-alive) :is(.fish img, .binary) {
+    visibility: hidden;
+  }
+
+  /* El borde de arriba lo dibuja el líquido, con sus olas. */
+  :global(.is-alive) .depths {
+    background: linear-gradient(transparent 6rem, var(--color-liquid) 6rem);
+  }
+</style>

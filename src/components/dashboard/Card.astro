@@ -1,0 +1,20 @@
+---
+// Una pieza del tablero: título, de dónde sale el dato y el gráfico.
+interface Props {
+  id: string; // también es su lugar en la grilla (styles/dashboard/)
+  title: string;
+  origin?: "Analizado por IA" | "Declarado"; // lo que no dice nada es automático
+}
+
+const { id, title, origin } = Astro.props;
+---
+
+<section class="card" id={id} style={`grid-area: ${id}`} aria-labelledby={`${id}-titulo`}>
+  <div class="card-top">
+    <h2 id={`${id}-titulo`}>
+      <slot name="title">{title}</slot>
+    </h2>
+    {origin && <p class="origin">{origin}</p>}
+  </div>
+  <slot />
+</section>

@@ -21,9 +21,8 @@ src/
   components/PauseButton.astro      sale de unica.astro, para usarlo en las dos páginas con pez
   components/Audience.astro         aprende a llevar a la misma página en otra skin
   components/ProjectStack.astro     suma la cuarta estampilla; el sello lleva a la página nueva
-  pages/minimalista/proyectos.astro composición de la minimalista
-  pages/moderna/proyectos.astro     composición de la moderna
-  pages/unica/proyectos.astro       composición de la única
+  components/FishGuide.astro        nuevo: el pez y su pausa, solo en la única
+  pages/[skin]/proyectos/[...area].astro  una sola página, que se publica en las tres skins
   scripts/dive/stage.ts             sale de dive.ts: la cámara y el lienzo del pez
   scripts/dive/guide.ts             nuevo: el pez acompaña el recorrido
   scripts/dive/motion.ts            sale de unica.astro: arranque y pausa, para las dos páginas
@@ -81,17 +80,17 @@ Las pruebas de accesibilidad y de teclado que ya existen suman las tres páginas
 
 ## Riesgos
 
-| Riesgo                                               | Qué hacemos                                                                                 |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| La página es larga: cuatro proyectos con seis puntos | Problema y capturas primero. Quien quiera el detalle, sigue leyendo                         |
-| El pez distrae de la lectura                         | Pasa por atrás, más lento que en la portada, y hay botón de pausa. Lo decide Sofía al verlo |
-| El texto pierde contraste cuando pasa el pez         | Si no se lee bien, el texto lleva fondo negro                                               |
-| Los cambios de UTN.BA Helper se aceptan o rechazan   | El estado es una línea en `projects.ts`                                                     |
+| Riesgo                                                      | Qué hacemos                                                                                  |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| La página es larga: cinco proyectos con cinco o seis puntos | Problema y capturas primero. Quien quiera el detalle, sigue leyendo                          |
+| El pez distrae de la lectura                                | Pasa por atrás, más lento que en la portada, y hay botón de pausa. Lo decide Sofía al verlo  |
+| El texto pierde contraste cuando pasa el pez                | El pez se esconde detrás de las capturas o sale de la pantalla: detrás de un texto solo pasa |
+| Los cambios de UTN.BA Helper se aceptan o rechazan          | El estado es una línea en `projects.ts`                                                      |
+| Sumar una sección corre el recorrido del pez                | Cada tramo de agua mira solo lo que tiene al lado, sin contar. Lo cuida CA18                 |
 
 ## Ajustes al construir
 
 - **El problema va antes que las capturas.** En un celular, las capturas aparecían primero y no se entendía qué mostraban. Por eso cada página lo escribe aparte, fuera de `ProjectStory`.
-- **El texto de la única lleva fondo negro.** El pez se ve entero en los tramos de agua que separan los proyectos y pasa por atrás de los textos y las capturas. Así nunca les quita contraste.
 - **Las letras negras del pez pasan a blanco** en esta página: sobre el fondo negro no se veían.
 - **Los datos guardan el nombre de cada captura, no la imagen.** Así las pruebas pueden leer el mismo archivo que las páginas. `Screenshot` la busca.
 - **Los botones de públicos a veces perdían el lugar.** Si la letra terminaba de cargar después del salto, el texto crecía y la sección quedaba fuera de la pantalla. Se resolvió en `base.css`, para todas las páginas.
@@ -102,7 +101,7 @@ Las pruebas de accesibilidad y de teclado que ya existen suman las tres páginas
 - **`FeaturedProjects.astro` es la sección de las portadas.** La estructura es una sola; los colores de cada skin están en `styles/skins/`.
 - **El desplegable es `<details>`**, que ya viene en HTML: funciona con teclado y sin JavaScript.
 - **El pez sigue un camino, en lugar de ir de lado a lado** (reemplaza a la decisión 4). `guide.ts` lo arma con las columnas de capturas y los tramos de agua. La postura sale de su velocidad: por eso al subir se da vuelta solo. En la portada, `dive.ts` hace lo mismo al salir del agua.
-- **Todo texto de la única lleva fondo negro propio**, también la sección de públicos. En una columna, el fondo cubre el proyecto entero. Una prueba lo controla.
+- **Los textos no llevan fondo.** Al principio cada uno tenía un recuadro negro, para que el pez no les quitara contraste, pero lo cortaba y quedaba feo. Ahora el pez se esconde solo detrás de las capturas; donde no hay, sale de la pantalla. Los epígrafes llevan una sombra, porque son lo único que lo tiene detrás.
 - **El pez y el logo son dos dibujos.** El pez está en `public/fish.svg`; el logo, en `public/logos/disruptive.svg`.
 
 ### Después de la segunda revisión de Sofía
@@ -112,3 +111,11 @@ Las pruebas de accesibilidad y de teclado que ya existen suman las tres páginas
 - **La postura está en `pose.ts`** porque la usan dos: el pez de la portada, para mirar al mouse, y el que acompaña los proyectos.
 - **La flecha ↗ guarda su lugar aunque no se vea**, para que el nombre no se mueva al aparecer.
 - **La captura de la mensajería** es la pantalla real del front, con mensajes inventados en lugar del backend.
+
+## Después de la tercera revisión
+
+1. **Una sola página de proyectos.** Las tres versiones repetían casi todo, así que cada arreglo había que hacerlo tres veces, y era fácil olvidarse de una. Ahora `pages/[skin]/proyectos.astro` se escribe una vez y Astro la publica en tres direcciones. Lo que cambia es el CSS de cada skin, más el pez en la única y una estampilla en la moderna. Cada skin conserva su enlace y no carga nada de las otras.
+2. **Las portadas siguen separadas.** Ahí cambia la estructura, no solo el estilo: el pez en 3D, las estampillas y el texto que entra palabra por palabra.
+3. **Lo compartido se estiliza en su componente.** La flecha y el título centrado estaban en el CSS de la única. Pasaron a `FeaturedProjects.astro`, y así llegan a las tres.
+4. **El hueco del pez se mide con el pez.** Los dos usan `--size-fish`, que depende del ancho y del alto de la pantalla.
+5. **En pantallas táctiles, la flecha sale al tocar.** Verla siempre recargaba la portada.

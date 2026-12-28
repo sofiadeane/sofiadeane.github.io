@@ -1,10 +1,13 @@
 ---
 // Una pila de estampillas con los proyectos y un sello que invita a verlos.
 // Toda la pila es un solo enlace.
+import { speak } from "../data/languages";
 import { coverOf, projects, projectsPage } from "../data/projects";
 import { skins } from "../data/skins";
 import Screenshot from "./Screenshot.astro";
 import Stamp from "./Stamp.astro";
+
+const { t, to } = speak(Astro.currentLocale);
 
 // El borde ondulado del sello: un círculo que sube y baja 18 veces.
 const seal = Array.from({ length: 180 }, (_, i) => {
@@ -14,7 +17,7 @@ const seal = Array.from({ length: 180 }, (_, i) => {
 }).join(" ");
 ---
 
-<a href={`${skins.medium.path}${projectsPage.path}`}>
+<a href={to(skins.medium.path + projectsPage.path)}>
   {projects.toReversed().map((project) => (
     <span class="item">
       <Stamp>
@@ -24,7 +27,7 @@ const seal = Array.from({ length: 180 }, (_, i) => {
           sizes="(orientation: landscape) 24vw, 50vw"
           loading="eager"
         />
-        <span class="name">{project.name}</span>
+        <span class="name">{t(project.name)}</span>
       </Stamp>
     </span>
   ))}
@@ -33,7 +36,7 @@ const seal = Array.from({ length: 180 }, (_, i) => {
       <polygon points={seal}></polygon>
       <circle cx="50" cy="50" r="38"></circle>
     </svg>
-    <span class="call">Ver proyectos</span>
+    <span class="call">{t("Ver proyectos")}</span>
   </span>
 </a>
 

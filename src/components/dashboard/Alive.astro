@@ -1,0 +1,25 @@
+---
+// Lo que se mueve solo en el tablero de la única. Usa el botón de pausa del pez que
+// acompaña (FishGuide.astro): con un clic se detiene todo. Si la persona pidió menos
+// movimiento, todo queda quieto y sin botón.
+---
+
+<script>
+  import { createBinary } from "../../scripts/dashboard/binary";
+  import { fillTank } from "../../scripts/dashboard/tank";
+  import { bringToLife, find } from "../../scripts/dive/motion";
+
+  const binary = createBinary(find<HTMLCanvasElement>("binary"));
+
+  bringToLife(async () => {
+    const tank = fillTank(document.querySelector<HTMLElement>("#prs")!);
+    const setMoving = (moving: boolean) => {
+      binary.setMoving(moving);
+      tank.setMoving(moving);
+      // El agua, los globos y las burbujas los mueve el CSS (styles/dashboard/disruptive.css).
+      find("dashboard").classList.toggle("is-moving", moving);
+    };
+    setMoving(true);
+    return setMoving;
+  });
+</script>

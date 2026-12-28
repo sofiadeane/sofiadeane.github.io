@@ -1,13 +1,16 @@
 ---
 // Los tres enlaces de contacto, en una fila que ocupa todo el ancho.
+import { speak } from "../data/languages";
 import { profile } from "../data/profile";
+
+const { t } = speak(Astro.currentLocale);
 ---
 
 <ul>
   {profile.links.map(({ label, detail, href }) => (
     <li>
       <a href={href}>
-        <span class="label">{label}</span>
+        <span class="label">{t(label)}</span>
         <span class="detail">{detail}</span>
       </a>
     </li>
@@ -17,6 +20,7 @@ import { profile } from "../data/profile";
 <style>
   ul {
     display: grid;
+    padding-right: max(var(--room), var(--menu-corner)); /* el menú está en esa esquina */
     border-top: var(--line);
     grid-template-columns: repeat(3, 1fr);
     list-style: none;

@@ -1,0 +1,72 @@
+---
+// Una lista de estudios o trabajos, con lugar y fecha. La usan "Sobre mí" y las áreas.
+import type { Study } from "../data/about";
+import { speak } from "../data/languages";
+
+interface Props {
+  title: string;
+  studies: Study[];
+}
+
+const { title, studies } = Astro.props;
+const { t } = speak(Astro.currentLocale);
+---
+
+<section class="studies" aria-labelledby="formacion">
+  <h2 id="formacion">{t(title)}</h2>
+  <ul>
+    {studies.map(({ name, place, when, what }) => (
+      <li>
+        <h3>{t(name)}</h3>
+        {place && <p>{t(place)}</p>}
+        {when && <p class="when">{t(when)}</p>}
+        {what && <p class="what">{t(what)}</p>}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    display: grid;
+    padding: clamp(2.5rem, 9svh, 6rem) var(--space-end) clamp(2.5rem, 9svh, 6rem) var(--space-l);
+    border-top: var(--line);
+    gap: var(--space-l);
+  }
+
+  h2 {
+    font: var(--weight-display) var(--size-section) / 1.2 var(--font-display);
+    letter-spacing: var(--tracking-display, normal);
+    text-transform: var(--case-display, none);
+  }
+
+  h3 {
+    margin: 0;
+    font: var(--weight-display) var(--size-title) / 1.25 var(--font-display);
+    text-transform: var(--case-display, none);
+    text-wrap: balance;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    padding: var(--space-m) 0;
+    border-top: var(--line);
+    gap: 0 var(--space-l);
+  }
+
+  .what {
+    max-width: 36em;
+    padding-top: var(--space-s);
+  }
+
+  @media (orientation: landscape) and (min-width: 50rem) {
+    section {
+      column-gap: clamp(2rem, 6vw, 8rem);
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+</style>

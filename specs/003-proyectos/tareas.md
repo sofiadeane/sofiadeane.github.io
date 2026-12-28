@@ -14,4 +14,8 @@ Salen del [plan](plan.md). Cada una deja el sitio funcionando.
 - [x] 10. Pruebas y revisión de enlaces
 - [x] 11. Cambios de la primera revisión: proyectos en las portadas, lados alternados, desplegable, recorrido del pez, pausa redonda y logo nuevo
 - [x] 12. Cambios de la segunda revisión: el pez en S, flecha en los nombres, título centrado y captura de la mensajería
-- [ ] 13. Sofía revisa los cambios y confirma el equipo de Código a Voluntad
+- [x] 13. Cambios de la tercera revisión: una sola página para las tres skins, flecha en todas, pez que se inclina sin achicarse y que termina arriba del cierre
+- [x] 14. El recorrido del pez vuelve a pasar por detrás de las capturas, también en el último proyecto, con su prueba
+- [x] 15. Los textos de la única, sin fondo negro
+- [x] 16. Sofía revisa los cambios
+- [x] 17. AM2 pasa a ser un proyecto formal, con su problema y dos capturas

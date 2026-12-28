@@ -3,6 +3,8 @@
 @import "@fontsource-variable/source-serif-4/wght-italic.css";
 
 [data-skin="sober"] {
+  view-transition-name: minimalista; /* ver base.css */
+
   --color-background: #ffffff;
   --color-text: #000000;
   --color-text-soft: #5c5c5c;
@@ -23,19 +25,44 @@
   --size-label: clamp(1rem, 0.8rem + 0.7vw, 1.5rem);
   --size-title: clamp(1.0625rem, 0.9rem + 0.7vw, 1.625rem);
   --size-section: clamp(1.625rem, 1rem + 2.6vw, 4rem);
-  --size-name: var(--size-section);
+  --size-name: calc(0.85 * var(--size-section));
   --size-lead: clamp(1.25rem, max(0.8rem + 1.3vw, 2.9svh), 2.75rem);
   --size-display: clamp(2.25rem, min(11.4vw, 7svh), 6rem);
 }
 
 @media (orientation: landscape) {
   [data-skin="sober"] {
-    --size-display: clamp(1.75rem, min(6.6vw, 13svh), 8rem);
+    --size-display: clamp(1.75rem, min(0.066 * var(--page-width), 13svh), 8rem);
+  }
+}
+
+/* El menú: negro, con líneas finas. Un aro marca la sección actual. */
+[data-skin="sober"] .menu {
+  --menu-background: var(--color-text);
+  --menu-color: var(--color-background);
+  --menu-radius: 54px;
+  --menu-stroke: 1.4;
+  --menu-size: 0.9375rem;
+  --menu-gap: 1.625rem;
+
+  a:is(:hover, [aria-current]) svg {
+    box-shadow: inset 0 0 0 1.5px;
+  }
+
+  [aria-current] {
+    font-weight: 700;
   }
 }
 
 [data-skin="sober"] .audience {
   border-top: var(--line);
+}
+
+/* El contacto: el verde suave, por única vez en un bloque entero. */
+[data-skin="sober"] .contact {
+  --size-contact: min(0.165 * var(--page-width), 34svh);
+
+  background: var(--color-highlight);
 }
 
 [data-skin="sober"] .featured .project {
@@ -46,4 +73,40 @@
   color: var(--color-text-soft);
   font-size: var(--size-text);
   font-style: italic;
+}
+
+[data-skin="sober"] .inner figcaption {
+  color: var(--color-text-soft);
+}
+
+/* "Sobre mí": una línea de tiempo fina, con las fechas en gris. */
+[data-skin="sober"] .inner {
+  .story div {
+    font-size: var(--size-label);
+  }
+
+  .years {
+    color: var(--color-text-soft);
+  }
+
+  .studies p {
+    color: var(--color-text-soft);
+  }
+
+  @media (orientation: landscape) and (min-width: 50rem) {
+    :is(.story, .path, .studies) {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    /* La letra es angosta: la fecha entra al lado del nombre. */
+    .studies li {
+      align-items: baseline;
+      grid-template-columns: 1fr auto;
+    }
+
+    .studies li .when {
+      grid-area: 1 / 2 / span 2;
+      text-align: right;
+    }
+  }
 }

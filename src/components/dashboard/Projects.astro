@@ -1,0 +1,115 @@
+---
+// Una fila por proyecto. Tocarla elige ese proyecto en todo el tablero y abre su ficha.
+import { curve } from "../../charts/curve";
+import { activity } from "../../data/dashboard";
+import { monthOf, totalBy, type Figure as FigureName } from "../../data/dashboard/filter";
+import { dashboardProjects, months, rows } from "../../data/dashboard/summary";
+import { projects as pages } from "../../data/projects";
+import Card from "./Card.astro";
+import Figure from "./Figure.astro";
+
+const figures: FigureName[] = ["commits", "pullsMerged", "reviews"];
+const standards = [
+  { key: "tests", name: "Pruebas" },
+  { key: "automation", name: "Verificación automática" },
+  { key: "review", name: "Revisión de otra persona" },
+  { key: "docs", name: "Documentación" },
+] as const;
+
+const year = months.slice(-12);
+const list = dashboardProjects.map(({ id, name }) => {
+  const commits = totalBy(rows, "commits", { project: id }, monthOf);
+  const values = year.map((month) => commits[month] ?? 0);
+  const found = activity.standards.find(({ project }) => project === id);
+  return {
+    id,
+    name,
+    spark: curve(values, Math.max(...values, 1)),
+    page: pages.find((project) => project.id === id),
+    standards: found && standards.map(({ key, name }) => ({ name, href: found[key] })),
+  };
+});
+---
+
+<Card id="proyectos" title="En qué proyectos">
+  <p>Tocá uno y todo el tablero pasa a hablar de ese proyecto.</p>
+  <table class="projects">
+    <thead>
+      <tr>
+        <th scope="col">Proyecto</th>
+        <td class="wide">Últimos 12 meses</td>
+        <th scope="col">Commits</th>
+        <th scope="col">PRs</th>
+        <th scope="col">Revisiones</th>
+        <th scope="col" class="wide">
+          Estándares
+        </th>
+      </tr>
+    </thead>
+    {list.map(({ id, name, spark, page, standards }) => (
+      <tbody data-project={id}>
+        <tr class="row">
+          <th scope="row">
+            <button type="button" data-choose="proyecto" value={id}>
+              {name}
+            </button>
+          </th>
+          <td class="wide">
+            <svg class="spark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d={spark} />
+            </svg>
+          </td>
+          {figures.map((figure) => (
+            <td>
+              <Figure name={figure} project={id} />
+            </td>
+          ))}
+          <td class="wide">
+            {standards ? (
+              <span
+                class="meter"
+                data-tip={`${standards.filter(({ href }) => href).length} de 4 estándares|${name}`}
+              >
+                {standards.map(({ href }) => (
+                  <i class:list={{ met: href }} />
+                ))}
+                <span class="sr">{standards.filter(({ href }) => href).length} de 4</span>
+              </span>
+            ) : (
+              <span class="sr">No se miran</span>
+            )}
+          </td>
+        </tr>
+        <tr class="fold">
+          <td colspan="6">
+            <div>
+              <div class="sheet">
+                {page && <p>{page.problem}</p>}
+                {standards ? (
+                  <ul>
+                    {standards.map(({ name, href }) => (
+                      <li class:list={{ met: href }}>
+                        {href ? <a href={href}>{name}</a> : `No tiene: ${name.toLowerCase()}`}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>
+                    Prototipos y trabajos de la facultad. Suman commits, no líneas ni estándares.
+                  </p>
+                )}
+                {page && (
+                  <p class="links">
+                    {page.links.map(({ label, href }) => (
+                      <a href={href}>{label}</a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    ))}
+  </table>
+</Card>

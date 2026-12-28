@@ -26,6 +26,7 @@ function addPause(setMoving: SetMoving): void {
   button.addEventListener("click", () => {
     moving = !moving;
     setMoving(moving);
-    button.ariaLabel = moving ? "Pausar" : "Seguir";
+    button.classList.toggle("is-paused", !moving);
+    button.ariaLabel = (moving ? button.dataset.pause : button.dataset.resume)!;
   });
 }

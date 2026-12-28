@@ -1,0 +1,57 @@
+---
+// Los pull requests y las revisiones, de a uno: cada punto es uno y lleva a GitHub.
+import { activity } from "../../data/dashboard";
+import { dayName } from "../../data/dashboard/dates";
+import { dashboardProjects, firstRow } from "../../data/dashboard/summary";
+import Card from "./Card.astro";
+import Figure from "./Figure.astro";
+
+const nameOf = (id: string) => dashboardProjects.find((project) => project.id === id)?.name;
+const pulls = activity.pullRequests.map(({ repo, number, state, date, project }) => ({
+  href: `https://github.com/${repo}/pull/${number}`,
+  isOpen: state === "open",
+  tip: `PR ${number}, ${state === "open" ? "en revisión" : "integrado"}|${nameOf(project)}, ${dayName(date)}`,
+}));
+const reviews = activity.reviews.map(({ repo, pull, date, project }) => ({
+  href: `https://github.com/${repo}/pull/${pull}`,
+  isOpen: false,
+  tip: `Revisión del PR ${pull}|${nameOf(project)}, ${dayName(date)}`,
+}));
+---
+
+<Card id="prs" title="Pull requests">
+  <Fragment slot="title">
+    <Figure name="pullsMerged" /> <span>PRs integrados</span>
+  </Fragment>
+  <p>
+    y <Figure name="pullsOpen" /> en revisión. Tocá cualquiera para verlo.
+  </p>
+  <ul class="dots">
+    {pulls.map(({ href, isOpen, tip }, i) => (
+      <li data-row={firstRow.pull + i}>
+        <a class:list={["dot", { open: isOpen }]} href={href} data-tip={tip}>
+          <span class="sr">{tip.replace("|", ", ")}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Card>
+
+<Card id="revisiones" title="Revisiones">
+  <Fragment slot="title">
+    <Figure name="reviews" /> <span>revisiones</span>
+  </Fragment>
+  <p>a código de otras personas.</p>
+  <p class="note" data-unknown hidden>
+    No se separan por tecnología ni por tipo.
+  </p>
+  <ul class="dots">
+    {reviews.map(({ href, tip }, i) => (
+      <li data-row={firstRow.review + i}>
+        <a class="dot" href={href} data-tip={tip}>
+          <span class="sr">{tip.replace("|", ", ")}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Card>

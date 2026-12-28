@@ -16,7 +16,8 @@ for (const [width, height] of [
     await page.goto("/");
 
     await expect(page.getByRole("heading", { name: profile.name })).toBeInViewport({ ratio: 1 });
-    await expect(page.getByRole("link")).toHaveCount(3);
+    await expect(page.getByRole("main").getByRole("link")).toHaveCount(3);
+    await expect(page.getByRole("link", { name: "English" })).toBeInViewport({ ratio: 1 });
     for (const { promise } of Object.values(skins)) {
       await expect(page.getByRole("link", { name: promise })).toBeInViewport({ ratio: 1 });
       await expect(page.getByText(promise)).toBeInViewport({ ratio: 1 });
@@ -34,6 +35,8 @@ for (const [width, height] of [
 
 test("CA8: con teclado se llega a las tres opciones", async ({ page }) => {
   await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "English" })).toBeFocused();
   for (const { promise } of Object.values(skins)) {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: promise })).toBeFocused();

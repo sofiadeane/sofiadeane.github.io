@@ -1,0 +1,152 @@
+---
+// Quién es Sofía: qué la mueve, su recorrido y su formación. Es una sola página para las
+// tres skins, igual que la de proyectos: lo que cambia es el CSS. La única suma el agua y el pez.
+import "../../../styles/skins/sober.css";
+import "../../../styles/skins/medium.css";
+import "../../../styles/skins/disruptive.css";
+import Audience from "../../../components/Audience.astro";
+import Contact from "../../../components/Contact.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import Studies from "../../../components/Studies.astro";
+import { aboutPage, lead, stages, story, studies } from "../../../data/about";
+import { inEveryLanguage, speak } from "../../../data/languages";
+import { skinPaths, type SkinId } from "../../../data/skins";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = () => inEveryLanguage(skinPaths());
+
+interface Props {
+  skin: SkinId;
+}
+
+const { skin } = Astro.props;
+const { t } = speak(Astro.currentLocale);
+const hasFish = skin === "disruptive";
+---
+
+<BaseLayout skin={skin} page={aboutPage}>
+  <PageHeader skin={skin} title={aboutPage.title} />
+
+  <main data-columns>
+    <section class="story" aria-labelledby="historia">
+      <h2 id="historia">{t(lead)}</h2>
+      <div>
+        {story.map((paragraph) => (
+          <p>{t(paragraph)}</p>
+        ))}
+      </div>
+    </section>
+
+    {hasFish && <div class="water" data-water />}
+
+    <section class="path" aria-labelledby="recorrido">
+      <h2 id="recorrido">{t("Recorrido")}</h2>
+      <ol class="timeline">
+        {stages.map(({ from, to, role, place, what }) => (
+          <li class="stage">
+            <p class="years">
+              {from} – {t(to)}
+            </p>
+            <h3>{t(role)}</h3>
+            <p class="area">{t(place)}</p>
+            <p class="what">{t(what)}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {hasFish && <div class="water" data-water />}
+
+    <Studies title="Formación" studies={studies} />
+  </main>
+
+  <Audience current={skin} page={aboutPage.path} />
+  <Contact />
+</BaseLayout>
+
+<style>
+  section {
+    display: grid;
+    padding: clamp(2.5rem, 9svh, 6rem) var(--space-end) clamp(2.5rem, 9svh, 6rem) var(--space-l);
+    border-top: var(--line);
+    gap: var(--space-l);
+  }
+
+  .story div {
+    display: grid;
+    max-width: 38em;
+    gap: var(--space-m);
+  }
+
+  h2 {
+    font: var(--weight-display) var(--size-section) / 1.2 var(--font-display);
+    letter-spacing: var(--tracking-display, normal);
+    text-transform: var(--case-display, none);
+  }
+
+  /* La línea de tiempo: una marca por etapa, unidas por una línea. */
+  .timeline {
+    --mark: 1rem;
+
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .stage {
+    position: relative;
+    padding: 0 0 clamp(1.75rem, 5svh, 3rem) calc(var(--mark) + var(--space-l));
+  }
+
+  .stage:last-child {
+    padding-bottom: 0;
+  }
+
+  .stage::before {
+    position: absolute;
+    z-index: 1;
+    top: calc((1.5 * var(--size-small) - var(--mark)) / 2); /* a la altura de la fecha */
+    left: 0;
+    width: var(--mark);
+    height: var(--mark);
+    border: var(--line);
+    background: var(--mark-color, var(--color-background));
+    border-radius: var(--mark-radius, 50%);
+    content: "";
+  }
+
+  .stage:not(:last-child)::after {
+    position: absolute;
+    top: var(--mark);
+    bottom: calc(-1 * var(--space-s));
+    left: calc(var(--mark) / 2);
+    border-left: var(--line);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .years {
+    width: fit-content;
+    margin-bottom: var(--space-s);
+    font: var(--size-small) / 1.5 var(--font-label);
+  }
+
+  h3 {
+    margin: 0;
+    font: var(--weight-display) var(--size-title) / 1.25 var(--font-display);
+    text-transform: var(--case-display, none);
+    text-wrap: balance;
+  }
+
+  .what {
+    max-width: 36em;
+    padding-top: var(--space-s);
+  }
+
+  @media (orientation: landscape) and (min-width: 50rem) {
+    section {
+      column-gap: clamp(2rem, 6vw, 8rem);
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+</style>

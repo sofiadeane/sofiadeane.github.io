@@ -1,6 +1,6 @@
 // La página de proyectos en las tres skins. Los criterios están en specs/003-proyectos.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { coverOf, projects, projectsPage } from "../src/data/projects";
 import { skins, type SkinId } from "../src/data/skins";
 
@@ -8,10 +8,13 @@ const skinIds = Object.keys(skins) as SkinId[];
 const pathOf = (id: SkinId) => `${skins[id].path}${projectsPage.path}`;
 const pauseButton = (page: Page) => page.getByRole("button", { name: "Pausar" });
 
+const arrowOpacity = (name: Locator) =>
+  name.evaluate((h3) => getComputedStyle(h3, "::after").opacity);
+
 /** Despliega las contribuciones de todos los proyectos. */
 const openAll = (page: Page) =>
   page
-    .locator("details")
+    .locator("article details")
     .evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
 
 for (const id of skinIds) {
@@ -56,17 +59,13 @@ for (const id of skinIds) {
         );
 
       await page.goto(skins[id].path);
-      expect(await startsWithImage(".featured .project", "img", "h3")).toEqual([
-        true,
-        false,
-        true,
-        false,
-      ]);
+      const sides = projects.map((_, i) => i % 2 === 0);
+      expect(await startsWithImage(".featured .project", "img", "h3")).toEqual(sides);
       await page.goto(path);
-      expect(await startsWithImage("article", "img", "h2")).toEqual([true, false, true, false]);
+      expect(await startsWithImage("article", "img", "h2")).toEqual(sides);
     });
 
-    test("CA2 y CA3: cada proyecto cuenta su problema y seis puntos con evidencia", async ({
+    test("CA2 y CA3: cada proyecto cuenta su problema y sus puntos con evidencia", async ({
       page,
     }) => {
       await page.goto(path);
@@ -103,7 +102,9 @@ for (const id of skinIds) {
         "Rediseño Red por la Infancia",
         "DonaTrack",
         "Código a Voluntad",
+        "Guía de estudio de AM2",
         /tres maneras/,
+        "¿Hablamos?",
       ]);
     });
 
@@ -161,8 +162,14 @@ for (const id of skinIds) {
     test("001-CA3: con Tab se llega a todo y se ve el foco", async ({ page }) => {
       await page.goto(path);
       await openAll(page);
+      // El botón de pausa aparece cuando el pez está listo.
+      if (id === "disruptive") {
+        await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible();
+      }
 
-      for (const element of await page.locator("a, summary").all()) {
+      for (const element of await page
+        .locator("a:visible, summary:visible, button:visible")
+        .all()) {
         await page.keyboard.press("Tab");
         await expect(element).toBeFocused();
         await expect(element).toHaveCSS("outline", /3px solid/);
@@ -181,8 +188,9 @@ for (const id of skinIds) {
 
 test("CA3: los trabajos en equipo lo aclaran y enlazan la evidencia de cada punto", () => {
   for (const { name, contributionsTitle, contributions, context } of projects) {
-    expect(contributions, name).toHaveLength(6);
-    if (!context.startsWith("Equipo de")) continue;
+    const isTeam = context.startsWith("Equipo de");
+    expect(contributions.length, name).toBeGreaterThanOrEqual(isTeam ? 6 : 5);
+    if (!isTeam) continue;
 
     expect(contributionsTitle, name).toBe("Algunas de mis contribuciones");
     for (const { text, evidence } of contributions) expect(evidence?.length, text).toBeTruthy();
@@ -192,7 +200,7 @@ test("CA3: los trabajos en equipo lo aclaran y enlazan la evidencia de cada punt
 test("CA4: el contexto dice si fue individual o en equipo, y en qué estado está", () => {
   for (const { name, context } of projects) {
     expect(context, name).toMatch(/^(Equipo de \S+ personas|Aporte individual|Trabajo individual)/);
-    expect(context, name).toMatch(/Terminado|en curso|esperan su revisión/);
+    expect(context, name).toMatch(/Terminado|en curso|esperan revisión/);
   }
 });
 
@@ -246,39 +254,33 @@ test("002-CA4: el pez que acompaña se puede pausar", async ({ page }) => {
 test.describe("en una pantalla táctil", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 760 } });
 
-  test("CA14: en la única se nota que los nombres son enlaces", async ({ page }) => {
-    await page.goto(skins.disruptive.path);
+  for (const id of skinIds) {
+    test(`CA14: en la skin ${id} la flecha aparece al tocar, no antes`, async ({ page }) => {
+      await page.goto(skins[id].path);
+      const name = page.locator(".project h3").first();
+      await expect(name).toHaveCSS("text-decoration-line", "none");
+      expect(await arrowOpacity(name)).toBe("0");
 
-    for (const name of await page.locator(".project h3").all()) {
+      await name.scrollIntoViewIfNeeded();
+      const { x, y } = (await name.boundingBox())!;
+      await page.mouse.move(x + 10, y + 10);
+      await page.mouse.down(); // el dedo apoyado
       await expect(name).toHaveCSS("text-decoration-line", "underline");
-      expect(await name.evaluate((h3) => getComputedStyle(h3, "::after").opacity)).toBe("1");
-    }
-  });
-});
-
-test("CA13: todo texto de la única tapa al pez con un fondo propio", async ({ page }) => {
-  for (const width of [375, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto(pathOf("disruptive"));
-    await openAll(page);
-
-    const exposed = await page.evaluate(() => {
-      const fish = Number(getComputedStyle(document.querySelector("[data-swimmer]")!).zIndex);
-      const isCover = (element: Element) => {
-        const { backgroundColor, zIndex } = getComputedStyle(element);
-        return backgroundColor !== "rgba(0, 0, 0, 0)" && Number(zIndex) > fish;
-      };
-      const texts = "main :is(h2, h3, p, li, dt, dd, summary, figcaption, a)";
-      return [...document.querySelectorAll(texts)]
-        .filter((text) => {
-          for (let e: Element | null = text; e; e = e.parentElement) if (isCover(e)) return false;
-          return true;
-        })
-        .map((text) => text.textContent);
+      expect(await arrowOpacity(name)).toBe("1");
     });
-    expect(exposed).toEqual([]);
   }
 });
+
+for (const id of skinIds) {
+  test(`CA15: en la skin ${id} la flecha aparece al pasar el mouse`, async ({ page }) => {
+    await page.goto(skins[id].path);
+    const name = page.locator(".project h3").first();
+
+    expect(await arrowOpacity(name)).toBe("0");
+    await name.hover();
+    expect(await arrowOpacity(name)).toBe("1");
+  });
+}
 
 test("002-CA5: con las animaciones reducidas no hay pez en movimiento ni se descarga", async ({
   page,

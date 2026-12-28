@@ -1,0 +1,33 @@
+---
+// De dónde sale cada dato y de cuándo es.
+import { activity } from "../../data/dashboard";
+import Card from "./Card.astro";
+
+const updated = new Date(activity.updatedAt).toLocaleString("es-AR", {
+  dateStyle: "long",
+  timeStyle: "short",
+  hour12: false,
+  timeZone: "America/Argentina/Buenos_Aires",
+});
+---
+
+<Card id="fuentes" title="De dónde sale">
+  <dl>
+    <dt>Automático, a menos que se exprese lo contrario</dt>
+    <dd>
+      Un programa lee mis repositorios de GitHub y cuenta. La tecnología sale de los archivos que
+      tocó cada commit.
+    </dd>
+    <dt>Analizado por IA</dt>
+    <dd>
+      Claude leyó el código de cada cambio y dijo de qué tipo es. Cada uno tiene su enlace para
+      comprobarlo.
+    </dd>
+    <dt>Declarado</dt>
+    <dd>Lo escribo yo, con enlaces a la evidencia.</dd>
+  </dl>
+  <p>
+    Se actualiza solo todos los días. Últimos datos: {updated}. En los trabajos de equipo cuenta
+    solo lo mío.
+  </p>
+</Card>

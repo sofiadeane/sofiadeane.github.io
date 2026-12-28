@@ -1,6 +1,6 @@
 # 002 · Skins
 
-> Estado: **construida a pedido de Sofía el 25 y 26/12/2026**. Falta que revise esta spec y el resultado.
+> Estado: **construida a pedido de Sofía el 25 y 26/12/2026**. Publicada a su pedido el 27/12/2026.
 
 ## Problema
 
@@ -41,7 +41,7 @@ No hay menú de skins. En cada portada, una sección tiene tres botones que dice
 
 ### Zambullida
 
-En la skin única, el pez nada en la primera pantalla y gira 360 grados para seguir al mouse. Cuanto más vertical está, más se achica, para no tapar el título. Al bajar aparece la segunda: un líquido negro con código binario verde en el fondo. El pez salta, se zambulle y desaparece adentro. Al subir, se da vuelta y vuelve a salir de frente. La segunda pantalla mide el 74 % de la ventana. Sofía eligió los valores del agua con los sliders, y después bajó las gotas a un cuarto.
+En la skin única, el pez nada en la primera pantalla y gira 360 grados para seguir al mouse. Se inclina hasta donde le da el lugar, sin achicarse ni tapar el título, y el ojo termina de seguir al mouse. Al bajar aparece la segunda: un líquido negro con código binario verde en el fondo. El pez salta, se zambulle y desaparece adentro. Al subir, se da vuelta y vuelve a salir de frente. La segunda pantalla mide el 74 % de la ventana. Sofía eligió los valores del agua con los sliders, y después bajó las gotas a un cuarto.
 
 El código es el que Sofía escribió en su logo minimalista. Dice "no functionality without design".
 
@@ -68,3 +68,7 @@ Los de la [spec 001](../001-primera-pagina/spec.md) valen para las tres skins. A
 | CA10 | La skin minimalista                                         | se abre                             | el texto entra animado; si alguien pidió menos animaciones, aparece quieto                      |
 | CA11 | La skin moderna, en un celular o una compu                  | se miran los botones                | son cuadrados y el texto entra completo                                                         |
 | CA12 | Cualquiera de las skins, en un celular                      | se mira el navbar                   | el logo y el nombre están centrados                                                             |
+| CA13 | La skin única, con mouse                                    | se mueve el mouse alrededor del pez | se inclina y mira hacia ahí, sin achicarse ni tapar el título                                   |
+| CA14 | Los botones de públicos no entran en una fila               | se miran                            | el último ocupa todo el ancho que queda                                                         |
+| CA15 | Los botones de la moderna                                   | se les pasa el mouse por encima     | se hunden sobre su sombra, sin cambiar de color                                                 |
+| CA16 | El texto que presenta los botones de públicos               | se mira                             | ocupa el mismo ancho que los botones                                                            |

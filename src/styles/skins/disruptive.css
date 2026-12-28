@@ -2,6 +2,8 @@
 @import "@fontsource-variable/unbounded";
 
 [data-skin="disruptive"] {
+  view-transition-name: unica; /* ver base.css */
+
   --color-background: #ffffff;
   --color-text: #000000;
   --color-liquid: #000000;
@@ -24,34 +26,56 @@
   --size-section: clamp(1.5rem, 0.8rem + 2.8vw, 4.25rem);
   --size-name: clamp(1.5rem, 6.8vw, 7.5rem);
   --size-lead: clamp(1.625rem, min(0.7rem + 3.4vw, 8.5svh), 5rem);
+  --size-fish: min(50vw, 40svh); /* largo del pez que acompaña */
   --size-title: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
-  --size-display: min(14.4vw, 8.4svh);
-  --size-page: min(11.6vw, 40svh);
+  --size-display: min(14.1vw, 8.4svh);
+  --size-page: min(0.116 * var(--page-width), 40svh);
 }
 
 @media (orientation: landscape) {
   [data-skin="disruptive"] {
-    --size-display: min(8.4vw, 15svh);
+    --size-display: min(0.084 * var(--page-width), 15svh);
   }
 }
 
 @media (orientation: landscape) and (min-width: 50rem) {
   [data-skin="disruptive"] {
-    --size-name: min(4.1vw, 7.5rem); /* el nombre comparte el ancho con la captura */
+    --size-name: min(
+      0.041 * var(--page-width),
+      7.5rem
+    ); /* el nombre comparte el ancho con la captura */
+    --size-fish: min(22vw, 45svh);
   }
 }
 
-[data-skin="disruptive"] .audience {
-  position: relative;
-  z-index: 3; /* delante del agua y del pez */
-  background: var(--color-liquid);
-  padding-bottom: 5.5rem; /* lugar para el botón de pausa */
-  color: var(--color-on-liquid);
+/* El menú: verde, con todo en negro. Un aro marca la sección actual. */
+[data-skin="disruptive"] .menu {
+  --menu-background: var(--color-accent);
+  --menu-color: #000000;
+  --menu-radius: 54px;
+  --menu-stroke: 2.4;
+  --menu-stroke-end: square;
+  --menu-stroke-corner: miter;
+  --menu-size: 0.75rem;
+  --menu-weight: 800;
+  --menu-gap: 1.625rem;
+
+  a {
+    letter-spacing: -0.03em;
+  }
+
+  a:hover svg {
+    background: #000000;
+    color: var(--color-accent);
+  }
+
+  [aria-current] svg {
+    box-shadow: inset 0 0 0 3px;
+  }
 }
 
-[data-skin="disruptive"] .featured {
-  position: relative;
-  z-index: 3; /* delante del agua */
+/* Lo que está bajo el agua. */
+[data-skin="disruptive"] :is(.featured, .audience) {
   background: var(--color-liquid);
   color: var(--color-on-liquid);
 
@@ -59,40 +83,74 @@
   --color-on-hover: var(--color-liquid);
 }
 
-[data-skin="disruptive"] .featured > h2 {
-  text-align: center;
+/* Delante del pez y del líquido. */
+[data-skin="disruptive"] :is(.featured, .audience > :not(.nest)) {
+  position: relative;
+  z-index: 3;
 }
 
-[data-skin="disruptive"] .featured .more {
-  margin-inline: auto;
+/* El contacto: la página vuelve a la superficie. El borde de arriba son olas. */
+[data-skin="disruptive"] .contact {
+  --size-contact: min(0.108 * var(--page-width), 34svh);
+  --line: 3px solid var(--color-text);
+  --wave: clamp(1rem, 2.5vw, 2.5rem);
+
+  position: relative;
+  z-index: 3;
+  border-top: 0;
+  background: var(--color-background);
+
+  &::before {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 1px);
+    left: 0;
+    height: var(--wave);
+    background: var(--color-background);
+    content: "";
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6C15 0 45 0 60 6S105 12 120 6V12H0Z'/%3E%3C/svg%3E")
+      0 0 / calc(10 * var(--wave)) 100% repeat-x;
+  }
+}
+
+/* Los públicos: el pez nada delante del fondo y frena en el nido, un hueco de su tamaño. */
+[data-skin="disruptive"] .audience {
+  border-top: var(--line);
+
+  .nest {
+    width: var(--size-fish);
+    margin-inline: auto;
+    aspect-ratio: 180 / 78; /* las proporciones del pez */
+  }
+
+  @media (orientation: landscape) and (min-width: 50rem) {
+    align-items: center;
+    grid-template-columns: 1fr auto;
+
+    h2 {
+      grid-area: 1 / 1;
+    }
+
+    .nest {
+      grid-area: 1 / 2;
+    }
+
+    p,
+    ul {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Sin pez, el título usa todo el ancho. */
+  @media (prefers-reduced-motion: reduce) {
+    .nest {
+      display: none;
+    }
+  }
 }
 
 [data-skin="disruptive"] .featured h3 {
   text-transform: uppercase;
-}
-
-/* La flecha dice que el nombre es un enlace. Ocupa su lugar siempre, para que el nombre
-   no se mueva al aparecer. El segundo texto vacío evita que se lea en voz alta. */
-[data-skin="disruptive"] .featured h3::after {
-  content: "\a0↗\fe0e" / "";
-  opacity: 0;
-}
-
-[data-skin="disruptive"] .project:is(:hover, :focus-visible) h3::after {
-  opacity: 1;
-}
-
-/* En una pantalla táctil no hay puntero que pasar por encima: se ve siempre. */
-@media (hover: none) {
-  [data-skin="disruptive"] .featured h3 {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.14em;
-  }
-
-  [data-skin="disruptive"] .featured h3::after {
-    opacity: 1;
-  }
 }
 
 /* El tipo de proyecto va siempre resaltado. */
@@ -103,4 +161,108 @@
   color: var(--color-on-highlight);
   font-size: var(--size-text);
   font-weight: 700;
+}
+
+/* Las páginas internas: el encabezado es la superficie; lo demás está bajo el agua. */
+[data-skin="disruptive"] .inner {
+  background: var(--color-liquid);
+
+  header {
+    position: relative;
+    z-index: 2;
+    background: var(--color-background);
+  }
+
+  main {
+    color: var(--color-on-liquid);
+
+    --color-hover: var(--color-accent);
+    --color-on-hover: var(--color-liquid);
+  }
+
+  /* Agua libre entre un proyecto y otro: ahí se ve el pez entero. */
+  .water {
+    height: 38svh;
+  }
+
+  article {
+    padding-block: 0;
+    border: 0;
+  }
+
+  .dashboard {
+    position: relative;
+    z-index: 2;
+    background: var(--color-liquid);
+  }
+
+  article:last-of-type {
+    padding-bottom: clamp(2.5rem, 9svh, 6rem);
+  }
+
+  /* Todo va delante del pez, sin fondo: él se esconde detrás de las capturas. */
+  :is(article > *, .story, .path, .studies) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Los epígrafes son el único texto con el pez detrás: una sombra los separa. */
+  figcaption {
+    text-shadow:
+      0 0 3px var(--color-liquid),
+      0 0 6px var(--color-liquid),
+      0 0 12px var(--color-liquid);
+  }
+
+  article h2 {
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .name .area {
+    padding: 0.1em 0.3em;
+    margin-top: var(--space-m);
+  }
+
+  .problem {
+    max-width: 26em;
+    color: var(--color-accent);
+    font-size: clamp(1.125rem, 0.8rem + 1vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* Sin pez, no hace falta tanto lugar. */
+  @media (prefers-reduced-motion: reduce) {
+    .water {
+      height: 5rem;
+    }
+  }
+}
+
+/* "Sobre mí": el pez cruza el agua entre una sección y otra. */
+[data-skin="disruptive"] .inner {
+  .path,
+  .studies {
+    border: 0;
+  }
+
+  .timeline {
+    --mark-color: var(--color-accent);
+  }
+
+  .years {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .stage .area {
+    margin-top: var(--space-s);
+    font-size: var(--size-small);
+  }
+
+  .studies .when {
+    color: var(--color-accent);
+  }
 }

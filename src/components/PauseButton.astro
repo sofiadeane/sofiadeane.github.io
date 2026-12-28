@@ -1,9 +1,18 @@
 ---
 // El botón redondo para pausar al pez. Aparece solo si hay movimiento
 // (scripts/dive/motion.ts), que también cambia el dibujo y el nombre.
+import { speak } from "../data/languages";
+
+const { t } = speak(Astro.currentLocale);
 ---
 
-<button type="button" hidden aria-label="Pausar" data-pause>
+<button
+  type="button"
+  hidden
+  aria-label={t("Pausar")}
+  data-pause={t("Pausar")}
+  data-resume={t("Seguir")}
+>
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
     <path class="play" d="M8 4.5v15L20 12z"></path>
@@ -14,8 +23,8 @@
   button {
     position: fixed;
     z-index: 4;
-    right: var(--space-m);
-    bottom: var(--space-m);
+    right: calc(var(--menu-margin) + var(--menu-width) + 14px); /* a la izquierda del menú */
+    bottom: calc(var(--menu-margin) + (var(--menu-button) - 48px) / 2);
     width: 48px;
     height: 48px;
     padding: 0;
@@ -36,8 +45,8 @@
     fill: currentColor;
   }
 
-  [aria-label="Pausar"] .play,
-  [aria-label="Seguir"] .pause {
+  button:not(:global(.is-paused)) .play,
+  :global(.is-paused) .pause {
     display: none;
   }
 

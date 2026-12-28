@@ -1,0 +1,39 @@
+---
+// Cada cambio, con el enlace a su código. Es la prueba de todo lo de arriba.
+import { changes } from "../../data/dashboard";
+import { dayName } from "../../data/dashboard/dates";
+import { changeTypes, dashboardProjects, states } from "../../data/dashboard/summary";
+import Card from "./Card.astro";
+import Figure from "./Figure.astro";
+
+const nameIn = (list: { id: string; name: string }[], id: string) =>
+  list.find((item) => item.id === id)?.name;
+---
+
+<Card id="detalle" title="Cambios" origin="Analizado por IA">
+  <Fragment slot="title">
+    <Figure name="changes" /> <span>cambios, con su código</span>
+  </Fragment>
+  <ol class="changes" data-changes>
+    {changes.map(({ project, type, state, date, href, text, note }, i) => (
+      <li data-row={i}>
+        <a href={href}>{text}</a>
+        {note && <small>{note}</small>}
+        <p>
+          <span class="tag" data-type={type}>
+            {nameIn(changeTypes, type)}
+          </span>
+          <span>{nameIn(dashboardProjects, project)}</span>
+          <span>{dayName(date)}</span>
+          {state !== "merged" && <span>{nameIn(states, state)}</span>}
+        </p>
+      </li>
+    ))}
+  </ol>
+  <p class="empty" data-empty hidden>
+    No hay cambios clasificados con estos filtros.
+  </p>
+  <button type="button" class="more" data-more hidden>
+    Ver más
+  </button>
+</Card>

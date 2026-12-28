@@ -1,0 +1,64 @@
+---
+// De qué proyecto sale cada cambio, qué tipo de cambio es y cómo terminó.
+import { linkBlocks, ribbon, stackBlocks } from "../../charts/flow";
+import { countChanges, LEAST, stages, STAGE_X } from "../../charts/changes-flow";
+import { count } from "../../data/dashboard/filter";
+import { changeTypes, dashboardProjects, rows, states } from "../../data/dashboard/summary";
+import Card from "./Card.astro";
+
+const columns = [
+  { name: "Proyecto", choose: "proyecto", items: dashboardProjects },
+  { name: "Tipo de cambio", choose: "tipo", items: changeTypes },
+  { name: "Cómo terminó", items: states },
+];
+const ids = columns.map(({ items }) => items.map(({ id }) => id));
+const { totals, links } = countChanges(rows, {}, ids);
+const blocks = totals.map((values) => stackBlocks(values, LEAST));
+---
+
+<Card id="cambios" title="Qué tipo de cambios" origin="Analizado por IA">
+  <p>Claude leyó el código de cada uno y lo clasificó. El ancho de la cinta es la cantidad.</p>
+  <div class="flow" data-flow>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {stages.map((stage) =>
+        linkBlocks(links[stage], blocks[stage], blocks[stage + 1]).map((row, i) =>
+          row.map((link, j) => (
+            <path
+              data-stage={stage}
+              class:list={{ gone: links[stage][i][j] === 0 }}
+              data-from={ids[stage][i]}
+              data-to={ids[stage + 1][j]}
+              d={ribbon(link, STAGE_X[stage], STAGE_X[stage + 1])}
+            />
+          )),
+        ),
+      )}
+    </svg>
+    {columns.map(({ name, choose, items }, column) => (
+      <ul aria-label={name} data-column={column}>
+        {items.map(({ id, name }, i) => {
+          const { top, height } = blocks[column][i];
+          const Tag = choose ? "button" : "span";
+          return (
+            <li style={`top: ${top}%; height: ${height}%`}>
+              <Tag
+                class="block"
+                data-id={id}
+                data-name={name}
+                type={choose ? "button" : undefined}
+                data-choose={choose}
+                value={choose && id}
+                data-tip={`${count(totals[column][i], "cambio")}|${name}`}
+              >
+                <span>{name}</span> <b>{totals[column][i]}</b>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    ))}
+  </div>
+  <p class="empty" data-empty hidden>
+    No hay cambios clasificados con estos filtros.
+  </p>
+</Card>

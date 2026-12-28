@@ -1,0 +1,4618 @@
+{
+  "updatedAt": "2026-12-28T00:13:01.958Z",
+  "contributions": [
+    { "month": "2024-04", "total": 14, "private": 9 },
+    { "month": "2024-05", "total": 5, "private": 2 },
+    { "month": "2024-06", "total": 5, "private": 5 },
+    { "month": "2024-07", "total": 4, "private": 1 },
+    { "month": "2024-08", "total": 15, "private": 5 },
+    { "month": "2024-09", "total": 20, "private": 0 },
+    { "month": "2024-10", "total": 9, "private": 0 },
+    { "month": "2024-11", "total": 0, "private": 0 },
+    { "month": "2024-12", "total": 0, "private": 0 },
+    { "month": "2025-01", "total": 1, "private": 0 },
+    { "month": "2025-02", "total": 2, "private": 0 },
+    { "month": "2025-03", "total": 4, "private": 0 },
+    { "month": "2025-04", "total": 2, "private": 1 },
+    { "month": "2025-05", "total": 0, "private": 0 },
+    { "month": "2025-06", "total": 0, "private": 0 },
+    { "month": "2025-07", "total": 0, "private": 0 },
+    { "month": "2025-08", "total": 2, "private": 0 },
+    { "month": "2025-09", "total": 0, "private": 0 },
+    { "month": "2025-10", "total": 13, "private": 3 },
+    { "month": "2025-11", "total": 0, "private": 0 },
+    { "month": "2025-12", "total": 0, "private": 0 },
+    { "month": "2026-01", "total": 0, "private": 0 },
+    { "month": "2026-02", "total": 0, "private": 0 },
+    { "month": "2026-03", "total": 1, "private": 0 },
+    { "month": "2026-04", "total": 12, "private": 0 },
+    { "month": "2026-05", "total": 4, "private": 0 },
+    { "month": "2026-06", "total": 37, "private": 0 },
+    { "month": "2026-07", "total": 82, "private": 0 },
+    { "month": "2026-08", "total": 58, "private": 0 },
+    { "month": "2026-09", "total": 36, "private": 0 },
+    { "month": "2026-10", "total": 112, "private": 27 },
+    { "month": "2026-11", "total": 52, "private": 10 },
+    { "month": "2026-12", "total": 83, "private": 0 }
+  ],
+  "commits": [
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "58cd463",
+      "date": "2024-04-20",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "7d95147",
+      "date": "2024-04-21",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "90506b3",
+      "date": "2024-05-01",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "3c46aec",
+      "date": "2024-05-29",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "6f0a518",
+      "date": "2024-07-10",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "805ceb3",
+      "date": "2024-07-10",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "c157e52",
+      "date": "2024-08-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "2861602",
+      "date": "2024-08-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "4c0400e",
+      "date": "2024-08-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "3672ba0",
+      "date": "2024-08-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "5623a95",
+      "date": "2024-08-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "8369ec9",
+      "date": "2024-08-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "d51a10d",
+      "date": "2024-08-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "41d2eb6",
+      "date": "2024-08-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "9f379fe",
+      "date": "2024-08-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "676da42",
+      "date": "2024-08-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "4457619",
+      "date": "2024-09-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "6dd922e",
+      "date": "2024-09-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "cd60354",
+      "date": "2024-09-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "5a74fce",
+      "date": "2024-09-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "3319dba",
+      "date": "2024-09-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "541f6a0",
+      "date": "2024-09-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "ff67b9d",
+      "date": "2024-09-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "f29972d",
+      "date": "2024-09-03",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "66715ad",
+      "date": "2024-09-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "0e9ce8e",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": ["c"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "2e75719",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "34f6a89",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "e118c7a",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "255d9ad",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "c1e0a54",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "19571b0",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "44d16f9",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "ce5d33f",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "5ffcbc8",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Sintaxis_Semantica_Lenguajes",
+      "sha": "f48978f",
+      "date": "2024-09-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "f25e7b9",
+      "date": "2024-10-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "014b5df",
+      "date": "2024-10-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "16f961b",
+      "date": "2024-10-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "0ade673",
+      "date": "2024-10-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "dd7e1aa",
+      "date": "2024-10-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "3c753eb",
+      "date": "2024-10-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "865a34d",
+      "date": "2024-10-14",
+      "state": "merged",
+      "tech": ["html"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "11b01ac",
+      "date": "2024-10-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "9685185",
+      "date": "2024-10-14",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "e7ac70c",
+      "date": "2025-01-30",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "1b9cc43",
+      "date": "2025-02-27",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "f67d343",
+      "date": "2025-02-27",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "204122e",
+      "date": "2025-03-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "348cacd",
+      "date": "2025-03-18",
+      "state": "merged",
+      "tech": ["sql"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "1858d7a",
+      "date": "2025-03-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "cd0f9c7",
+      "date": "2025-03-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "3c018c1",
+      "date": "2025-04-30",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "f541007",
+      "date": "2025-08-05",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Portfolio",
+      "sha": "7e8c433",
+      "date": "2025-08-14",
+      "state": "merged",
+      "tech": ["haskell"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "feba04c",
+      "date": "2025-10-05",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "c649d60",
+      "date": "2025-10-05",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "e23efed",
+      "date": "2025-10-06",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "f72e162",
+      "date": "2025-10-06",
+      "state": "merged",
+      "tech": ["c"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "017f668",
+      "date": "2025-10-06",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "1c89ee0",
+      "date": "2025-10-29",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "13cefc5",
+      "date": "2025-10-30",
+      "state": "merged",
+      "tech": ["c"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "81e5ca7",
+      "date": "2025-10-30",
+      "state": "merged",
+      "tech": ["c"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "c8d1aa0",
+      "date": "2025-10-30",
+      "state": "merged",
+      "tech": ["c"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "8fde094",
+      "date": "2026-04-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "a597ebd",
+      "date": "2026-04-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "5c529aa",
+      "date": "2026-04-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "dbad442",
+      "date": "2026-04-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "170ece4",
+      "date": "2026-04-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "f202554",
+      "date": "2026-04-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/SSL_2025_TPFinal",
+      "sha": "8864c48",
+      "date": "2026-04-18",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "tsorren/dds-tp-carrito-de-compras",
+      "sha": "4262395",
+      "date": "2026-04-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "tsorren/dds-tp-carrito-de-compras",
+      "sha": "a1633f4",
+      "date": "2026-04-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "tsorren/dds-tp-carrito-de-compras",
+      "sha": "e39739a",
+      "date": "2026-04-23",
+      "state": "merged",
+      "tech": ["java"]
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "44971b2",
+      "date": "2026-05-07",
+      "state": "merged",
+      "tech": ["java"],
+      "inNewFiles": 56,
+      "inExistingFiles": 6,
+      "deleted": 62
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "f7c9de2",
+      "date": "2026-05-07",
+      "state": "merged",
+      "tech": ["java"],
+      "inNewFiles": 99,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "3ddf4e9",
+      "date": "2026-06-13",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 138,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "f64ddc2",
+      "date": "2026-06-14",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 274,
+      "inExistingFiles": 216,
+      "deleted": 56
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "98ea720",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": ["java"],
+      "inNewFiles": 0,
+      "inExistingFiles": 4,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "937621b",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": ["java", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 27,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "89fba03",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": ["java", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 6,
+      "deleted": 20
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "a4ffbbd",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": ["java", "spring", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 104,
+      "deleted": 69
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "0b6958b",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 27,
+      "deleted": 17
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "4ea8a90",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "ef55410",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": ["java", "spring", "junit"],
+      "inNewFiles": 80,
+      "inExistingFiles": 111,
+      "deleted": 49
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "0047d22",
+      "date": "2026-06-15",
+      "state": "merged",
+      "tech": ["java", "spring", "junit"],
+      "inNewFiles": 656,
+      "inExistingFiles": 91,
+      "deleted": 25
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "65f6fc4",
+      "date": "2026-06-16",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 11,
+      "inExistingFiles": 81,
+      "deleted": 94
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "467050b",
+      "date": "2026-06-16",
+      "state": "merged",
+      "tech": ["java"],
+      "inNewFiles": 0,
+      "inExistingFiles": 7,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "33e6e6b",
+      "date": "2026-06-16",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 9,
+      "deleted": 9
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "5131085",
+      "date": "2026-06-18",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 36,
+      "inExistingFiles": 52,
+      "deleted": 107
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "2ecb5be",
+      "date": "2026-06-18",
+      "state": "merged",
+      "tech": ["java", "junit", "docker", "actions"],
+      "inNewFiles": 511,
+      "inExistingFiles": 78,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "6e8e2b7",
+      "date": "2026-06-18",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 69,
+      "deleted": 25
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "9293d17",
+      "date": "2026-06-18",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 463,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "7decf43",
+      "date": "2026-06-18",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 5,
+      "deleted": 3
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "2f75414",
+      "date": "2026-06-18",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 22,
+      "deleted": 10
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "60558f0",
+      "date": "2026-06-18",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 146,
+      "inExistingFiles": 37,
+      "deleted": 26
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "3ba75c7",
+      "date": "2026-06-28",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 13,
+      "inExistingFiles": 44,
+      "deleted": 8
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "a66aaab",
+      "date": "2026-06-29",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 16,
+      "deleted": 4
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "d11282d",
+      "date": "2026-06-29",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 37,
+      "deleted": 18
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "9320bcc",
+      "date": "2026-06-29",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 13,
+      "deleted": 14
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "dc48ae0",
+      "date": "2026-06-29",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 3,
+      "deleted": 2
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "deca4aa",
+      "date": "2026-06-29",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 6,
+      "inExistingFiles": 51,
+      "deleted": 57
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "5c28cdb",
+      "date": "2026-07-02",
+      "state": "merged",
+      "tech": ["java", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 4,
+      "deleted": 3
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "fe34e14",
+      "date": "2026-07-02",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 40,
+      "deleted": 4
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "9ef5599",
+      "date": "2026-07-02",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 43,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "bf865d9",
+      "date": "2026-07-02",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 17,
+      "deleted": 41
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "7249329",
+      "date": "2026-07-02",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 104,
+      "inExistingFiles": 199,
+      "deleted": 2
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "faf6bdb",
+      "date": "2026-07-02",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 25,
+      "inExistingFiles": 112,
+      "deleted": 2
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "15be286",
+      "date": "2026-07-03",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 20,
+      "deleted": 15
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "e098f6e",
+      "date": "2026-07-06",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 5,
+      "deleted": 10
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "3b5dd34",
+      "date": "2026-07-09",
+      "state": "merged",
+      "tech": ["java", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 2
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "fa79662",
+      "date": "2026-07-13",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "da97f0f",
+      "date": "2026-07-13",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "1d3b0cd",
+      "date": "2026-07-13",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 2947,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "9388ae3",
+      "date": "2026-07-13",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "429b7fc",
+      "date": "2026-07-14",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 12,
+      "deleted": 47
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "0554d2c",
+      "date": "2026-07-14",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 31,
+      "deleted": 41
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "2f4b882",
+      "date": "2026-07-14",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 11,
+      "deleted": 14
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "c795160",
+      "date": "2026-07-14",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 2967,
+      "inExistingFiles": 420,
+      "deleted": 2455
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "1af8a7e",
+      "date": "2026-07-15",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 0
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "63121e7",
+      "date": "2026-07-15",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 5,
+      "deleted": 6
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "d04ea8b",
+      "date": "2026-07-15",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 704,
+      "deleted": 118
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "92a7b6c",
+      "date": "2026-07-16",
+      "state": "merged",
+      "tech": ["java", "spring", "docker"],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 64
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/tp-ssoo",
+      "sha": "8f2839f",
+      "date": "2026-07-18",
+      "state": "merged",
+      "tech": ["javascript", "css", "react"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/tp-ssoo",
+      "sha": "fad085b",
+      "date": "2026-07-18",
+      "state": "merged",
+      "tech": ["javascript"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/tp-ssoo",
+      "sha": "2139eea",
+      "date": "2026-07-18",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "react", "actions"]
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "eb37143",
+      "date": "2026-07-20",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 8,
+      "deleted": 8
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "45f8dc9",
+      "date": "2026-07-20",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 15,
+      "deleted": 40
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "07d6948",
+      "date": "2026-07-20",
+      "state": "merged",
+      "tech": ["html", "css", "actions"],
+      "inNewFiles": 37,
+      "inExistingFiles": 186,
+      "deleted": 200
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "5cfaafd",
+      "date": "2026-07-20",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 66,
+      "deleted": 0
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "0f10ace",
+      "date": "2026-07-20",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 164,
+      "deleted": 1
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "13608b4",
+      "date": "2026-07-23",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 439,
+      "deleted": 1
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "1649e59",
+      "date": "2026-07-23",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 21,
+      "deleted": 4
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "48d590d",
+      "date": "2026-07-29",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 11,
+      "deleted": 0
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "a4efacf",
+      "date": "2026-07-29",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 76,
+      "deleted": 22
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "03c6989",
+      "date": "2026-07-29",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 19
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "sha": "e9ab04f",
+      "date": "2026-07-29",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 71,
+      "deleted": 35
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/tp-ssoo",
+      "sha": "fefe90d",
+      "date": "2026-07-31",
+      "state": "merged",
+      "tech": ["javascript", "css"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/tp-ssoo",
+      "sha": "3bb19fd",
+      "date": "2026-07-31",
+      "state": "merged",
+      "tech": ["javascript", "react"]
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "249251f",
+      "date": "2026-08-19",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 75,
+      "deleted": 72
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "f413004",
+      "date": "2026-08-24",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 258,
+      "inExistingFiles": 85,
+      "deleted": 136
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "9bfda4c",
+      "date": "2026-08-24",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 20,
+      "deleted": 11
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "53267c6",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 70,
+      "deleted": 8
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "320fe0b",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 23,
+      "deleted": 5
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "a350462",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "765c664",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 7,
+      "deleted": 5
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "70b3b45",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "65a636a",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 2,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "2e5431e",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 60,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "459ea7e",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "3f81eea",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 9
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "ed27067",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "12d893b",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 18,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "838512f",
+      "date": "2026-08-25",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "8a5f42e",
+      "date": "2026-08-26",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "a2b1f38",
+      "date": "2026-08-26",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 23,
+      "inExistingFiles": 1,
+      "deleted": 14
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "2a933da",
+      "date": "2026-08-26",
+      "state": "merged",
+      "tech": ["java", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 3,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "5eb8e6a",
+      "date": "2026-08-26",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 2,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "bf7543a",
+      "date": "2026-08-26",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 4,
+      "deleted": 3
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "052fc4d",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java"],
+      "inNewFiles": 0,
+      "inExistingFiles": 71,
+      "deleted": 29
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "c878b42",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "3058538",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 32,
+      "deleted": 16
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "654339d",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 198,
+      "deleted": 45
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "fef6775",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "3c48e61",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "junit", "mockito"],
+      "inNewFiles": 735,
+      "inExistingFiles": 2,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "0990fdc",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 24,
+      "deleted": 3
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "87b6ac0",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 23,
+      "deleted": 4
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "6c827f3",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 19,
+      "deleted": 18
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "b58f777",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 170,
+      "deleted": 82
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "becded7",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 46,
+      "inExistingFiles": 83,
+      "deleted": 17
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "ef61c34",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 18,
+      "deleted": 12
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "12c831f",
+      "date": "2026-08-27",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "6fe7567",
+      "date": "2026-09-02",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 47,
+      "inExistingFiles": 58,
+      "deleted": 44
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "9305d2a",
+      "date": "2026-09-09",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 90
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "87dc9ae",
+      "date": "2026-09-09",
+      "state": "merged",
+      "tech": ["javascript", "express"],
+      "inNewFiles": 30,
+      "inExistingFiles": 34,
+      "deleted": 38
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "445469b",
+      "date": "2026-09-09",
+      "state": "merged",
+      "tech": ["javascript", "express"],
+      "inNewFiles": 29,
+      "inExistingFiles": 76,
+      "deleted": 19
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "c93f3d3",
+      "date": "2026-09-09",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "51ba695",
+      "date": "2026-09-09",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 1
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "e5c3a1a",
+      "date": "2026-09-09",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 67,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "304e9a0",
+      "date": "2026-09-18",
+      "state": "merged",
+      "tech": ["java", "javascript", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 12,
+      "deleted": 6
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "9d0b930",
+      "date": "2026-09-18",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 4,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "d253adb",
+      "date": "2026-09-18",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 26
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "b8286e8",
+      "date": "2026-09-18",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "99bbd32",
+      "date": "2026-09-18",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 302,
+      "deleted": 256
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "9d80fab",
+      "date": "2026-09-19",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "2c295c0",
+      "date": "2026-10-01",
+      "state": "merged",
+      "tech": ["javascript"],
+      "inNewFiles": 43,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "66e0766",
+      "date": "2026-10-01",
+      "state": "merged",
+      "tech": ["javascript", "zod"],
+      "inNewFiles": 0,
+      "inExistingFiles": 108,
+      "deleted": 191
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "c6aa983",
+      "date": "2026-10-01",
+      "state": "merged",
+      "tech": ["javascript", "express"],
+      "inNewFiles": 47,
+      "inExistingFiles": 37,
+      "deleted": 96
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "bba3974",
+      "date": "2026-10-01",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf", "junit", "mockito"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "9602c21",
+      "date": "2026-10-01",
+      "state": "merged",
+      "tech": [
+        "java",
+        "javascript",
+        "html",
+        "css",
+        "python",
+        "spring",
+        "thymeleaf",
+        "junit",
+        "mockito",
+        "actions"
+      ]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "8f2d535",
+      "date": "2026-10-01",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf", "junit"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "e42a9bd",
+      "date": "2026-10-01",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "b67d4f6",
+      "date": "2026-10-02",
+      "state": "merged",
+      "tech": ["java", "html", "css", "spring", "thymeleaf", "junit", "mockito"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "59f81a6",
+      "date": "2026-10-02",
+      "state": "merged",
+      "tech": ["java", "html", "css", "spring", "thymeleaf", "junit", "mockito"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "fb28236",
+      "date": "2026-10-02",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "6eb5a16",
+      "date": "2026-10-03",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "23f6f02",
+      "date": "2026-10-03",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "335d4f0",
+      "date": "2026-10-04",
+      "state": "merged",
+      "tech": ["javascript", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 2
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "bffed55",
+      "date": "2026-10-04",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 103,
+      "deleted": 307
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "83da8b4",
+      "date": "2026-10-04",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 12,
+      "inExistingFiles": 599,
+      "deleted": 32
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "8730a96",
+      "date": "2026-10-04",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 5384,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "ec0a63e",
+      "date": "2026-10-05",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 277,
+      "deleted": 50
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "20b2bb3",
+      "date": "2026-10-05",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 857,
+      "inExistingFiles": 197,
+      "deleted": 45
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "fef51b3",
+      "date": "2026-10-05",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 721,
+      "deleted": 93
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "c21d5f1",
+      "date": "2026-10-05",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 371,
+      "inExistingFiles": 698,
+      "deleted": 130
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "1913205",
+      "date": "2026-10-07",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 77,
+      "inExistingFiles": 100,
+      "deleted": 20
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "c4f9709",
+      "date": "2026-10-07",
+      "state": "merged",
+      "tech": ["docker"],
+      "inNewFiles": 57,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "e616645",
+      "date": "2026-10-07",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "testcontainers"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 151
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "f5316d7",
+      "date": "2026-10-07",
+      "state": "merged",
+      "tech": ["java", "javascript", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 885,
+      "inExistingFiles": 312,
+      "deleted": 213
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "ff4d43b",
+      "date": "2026-10-07",
+      "state": "merged",
+      "tech": ["postgresql", "java", "spring", "junit", "mockito"],
+      "inNewFiles": 1622,
+      "inExistingFiles": 8,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "542c1c0",
+      "date": "2026-10-07",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "d82d576",
+      "date": "2026-10-07",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "325b81a",
+      "date": "2026-10-09",
+      "state": "merged",
+      "tech": ["java", "junit", "docker"],
+      "inNewFiles": 681,
+      "inExistingFiles": 36,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "6dafe46",
+      "date": "2026-10-09",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "0802368",
+      "date": "2026-10-09",
+      "state": "merged",
+      "tech": ["javascript", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 463,
+      "deleted": 137
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "59ac2b0",
+      "date": "2026-10-09",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 2003,
+      "inExistingFiles": 447,
+      "deleted": 1048
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "6ab4281",
+      "date": "2026-10-14",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "fd7e763",
+      "date": "2026-10-14",
+      "state": "merged",
+      "tech": ["javascript", "jest"],
+      "inNewFiles": 1601,
+      "inExistingFiles": 1,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "3fec808",
+      "date": "2026-10-14",
+      "state": "merged",
+      "tech": ["javascript", "zod"],
+      "inNewFiles": 0,
+      "inExistingFiles": 22,
+      "deleted": 17
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "082b7e1",
+      "date": "2026-10-17",
+      "state": "merged",
+      "tech": ["javascript"],
+      "inNewFiles": 4,
+      "inExistingFiles": 13,
+      "deleted": 1
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "6122276",
+      "date": "2026-10-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "c8d5dbf",
+      "date": "2026-10-19",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "b22c776",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 776,
+      "inExistingFiles": 185,
+      "deleted": 32
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "05da659",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "testcontainers"],
+      "inNewFiles": 461,
+      "inExistingFiles": 22,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "dd60594",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 1018,
+      "inExistingFiles": 160,
+      "deleted": 31
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "fe7e29c",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 924,
+      "inExistingFiles": 129,
+      "deleted": 23
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "fc2512b",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["postgresql", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 229,
+      "inExistingFiles": 428,
+      "deleted": 517
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "1f19ae6",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "testcontainers"],
+      "inNewFiles": 336,
+      "inExistingFiles": 61,
+      "deleted": 18
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "6f89044",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 3,
+      "inExistingFiles": 94,
+      "deleted": 6
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "70d2555",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "286b305",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 17,
+      "inExistingFiles": 289,
+      "deleted": 36
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "630aba1",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["sql", "postgresql", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 6,
+      "inExistingFiles": 319,
+      "deleted": 71
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "0591c89",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["postgresql", "java", "spring", "junit", "testcontainers"],
+      "inNewFiles": 17,
+      "inExistingFiles": 141,
+      "deleted": 143
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "8a6b29c",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "02472d3",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "cc6fbcc",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["java", "spring"],
+      "inNewFiles": 0,
+      "inExistingFiles": 6,
+      "deleted": 4
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "c007d1e",
+      "date": "2026-10-22",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 0,
+      "inExistingFiles": 47,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "c42d847",
+      "date": "2026-10-23",
+      "state": "merged",
+      "tech": [
+        "postgresql",
+        "minio",
+        "java",
+        "javascript",
+        "spring",
+        "junit",
+        "mockito",
+        "testcontainers",
+        "docker"
+      ],
+      "inNewFiles": 0,
+      "inExistingFiles": 96,
+      "deleted": 25
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "7ef22ba",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "e678952",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "18b86fa",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": ["postgresql", "minio", "java", "spring", "junit", "testcontainers"],
+      "inNewFiles": 194,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "d394f7b",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": ["java", "spring", "junit", "mockito"],
+      "inNewFiles": 429,
+      "inExistingFiles": 114,
+      "deleted": 12
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "2308b54",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": ["postgresql", "minio", "java", "spring", "junit", "mockito"],
+      "inNewFiles": 39,
+      "inExistingFiles": 394,
+      "deleted": 78
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "cb1de1d",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": ["postgresql", "minio", "java", "spring", "junit", "testcontainers", "docker"],
+      "inNewFiles": 521,
+      "inExistingFiles": 161,
+      "deleted": 23
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "7dc3eb7",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": ["postgresql", "minio", "java", "spring", "junit", "testcontainers", "docker"],
+      "inNewFiles": 88,
+      "inExistingFiles": 82,
+      "deleted": 12
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "db3e9a4",
+      "date": "2026-10-28",
+      "state": "merged",
+      "tech": ["java"],
+      "inNewFiles": 47,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "297d56a",
+      "date": "2026-10-31",
+      "state": "merged",
+      "tech": ["javascript", "express", "jest"],
+      "inNewFiles": 2765,
+      "inExistingFiles": 67,
+      "deleted": 1689
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "67f7a6f",
+      "date": "2026-10-31",
+      "state": "merged",
+      "tech": ["java", "html", "css", "python", "spring", "thymeleaf", "junit", "mockito"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "1ab43a5",
+      "date": "2026-11-01",
+      "state": "merged",
+      "tech": ["javascript", "jest"],
+      "inNewFiles": 0,
+      "inExistingFiles": 282,
+      "deleted": 169
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "926c213",
+      "date": "2026-11-01",
+      "state": "merged",
+      "tech": ["javascript"],
+      "inNewFiles": 0,
+      "inExistingFiles": 15,
+      "deleted": 2
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "eeb9300",
+      "date": "2026-11-01",
+      "state": "merged",
+      "tech": ["javascript"],
+      "inNewFiles": 0,
+      "inExistingFiles": 3,
+      "deleted": 3
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "ff966cf",
+      "date": "2026-11-01",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "react"],
+      "inNewFiles": 8692,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "f7c4e5b",
+      "date": "2026-11-03",
+      "state": "merged",
+      "tech": ["java", "html", "css", "spring", "thymeleaf"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "1ad3887",
+      "date": "2026-11-03",
+      "state": "merged",
+      "tech": ["java", "html", "css", "python", "spring", "thymeleaf"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "1e6524d",
+      "date": "2026-11-03",
+      "state": "merged",
+      "tech": [
+        "java",
+        "javascript",
+        "html",
+        "css",
+        "python",
+        "spring",
+        "thymeleaf",
+        "junit",
+        "mockito"
+      ]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "82634e0",
+      "date": "2026-11-05",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "73bf977",
+      "date": "2026-11-05",
+      "state": "merged",
+      "tech": ["java", "html", "spring", "thymeleaf"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "ba339d7",
+      "date": "2026-11-06",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/frontend-donatrack",
+      "sha": "832dda2",
+      "date": "2026-11-07",
+      "state": "merged",
+      "tech": ["html", "css", "thymeleaf"]
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "35c3476",
+      "date": "2026-11-08",
+      "state": "merged",
+      "tech": ["java", "html", "css", "spring", "thymeleaf", "junit"],
+      "inNewFiles": 1239,
+      "inExistingFiles": 843,
+      "deleted": 3369
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "51cfd34",
+      "date": "2026-11-09",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "thymeleaf"],
+      "inNewFiles": 0,
+      "inExistingFiles": 621,
+      "deleted": 236
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "08965cc",
+      "date": "2026-11-09",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "f39733a",
+      "date": "2026-11-09",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "thymeleaf"],
+      "inNewFiles": 142,
+      "inExistingFiles": 2111,
+      "deleted": 822
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "2356d49",
+      "date": "2026-11-09",
+      "state": "merged",
+      "tech": ["java", "html", "css", "spring", "thymeleaf", "junit"],
+      "inNewFiles": 1370,
+      "inExistingFiles": 2331,
+      "deleted": 6664
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "129f0e7",
+      "date": "2026-11-09",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf", "junit"],
+      "inNewFiles": 8389,
+      "inExistingFiles": 2852,
+      "deleted": 1431
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "13e84f5",
+      "date": "2026-11-10",
+      "state": "merged",
+      "tech": ["html", "thymeleaf", "htmx"],
+      "inNewFiles": 0,
+      "inExistingFiles": 35,
+      "deleted": 32
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "5ea6a77",
+      "date": "2026-11-10",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "thymeleaf", "htmx"],
+      "inNewFiles": 17,
+      "inExistingFiles": 212,
+      "deleted": 86
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "574cd3c",
+      "date": "2026-11-10",
+      "state": "merged",
+      "tech": ["java", "html", "css", "spring", "thymeleaf", "htmx"],
+      "inNewFiles": 0,
+      "inExistingFiles": 102,
+      "deleted": 6
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "fd43485",
+      "date": "2026-11-10",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf", "htmx", "junit"],
+      "inNewFiles": 0,
+      "inExistingFiles": 206,
+      "deleted": 49
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "acfbfce",
+      "date": "2026-11-10",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf", "htmx", "junit"],
+      "inNewFiles": 1002,
+      "inExistingFiles": 789,
+      "deleted": 624
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "860ba38",
+      "date": "2026-11-10",
+      "state": "merged",
+      "tech": ["html", "thymeleaf", "htmx"],
+      "inNewFiles": 0,
+      "inExistingFiles": 43,
+      "deleted": 13
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "67f9573",
+      "date": "2026-11-10",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf", "htmx", "junit"],
+      "inNewFiles": 121,
+      "inExistingFiles": 1671,
+      "deleted": 969
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "8872f28",
+      "date": "2026-11-12",
+      "state": "merged",
+      "tech": ["java", "javascript", "html", "css", "spring", "thymeleaf", "htmx"],
+      "inNewFiles": 0,
+      "inExistingFiles": 619,
+      "deleted": 270
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "6ae2d46",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "cc5b980",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "878563a",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "22fb53f",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "355cc7e",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "d869d1b",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "6d9ace9",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": ["sql"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "e4a0bd3",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "818e099",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "be493ce",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": ["jupyter"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/Apuntes-BasesDeDatos",
+      "sha": "50006c4",
+      "date": "2026-11-17",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "a7a4e04",
+      "date": "2026-11-18",
+      "state": "merged",
+      "tech": ["javascript", "react", "keycloak"],
+      "inNewFiles": 1193,
+      "inExistingFiles": 3136,
+      "deleted": 2502
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "2abec0f",
+      "date": "2026-11-18",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "express", "zod", "jest"],
+      "inNewFiles": 20,
+      "inExistingFiles": 526,
+      "deleted": 77
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "04c6639",
+      "date": "2026-11-18",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "express", "zod", "jest"],
+      "inNewFiles": 246,
+      "inExistingFiles": 156,
+      "deleted": 47
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "7b9278e",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "express", "zod", "jest"],
+      "inNewFiles": 74,
+      "inExistingFiles": 2637,
+      "deleted": 188
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "4cf8003",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "jest"],
+      "inNewFiles": 0,
+      "inExistingFiles": 213,
+      "deleted": 91
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "0e25921",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "947f9e1",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": ["javascript", "react", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 14,
+      "deleted": 14
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "41ce1c7",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "eaed60a",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": ["javascript", "docker", "keycloak"],
+      "inNewFiles": 42,
+      "inExistingFiles": 29,
+      "deleted": 21
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "e99f5c6",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": ["javascript", "react"],
+      "inNewFiles": 167,
+      "inExistingFiles": 12,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "8dbcee1",
+      "date": "2026-11-21",
+      "state": "merged",
+      "tech": ["javascript"],
+      "inNewFiles": 0,
+      "inExistingFiles": 12,
+      "deleted": 8
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "0820a41",
+      "date": "2026-11-22",
+      "state": "merged",
+      "tech": ["javascript"],
+      "inNewFiles": 0,
+      "inExistingFiles": 2,
+      "deleted": 2
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "b6cd637",
+      "date": "2026-11-22",
+      "state": "merged",
+      "tech": ["javascript"],
+      "inNewFiles": 0,
+      "inExistingFiles": 78,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "2bd8697",
+      "date": "2026-11-22",
+      "state": "merged",
+      "tech": ["javascript", "zod"],
+      "inNewFiles": 0,
+      "inExistingFiles": 24,
+      "deleted": 108
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "be4a9cc",
+      "date": "2026-11-22",
+      "state": "merged",
+      "tech": ["mongodb", "javascript"],
+      "inNewFiles": 0,
+      "inExistingFiles": 23,
+      "deleted": 31
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "67bcddf",
+      "date": "2026-11-25",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "css", "react", "express", "jest"],
+      "inNewFiles": 536,
+      "inExistingFiles": 613,
+      "deleted": 59
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "853faa3",
+      "date": "2026-11-25",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "css", "react", "express", "jest", "keycloak"],
+      "inNewFiles": 1095,
+      "inExistingFiles": 257,
+      "deleted": 58
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "1490eea",
+      "date": "2026-11-25",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "css", "react", "express", "zod", "jest", "keycloak"],
+      "inNewFiles": 79,
+      "inExistingFiles": 501,
+      "deleted": 163
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "3c88e01",
+      "date": "2026-11-25",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "css", "react", "express", "zod", "jest", "keycloak"],
+      "inNewFiles": 636,
+      "inExistingFiles": 498,
+      "deleted": 342
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "560b7b5",
+      "date": "2026-11-25",
+      "state": "merged",
+      "tech": ["javascript", "css", "react", "express", "zod", "jest", "keycloak"],
+      "inNewFiles": 413,
+      "inExistingFiles": 1992,
+      "deleted": 804
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "61d486b",
+      "date": "2026-11-26",
+      "state": "merged",
+      "tech": ["javascript", "react", "express"],
+      "inNewFiles": 0,
+      "inExistingFiles": 23,
+      "deleted": 3
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "1098f47",
+      "date": "2026-11-26",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "jest", "keycloak"],
+      "inNewFiles": 48,
+      "inExistingFiles": 33,
+      "deleted": 6
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "e576c9a",
+      "date": "2026-11-26",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 22,
+      "deleted": 4
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "d38b48a",
+      "date": "2026-11-26",
+      "state": "merged",
+      "tech": ["javascript", "react", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 17,
+      "deleted": 16
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "6c373d9",
+      "date": "2026-11-26",
+      "state": "merged",
+      "tech": ["keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "a5d3c9e",
+      "date": "2026-12-01",
+      "state": "merged",
+      "tech": ["postgresql", "graphql", "java", "spring", "junit", "mockito"],
+      "inNewFiles": 972,
+      "inExistingFiles": 82,
+      "deleted": 131
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "d4b9e0f",
+      "date": "2026-12-02",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 66,
+      "deleted": 30
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "2f6b79b",
+      "date": "2026-12-02",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 35,
+      "deleted": 20
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "5b391dc",
+      "date": "2026-12-02",
+      "state": "merged",
+      "tech": ["html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 5,
+      "deleted": 5
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "f47ca7c",
+      "date": "2026-12-02",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 1,
+      "deleted": 4
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "f319f76",
+      "date": "2026-12-02",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 80,
+      "deleted": 193
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "7550208",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 2,
+      "deleted": 2
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "e736173",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 3,
+      "deleted": 5
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "f532d10",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["javascript", "html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 38,
+      "deleted": 19
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "756b030",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 3,
+      "deleted": 1
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "3755d9b",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 20,
+      "deleted": 14
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "9e99562",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 5,
+      "deleted": 1
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "6938269",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 39,
+      "deleted": 5
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "3f3827b",
+      "date": "2026-12-03",
+      "state": "merged",
+      "tech": ["html"],
+      "inNewFiles": 0,
+      "inExistingFiles": 6,
+      "deleted": 6
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "41b993d",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "react", "zod", "jest", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 47,
+      "deleted": 196
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "0ce8c9a",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "express", "zod", "jest", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 422,
+      "deleted": 213
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "5be4eed",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["javascript", "react", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 35,
+      "deleted": 3
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "66aaf25",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "jest", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 954,
+      "deleted": 288
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "b4eb789",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "jest", "keycloak"],
+      "inNewFiles": 109,
+      "inExistingFiles": 67,
+      "deleted": 23
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "924b733",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript"],
+      "inNewFiles": 0,
+      "inExistingFiles": 776,
+      "deleted": 185
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "7586731",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 2,
+      "deleted": 1
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "e5b54f3",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["javascript", "css", "react"],
+      "inNewFiles": 0,
+      "inExistingFiles": 20,
+      "deleted": 11
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "24da753",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "css", "docker", "keycloak"],
+      "inNewFiles": 214,
+      "inExistingFiles": 17,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "6e0daa7",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "react", "keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 60,
+      "deleted": 11
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "c29f506",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 38,
+      "deleted": 27
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "cf66e7d",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "css", "react", "express", "zod", "jest", "keycloak"],
+      "inNewFiles": 377,
+      "inExistingFiles": 218,
+      "deleted": 40
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "d1a1e61",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["javascript", "css", "react"],
+      "inNewFiles": 0,
+      "inExistingFiles": 38,
+      "deleted": 40
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "d5e8f48",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "react"],
+      "inNewFiles": 228,
+      "inExistingFiles": 276,
+      "deleted": 828
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "f960748",
+      "date": "2026-12-10",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "keycloak"],
+      "inNewFiles": 119,
+      "inExistingFiles": 13,
+      "deleted": 3
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "8094dc2",
+      "date": "2026-12-11",
+      "state": "merged",
+      "tech": [
+        "mongodb",
+        "javascript",
+        "html",
+        "css",
+        "react",
+        "zod",
+        "jest",
+        "docker",
+        "keycloak"
+      ],
+      "inNewFiles": 207,
+      "inExistingFiles": 703,
+      "deleted": 1067
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "95b501d",
+      "date": "2026-12-11",
+      "state": "merged",
+      "tech": [],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "3243d3d",
+      "date": "2026-12-11",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "react", "express", "jest", "keycloak"],
+      "inNewFiles": 28,
+      "inExistingFiles": 151,
+      "deleted": 180
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "7fb2bdc",
+      "date": "2026-12-12",
+      "state": "merged",
+      "tech": [
+        "graphql",
+        "java",
+        "javascript",
+        "html",
+        "css",
+        "spring",
+        "thymeleaf",
+        "htmx",
+        "junit",
+        "mockito",
+        "keycloak"
+      ],
+      "inNewFiles": 324,
+      "inExistingFiles": 2685,
+      "deleted": 1284
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "a32fea4",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 12,
+      "deleted": 1
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "8d73f20",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": [
+        "java",
+        "html",
+        "css",
+        "spring",
+        "thymeleaf",
+        "htmx",
+        "junit",
+        "mockito",
+        "keycloak"
+      ],
+      "inNewFiles": 98,
+      "inExistingFiles": 644,
+      "deleted": 307
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "4915f71",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": [
+        "graphql",
+        "java",
+        "html",
+        "css",
+        "spring",
+        "thymeleaf",
+        "htmx",
+        "junit",
+        "mockito",
+        "keycloak"
+      ],
+      "inNewFiles": 0,
+      "inExistingFiles": 824,
+      "deleted": 336
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "15b696a",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": [
+        "graphql",
+        "java",
+        "javascript",
+        "html",
+        "css",
+        "spring",
+        "thymeleaf",
+        "htmx",
+        "junit",
+        "mockito"
+      ],
+      "inNewFiles": 0,
+      "inExistingFiles": 1877,
+      "deleted": 1365
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "54b5200",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": [
+        "graphql",
+        "java",
+        "javascript",
+        "html",
+        "css",
+        "spring",
+        "thymeleaf",
+        "htmx",
+        "junit",
+        "mockito",
+        "keycloak"
+      ],
+      "inNewFiles": 451,
+      "inExistingFiles": 850,
+      "deleted": 201
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "0029f85",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": [
+        "java",
+        "javascript",
+        "html",
+        "css",
+        "spring",
+        "thymeleaf",
+        "htmx",
+        "junit",
+        "mockito",
+        "keycloak"
+      ],
+      "inNewFiles": 163,
+      "inExistingFiles": 1199,
+      "deleted": 649
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "89bb28f",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "e4233d2",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "be755ad",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "6605c73",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["typescript", "react"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "114ad9d",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["css"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "0471ba1",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["typescript", "css", "react"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "5683689",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["typescript", "react"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "f770769",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["typescript"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "25ca6e9",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["typescript"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "32089de",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "31eeb2d",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "e356c19",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["javascript", "typescript", "css", "react"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "2a17c30",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "de5859b",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["typescript", "react"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "d54f5bc",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "735b7ba",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["python"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "c411077",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "7783c57",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["python"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "7244a1f",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "7853c8f",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["python", "actions"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "bc8d7a7",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "653ce55",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["python"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "61ead58",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["python", "actions"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "8486818",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "10e4928",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["python", "actions"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "f1c90aa",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "3a8c6ca",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "31fb052",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "e8f8951",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["actions"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "a6d7944",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/StudIA-SSOO",
+      "sha": "2586640",
+      "date": "2026-12-13",
+      "state": "merged",
+      "tech": ["javascript", "typescript", "html", "css", "python", "react"]
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "7b4a4f2",
+      "date": "2026-12-20",
+      "state": "open",
+      "tech": ["html", "css", "thymeleaf", "htmx"],
+      "inNewFiles": 0,
+      "inExistingFiles": 65,
+      "deleted": 29
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "sha": "ad1875b",
+      "date": "2026-12-20",
+      "state": "open",
+      "tech": ["postgresql", "minio", "java", "spring", "junit", "mockito", "testcontainers"],
+      "inNewFiles": 332,
+      "inExistingFiles": 461,
+      "deleted": 8
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/automation-MicSwitcher",
+      "sha": "7766518",
+      "date": "2026-12-20",
+      "state": "merged",
+      "tech": ["swift"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/automation-MicSwitcher",
+      "sha": "850c50d",
+      "date": "2026-12-20",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane",
+      "sha": "af855d1",
+      "date": "2026-12-21",
+      "state": "merged",
+      "tech": []
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "sha": "8529757",
+      "date": "2026-12-24",
+      "state": "open",
+      "tech": ["javascript", "css", "jest"],
+      "inNewFiles": 4229,
+      "inExistingFiles": 457,
+      "deleted": 364
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "sha": "9d67195",
+      "date": "2026-12-24",
+      "state": "open",
+      "tech": ["javascript", "css", "jest"],
+      "inNewFiles": 1665,
+      "inExistingFiles": 45,
+      "deleted": 39
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "sha": "262c232",
+      "date": "2026-12-24",
+      "state": "open",
+      "tech": ["javascript", "css"],
+      "inNewFiles": 1190,
+      "inExistingFiles": 35,
+      "deleted": 35
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "sha": "c829225",
+      "date": "2026-12-24",
+      "state": "open",
+      "tech": ["javascript", "css", "jest"],
+      "inNewFiles": 606,
+      "inExistingFiles": 193,
+      "deleted": 432
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "326789e",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "zod", "jest", "keycloak"],
+      "inNewFiles": 21,
+      "inExistingFiles": 100,
+      "deleted": 196
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "3152f44",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "express"],
+      "inNewFiles": 0,
+      "inExistingFiles": 5,
+      "deleted": 7
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "22cf6b3",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["javascript", "jest", "keycloak"],
+      "inNewFiles": 41,
+      "inExistingFiles": 13,
+      "deleted": 12
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "af9bf79",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["actions"],
+      "inNewFiles": 55,
+      "inExistingFiles": 0,
+      "deleted": 0
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "059176d",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["javascript", "react"],
+      "inNewFiles": 0,
+      "inExistingFiles": 9,
+      "deleted": 2
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "22c3c2c",
+      "date": "2026-12-26",
+      "state": "open",
+      "tech": ["javascript", "playwright", "actions"],
+      "inNewFiles": 304,
+      "inExistingFiles": 5,
+      "deleted": 0
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "sha": "17a166a",
+      "date": "2026-12-26",
+      "state": "open",
+      "tech": ["javascript", "html", "css"],
+      "inNewFiles": 0,
+      "inExistingFiles": 17,
+      "deleted": 9
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/sofiadeane.github.io",
+      "sha": "82a0f77",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["javascript", "typescript", "css", "playwright", "actions"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/donatrack-demo",
+      "sha": "e9a96c2",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "python", "htmx", "actions"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/donatrack-demo",
+      "sha": "37e150d",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "python", "actions"]
+    },
+    {
+      "project": "otros",
+      "repo": "sofiadeane/codigo-a-voluntad-demo",
+      "sha": "58c5fc6",
+      "date": "2026-12-26",
+      "state": "merged",
+      "tech": ["javascript", "html", "css", "react", "keycloak", "actions"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "56737be",
+      "date": "2026-12-27",
+      "state": "merged",
+      "tech": ["mongodb", "javascript", "express", "zod", "jest", "keycloak"],
+      "inNewFiles": 134,
+      "inExistingFiles": 215,
+      "deleted": 132
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "sofiadeane/Tp-dds-CodigoAVoluntad",
+      "sha": "6c94242",
+      "date": "2026-12-27",
+      "state": "merged",
+      "tech": ["keycloak"],
+      "inNewFiles": 0,
+      "inExistingFiles": 0,
+      "deleted": 0
+    }
+  ],
+  "pullRequests": [
+    {
+      "project": "otros",
+      "repo": "tsorren/dds-tp-carrito-de-compras",
+      "number": 9,
+      "state": "merged",
+      "date": "2026-04-23",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 18,
+      "state": "merged",
+      "date": "2026-05-08",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 574,
+      "state": "merged",
+      "date": "2026-06-17",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 635,
+      "state": "merged",
+      "date": "2026-06-29",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 641,
+      "state": "merged",
+      "date": "2026-06-29",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 683,
+      "state": "merged",
+      "date": "2026-07-02",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 684,
+      "state": "merged",
+      "date": "2026-07-07",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 1,
+      "state": "merged",
+      "date": "2026-07-14",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 2,
+      "state": "merged",
+      "date": "2026-07-14",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 3,
+      "state": "merged",
+      "date": "2026-07-15",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 8,
+      "state": "merged",
+      "date": "2026-07-15",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 9,
+      "state": "merged",
+      "date": "2026-07-23",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 10,
+      "state": "merged",
+      "date": "2026-07-23",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 11,
+      "state": "merged",
+      "date": "2026-07-29",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 12,
+      "state": "merged",
+      "date": "2026-07-29",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "am2",
+      "repo": "sofiadeane/AM2-ApuntesInteractivos",
+      "number": 13,
+      "state": "merged",
+      "date": "2026-07-29",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 765,
+      "state": "merged",
+      "date": "2026-08-24",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 777,
+      "state": "merged",
+      "date": "2026-08-26",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 778,
+      "state": "merged",
+      "date": "2026-08-26",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 779,
+      "state": "merged",
+      "date": "2026-08-26",
+      "reviewed": true,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 872,
+      "state": "merged",
+      "date": "2026-09-08",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 25,
+      "state": "merged",
+      "date": "2026-09-09",
+      "reviewed": true,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 26,
+      "state": "merged",
+      "date": "2026-09-09",
+      "reviewed": true,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 30,
+      "state": "merged",
+      "date": "2026-09-09",
+      "reviewed": true,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 40,
+      "state": "merged",
+      "date": "2026-10-03",
+      "reviewed": true,
+      "checked": false
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 908,
+      "state": "merged",
+      "date": "2026-10-29",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 959,
+      "state": "merged",
+      "date": "2026-11-10",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 979,
+      "state": "merged",
+      "date": "2026-11-12",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 61,
+      "state": "merged",
+      "date": "2026-11-23",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 62,
+      "state": "merged",
+      "date": "2026-11-23",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 65,
+      "state": "merged",
+      "date": "2026-11-26",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 66,
+      "state": "merged",
+      "date": "2026-11-26",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 1022,
+      "state": "merged",
+      "date": "2026-12-01",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 67,
+      "state": "merged",
+      "date": "2026-12-10",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 70,
+      "state": "merged",
+      "date": "2026-12-11",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "number": 71,
+      "state": "merged",
+      "date": "2026-12-11",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 1050,
+      "state": "open",
+      "date": "2026-12-20",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "number": 1051,
+      "state": "open",
+      "date": "2026-12-20",
+      "reviewed": false,
+      "checked": true
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "number": 122,
+      "state": "open",
+      "date": "2026-12-25",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "number": 123,
+      "state": "open",
+      "date": "2026-12-25",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "number": 124,
+      "state": "open",
+      "date": "2026-12-25",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "utn-ba-helper",
+      "repo": "pablomatiasgomez/utn.ba-helper",
+      "number": 125,
+      "state": "open",
+      "date": "2026-12-25",
+      "reviewed": false,
+      "checked": false
+    },
+    {
+      "project": "red-por-la-infancia",
+      "repo": "sofiadeane/redesign-Red-por-la-Infancia",
+      "number": 2,
+      "state": "open",
+      "date": "2026-12-26",
+      "reviewed": false,
+      "checked": true
+    }
+  ],
+  "reviews": [
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 584,
+      "date": "2026-06-16"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 723,
+      "date": "2026-08-19"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 759,
+      "date": "2026-08-24"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 771,
+      "date": "2026-08-25"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 772,
+      "date": "2026-08-25"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 770,
+      "date": "2026-08-25"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "pull": 13,
+      "date": "2026-09-09"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 891,
+      "date": "2026-10-09"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "repo": "FMartineezz/Tp-dds-CodigoAVoluntad",
+      "pull": 43,
+      "date": "2026-10-14"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 1042,
+      "date": "2026-12-13"
+    },
+    {
+      "project": "donatrack",
+      "repo": "tsorren/DonaTrack-TP-DDS",
+      "pull": 1041,
+      "date": "2026-12-13"
+    }
+  ],
+  "standards": [
+    {
+      "project": "donatrack",
+      "tests": "https://github.com/tsorren/DonaTrack-TP-DDS/tree/HEAD/api-gateway/src/test",
+      "automation": "https://github.com/tsorren/DonaTrack-TP-DDS/tree/HEAD/.github/workflows",
+      "review": "https://github.com/tsorren/DonaTrack-TP-DDS/pull/779",
+      "docs": "https://github.com/tsorren/DonaTrack-TP-DDS/tree/HEAD/Readme.md"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "tests": "https://github.com/sofiadeane/Tp-dds-CodigoAVoluntad/tree/HEAD/packages/backend/test",
+      "automation": "https://github.com/sofiadeane/Tp-dds-CodigoAVoluntad/tree/HEAD/.github/workflows",
+      "review": "https://github.com/FMartineezz/Tp-dds-CodigoAVoluntad/pull/40",
+      "docs": "https://github.com/sofiadeane/Tp-dds-CodigoAVoluntad/tree/HEAD/README.md"
+    },
+    {
+      "project": "red-por-la-infancia",
+      "tests": null,
+      "automation": "https://github.com/sofiadeane/redesign-Red-por-la-Infancia/pull/2/checks",
+      "review": null,
+      "docs": "https://github.com/sofiadeane/redesign-Red-por-la-Infancia/tree/HEAD/README.md"
+    },
+    {
+      "project": "am2",
+      "tests": null,
+      "automation": "https://github.com/sofiadeane/AM2-ApuntesInteractivos/pull/13/checks",
+      "review": null,
+      "docs": null
+    },
+    {
+      "project": "utn-ba-helper",
+      "tests": "https://github.com/pablomatiasgomez/utn.ba-helper/tree/HEAD/src/ApiConnector.test.js",
+      "automation": "https://github.com/pablomatiasgomez/utn.ba-helper/tree/HEAD/.github/workflows",
+      "review": null,
+      "docs": "https://github.com/pablomatiasgomez/utn.ba-helper/tree/HEAD/README.md"
+    }
+  ]
+}

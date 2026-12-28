@@ -1,0 +1,1580 @@
+{
+  "changes": [
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Actualización de la documentación de la API y del diagrama de clases",
+      "pull": 25,
+      "commits": ["e5c3a1a", "51ba695", "c93f3d3"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "El servidor vuelve a arrancar y avisa cada error con el código y mensaje que corresponde",
+      "pull": 26,
+      "commits": ["445469b"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Ya se pueden registrar y consultar colaboraciones: estaban programadas pero desconectadas",
+      "pull": 26,
+      "commits": ["445469b"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Segunda dirección en la API para finalizar un proyecto y dirección del recurso al crear",
+      "pull": 26,
+      "commits": ["445469b"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Se puede consultar si el servidor está funcionando y hace cuánto está encendido",
+      "pull": 30,
+      "commits": ["87dc9ae"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Se deja de guardar en el repositorio la configuración personal del editor",
+      "pull": 30,
+      "commits": ["9305d2a"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Al crear un proyecto ya no se acepta un tipo de compromiso o modalidad que no exista",
+      "pull": 40,
+      "commits": ["66e0766"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Reorganización de cómo se conectan las partes del backend y validaciones reescritas con zod",
+      "pull": 40,
+      "commits": ["c6aa983", "66e0766", "2c295c0"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Agregar un perfil a un proyecto ya no falla, y el alta de habilidades responde bien",
+      "commits": ["3fec808"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Primera suite de pruebas automáticas del backend: reglas de negocio y modelos",
+      "commits": ["fd7e763"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Documentación de la entrega 2 y envío de mails configurable desde un solo lugar",
+      "commits": ["6ab4281", "3fec808"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Editar un perfil de un proyecto sin tocar sus habilidades ya no las borra",
+      "pull": 61,
+      "commits": ["926c213", "eeb9300"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas rehechas: cada servicio por separado y la API completa con pedidos reales",
+      "pull": 61,
+      "commits": ["297d56a", "1ab43a5"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "El armado del servidor se separó del arranque para poder probarlo",
+      "pull": 61,
+      "commits": ["297d56a"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se puede activar un modo de colores para personas con daltonismo",
+      "commits": ["ff966cf"],
+      "note": "Después se reemplazó por ayudas que se eligen una por una"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "modified",
+      "text": "Los listados y las búsquedas de proyectos, colaboradoras y colectivos vienen por páginas",
+      "pull": 62,
+      "commits": ["04c6639"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas de la paginación y ajuste de las que usaban los listados",
+      "pull": 62,
+      "commits": ["04c6639"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se puede ver una portada con cifras reales y las páginas informativas",
+      "commits": ["a7a4e04", "ff966cf"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se pueden recorrer proyectos, ver su detalle y pedir los que encajan con las propias habilidades",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se pueden recorrer colectivos y ver sus proyectos y valoraciones",
+      "commits": ["a7a4e04", "2abec0f"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se puede crear una cuenta de colaboradora o de organización desde la web",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Una colaboradora puede postularse a un proyecto y seguir el estado de cada postulación",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se puede ver quién colabora en cada proyecto, dar de baja una colaboración y valorarla",
+      "commits": ["a7a4e04", "2abec0f"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Una organización puede publicar, editar y finalizar proyectos, con los perfiles que busca",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Una organización puede aceptar o rechazar las postulaciones que recibe",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Una organización puede buscar colaboradoras que encajen con lo que necesita",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Una organización y una colaboradora pueden mandarse mensajes",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Cada cuenta puede editar su perfil",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Cada cuenta tiene un panel de inicio con sus cifras, novedades y notificaciones",
+      "commits": ["a7a4e04"],
+      "note": "Hice la pantalla y la conecté; la mayor parte del servicio ya la había hecho el equipo"
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "modified",
+      "text": "Los proyectos sugeridos ya no incluyen búsquedas cerradas o vencidas",
+      "commits": ["2abec0f"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Dar de baja un colectivo o una colaboradora ahora funciona",
+      "commits": ["7b9278e", "2abec0f"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Se rechazan postulaciones repetidas y datos inválidos con un error claro",
+      "commits": ["8dbcee1", "2abec0f", "4cf8003"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas de los endpoints nuevos y de la pantalla de postulaciones",
+      "commits": ["4cf8003", "2abec0f", "e99f5c6"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Maqueta inicial, documentación del código, consultas más livianas y despliegue",
+      "commits": [
+        "2bd8697",
+        "ff966cf",
+        "7b9278e",
+        "4cf8003",
+        "eaed60a",
+        "947f9e1",
+        "be4a9cc",
+        "0e25921",
+        "41ce1c7",
+        "0820a41",
+        "b6cd637"
+      ]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se puede reportar un problema o una sugerencia sin tener cuenta",
+      "pull": 65,
+      "commits": ["3c88e01"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Un colectivo puede ver los contactos privados de una colaboradora solo si trabajan juntos",
+      "pull": 65,
+      "commits": ["1490eea"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "modified",
+      "text": "Los listados de proyectos y colaboradoras ahora se pueden buscar y filtrar",
+      "pull": 65,
+      "commits": ["560b7b5"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "modified",
+      "text": "El perfil suma sitio web y las habilidades se eligen con un buscador",
+      "pull": 65,
+      "commits": ["1490eea", "560b7b5"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Denunciar a un colectivo desde la web ahora funciona y avisa si ya lo denunciaste",
+      "pull": 65,
+      "commits": ["3c88e01"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Al ingresar con otro tipo de cuenta ya no se termina en «No tenés permiso»",
+      "pull": 65,
+      "commits": ["3c88e01"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "La carga de datos de ejemplo vuelve a andar después de sumar el inicio de sesión",
+      "pull": 66,
+      "commits": ["e576c9a"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Las pruebas del backend vuelven a andar con el inicio de sesión; casos nuevos sin permiso",
+      "pull": 66,
+      "commits": ["1098f47"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Comentarios en el código y limpieza de documentos tras unir ramas",
+      "pull": 66,
+      "commits": ["61d486b"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "El equipo administrador puede revisar denuncias y problemas, y dar de baja cuentas",
+      "pull": 65,
+      "commits": ["853faa3", "67bcddf"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "created",
+      "text": "Se puede subir, cambiar y quitar la foto de perfil o el logo",
+      "pull": 65,
+      "commits": ["67bcddf", "1490eea"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "visual",
+      "text": "Rediseño de portada, mensajes, detalle de proyecto, perfiles, paneles y formularios",
+      "pull": 65,
+      "commits": ["560b7b5", "3c88e01", "67bcddf"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas de filtros, problemas reportados, contactos, fotos, bajas y denuncias",
+      "pull": 65,
+      "commits": ["560b7b5", "3c88e01", "1490eea", "67bcddf", "853faa3", "d38b48a"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Más datos de ejemplo, nombres de estilos más claros, documentación y dependencias",
+      "pull": 65,
+      "commits": ["560b7b5", "6c373d9"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "modified",
+      "text": "Cargar logros, denunciar y valorar ahora exige iniciar sesión con la cuenta que corresponde",
+      "pull": 70,
+      "commits": ["0ce8c9a"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Ya no se puede dar de baja una colaboración ajena ni editar o borrar el perfil de otra persona",
+      "pull": 70,
+      "commits": ["924b733", "66aaf25"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas con inicio de sesión real de prueba y casos de permisos por tipo de cuenta",
+      "pull": 70,
+      "commits": ["b4eb789", "66aaf25", "924b733", "5be4eed", "0ce8c9a"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Mensajes y postulaciones dejan de pedir datos que el servidor ya sacaba de la sesión",
+      "pull": 70,
+      "commits": ["41b993d"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "modified",
+      "text": "Las ayudas visuales se eligen una por una, suman texto grande y se guardan en la cuenta",
+      "pull": 67,
+      "commits": ["d5e8f48", "d1a1e61", "cf66e7d"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas de las opciones de accesibilidad y de su guardado",
+      "pull": 67,
+      "commits": ["d5e8f48", "cf66e7d", "d1a1e61"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Arreglo de la carga de datos de ejemplo y cuentas de prueba para trabajar en local",
+      "pull": 67,
+      "commits": ["f960748"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "visual",
+      "text": "Gráficos más altos y centrados, pantalla de carga con la marca y tablas más prolijas",
+      "pull": 71,
+      "commits": ["c29f506", "6e0daa7", "e5b54f3", "7586731"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Tema con la marca para la pantalla de ingreso y servicio de ingreso en local",
+      "pull": 71,
+      "commits": ["24da753"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "modified",
+      "text": "El servidor recorta y achica las fotos (hasta 10 MB) y se ven también en los mensajes",
+      "commits": ["3243d3d"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Al ingresar se vuelve a la pantalla que se había pedido, y se puede reintentar si falla",
+      "commits": ["8094dc2"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "visual",
+      "text": "Mientras se confirma la sesión se ve el esqueleto de la página",
+      "commits": ["8094dc2", "ed84bde"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas de la compresión de fotos",
+      "commits": ["3243d3d"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Orden del código del front, nombres más claros, comentarios y documentación",
+      "commits": ["8094dc2", "ed84bde", "95b501d"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "Levantar todo el sistema en la computadora con un solo comando",
+      "commits": ["8094dc2"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Primer modelo de bienes, categorías y stock, todavía sin uso desde ninguna pantalla o servicio",
+      "pull": 18,
+      "commits": ["f7c9de2", "44971b2"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Base del cálculo que propone a qué necesidad asignar cada donación",
+      "commits": ["f64ddc2", "3ddf4e9"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de los dos criterios de asignación, las propuestas, el stock y la comparación de textos",
+      "pull": 574,
+      "commits": ["0047d22", "ef55410"]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "El sistema propone qué donación asignar a cada necesidad, y cada propuesta se aprueba o rechaza",
+      "pull": 574,
+      "commits": ["0b6958b", "65f6fc4", "98ea720"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Tarea nocturna de asignación aún sin activar, controles de datos vacíos y orden del código",
+      "pull": 574,
+      "commits": ["0047d22", "937621b", "65f6fc4"]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "Se puede registrar una donación con su donante, sus bienes y el depósito que la recibe",
+      "commits": ["60558f0", "9293d17"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "La asignación ahora lee las donaciones cargadas, y su dirección dejó de estar duplicada",
+      "commits": ["6e8e2b7"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de la carga de donaciones: controlador, servicio, guardado y conversión de datos",
+      "commits": ["9293d17"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Servicios y repositorios reordenados en carpetas",
+      "commits": ["2f75414", "7decf43"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas con los servicios levantados juntos, sumadas al control automático del repositorio",
+      "commits": ["2ecb5be"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Configuración para levantar los servicios juntos con un solo comando",
+      "commits": ["2ecb5be"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "La asignación suma las necesidades recurrentes de un segundo listado y detalla más su registro",
+      "pull": 635,
+      "commits": ["3ba75c7"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Un solo listado de necesidades para todo el servicio y repositorios con nombres parejos",
+      "pull": 641,
+      "commits": ["deca4aa", "5131085"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de la renovación de necesidades y de la asignación adaptadas al listado único",
+      "pull": 641,
+      "commits": ["deca4aa", "5131085"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Interfaces para los controladores de asignación y propuestas",
+      "pull": 683,
+      "commits": ["faf6bdb"]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "Al aprobar una propuesta, el sistema le avisa a logística para que registre la entrega",
+      "pull": 683,
+      "commits": ["7249329", "bf865d9"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Ahora también se consultan las donaciones, todas las entidades y una necesidad puntual",
+      "pull": 683,
+      "commits": ["faf6bdb", "7249329", "9ef5599"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas del aviso a logística y de las consultas nuevas",
+      "pull": 683,
+      "commits": ["7249329", "faf6bdb", "9ef5599"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de la asignación manual, incluido el caso de una necesidad que no existe",
+      "pull": 684,
+      "commits": ["fe34e14", "5c28cdb"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "Marcar a mano una donación como asignada ahora guarda a qué necesidad va",
+      "pull": 684,
+      "commits": ["fe34e14", "e098f6e"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Una prueba de inactividad de donantes dejó de fallar con el paso de los días",
+      "commits": ["3b5dd34"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Se quitó el cliente simulado del proveedor externo de rutas y su configuración",
+      "commits": ["92a7b6c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Cambio de nombre de los servicios de asignación y propuestas",
+      "commits": ["249251f"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "La regla que detecta personas duplicadas pasó a la clase Persona, con el mismo resultado",
+      "pull": 765,
+      "commits": ["8fe3c2e"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de la detección de personas duplicadas",
+      "pull": 765,
+      "commits": ["8fe3c2e"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "Si falla otro servicio, la respuesta ya no muestra sus detalles internos",
+      "commits": ["459ea7e"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas del manejo de errores y del reconocimiento de bienes con datos vacíos",
+      "commits": ["2e5431e", "12d893b"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Cambio de nombre de los servicios de asignación y propuestas, y un dato repetido en el registro",
+      "commits": ["838512f", "0668d03", "9bfda4c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Limpieza de importaciones en pruebas y comentarios de pendientes",
+      "pull": 777,
+      "commits": ["5715147", "773086e", "fe8166d"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "El sistema ya no acepta marcar una donación como asignada sin indicar para qué necesidad es",
+      "pull": 778,
+      "commits": ["c965019", "167d8a5"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "Procesar una donación ya no puede cortarse con un error al emitir sus avisos internos",
+      "pull": 778,
+      "commits": ["c965019"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de las dos correcciones",
+      "pull": 778,
+      "commits": ["c965019"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Clases de asignación y comparación de textos separadas del framework, sin cambiar qué hacen",
+      "pull": 779,
+      "commits": ["4af0bda"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Notificaciones ahora rechaza avisos incompletos o con fecha futura y dice qué falta",
+      "commits": ["654339d"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "Un contacto sin indicar si es el principal ya no hace fallar el envío del aviso",
+      "commits": ["b58f777", "3058538"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Casos de prueba para notificaciones, sus cambios de estado y los medios de contacto",
+      "commits": ["3c48e61", "87b6ac0"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Reorganización del código de notificaciones, limpieza y documentación",
+      "commits": [
+        "ef61c34",
+        "becded7",
+        "6c827f3",
+        "0990fdc",
+        "052fc4d",
+        "12c831f",
+        "fef6775",
+        "c878b42"
+      ]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "Cada día el sistema da por vencidas las donaciones con bienes vencidos y avisa a administración",
+      "commits": ["6fe7567"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "Al dar de baja a una persona ahora también se borran su correo y su teléfono",
+      "commits": ["6fe7567"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "La baja de una persona se comunica a notificaciones por el mismo camino que una actualización",
+      "commits": ["6fe7567"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de avisos de logística repetidos y de fallas al comunicarse con otros servicios",
+      "pull": 872,
+      "commits": ["f27fb75", "cc54755"],
+      "landed": false
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Cambios de estado separados en métodos, fechas en una sola zona horaria y listas protegidas",
+      "pull": 872,
+      "commits": ["db64f29", "c44c647", "9506bcf"],
+      "landed": false
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Donaciones avisa a los otros servicios por una cola de mensajes, ya no llamándolos directo",
+      "commits": ["99bbd32"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Protecciones ante datos vacíos, borrado de código sin uso y documentación",
+      "commits": ["9d80fab", "9d0b930", "304e9a0", "d253adb", "b8286e8"]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "El sistema pide cada entrega a un proveedor de logística y, si falla, reintenta o prueba con otro",
+      "commits": ["ff4d43b", "f5316d7", "e616645", "c4f9709", "1913205", "d82d576", "542c1c0"],
+      "note": "La hicimos en equipo: yo programé el pedido a proveedores y otra parte del equipo lo conectó"
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas del pedido a proveedores, también con la cola de mensajes real, y demo en Postman",
+      "commits": ["ff4d43b", "f5316d7", "1913205", "c4f9709"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Las pruebas entre servicios se pueden correr contra logística y la cola de mensajes en la nube",
+      "commits": ["325b81a"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "Al buscar donantes por medio de contacto ya no salen los dados de baja ni los anonimizados",
+      "commits": ["c007d1e"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "La importación de donantes ya no deja datos personales en los registros del servidor",
+      "commits": ["cc6fbcc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Ajuste menor de código y documentación de decisiones",
+      "commits": ["02472d3", "6dafe46", "8a6b29c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Donantes, entidades, donaciones y propuestas se guardan en base de datos y no se pierden",
+      "commits": ["1f19ae6", "fe7e29c", "dd60594", "05da659", "b22c776", "286b305"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "La importación reconoce mejor a donantes repetidos y no une personas con documentos distintos",
+      "commits": ["630aba1", "6f89044"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Ya no se puede borrar una categoría en uso ni cargar una donación sin descripción",
+      "commits": ["286b305", "fe7e29c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas del guardado de datos contra una base de datos real",
+      "commits": ["fe7e29c", "1f19ae6", "dd60594", "05da659", "b22c776"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Reorganización de necesidades y asignaciones, limpieza de código y documentación",
+      "commits": ["c42d847", "fc2512b", "0591c89", "70d2555"]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "Se pueden subir fotos de los bienes donados y verlas después con un enlace temporal",
+      "pull": 908,
+      "commits": ["d394f7b"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "El archivo de donantes ahora se sube y se revisa; antes se indicaba una ruta del servidor",
+      "pull": 908,
+      "commits": ["2308b54"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de subida de archivos y fotos con el almacenamiento y la base de datos reales",
+      "pull": 908,
+      "commits": ["18b86fa", "d394f7b", "2308b54", "cb1de1d"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Configuración del almacenamiento de archivos y documentación",
+      "pull": 908,
+      "commits": ["db3e9a4", "7dc3eb7", "cb1de1d", "e678952", "7ef22ba"]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "Quien administra tiene su propia bandeja de notificaciones",
+      "pull": 959,
+      "commits": ["129f0e7"],
+      "note": "Funcionaba con datos de ejemplo"
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Las pantallas para donar, que eran solo para empresas, ahora también existen para personas",
+      "pull": 959,
+      "commits": ["129f0e7"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "El registro avisa los errores en español, los resume y muestra en qué paso vas",
+      "pull": 959,
+      "commits": ["129f0e7"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "La lista pública de entidades muestra su misión, cuánto se cubrió y sus pedidos desplegables",
+      "pull": 959,
+      "commits": ["f39733a"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "El mapa público y el del seguimiento pasan de un dibujo fijo a un mapa real que se puede mover",
+      "pull": 959,
+      "commits": ["129f0e7", "67f9573"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Las listas de administración se pueden buscar, filtrar y ordenar",
+      "pull": 959,
+      "commits": ["129f0e7", "2356d49", "67f9573", "860ba38"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "En notificaciones se puede buscar, ordenar, agrupar y marcar varias como leídas o no leídas",
+      "pull": 959,
+      "commits": ["acfbfce", "fd43485"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Las misiones se recorren en una huerta donde cada planta se toca para ver su detalle",
+      "pull": 959,
+      "commits": ["129f0e7", "fd43485"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Camiones se separa por estado y muestra el viaje, la carga y el chofer de cada uno",
+      "pull": 959,
+      "commits": ["acfbfce"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Los filtros y paneles se actualizan sin recargar la página",
+      "pull": 959,
+      "commits": ["67f9573"]
+    },
+    {
+      "project": "donatrack",
+      "type": "visual",
+      "text": "Nuevo estilo de todo el sitio, con la huerta y las abejas, y pantallas rediseñadas",
+      "pull": 959,
+      "commits": ["35c3476", "51cfd34"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas que recorren las pantallas de la persona que dona",
+      "pull": 959,
+      "commits": ["fd43485"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Variantes de prueba de la mesa de asignaciones y documentación de la interfaz",
+      "pull": 959,
+      "commits": ["2356d49", "f39733a", "67f9573"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Quien dona ve la lista completa de entidades y a cuáles ya les donó",
+      "pull": 979,
+      "commits": ["574cd3c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "created",
+      "text": "Las pantallas muestran pistas de ayuda, que se cierran y no vuelven a aparecer",
+      "pull": 979,
+      "commits": ["5ea6a77"],
+      "note": "Funcionaba con datos de ejemplo"
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Los avisos de éxito se anuncian a lectores de pantalla y se aceptan más formatos de identificador",
+      "pull": 979,
+      "commits": ["13e84f5", "574cd3c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "visual",
+      "text": "Menús con íconos, menú de administración en el celular, abejas animadas y pantallas de carga",
+      "pull": 979,
+      "commits": ["8872f28", "5ea6a77", "08965cc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "El listado público de necesidades ahora sale siempre ordenado por descripción",
+      "pull": 1022,
+      "commits": ["019299c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de la nueva forma de leer entidades y necesidades",
+      "pull": 1022,
+      "commits": ["6772a3e", "019299c"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Entidades y necesidades públicas se leen con una sola consulta GraphQL en vez de dos pedidos",
+      "pull": 1022,
+      "commits": ["6772a3e", "d40b620", "a5d3c9e"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Las entregas confirmadas públicas se buscan y filtran por categoría, organización y fechas",
+      "commits": ["7fb2bdc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Organizaciones públicas: lista alfabética completa, por tipo y con el motivo de cada emergencia",
+      "commits": ["7fb2bdc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Los filtros más usados quedan a la vista y el resto en \"Más filtros\", con cuenta y limpiar",
+      "commits": ["7fb2bdc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "\"Cómo funciona\" se recorre paso a paso con un control deslizante",
+      "commits": ["7fb2bdc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "visual",
+      "text": "Tablas que se pliegan en el celular, tarjetas parejas, menú centrado y retoques de textos",
+      "commits": ["7fb2bdc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de los filtros, de las organizaciones y de las entregas públicas",
+      "commits": ["7fb2bdc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Documentación de la interfaz y configuración de ejemplo",
+      "commits": ["7fb2bdc"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "La organización ve sus necesidades por vencimiento, con lo que viene, y publica con vista previa",
+      "commits": ["0029f85"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Camiones muestra con datos reales el chofer, el viaje, la carga y cuáles esperan en el depósito",
+      "commits": ["54b5200", "15b696a", "8d73f20"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Desde Pendientes se resuelven conflictos, solicitudes y donaciones por vencer sin salir",
+      "commits": ["4915f71", "8d73f20"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "En la lista pública de organizaciones se ven las entregas confirmadas de cada una, con foto",
+      "commits": ["54b5200", "15b696a"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "Quien dona ve cuánto falta cubrir de cada necesidad, no solo cuánto se pide",
+      "commits": ["54b5200"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "Si un alta o un descarte es rechazado, se muestra el motivo en vez de una página de error",
+      "commits": ["8d73f20"]
+    },
+    {
+      "project": "donatrack",
+      "type": "fixed",
+      "text": "El sitio real deja de mostrar pantallas de ejemplo y completa datos que faltaban",
+      "commits": ["54b5200", "8d73f20"]
+    },
+    {
+      "project": "donatrack",
+      "type": "visual",
+      "text": "Inicios en tres columnas, misiones en pestañas, tarjetas nuevas y ventanas emergentes",
+      "commits": ["0029f85", "15b696a", "a32fea4"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de camiones, pendientes, necesidades, organizaciones y rechazos",
+      "commits": ["4915f71", "8d73f20"]
+    },
+    {
+      "project": "donatrack",
+      "type": "internal",
+      "text": "Documentación de los cambios y del catálogo de componentes",
+      "commits": ["4915f71"]
+    },
+    {
+      "project": "donatrack",
+      "type": "visual",
+      "text": "Las tarjetas de propuestas quedan alineadas y el motivo de descarte se abre sin otra caja adentro",
+      "pull": 1050,
+      "commits": ["7b4a4f2"]
+    },
+    {
+      "project": "donatrack",
+      "type": "modified",
+      "text": "La asignación automática no repite propuestas pendientes ni vuelve a ofrecer las descartadas",
+      "pull": 1051,
+      "commits": ["ad1875b"]
+    },
+    {
+      "project": "donatrack",
+      "type": "tests",
+      "text": "Pruebas de propuestas repetidas y de descartes vigentes",
+      "pull": 1051,
+      "commits": ["ad1875b"]
+    },
+    {
+      "project": "otros",
+      "type": "modified",
+      "text": "El total del carrito descuenta un 30 % si la persona es cliente preferencial",
+      "pull": 9,
+      "commits": ["e39739a"]
+    },
+    {
+      "project": "otros",
+      "type": "internal",
+      "text": "Tipos de datos, formato del README y archivos del editor ignorados",
+      "pull": 9,
+      "commits": ["e39739a"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "Se puede elegir una unidad y un tipo de ejercicio y ver los pasos y un ejemplo resuelto",
+      "commits": ["1d3b0cd", "da97f0f"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "Se puede repasar la teoría con tarjetas que corrigen cada respuesta y dan un resultado",
+      "commits": ["1d3b0cd"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Se pueden descargar los apuntes de cada unidad y abrir parciales viejos en PDF",
+      "commits": ["fa79662", "1d3b0cd"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Los exámenes en PDF llevan un título que describe cada uno para lectores de pantalla",
+      "pull": 1,
+      "commits": ["2f4b882"]
+    },
+    {
+      "project": "am2",
+      "type": "visual",
+      "text": "Los exámenes viejos pasan de visor dentro de la página a botones que abren el PDF",
+      "pull": 2,
+      "commits": ["429b7fc"]
+    },
+    {
+      "project": "am2",
+      "type": "modified",
+      "text": "Se suman las unidades 6 y 7 y el cuestionario de teoría del primer parcial",
+      "commits": ["c795160"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Las unidades y los parciales vuelven a cargar: la página los buscaba en carpetas equivocadas",
+      "commits": ["0554d2c"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "Se puede practicar con un cronómetro de examen que sigue visible al cambiar de sección",
+      "pull": 3,
+      "commits": ["d04ea8b"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "El avance y la racha de días quedan guardados en el navegador y se pueden exportar",
+      "pull": 3,
+      "commits": ["d04ea8b"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "Se pueden girar y explorar gráficos 3D en ejemplos de las unidades 9 y 10",
+      "pull": 3,
+      "commits": ["d04ea8b"]
+    },
+    {
+      "project": "am2",
+      "type": "modified",
+      "text": "Los cuestionarios guardan notas, dejan releer la pregunta y repasar solo lo pendiente",
+      "pull": 3,
+      "commits": ["d04ea8b"]
+    },
+    {
+      "project": "am2",
+      "type": "fixed",
+      "text": "Errores de contenido en unidades y preguntas, y fórmulas largas que se cortaban",
+      "pull": 3,
+      "commits": ["d04ea8b"]
+    },
+    {
+      "project": "am2",
+      "type": "visual",
+      "text": "Colores por unidad, tarjetas y centrado",
+      "pull": 3,
+      "commits": ["d04ea8b"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Configuración para ver el sitio en la computadora y versión de los estilos",
+      "pull": 3,
+      "commits": ["d04ea8b"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Se suben imágenes para la guía de gráficos 3D",
+      "pull": 8,
+      "commits": ["63121e7"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "Se puede proponer la solución de una ecuación y comprobar al instante si es correcta",
+      "commits": ["0f10ace"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "Se pueden mover gráficos en vivo para explorar curvas de nivel, Green, Stokes y Gauss",
+      "commits": ["5cfaafd", "0f10ace"]
+    },
+    {
+      "project": "am2",
+      "type": "fixed",
+      "text": "Se ven las imágenes de la guía de gráficos 3D y las fórmulas no se cortan a la mitad",
+      "commits": ["eb37143", "0f10ace"]
+    },
+    {
+      "project": "am2",
+      "type": "visual",
+      "text": "Ícono del sitio, colores con más contraste y barra lateral más prolija",
+      "commits": ["07d6948", "1af8a7e", "45f8dc9"]
+    },
+    {
+      "project": "am2",
+      "type": "created",
+      "text": "Se puede seguir una guía paso a paso para encontrar límites de integración",
+      "pull": 9,
+      "commits": ["13608b4", "1649e59"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Etiqueta del campo de respuesta de la unidad 1 para lectores de pantalla",
+      "pull": 9,
+      "commits": ["13608b4"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Control de integridad de las librerías externas",
+      "pull": 10,
+      "commits": ["1649e59"]
+    },
+    {
+      "project": "am2",
+      "type": "fixed",
+      "text": "El formulario de comentarios apunta a un formulario real en lugar de uno de ejemplo",
+      "pull": 11,
+      "commits": ["e9ab04f"]
+    },
+    {
+      "project": "am2",
+      "type": "fixed",
+      "text": "Las opciones de las preguntas de la guía se pueden elegir con el teclado",
+      "pull": 11,
+      "commits": ["e9ab04f"]
+    },
+    {
+      "project": "am2",
+      "type": "modified",
+      "text": "Los exploradores de Green, Stokes y Gauss muestran el cálculo paso a paso en vivo",
+      "pull": 12,
+      "commits": ["a4efacf"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Medición de visitas al sitio",
+      "pull": 13,
+      "commits": ["48d590d"]
+    },
+    {
+      "project": "am2",
+      "type": "internal",
+      "text": "Licencia, sitio separado en archivos, publicación automática y limpieza de código",
+      "commits": ["03c6989", "9388ae3", "c795160", "07d6948"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "internal",
+      "text": "Se puede recorrer el caso por etapas, con una barra que marca en cuál estás",
+      "commits": ["8730a96"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "created",
+      "text": "Se pueden abrir las capturas de los problemas por dispositivo y pasarlas en un visor",
+      "commits": ["8730a96"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "created",
+      "text": "Se pueden filtrar los problemas por categoría y las historias por prioridad y persona",
+      "commits": ["8730a96"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "created",
+      "text": "Se puede elegir un perfil de usuario y ver su ficha, su recorrido y sus hipótesis",
+      "commits": ["8730a96"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "created",
+      "text": "Se pueden comparar organizaciones: filtrarlas y ver la evidencia de cada criterio",
+      "commits": ["20b2bb3"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "modified",
+      "text": "La comparación pasa de 5 a 18 organizaciones y se puede filtrar por país",
+      "commits": ["ec0a63e"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "modified",
+      "text": "Cada perfil suma un mapa de empatía que se explora por partes",
+      "commits": ["0802368", "c21d5f1"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "created",
+      "text": "Se puede comparar la portada actual con la propuesta moviendo un control",
+      "commits": ["59ac2b0"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "internal",
+      "text": "Se puede escribir por correo, copiar la dirección o ir a LinkedIn desde el sitio",
+      "commits": ["59ac2b0"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "modified",
+      "text": "El caso se divide en un resumen corto y una página con el proceso completo",
+      "commits": ["59ac2b0"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "internal",
+      "text": "El sitio vuelve a publicarse: una carpeta privada enlazada cortaba la publicación",
+      "commits": ["f47ca7c"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "modified",
+      "text": "En el comparador se recorren las capturas completas y hay botones Hoy y Concepto",
+      "commits": ["6938269", "d4b9e0f"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "fixed",
+      "text": "Tabla que estiraba la página en el celular, títulos tapados por la barra y número cortado",
+      "commits": ["9e99562", "59ac2b0"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "visual",
+      "text": "Colores, tarjetas, barra superior y capturas nuevas del comparador",
+      "commits": [
+        "3f3827b",
+        "335d4f0",
+        "bffed55",
+        "f319f76",
+        "5b391dc",
+        "2f6b79b",
+        "3755d9b",
+        "756b030"
+      ]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "internal",
+      "text": "Textos y datos del caso: perfil internacional, entrevista, estado del proyecto y README",
+      "commits": [
+        "f532d10",
+        "23f6f02",
+        "6eb5a16",
+        "83da8b4",
+        "fef51b3",
+        "082b7e1",
+        "e736173",
+        "7550208"
+      ]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "modified",
+      "text": "Las correlativas se ven en cada materia y, al señalarlas, se resalta cuál es",
+      "pull": 122,
+      "commits": ["c829225"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "visual",
+      "text": "La tabla del plan usa tarjetas redondeadas, sin bordes, con siglas en lugar de códigos",
+      "pull": 122,
+      "commits": ["c829225"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "tests",
+      "text": "Pruebas de las correlativas en pantalla y de las siglas de materias",
+      "pull": 122,
+      "commits": ["c829225"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "internal",
+      "text": "Piezas de armado de pantalla separadas para poder reutilizarlas",
+      "pull": 122,
+      "commits": ["c829225"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "created",
+      "text": "Se puede ver qué pide el título intermedio o una certificación y cuánto falta",
+      "pull": 123,
+      "commits": ["262c232"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "tests",
+      "text": "Pruebas de los requisitos de títulos y de los controles nuevos",
+      "pull": 123,
+      "commits": ["262c232"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "internal",
+      "text": "Controles reutilizables: botón, selector, ícono y barra de herramientas",
+      "pull": 123,
+      "commits": ["262c232"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "created",
+      "text": "Se puede descargar el plan de estudios en PDF, imagen o planilla, con vista previa",
+      "pull": 124,
+      "commits": ["9d67195"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "tests",
+      "text": "Pruebas de la descarga del plan en cada formato",
+      "pull": 124,
+      "commits": ["9d67195"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "internal",
+      "text": "El cálculo del estado de cada materia pasa a un archivo propio",
+      "pull": 124,
+      "commits": ["9d67195"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "created",
+      "text": "Se puede planificar cuándo cursar cada materia, con avisos de correlativas y de atraso",
+      "pull": 125,
+      "commits": ["8529757"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "tests",
+      "text": "Pruebas del planificador, sus textos y el guardado en el navegador",
+      "pull": 125,
+      "commits": ["8529757"]
+    },
+    {
+      "project": "utn-ba-helper",
+      "type": "internal",
+      "text": "Política de privacidad actualizada y ajustes para guardar el plan por estudiante",
+      "pull": 125,
+      "commits": ["8529757"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "GitHub corre la revisión del código y las pruebas en cada cambio",
+      "commits": ["af9bf79"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "La revisión del código pasa sin errores: se quitaron dos reglas que no aplican a la versión de React",
+      "commits": ["059176d"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Prueba que rechaza una credencial firmada con otra clave",
+      "commits": ["22cf6b3"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "La revisión del código ahora mira todo el backend, y se sacó lo que no se usaba",
+      "commits": ["3152f44"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Un pedido con listas enormes ya no puede agotar la memoria del servidor",
+      "commits": ["326789e"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "fixed",
+      "text": "Un pedido mal armado recibe un error que dice qué dato falla, y ya no una falla del servidor",
+      "commits": ["56737be"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "tests",
+      "text": "Pruebas de datos inválidos en todas las rutas que reciben datos",
+      "commits": ["56737be"]
+    },
+    {
+      "project": "codigo-a-voluntad",
+      "type": "internal",
+      "text": "La librería que conecta el front con el servidor pasa a una versión sin fallas de seguridad",
+      "commits": ["6c94242"]
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "fixed",
+      "text": "Los textos se leen con más contraste y el foco del teclado ya no se pierde al avanzar",
+      "commits": ["17a166a"],
+      "pull": 2
+    },
+    {
+      "project": "red-por-la-infancia",
+      "type": "tests",
+      "text": "Pruebas automáticas de accesibilidad, anchos, enlaces y teclado en cada cambio",
+      "commits": ["22c3c2c"],
+      "pull": 2
+    }
+  ],
+  "reviewed": [
+    "8a5f42e",
+    "a2b1f38",
+    "2a933da",
+    "5eb8e6a",
+    "bf7543a",
+    "53267c6",
+    "320fe0b",
+    "a350462",
+    "765c664",
+    "70b3b45",
+    "65a636a",
+    "3f81eea",
+    "ed27067",
+    "f413004",
+    "15be286",
+    "a66aaab",
+    "d11282d",
+    "9320bcc",
+    "dc48ae0",
+    "467050b",
+    "33e6e6b",
+    "89fba03",
+    "a4ffbbd",
+    "4ea8a90"
+  ]
+}

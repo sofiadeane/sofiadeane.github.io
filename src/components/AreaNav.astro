@@ -1,0 +1,52 @@
+---
+// Los proyectos, todos o por área. Son enlaces: cada área es una página.
+import { areas } from "../data/areas";
+import { speak } from "../data/languages";
+import { projectsPage } from "../data/projects";
+import { skins, type SkinId } from "../data/skins";
+
+interface Props {
+  skin: SkinId;
+  page: string; // en cuál está
+}
+
+const { skin, page } = Astro.props;
+const { t, to } = speak(Astro.currentLocale);
+const links = [{ title: "Todos", path: projectsPage.path }, ...areas];
+---
+
+<nav class="area-nav" aria-label={t("Proyectos por área")}>
+  {links.map(({ title, path }) => (
+    <a href={to(skins[skin].path + path)} aria-current={path === page ? "page" : undefined}>
+      {t(title)}
+    </a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+
+  a {
+    display: grid;
+    min-height: 44px;
+    padding: 0 var(--space-m);
+    border: var(--line);
+    font: 700 var(--size-small) var(--font-label);
+    place-items: center;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  [aria-current] {
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+</style>

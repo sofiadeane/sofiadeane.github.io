@@ -4,6 +4,7 @@
 //   1. Se lee cada parte del SVG y se le da espesor, como una galletita.
 //   2. En cada cuadro, una onda recorre el cuerpo de la cabeza a la cola.
 import {
+  Box3,
   Color,
   DoubleSide,
   ExtrudeGeometry,
@@ -11,6 +12,7 @@ import {
   Group,
   Mesh,
   MeshBasicMaterial,
+  Vector3,
   type BufferGeometry,
 } from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
@@ -20,8 +22,26 @@ import { TessellateModifier } from "three/addons/modifiers/TessellateModifier.js
 export const WIDTH = 180.49;
 export const HEIGHT = 78.14;
 
-// Espesor de cada parte. La que va encima de otra es más gruesa, así sobresale.
-const THICKNESS: Record<string, number> = { s: 14, d: 16, tail: 10, m: 18, pattern: 21, eye: 18 };
+// Espesor de cada parte. La que va encima de otra es más gruesa, así sobresale. El ojo es
+// fino y queda hundido: si se corre mucho, lo tapa el borde de su hueco, como un párpado.
+const THICKNESS: Record<string, number> = { s: 14, d: 16, tail: 10, m: 18, pattern: 21, eye: 4 };
+
+// Puntos salientes del contorno, medidos desde el centro. Alcanzan para saber cuánto
+// lugar ocupa el pez al inclinarse, sin recorrer sus miles de puntos.
+const OUTLINE = [
+  [28, 38], // punta de arriba de la D
+  [70, 24], // frente
+  [90, -3], // nariz
+  [75, -25], // mentón
+  [41, -34], // punta de abajo de la D
+  [-52, -37], // punta de abajo de la S
+  [-81, -29], // cola, abajo
+  [-90, 12], // cola, arriba
+  [-65, 27], // curva de la S
+];
+
+const PERSPECTIVE = 1.08; // cuánto agranda la cámara lo que está más cerca
+const EYE_REACH = 5; // cuánto se corre el ojo dentro de su hueco
 
 const SWIM = {
   speed: 3.2,
@@ -39,6 +59,13 @@ interface Part {
 export interface Fish {
   body: Group;
   swim: (time: number) => void;
+  look: (target: Vector3 | null, amount: number) => void;
+}
+
+/** Cuánto sube el pez por encima de su centro con esa inclinación, si midiera 1 de largo. */
+export function topAt(angle: number): number {
+  const heights = OUTLINE.map(([x, y]) => x * Math.sin(angle) + y * Math.cos(angle));
+  return (Math.max(...heights) / WIDTH) * PERSPECTIVE;
 }
 
 /** `ink` reemplaza al negro del dibujo, para cuando el fondo también es negro. */
@@ -49,6 +76,7 @@ export async function loadFish(url: string, ink = "#000000"): Promise<Fish> {
   const material = new MeshBasicMaterial({ vertexColors: true, side: DoubleSide });
   const body = new Group();
   const parts: Part[] = [];
+  const eye = new Group(); // aparte, para que se mueva solo
 
   for (const path of drawing.paths) {
     const { id } = path.userData!.node as SVGElement;
@@ -62,13 +90,22 @@ export async function loadFish(url: string, ink = "#000000"): Promise<Fish> {
       const geometry = subdivide.modify(extruded);
 
       paint(geometry, path.color.getHex() === 0 ? new Color(ink) : path.color);
-      body.add(new Mesh(geometry, material));
+      (id === "eye" ? eye : body).add(new Mesh(geometry, material));
       parts.push({ geometry, rest: Float32Array.from(geometry.attributes.position.array) });
     }
   }
 
+  const socket = new Box3().setFromObject(eye).getCenter(new Vector3());
+  body.add(eye);
   body.scale.y = -1; // en un SVG, el eje vertical apunta hacia abajo
-  return { body, swim: (time) => swim(parts, time) };
+
+  /** Mueve el ojo hacia ese punto, de a poco. Sin punto, vuelve al centro. */
+  function look(target: Vector3 | null, amount: number): void {
+    const gaze = target ? body.worldToLocal(target.clone()).sub(socket).setZ(0) : new Vector3();
+    eye.position.lerp(gaze.clampLength(0, EYE_REACH), amount);
+  }
+
+  return { body, swim: (time) => swim(parts, time), look };
 }
 
 /** Pinta las caras con el color del dibujo y el canto en otro tono: así se nota el volumen. */
