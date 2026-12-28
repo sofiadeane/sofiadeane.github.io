@@ -3,9 +3,11 @@
 // Nada por un camino que va de arriba a abajo de la página y termina en su nido: un hueco de
 // su tamaño, junto al título de los públicos. El avance lo marca quien baja o sube: al
 // subir, el pez se da vuelta. El camino depende de la página: en "Sobre mí" recorre los
-// espacios vacíos (route.ts) y en las demás se esconde detrás de las capturas (crossings.ts).
+// espacios vacíos (route.ts), en el detalle de un proyecto va por la derecha (detail.ts) y en
+// las demás se esconde detrás de las capturas (crossings.ts).
 import { Group } from "three";
 import { planCrossings } from "./crossings";
+import { planDetail } from "./detail";
 import { loadFish, WIDTH } from "./fish";
 import { clamp, type Path } from "./path";
 import { poseTowards } from "./pose";
@@ -19,13 +21,14 @@ const LEVEL = 0.5; // cuánto levanta la nariz respecto del camino: con 0 nadar�
 interface Page {
   waters?: HTMLElement[]; // los tramos de agua libre, de arriba hacia abajo
   titles?: HTMLElement[]; // los títulos que tienen una columna libre abajo, si hay
+  detail?: HTMLElement | null; // el detalle de un proyecto, si es esa página
   nest: HTMLElement; // donde termina. Su ancho, que está en el CSS, es el largo del pez
 }
 
 /** Suma al escenario el pez que acompaña. Sin tramos de agua, solo va a su nido. */
 export async function startGuide(
   stage: Stage,
-  { waters = [], titles = [], nest }: Page,
+  { waters = [], titles = [], detail, nest }: Page,
 ): Promise<void> {
   const fish = await loadFish("/fish.svg", INK);
   fish.body.rotation.y = -0.3; // apenas de costado, para que se note el volumen
@@ -33,8 +36,9 @@ export async function startGuide(
 
   const plan = (): Path => {
     const isNarrow = !matchMedia(TWO_COLUMNS).matches;
-    const hasColumn = titles.length > 0 && !isNarrow;
-    return hasColumn ? planRoute(titles, nest) : planCrossings(waters, nest, isNarrow);
+    if (isNarrow) return planCrossings(waters, nest, isNarrow);
+    if (detail) return planDetail(detail, nest);
+    return titles.length > 0 ? planRoute(titles, nest) : planCrossings(waters, nest, isNarrow);
   };
 
   let path = plan();

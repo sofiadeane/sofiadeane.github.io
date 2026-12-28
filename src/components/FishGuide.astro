@@ -1,7 +1,7 @@
 ---
 // El pez que acompaña una página de la skin única, con su botón de pausa. Nada por los
-// tramos marcados con data-water y por debajo de los títulos de data-columns, y termina en
-// data-nest (scripts/dive/guide.ts).
+// tramos marcados con data-water, por debajo de los títulos de data-columns o al costado del
+// detalle de un proyecto, y termina en data-nest (scripts/dive/guide.ts).
 // Lo suma Audience.astro, que es donde está el nido.
 import PauseButton from "./PauseButton.astro";
 ---
@@ -22,6 +22,7 @@ import PauseButton from "./PauseButton.astro";
     await startGuide(stage, {
       waters: [...document.querySelectorAll<HTMLElement>("[data-water]")],
       titles: [...document.querySelectorAll<HTMLElement>("[data-columns] h2")],
+      detail: document.querySelector<HTMLElement>("main.detail"),
       nest: find("nest"),
     });
     stage.setMoving(true);

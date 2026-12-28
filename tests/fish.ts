@@ -43,6 +43,8 @@ export function coveredText(page: Page, fish: Box, area = "main") {
       const words = document.createTreeWalker(document.querySelector(area)!, NodeFilter.SHOW_TEXT);
       let covered = 0;
       while (words.nextNode()) {
+        // Lo que está en un desplegable cerrado no se ve, pero igual tiene medidas.
+        if (!words.currentNode.parentElement!.checkVisibility()) continue;
         const range = document.createRange();
         range.selectNodeContents(words.currentNode);
         for (const line of range.getClientRects()) {

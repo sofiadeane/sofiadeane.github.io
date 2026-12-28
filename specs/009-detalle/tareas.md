@@ -11,3 +11,4 @@
 - [ ] 9. Sofía aprueba el diseño, los textos, las decisiones y los diagramas
 - [x] 10. Traducir el detalle al inglés
 - [x] 11. Correcciones de Sofía (2026-12-28): de la portada directo al detalle; primero qué hace el proyecto y qué hice; en el recorrido, menos elementos a la vista y la pantalla fija al leer
+- [x] 12. El pez recorre el detalle por la derecha, como lo dibujó Sofía (CA14)
