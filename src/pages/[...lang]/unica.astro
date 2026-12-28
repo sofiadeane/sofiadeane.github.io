@@ -21,8 +21,8 @@ import { settings } from "../../scripts/dive/settings";
 export const getStaticPaths = () => inEveryLanguage();
 
 const { t, to } = speak(Astro.currentLocale);
-const { message, highlight } = skins.disruptive;
-const { lead, detail, highlights } = profile.intro;
+const { message, highlight, intro } = profile;
+const { lead, detail, highlights } = intro;
 ---
 
 <BaseLayout skin="disruptive">
@@ -187,6 +187,10 @@ const { lead, detail, highlights } = profile.intro;
     letter-spacing: -0.05em;
     line-height: 1.1;
     text-transform: uppercase;
+  }
+
+  .message :global(mark) {
+    white-space: nowrap;
   }
 
   /* El pez que acompaña es más chico que en las otras páginas: acá solo está de paso. */

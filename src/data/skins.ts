@@ -1,23 +1,18 @@
-// Las tres skins. Cada una es una página con su logo, sus estilos y su mensaje.
-// Los colores y las letras están en src/styles/skins/.
+// Las tres skins. Cada una es una página con su logo y sus estilos.
+// Los colores y las letras están en src/styles/skins/. Los textos, en profile.ts.
 
 export const skins = {
   sober: {
     path: "/minimalista/",
     audience: "Quiero ir al grano", // qué busca quien la elige
-    message: "Convierto problemas complejos en herramientas simples de usar.",
   },
   medium: {
     path: "/moderna/",
     audience: "Quiero recorrer con color",
-    message: "Datos, software y diseño para que lo complejo se vuelva simple.",
-    highlight: "se vuelva simple",
   },
   disruptive: {
     path: "/unica/",
     audience: "Quiero que me sorprendan",
-    message: "Menos fricción. Más sentido.",
-    highlight: "Más sentido.",
   },
 };
 

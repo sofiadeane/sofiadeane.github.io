@@ -1,4 +1,4 @@
-// Los datos de Sofía, iguales en todas las skins. El mensaje de cada una está en skins.ts.
+// Los datos de Sofía, iguales en todas las skins.
 
 interface ContactLink {
   label: string;
@@ -8,6 +8,8 @@ interface ContactLink {
 
 interface Profile {
   name: string;
+  message: string; // el título de la portada
+  highlight: string; // lo que se marca del título con resaltador
   headline: string; // en una línea: qué estudia y qué hace
   availability: string; // qué busca, a la vista apenas se abre la web
   intro: {
@@ -21,6 +23,8 @@ interface Profile {
 
 export const profile: Profile = {
   name: "Sofía María Deane",
+  message: "Datos, software y diseño para que lo complejo se vuelva simple.",
+  highlight: "se vuelva simple",
   headline:
     "Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX",
   availability: "Busco pasantía o primer empleo",
