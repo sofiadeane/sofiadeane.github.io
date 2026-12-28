@@ -9,11 +9,13 @@ import Headline from "../../components/Headline.astro";
 import Highlight from "../../components/Highlight.astro";
 import LanguageLink from "../../components/LanguageLink.astro";
 import PauseButton from "../../components/PauseButton.astro";
+import Seal from "../../components/Seal.astro";
 import { aboutPage } from "../../data/about";
 import { binary } from "../../data/binary";
 import { inEveryLanguage, speak } from "../../data/languages";
 import { profile } from "../../data/profile";
 import { projectsPage } from "../../data/projects";
+import { sections } from "../../data/sections";
 import { skins } from "../../data/skins";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { settings } from "../../scripts/dive/settings";
@@ -23,6 +25,7 @@ export const getStaticPaths = () => inEveryLanguage();
 const { t, to } = speak(Astro.currentLocale);
 const { message, highlight, intro } = profile;
 const { lead, detail, highlights } = intro;
+const projectsIcon = sections.find(({ path }) => path === projectsPage.path)!.icon;
 ---
 
 <BaseLayout skin="disruptive">
@@ -48,10 +51,15 @@ const { lead, detail, highlights } = intro;
       </p>
       <div class="who">
         <Headline />
-        <a href={to(skins.disruptive.path + projectsPage.path)}>{t("Ver proyectos")}</a>
       </div>
-      <div class="fish">
-        <img src="/fish.svg" alt="" width="180" height="78" data-fish />
+      <div class="pond">
+        <div class="water-line">
+          <img src="/fish.svg" alt="" width="180" height="78" data-fish />
+          <a href={to(skins.disruptive.path + projectsPage.path)} data-bubble>
+            <Seal>{t("Ver proyectos")}</Seal>
+            <canvas class="jaw" aria-hidden="true"></canvas>
+          </a>
+        </div>
       </div>
     </main>
   </div>
@@ -81,6 +89,16 @@ const { lead, detail, highlights } = intro;
   <canvas class="swimmer" aria-hidden="true" data-swimmer></canvas>
   <canvas class="liquid" aria-hidden="true" data-liquid data-code={binary}></canvas>
   <PauseButton />
+
+  <!-- Cuando el pez se come la burbuja, esto crece desde el menú hasta tapar la página. -->
+  <div class="circle" aria-hidden="true" hidden data-circle>
+    <div>
+      <svg viewBox="0 0 24 24">
+        <path d={projectsIcon}></path>
+      </svg>
+      {t(projectsPage.title)}
+    </div>
+  </div>
 </BaseLayout>
 
 <script>
@@ -106,6 +124,8 @@ const { lead, detail, highlights } = intro;
       drawing: find<HTMLImageElement>("fish"),
       depths,
       binary: find("binary"),
+      bubble: find<HTMLAnchorElement>("bubble"),
+      circle: find("circle"),
     });
     // Más abajo vuelve a aparecer, más chico: cruza el agua entre un proyecto y otro.
     await startGuide(stage, {
@@ -216,54 +236,95 @@ const { lead, detail, highlights } = intro;
   }
 
   .who {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     padding: 0 var(--space-end) 0 var(--space-l);
     font-weight: 500;
-    gap: var(--space-s) var(--space-l);
   }
 
-  .who a {
-    display: grid;
-    min-height: 44px;
-    flex: none;
-    padding: 0 var(--space-m);
-    background: var(--color-text);
-    color: var(--color-accent);
-    font-size: var(--size-small);
-    font-weight: 700;
-    place-items: center;
-    text-decoration: none;
+  /* El pez y la burbuja se adaptan al lugar que queda en vez de agrandar la página. */
+  .pond {
+    --bubble: clamp(5.75rem, 9.5vw, 10rem);
+
+    min-height: 8rem;
+    margin: var(--space-s) var(--space-end) var(--space-m) var(--space-m);
+    container-type: size;
   }
 
-  @media (orientation: landscape) and (min-width: 50rem) {
-    .who {
-      flex-wrap: nowrap; /* al lado, para no sacarle lugar al pez */
-    }
-
-    .who > :global(.headline) {
-      flex: 0 1 46em;
-      text-wrap: balance;
-    }
+  .water-line {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
   }
 
-  .who a:hover {
-    background: var(--color-hover);
-    color: var(--color-on-hover);
-  }
-
-  .fish {
-    position: relative;
-    margin: var(--space-s) var(--space-end) var(--space-l) var(--space-m);
-  }
-
-  /* Suelto, el pez se adapta al lugar que queda en vez de agrandar la página. */
-  .fish img {
-    position: absolute;
-    width: 100%;
+  .water-line img {
+    width: min(100cqw - var(--bubble), 80cqh * 180 / 78); /* las proporciones del pez */
     height: 100%;
     object-fit: contain;
+  }
+
+  /* Delante del pez: la boca abierta la muestra y la mandíbula la tapa (bait.ts). */
+  .water-line a {
+    --seal-size: var(--bubble);
+    --seal-font: 800 max(0.75rem, 0.105 * var(--bubble)) / 1.2 var(--font-text);
+
+    position: relative;
+    z-index: 2;
+    flex: none;
+    border-radius: 50%;
+    text-decoration: none;
+    translate: 0 12cqh; /* así, al subir a morderla, el pez no llega al título */
+  }
+
+  .water-line a:focus-visible {
+    outline-offset: 2px;
+  }
+
+  /* En vertical el pez usa todo el ancho, y la burbuja queda abajo de su boca. */
+  @media (orientation: portrait) {
+    .water-line {
+      flex-direction: column;
+    }
+
+    .pond {
+      margin-bottom: calc(var(--space-m) + 1rem);
+    }
+
+    .water-line img {
+      width: 100%;
+      height: calc(100% - var(--bubble));
+    }
+
+    .water-line a {
+      margin-right: 1%;
+      align-self: flex-end;
+      translate: none;
+    }
+  }
+
+  /* Tapa todo, también el menú. El ícono queda donde estaba en el menú. */
+  .circle {
+    position: fixed;
+    z-index: 20;
+    background: var(--color-liquid);
+    color: var(--color-accent);
+    font: 800 0.75rem / 1.3 var(--font-text);
+    inset: 0;
+  }
+
+  .circle div {
+    position: absolute;
+    display: grid;
+    justify-items: center;
+    translate: -50% -50%;
+    top: var(--y);
+    left: var(--x);
+  }
+
+  .circle svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
   }
 
   .depths {
@@ -324,6 +385,10 @@ const { lead, detail, highlights } = intro;
     z-index: 1;
   }
 
+  .jaw {
+    position: absolute;
+  }
+
   .liquid {
     z-index: 2; /* tapa al pez: por eso desaparece al hundirse */
   }
@@ -332,7 +397,7 @@ const { lead, detail, highlights } = intro;
     visibility: visible;
   }
 
-  :global(.is-alive) :is(.fish img, .binary) {
+  :global(.is-alive) :is(.water-line img, .binary) {
     visibility: hidden;
   }
 

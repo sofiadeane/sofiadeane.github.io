@@ -73,6 +73,13 @@
   --size-title: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
   --size-display: min(7.2vw, 5svh);
   --size-page: min(0.116 * var(--page-width), 40svh);
+
+  /* Los sellos: "Busco empleo" y la burbuja que se come el pez. */
+  --seal-background: var(--color-text);
+  --seal-color: var(--color-background);
+  --seal-font: 800 0.75rem / 1.2 var(--font-text);
+  --seal-tracking: -0.04em;
+  --badge-corner: 6.25rem;
 }
 
 @media (orientation: landscape) {
@@ -89,6 +96,10 @@
     ); /* el nombre comparte el ancho con la captura */
     --size-fish: min(22vw, 45svh);
   }
+}
+
+[data-skin="disruptive"] .badge {
+  --seal-font: 800 0.875rem / 1.2 var(--font-text);
 }
 
 /* El menú: verde, con todo en negro. Un aro marca la sección actual. */

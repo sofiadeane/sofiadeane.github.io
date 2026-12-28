@@ -35,7 +35,7 @@ Texto:
 >
 > Tengo 26 años, hago desarrollo web y me estoy formando en ingeniería de datos.
 
-Desde el 27/12/2026, debajo del mensaje va el titular: **"Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX"** y **"Busco pasantía o primer empleo"**. Es lo primero que busca quien recluta, y antes había que llegar al final de la página para leerlo. También es lo que se ve al compartir el link.
+Desde el 27/12/2026, debajo del mensaje va el titular: **"Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX"** y **"Busco pasantía o primer empleo"**. Es lo primero que busca quien recluta, y antes había que llegar al final de la página para leerlo. También es lo que se ve al compartir el link. Desde el 28/12/2026, en la página dice "Busco empleo" y va en una estrella (spec 002).
 
 El mensaje principal es el de la skin moderna. Los de las otras dos están en la [spec 002](../002-skins/spec.md).
 

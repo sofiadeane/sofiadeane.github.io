@@ -8,6 +8,7 @@ import { skins, type SkinId } from "../src/data/skins";
 
 const phone = { width: 360, height: 640 };
 const desktop = { width: 1280, height: 720 };
+const bigScreen = { width: 1920, height: 1000 };
 const skinIds = Object.keys(skins) as SkinId[];
 
 /** El de la primera pantalla: el contacto del final repite los enlaces. */
@@ -26,7 +27,7 @@ for (const id of skinIds) {
       await expect(page.getByRole("heading", { name: profile.name })).toBeInViewport({ ratio: 1 });
       await expect(page.getByText(profile.message)).toBeInViewport({ ratio: 1 });
       await expect(page.getByText(profile.headline)).toBeInViewport({ ratio: 1 });
-      await expect(page.getByText(profile.availability)).toBeInViewport({ ratio: 1 });
+      await expect(page.locator("main .badge")).toBeInViewport({ ratio: 1 });
       for (const link of profile.links) {
         await expect(contactLink(page, link.href)).toBeInViewport({ ratio: 1 });
       }
@@ -129,7 +130,7 @@ test("002-CA1: cada skin tiene su letra", async ({ page }) => {
 });
 
 test("002-CA7: la primera frase de la presentación se destaca del resto", async ({ page }) => {
-  for (const { path } of Object.values(skins)) {
+  for (const { path } of [skins.sober, skins.disruptive]) {
     await page.goto(path);
 
     const size = (text: string) =>
@@ -141,10 +142,10 @@ test("002-CA7: la primera frase de la presentación se destaca del resto", async
 test("002-CA9: el resaltador va en la moderna y la única, no en la minimalista", async ({
   page,
 }) => {
-  for (const { path } of [skins.medium, skins.disruptive]) {
-    await page.goto(path);
-    await expect(page.locator("mark")).toHaveText([profile.highlight, ...profile.intro.highlights]);
-  }
+  await page.goto(skins.medium.path);
+  await expect(page.locator("mark")).toHaveText([profile.highlight]);
+  await page.goto(skins.disruptive.path);
+  await expect(page.locator("mark")).toHaveText([profile.highlight, ...profile.intro.highlights]);
   await page.goto(skins.sober.path);
   await expect(page.locator("mark")).toHaveCount(0);
 });
@@ -222,17 +223,68 @@ test("002-CA16: el texto de los públicos ocupa todo el ancho", async ({ page })
   }
 });
 
+for (const language of ["", "/en"]) {
+  test(`002-CA26: "Busco empleo" es una estrella que lleva al contacto (${language || "es"})`, async ({
+    page,
+  }) => {
+    for (const { path } of Object.values(skins)) {
+      for (const viewport of [phone, { width: 768, height: 1024 }, desktop, bigScreen]) {
+        await page.setViewportSize(viewport);
+        await page.goto(language + path);
+        const badge = page.locator("main .badge");
+        await expect(badge).toBeInViewport({ ratio: 1 });
+        // En la minimalista, las palabras entran desde abajo: se mide cuando terminaron.
+        await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+
+        // Es redonda: no la toca ningún renglón de los demás textos de la primera pantalla.
+        const star = (await badge.boundingBox())!;
+        const covered = await badge.evaluate((badge) => {
+          const { x, y, width, height } = badge.getBoundingClientRect();
+          const radius = (badge as HTMLElement).offsetWidth / 2;
+          const others = "header :is(h1, a), .menu :is(a, summary), .message, .headline p";
+          return [...document.querySelectorAll(others)]
+            .filter((other) => other.checkVisibility({ visibilityProperty: true })) // el menú plegado no
+            .filter((other) => {
+              const text = document.createRange();
+              text.selectNodeContents(other);
+              return [...text.getClientRects()].some((line) => {
+                const nearX = Math.max(line.left, Math.min(x + width / 2, line.right));
+                const nearY = Math.max(line.top, Math.min(y + height / 2, line.bottom));
+                return Math.hypot(nearX - x - width / 2, nearY - y - height / 2) < radius;
+              });
+            })
+            .map((other) => other.textContent);
+        });
+        expect(covered, `${path} a ${viewport.width} px`).toEqual([]);
+
+        if (viewport !== desktop) continue;
+        expect(star.x + star.width).toBeGreaterThan(desktop.width - 40);
+        expect(star.y).toBeLessThan(40);
+        await badge.click();
+        await expect(page.locator("#contacto")).toBeInViewport();
+      }
+    }
+  });
+}
+
+test("002-CA27: la primera pantalla de la moderna no repite la presentación", async ({ page }) => {
+  await page.goto(skins.medium.path);
+  await expect(page.getByText(profile.intro.lead)).toHaveCount(0);
+  await expect(page.getByText(profile.intro.detail)).toHaveCount(0);
+});
+
 test.describe("sin JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("001-CA5: la entrada y cada skin se leen completas", async ({ page }) => {
-    const entry = { ...skins.disruptive, path: "/" };
-    for (const { path } of [entry, ...Object.values(skins)]) {
+    for (const path of ["/", ...Object.values(skins).map((skin) => skin.path)]) {
       await page.goto(path);
       await expect(page.locator("[data-wand-hint]")).toBeHidden();
       await expect(page.getByText(profile.message)).toBeVisible();
-      await expect(page.getByText(profile.intro.lead)).toBeVisible();
-      await expect(page.getByText(profile.intro.detail)).toBeVisible();
+      if (path !== skins.medium.path) {
+        await expect(page.getByText(profile.intro.lead)).toBeVisible();
+        await expect(page.getByText(profile.intro.detail)).toBeVisible();
+      }
       await expect(page.locator('img[src^="/logos/"]')).toBeVisible();
     }
   });

@@ -1,0 +1,56 @@
+---
+// Un sello: una estrella redonda de 18 puntas con un texto corto en el medio.
+// El tamaño y los colores los pone quien lo usa, con las variables --seal-*.
+
+const points = Array.from({ length: 180 }, (_, i) => {
+  const angle = (i / 180) * 2 * Math.PI;
+  const radius = 47 + 3 * Math.cos(angle * 18); // el borde sube y baja 18 veces
+  return `${(50 + radius * Math.cos(angle)).toFixed(1)},${(50 + radius * Math.sin(angle)).toFixed(1)}`;
+}).join(" ");
+---
+
+<span class="seal">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <polygon points={points}></polygon>
+    <circle cx="50" cy="50" r="38"></circle>
+  </svg>
+  <span class="text">
+    <slot />
+  </span>
+</span>
+
+<style>
+  .seal {
+    display: grid;
+    width: var(--seal-size, 100%);
+    color: var(--seal-color);
+    place-items: center;
+  }
+
+  .seal > * {
+    grid-area: 1 / 1;
+  }
+
+  svg {
+    width: 100%;
+    fill: var(--seal-background);
+    stroke: var(--seal-line, none);
+    stroke-width: var(--seal-line-width, 2);
+  }
+
+  circle {
+    fill: none;
+    stroke: var(--seal-stitches, none);
+    stroke-dasharray: 3 2.5;
+    stroke-width: 1.2;
+  }
+
+  /* Una palabra por renglón. */
+  .text {
+    width: min-content;
+    font: var(--seal-font);
+    letter-spacing: var(--seal-tracking, normal);
+    text-align: center;
+    text-transform: var(--seal-case, none);
+  }
+</style>

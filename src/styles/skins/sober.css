@@ -28,6 +28,13 @@
   --size-name: calc(0.85 * var(--size-section));
   --size-lead: clamp(1.25rem, max(0.8rem + 1.3vw, 2.9svh), 2.75rem);
   --size-display: clamp(2rem, min(9.4vw, 7svh), 6rem);
+
+  /* El sello "Busco empleo": solo el contorno. */
+  --seal-background: var(--color-background);
+  --seal-color: var(--color-text);
+  --seal-line: var(--color-text);
+  --seal-line-width: 1.2;
+  --seal-font: italic 400 1rem / 1.1 var(--font-text);
 }
 
 @media (orientation: landscape) {

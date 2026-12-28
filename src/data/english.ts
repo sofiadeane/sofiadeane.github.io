@@ -41,6 +41,7 @@ export const english: Record<string, string> = {
   "Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX":
     "Information Systems Engineering student (UTN) · Full-stack developer with a foundation in data and UX",
   "Busco pasantía o primer empleo": "Looking for an internship or first job",
+  "Busco empleo": "Open to work",
   "Creo sistemas con sentido, pensados desde quienes los usan.":
     "I build systems with purpose, designed around the people who use them.",
   "Tengo 26 años, hago desarrollo web y me estoy formando en ingeniería de datos.":
