@@ -191,6 +191,21 @@ test("CA7: si falta una traducción, avisa cuál", () => {
   expect(speak("es").t("Un texto nuevo")).toBe("Un texto nuevo");
 });
 
+test("CA10: un cambio sin traducir queda en español y lo avisa", async ({ page }) => {
+  expect(speak("en").langOf("Un commit nuevo")).toBe("es");
+  expect(speak("es").langOf("Un commit nuevo")).toBeUndefined();
+
+  // En las dos listas de cambios: la del dashboard y la del detalle de cada proyecto.
+  const pending = changes.filter(({ text }) => !(text in english)).map(({ text }) => text);
+  for (const path of ["dashboard/", ...Object.keys(details).map(detailPath)]) {
+    await page.goto(`/en${skins.sober.path}${path}`);
+    const unmarked = await page
+      .locator("main a:not([lang])")
+      .evaluateAll((links) => links.map((link) => link.textContent!.trim()));
+    expect(unmarked.filter((text) => pending.includes(text))).toEqual([]);
+  }
+});
+
 test("los cambios clasificados del dashboard tienen su texto en inglés", () => {
   const texts = changes
     .filter(({ type }) => type !== "unclassified")

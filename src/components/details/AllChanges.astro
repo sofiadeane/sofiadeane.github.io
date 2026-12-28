@@ -12,7 +12,7 @@ interface Props {
   project: string;
 }
 
-const { language, t, nameOf } = speak(Astro.currentLocale);
+const { language, t, nameOf, langOf } = speak(Astro.currentLocale);
 const { dayName } = wordsIn(language);
 const own = changes.filter(({ project }) => project === Astro.props.project);
 const groups = changeTypes
@@ -32,7 +32,9 @@ const stateOf = (id: string) => t(states.find((state) => state.id === id)?.name 
           <ul>
             {list.map(({ text, href, note, date, state }) => (
               <li>
-                <a href={href}>{nameOf(text)}</a>
+                <a href={href} lang={langOf(text)}>
+                  {nameOf(text)}
+                </a>
                 <small>
                   {[dayName(date), state !== "merged" && stateOf(state), note && nameOf(note)]
                     .filter(Boolean)
