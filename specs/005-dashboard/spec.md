@@ -61,20 +61,20 @@ El contenido y los gráficos son los mismos. Cambia el diseño:
 
 En la única:
 
-| Dato            | Forma                                                                                                                                                           |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Commits         | Detrás del número se escribe código binario que va cambiando. No es al azar: son los cambios de la lista del final. Va muy tenue y se detiene al pasar el mouse |
-| PRs             | Una pecera donde los peces van y vienen, despacio. Al pasar el mouse se ordenan en una grilla. Los que están en revisión son huecos                             |
-| Revisiones      | Código a oscuras que ilumina una linterna: cada palabra es una revisión                                                                                         |
-| Contribuciones  | Un tanque con agua hasta la parte pública                                                                                                                       |
-| Tecnologías     | Burbujas con brillo, con un color por familia                                                                                                                   |
-| Días            | El año en una vuelta, como un sonar: cada semana es un rayo y cada día, un punto                                                                                |
-| Líneas          | Lo escrito asoma sobre el agua y lo borrado se hunde                                                                                                            |
-| Tipos de cambio | Cada tipo tiene su color, el mismo en las cintas y en la lista                                                                                                  |
+| Dato            | Forma                                                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Commits         | Detrás del número se escribe código hexadecimal que va cambiando. No es al azar: son los cambios de la lista del final. Va muy tenue y se detiene al pasar el mouse |
+| PRs             | Una pecera donde los peces van y vienen, despacio. Al pasar el mouse se ordenan en una grilla. Los que están en revisión son huecos                                 |
+| Revisiones      | Código a oscuras que ilumina una linterna: cada palabra es una revisión                                                                                             |
+| Contribuciones  | Un tanque con agua hasta la parte pública                                                                                                                           |
+| Tecnologías     | Burbujas con brillo, con un color por familia                                                                                                                       |
+| Días            | El año en una vuelta, como un sonar: cada semana es un rayo y cada día, un punto                                                                                    |
+| Líneas          | Lo escrito asoma sobre el agua y lo borrado se hunde                                                                                                                |
+| Tipos de cambio | Cada tipo tiene su color, el mismo en las cintas y en la lista                                                                                                      |
 
 ### Qué se mueve
 
-El movimiento responde a lo que hace la persona y muestra qué cambió. En la única, además, hay cosas vivas: el código binario, el agua, los peces y el brillo de las burbujas se mueven solos. El botón de pausa del pez detiene todo junto.
+El movimiento responde a lo que hace la persona y muestra qué cambió. En la única, además, hay cosas vivas: el código hexadecimal, el agua, los peces y el brillo de las burbujas se mueven solos. El botón de pausa del pez detiene todo junto.
 
 - Al filtrar, los números cuentan hasta el valor nuevo, la curva se deforma, los círculos crecen o se achican y las cintas cambian de grosor.
 - Al señalar un proyecto, su curva aparece como adelanto, antes de elegirlo.
@@ -211,7 +211,7 @@ Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002
 | CA16 | Las animaciones reducidas en el sistema        | se filtra                                                     | los datos cambian de una vez                                                                                     |
 | CA17 | La única, donde hay cosas que se mueven solas  | se toca la pausa, o el sistema pide menos movimiento          | todo queda quieto y se ve completo                                                                               |
 | CA18 | La pecera de los PRs, en la única              | se pasa el mouse o se llega con el teclado                    | los peces dejan de nadar y se ordenan en una grilla, sin superponerse                                            |
-| CA19 | El código binario, en la única                 | se pasa el mouse por la tarjeta                               | se detiene, y sigue al sacarlo                                                                                   |
+| CA19 | El código hexadecimal, en la única             | se pasa el mouse por la tarjeta                               | se detiene, y sigue al sacarlo                                                                                   |
 | CA20 | La linterna de las revisiones, en la única     | se señala una con el mouse o el teclado                       | la luz va hasta ella; al soltarla, sigue recorriendo el código sola                                              |
 
 ## Decidido por Sofía

@@ -40,6 +40,7 @@ Salen del [plan](plan.md). Cada una deja el sitio funcionando.
 - [x] 25. Correcciones de Sofía: contribuciones llenas con lo público, tarjeta de commits completa, código binario, formas y colores nuevos en la única y footers que se distinguen
 - [x] 26. Sofía revisa las tres skins
 - [x] 26 b. Correcciones de Sofía: binario más tenue que se detiene, pecera, una linterna en lugar de ojos, líneas sin olas y días centrados
+- [x] 26 c. Corrección de Sofía: el fondo de los commits pasa de binario a hexadecimal, con la mitad de opacidad
 
 ## Paso 6: que esté vivo
 

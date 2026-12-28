@@ -41,7 +41,7 @@ src/scripts/dashboard/
   tween.ts                         lleva un número de un valor a otro, de a poco
   tooltip.ts                       el cartelito con el dato exacto
   facts.ts                         los datos que la página ya trae
-  binary.ts, tank.ts, lantern.ts   solo en la única: el código de fondo, la pecera y la linterna
+  hex.ts, tank.ts, lantern.ts      solo en la única: el código de fondo, la pecera y la linterna
   loop.ts                          el cuadro por cuadro de la pecera y la linterna, solo a la vista
 src/styles/dashboard/
   board.css                        la estructura, igual para todas
@@ -103,7 +103,7 @@ Si algo falla, los pasos que siguen no corren y queda en línea lo del día ante
 15. **Una tecnología se cuenta por los archivos que tocó el commit**, no por lo que dice un CV. Primero se mira la extensión y, si no alcanza, el contenido: un `.java` suma en Spring Boot solo si lo importa. Contar por líneas favorecería a los lenguajes que escriben más para decir lo mismo.
 16. **Los tres diseños son CSS.** El HTML y el script son los mismos: lo que se corrige una vez queda corregido en las tres.
 
-17. **La única cambia de formas sin otro HTML.** Los peces, el código, el sonar y el agua son CSS sobre las mismas marcas; dos scripts chicos mueven a los peces y a la linterna. Solo se suma el fondo binario, que necesita un `canvas`: escribir miles de cifras como texto trabaría la página y las leería un lector de pantalla.
+17. **La única cambia de formas sin otro HTML.** Los peces, el código, el sonar y el agua son CSS sobre las mismas marcas; dos scripts chicos mueven a los peces y a la linterna. Solo se suma el fondo hexadecimal, que necesita un `canvas`: escribir miles de cifras como texto trabaría la página y las leería un lector de pantalla.
 18. **Los colores de la única se eligieron con un validador.** Coral `#ff4f7b`, azul `#4d7dff` y lila `#c9a6ff` se distinguen entre sí, del verde y del negro, también con daltonismo. El amarillo quedó afuera: con daltonismo se confunde con el verde. El validador avisa que el verde y el lila son más brillantes de lo que recomienda: se dejan, porque ese brillo es la identidad de la skin.
 19. **Los peces se quedan quietos para quien los quiere tocar.** Cada pez es el enlace a su PR. Nadan solo cuando nadie los usa: al llegar con el mouse o con el teclado van a la grilla, que es la posición que arma el CSS. El script guarda ese lugar y suma un desplazamiento, así que sin él ya están ordenados.
 20. **Los datos del día no se guardan en el repositorio.** Se traen, se prueban y se publican. Guardarlos serían 365 commits por año que no dicen nada, y le obligarían a Sofía a bajar cambios antes de cada subida. Hay una excepción: si pasa un mes sin que nadie suba nada, se guardan una vez. GitHub apaga las tareas diarias de un repositorio sin movimiento en 60 días. Su documentación no aclara qué cuenta como movimiento; un commit es lo que se usa habitualmente.

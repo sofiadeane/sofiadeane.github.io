@@ -88,7 +88,7 @@
   }
 }
 
-/* Los commits: detrás de todo se escriben, en binario, los cambios de la lista del final. */
+/* Los commits: detrás de todo se escriben, en hexadecimal, los cambios de la lista del final. */
 [data-skin="disruptive"] #tiempo {
   --surface: var(--color-accent);
   --ink: #000000;
@@ -99,7 +99,7 @@
 
   overflow: clip;
 
-  .binary {
+  .hex {
     position: absolute;
     width: 100%;
     height: 100%;
@@ -107,7 +107,7 @@
     inset: 0;
   }
 
-  > :not(.binary) {
+  > :not(.hex) {
     position: relative;
   }
 

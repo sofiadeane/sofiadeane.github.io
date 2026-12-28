@@ -1,7 +1,6 @@
-// El fondo de la tarjeta de commits en la única. No son ceros y unos al azar: son los
-// cambios de la lista del final, escritos en binario. Al filtrar cambia la lista, y entonces
+// El fondo de la tarjeta de commits en la única. No son cifras al azar: son los cambios
+// de la lista del final, escritos en hexadecimal. Al filtrar cambia la lista, y entonces
 // cambia lo que se escribe. Con el mouse encima de la tarjeta, se detiene.
-import { toBinary } from "../../data/binary";
 import { findAll } from "./facts";
 
 const SIZE = 15; // el alto de una cifra, en píxeles
@@ -9,16 +8,20 @@ const ROW = 1.6 * SIZE;
 const PENS = 6; // cuántos textos se escriben a la vez
 const RHYTHM = 70; // milisegundos entre una letra y la siguiente
 const FADE = 2600; // cuánto tarda una letra nueva en apagarse
-const FAINT = 0.08; // la opacidad de una letra vieja
-const FRESH = 0.24; // y la de una recién escrita
+const FAINT = 0.04; // la opacidad de una letra vieja
+const FRESH = 0.12; // y la de una recién escrita
 
 interface Byte {
   digits: string;
   writtenAt: number;
 }
 
+/** Pasa una letra a su número en hexadecimal, con dos cifras. */
+const toHex = (letter: string) =>
+  letter.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0").slice(-2);
+
 const toByte = (letter: string, writtenAt: number): Byte => ({
-  digits: toBinary(letter).slice(-8),
+  digits: toHex(letter),
   writtenAt,
 });
 
@@ -28,7 +31,7 @@ function pickText(): string {
   return `${texts[Math.floor(Math.random() * texts.length)] ?? "Sin commits"} `;
 }
 
-export function createBinary(canvas: HTMLCanvasElement) {
+export function createHex(canvas: HTMLCanvasElement) {
   const brush = canvas.getContext("2d")!;
   const pens = Array.from({ length: PENS }, () => ({ place: 0, text: "" }));
   let bytes: Byte[] = [];
@@ -43,7 +46,7 @@ export function createBinary(canvas: HTMLCanvasElement) {
     const { color, fontFamily } = getComputedStyle(canvas);
     brush.fillStyle = color;
     brush.font = `700 ${SIZE}px ${fontFamily}`;
-    byteWidth = brush.measureText("00000000 ").width;
+    byteWidth = brush.measureText("00 ").width;
     columns = Math.ceil(width / byteWidth);
 
     const length = columns * Math.ceil(height / ROW);
