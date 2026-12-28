@@ -92,3 +92,40 @@ test("CA19: las visitas se cuentan solo en la web publicada", async ({ page }) =
     .poll(() => requests)
     .toContain("https://www.googletagmanager.com/gtm.js?id=GTM-N6J68SPP");
 });
+
+for (const [language, home] of Object.entries({ es: "/", en: "/en/" })) {
+  test(`CA20: al compartir la web en ${language} se ve una imagen`, async ({ page }) => {
+    await page.goto(home);
+    const image = `/share/${language}.png`;
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      `https://sofiadeane.github.io${image}`,
+    );
+    const size = await page.evaluate(async (src) => {
+      const picture = new Image();
+      picture.src = src;
+      await picture.decode();
+      return [picture.naturalWidth, picture.naturalHeight];
+    }, image);
+    expect(size).toEqual([1200, 630]); // la medida que piden las redes
+  });
+}
+
+for (const viewport of [phone, desktop]) {
+  test(`CA21: a ${viewport.width} px, una dirección que no existe lleva a algún lado`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    const response = await page.goto("/no-existe/");
+    expect(response!.status()).toBe(404);
+
+    const links = page.getByRole("link");
+    const targets = await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+    expect(targets).toEqual(["/", "/unica/proyectos/", "/en/", "/en/unica/proyectos/"]);
+    for (const target of targets) expect((await page.request.get(target!)).ok()).toBe(true);
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations).toEqual([]);
+  });
+}

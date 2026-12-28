@@ -58,6 +58,7 @@ export const english: Record<string, string> = {
   "¿Querés ver esta web con otro estilo? Tocá la varita del menú.":
     "Want to see this site in another style? Tap the magic wand in the menu.",
   Entendido: "Got it",
+  "Ir al inicio": "Go to the home page",
 
   // Los públicos
   "Un mismo contenido, tres maneras de recorrerlo.": "Same content, three ways to explore it.",
@@ -86,12 +87,12 @@ export const english: Record<string, string> = {
   Recorrido: "Experience",
   hoy: "present",
   "Coordinadora de proyectos": "Project Coordinator",
-  "Conecto a las áreas de la fundación con desarrollo y lidero el rediseño del sitio.":
-    "I’m the link between the foundation’s teams and development, and I lead the website redesign.",
+  "Soy el puente entre las áreas de la fundación y desarrollo. Lidero el rediseño del sitio: documenté 21 problemas, analicé 12 meses de datos de uso y escribí más de 30 historias de usuario.":
+    "I’m the link between the foundation’s teams and development. I lead the website redesign: I documented 21 problems, analyzed 12 months of usage data and wrote more than 30 user stories.",
   "Profesora de matemática y fisicoquímica": "Math, Physics and Chemistry Teacher",
   "Dos colegios": "Two schools",
-  "Armé un seguimiento con datos para detectar a tiempo quién necesitaba ayuda.":
-    "I tracked student progress with data to catch early on who needed help.",
+  "Armé un seguimiento en Excel y Power BI. Mostró que una parte del curso venía bajando en las materias STEM, y por eso reforzamos los repasos antes de cada unidad.":
+    "I set up student tracking in Excel and Power BI. It showed that part of the class was slipping in STEM subjects, so we put more emphasis on review before each unit.",
   "Coordinadora de comunicación": "Communications Coordinator",
   "Coordiné la comunicación de la fundación.": "I coordinated the foundation’s communications.",
   "Diseñadora gráfica": "Graphic Designer",

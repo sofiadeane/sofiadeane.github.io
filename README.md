@@ -40,3 +40,4 @@ Hace falta Node 22.23.4 o posterior y Google Chrome.
 | `npm run verify`           | Corre todo lo que tiene que pasar antes de publicar            |
 | `npm run check:links`      | Abre cada enlace del sitio ya construido y avisa cuáles fallan |
 | `npm run update:dashboard` | Trae de GitHub los datos del tablero. Al publicar corre solo   |
+| `npm run update:share`     | Dibuja la imagen que se ve al compartir la web                 |

@@ -49,6 +49,11 @@ En la skin única, el pez nada en la primera pantalla y gira 360 grados para seg
 
 El código es el que Sofía escribió en su logo minimalista. Dice "no functionality without design".
 
+### Al compartirla y al equivocarse de dirección
+
+- **Imagen para compartir.** LinkedIn y WhatsApp muestran una tarjeta con el pez, el nombre, el titular y lo que busca Sofía. Hay una por idioma. Se dibujan con `npm run update:share` cuando cambian esos textos.
+- **Página 404.** Si alguien abre un enlace viejo o mal escrito, no se queda en el aviso genérico de GitHub: puede ir a la portada o a los proyectos.
+
 ## Qué no incluye
 
 - Recordar la última skin elegida.
@@ -79,3 +84,5 @@ Los de la [spec 001](../001-primera-pagina/spec.md) valen para las tres skins. A
 | CA17 | Alguien entra por primera vez, en cualquier skin | se abre la página                   | ve la pista de la varita entera, y no tapa el menú                                              |
 | CA18 | La pista de la varita                            | se hace clic o se aprieta Escape    | se va, no vuelve a salir y lo que se tocó funciona igual                                        |
 | CA19 | La medición de visitas                           | se abre la web publicada            | se carga; al desarrollar o probar, no                                                           |
+| CA20 | El enlace de la web, en español o en inglés      | se comparte en una red              | se ve una imagen de 1200 × 630 con el nombre, el titular y lo que busca Sofía                   |
+| CA21 | Una dirección que no existe                      | se abre                             | dice que no existe, en los dos idiomas, y lleva a la portada y a los proyectos                  |

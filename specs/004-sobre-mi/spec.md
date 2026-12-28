@@ -44,12 +44,14 @@ Salen de los CVs de Sofía y de lo que contó al armar la web. En la página, el
 
 ### Recorrido
 
-| Desde | Hasta | Qué                                                         | Qué hice                                                                          |
-| ----- | ----- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| 2024  | Hoy   | Coordinadora de proyectos, Fundación Red por la Infancia    | Conecto a las áreas de la fundación con desarrollo y lidero el rediseño del sitio |
-| 2023  | 2024  | Profesora de matemática y fisicoquímica, en dos colegios    | Armé un seguimiento con datos para detectar a tiempo quién necesitaba ayuda       |
-| 2022  | 2024  | Coordinadora de comunicación, Fundación Red por la Infancia | Coordiné la comunicación de la fundación                                          |
-| 2019  | 2022  | Diseñadora gráfica, Fundación Red por la Infancia           | Diseñé piezas gráficas y contenidos digitales                                     |
+| Desde | Hasta | Qué                                                         | Qué hice                                                                                                                                                                                     |
+| ----- | ----- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2024  | Hoy   | Coordinadora de proyectos, Fundación Red por la Infancia    | Soy el puente entre las áreas de la fundación y desarrollo. Lidero el rediseño del sitio: documenté 21 problemas, analicé 12 meses de datos de uso y escribí más de 30 historias de usuario. |
+| 2023  | 2024  | Profesora de matemática y fisicoquímica, en dos colegios    | Armé un seguimiento en Excel y Power BI. Mostró que una parte del curso venía bajando en las materias STEM, y por eso reforzamos los repasos antes de cada unidad.                           |
+| 2022  | 2024  | Coordinadora de comunicación, Fundación Red por la Infancia | Coordiné la comunicación de la fundación                                                                                                                                                     |
+| 2019  | 2022  | Diseñadora gráfica, Fundación Red por la Infancia           | Diseñé piezas gráficas y contenidos digitales                                                                                                                                                |
+
+Cada puesto dice qué se logró, no solo la tarea. De comunicación y de diseño gráfico faltan resultados: los tiene que contar Sofía. Del seguimiento no se dice que el rendimiento haya mejorado, porque no hay un dato que lo muestre.
 
 ### Formación
 

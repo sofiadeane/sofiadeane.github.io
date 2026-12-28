@@ -1,0 +1,102 @@
+---
+// Lo que se ve al abrir una dirección que no existe. GitHub Pages la muestra sola. No sabe
+// en qué idioma venía la persona: por eso habla en los dos.
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/skins/disruptive.css";
+import Analytics from "../components/Analytics.astro";
+import { languages, speak, type Language } from "../data/languages";
+import { profile } from "../data/profile";
+import { projectsPage } from "../data/projects";
+import { skins } from "../data/skins";
+
+const titles = { es: "Esta página se la llevó la corriente.", en: "This page drifted away." };
+---
+
+<!doctype html>
+<html lang={languages.es.tag} data-skin="disruptive">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`Página no encontrada · ${profile.name}`}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/icons/disruptive.svg" />
+    <Analytics />
+  </head>
+  <body>
+    <main>
+      <img src="/fish.svg" alt="" width="180" height="78" />
+      {Object.entries(titles).map(([id, title], i) => {
+        const { t, to } = speak(id as Language);
+        const Title = i === 0 ? "h1" : "h2";
+
+        return (
+          <section lang={id}>
+            <Title>{title}</Title>
+            <p>
+              <a href={to("/")}>{t("Ir al inicio")}</a>
+              <a href={to(skins.disruptive.path + projectsPage.path)}>{t("Ver proyectos")}</a>
+            </p>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    --line: 3px solid var(--color-text);
+
+    display: grid;
+    min-height: 100svh;
+    align-content: center;
+    padding: var(--space-l);
+    gap: clamp(2rem, 8svh, 5rem);
+  }
+
+  img {
+    width: min(60vw, 45svh);
+    height: auto;
+    transform: rotate(8deg);
+  }
+
+  h1,
+  h2 {
+    max-width: 14em;
+    margin: 0 0 var(--space-m);
+    font: var(--weight-display) clamp(1.75rem, 5vw, 4.5rem) / 1.05 var(--font-display);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+
+  a {
+    display: grid;
+    min-height: 44px;
+    padding: 0 var(--space-m);
+    border: var(--line);
+    font: 700 var(--size-text) var(--font-label);
+    place-items: center;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 3px;
+  }
+</style>
