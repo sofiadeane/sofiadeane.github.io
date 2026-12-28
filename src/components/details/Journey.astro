@@ -29,6 +29,7 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
       aria-labelledby={`ver-${tabs[i].id}`}
       hidden={i > 0}
     >
+      <h3>{t(title)}</h3>
       {image && (
         <figure data-stop>
           <Screenshot file={image.file} alt={t(image.alt)} sizes="(min-width: 64rem) 48vw, 100vw" />
@@ -36,7 +37,6 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
         </figure>
       )}
       <div class="telling">
-        <h3>{t(title)}</h3>
         <p class="did">{t(did)}</p>
         {evidence.length > 0 && (
           <p class="evidence">
@@ -107,13 +107,21 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
     gap: var(--space-m);
   }
 
-  /* El nombre del paso ya se lee en su parada: acá queda para el lector de pantalla. */
   h3 {
-    position: absolute;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
+    font: var(--weight-display) var(--size-title) / 1.15 var(--font-display);
+    text-align: center;
+    text-transform: var(--case-display, none);
+  }
+
+  /* Acá el nombre del paso ya se lee en su parada: queda para el lector de pantalla. */
+  @media (width >= 64rem) {
+    h3 {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
   }
 
   .did {
@@ -150,6 +158,11 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
   .actions {
     padding-top: var(--space-s);
     gap: var(--space-m);
+  }
+
+  /* Al entrar, un paso no ensancha la página. */
+  #recorrido {
+    overflow-x: clip;
   }
 
   /* Los pasos aparecen de a uno, entrando desde el lado hacia el que sigue el recorrido. */

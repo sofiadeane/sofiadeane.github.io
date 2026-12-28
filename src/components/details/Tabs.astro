@@ -20,7 +20,7 @@ const { label, tabs, look } = Astro.props;
       aria-selected={i === 0 ? "true" : "false"}
       tabindex={i === 0 ? 0 : -1}
     >
-      {name}
+      <span>{name}</span>
     </button>
   ))}
 </div>
@@ -86,7 +86,6 @@ const { label, tabs, look } = Astro.props;
      se llenan hasta donde se llegó. */
   .route {
     display: grid;
-    container-type: inline-size;
     width: 100%;
     gap: 0;
     grid-auto-columns: minmax(0, 1fr);
@@ -99,13 +98,22 @@ const { label, tabs, look } = Astro.props;
     align-content: start;
     padding: 0 0.3em 0.5em;
     border: 0;
-    /* En el celular la letra se achica con la línea, para que entren todas las paradas. */
-    font: var(--weight-display) min(var(--size-title), 4.6cqi) / 1.15 var(--font-display);
+    font: var(--weight-display) var(--size-title) / 1.15 var(--font-display);
     gap: var(--space-m);
-    hyphenate-limit-chars: 7 3 3; /* solo se cortan las palabras largas */
-    hyphens: auto;
     justify-items: center;
     text-transform: var(--case-display, none);
+  }
+
+  /* Sin lugar para todos los nombres, quedan las paradas: el nombre de la que está abierta va
+     debajo de la línea (Journey.astro). El lector de pantalla los sigue diciendo todos. */
+  @media (width < 64rem) {
+    .route span {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
   }
 
   .route button,
