@@ -1,6 +1,7 @@
 ---
 // Un aviso para quien llega por primera vez: la varita del menú cambia el estilo. No
-// bloquea la página, se va con un clic en cualquier lado o con Escape, y no vuelve a salir.
+// bloquea la página, se va con un clic en cualquier lado, con Escape o al bajar más de una
+// pantalla, y no vuelve a salir.
 // Sin JavaScript no aparece. Los colores son los del menú de cada skin.
 import { speak } from "../data/languages";
 import { wand } from "../data/sections";
@@ -29,6 +30,7 @@ const { t } = speak(Astro.currentLocale);
       };
       document.addEventListener("click", dismiss, close);
       document.addEventListener("keydown", ({ key }) => key === "Escape" && dismiss(), close);
+      document.addEventListener("scroll", () => scrollY > innerHeight && dismiss(), close);
     }
   }
 </script>
@@ -102,6 +104,24 @@ const { t } = speak(Astro.currentLocale);
 
   button:focus-visible {
     outline-color: currentColor;
+  }
+
+  /* En un celular tapa lo menos posible: el botón va al lado del texto. */
+  @media (max-width: 40rem) and (orientation: portrait) {
+    .hint {
+      padding-block: 0.5rem;
+      font-size: 0.75rem;
+      grid-template-columns: auto 1fr auto;
+      line-height: 1.35;
+    }
+
+    svg {
+      width: 1.5rem;
+    }
+
+    button {
+      grid-column: auto;
+    }
   }
 
   /* Con la barra abierta, va a su izquierda y señala la varita. */

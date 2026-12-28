@@ -6,8 +6,10 @@ import { areas } from "../src/data/areas";
 import { changes } from "../src/data/dashboard";
 import { english, sameInEnglish } from "../src/data/english";
 import { speak } from "../src/data/languages";
-import { projectsPage } from "../src/data/projects";
+import { details } from "../src/data/details";
+import { detailPath, projectsPage } from "../src/data/projects";
 import { skins } from "../src/data/skins";
+import { removeLeftovers } from "./leftovers";
 
 const site = "https://sofiadeane.github.io";
 const phone = { width: 360, height: 640 };
@@ -18,6 +20,7 @@ const paths = [
   ...areas.map(({ path }) => path),
   "dashboard/",
   aboutPage.path,
+  ...Object.keys(details).map(detailPath),
 ];
 
 const switchTo = (page: Page, name: string) =>
@@ -30,7 +33,8 @@ const textsOf = (page: Page) =>
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const { parentElement, textContent } = walker.currentNode;
-      if (!parentElement!.closest("script, style, [lang]:not(html)")) texts.push(textContent!);
+      if (!parentElement!.closest("script, style, [lang]:not(html), [translate=no]"))
+        texts.push(textContent!);
     }
     for (const element of document.querySelectorAll(
       "[alt], [aria-label], [property='og:title'], [property='og:description']",
@@ -162,6 +166,7 @@ for (const [id, skin] of Object.entries(skins)) {
         await page.setViewportSize(viewport);
         for (const path of paths) {
           await page.goto(`/en${skin.path}${path}`);
+          await removeLeftovers(page);
           const width = await page.evaluate(() => document.documentElement.scrollWidth);
           expect(width).toBe(viewport.width);
           const { violations } = await new AxeBuilder({ page }).analyze();

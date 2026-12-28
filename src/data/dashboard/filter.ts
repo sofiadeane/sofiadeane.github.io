@@ -51,7 +51,7 @@ export const isInScope = (row: Row, { project, tech, type, from, to }: Scope) =>
   (!to || monthOf(row) <= to);
 
 /** Una revisión es a código de otra persona: no se sabe con qué tecnología ni de qué tipo fue. */
-export const isUnknown = (figure: Figure, { tech, type }: Scope) =>
+const isUnknown = (figure: Figure, { tech, type }: Scope) =>
   figure === "reviews" && Boolean(tech || type);
 
 /** Suma una cifra. Si no se puede saber, da NaN y se muestra una raya. */

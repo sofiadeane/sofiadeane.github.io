@@ -3,7 +3,7 @@
 
 import type { AreaId } from "./areas";
 
-interface Link {
+export interface Link {
   label: string;
   href: string;
 }
@@ -29,7 +29,7 @@ export interface Project {
   result: string; // lo principal, en una frase
   problem: string;
   contributionsTitle: string;
-  contributions: Contribution[]; // las tres primeras quedan a la vista
+  contributions: Contribution[]; // lo más importante, primero
   context: string;
   technologies: string[];
   links: Link[]; // los que no empiezan con https son páginas de esta web
@@ -44,23 +44,26 @@ export const projectsPage = {
   description: "Qué problema resuelve cada proyecto y qué hice en cada uno.",
 };
 
+/** La página con el detalle de un proyecto: /moderna/proyectos/donatrack/ */
+export const detailPath = (id: string) => `${projectsPage.path}${id}/`;
+
 /** Enlace a un pull request o a un cambio de un repositorio de GitHub. */
-const pullRequest = (repo: string, number: number): Link => ({
+export const pullRequest = (repo: string, number: number): Link => ({
   label: `PR ${number}`,
   href: `https://github.com/${repo}/pull/${number}`,
 });
-const commit = (repo: string, id: string): Link => ({
+export const commit = (repo: string, id: string): Link => ({
   label: `Cambio ${id}`,
   href: `https://github.com/${repo}/commit/${id}`,
 });
 
-const helper = "pablomatiasgomez/utn.ba-helper";
-const donaTrack = "tsorren/DonaTrack-TP-DDS";
-const codigo = "FMartineezz/Tp-dds-CodigoAVoluntad";
-const am2 = "sofiadeane/AM2-ApuntesInteractivos";
+export const helper = "pablomatiasgomez/utn.ba-helper";
+export const donaTrack = "tsorren/DonaTrack-TP-DDS";
+export const codigo = "FMartineezz/Tp-dds-CodigoAVoluntad";
+export const am2 = "sofiadeane/AM2-ApuntesInteractivos";
 const r2d2 = "sofiadeane/tp-2026-1c-R2D2";
 const portfolio = "https://github.com/sofiadeane/sofiadeane.github.io";
-const redesign = "https://sofiadeane.github.io/redesign-Red-por-la-Infancia/";
+export const redesign = "https://sofiadeane.github.io/redesign-Red-por-la-Infancia/";
 
 export const allProjects: Project[] = [
   {
@@ -116,6 +119,11 @@ export const allProjects: Project[] = [
         file: "donatrack.png",
         alt: "Página “Cómo funciona”, con los cinco pasos de una donación: llevás, se asigna, se prepara, viaja y la confirman.",
         caption: "El recorrido de una donación, paso a paso.",
+      },
+      {
+        file: "donatrack-flota.png",
+        alt: "Panel de camiones: la capacidad de la flota, un buscador, una tarjeta por camión y, al lado, la ficha del que está en ruta con su carga y sus paradas.",
+        caption: "El panel de camiones, con datos inventados.",
       },
     ],
   },
@@ -240,6 +248,11 @@ export const allProjects: Project[] = [
         alt: "El dashboard: una frase con los filtros, la cantidad de commits en números grandes y una curva por mes.",
         caption: "La primera pantalla, con los filtros y los commits de cada mes.",
       },
+      {
+        file: "dashboard-cambios.png",
+        alt: "Cintas que van de cada proyecto al tipo de cambio y a su estado. Al lado, las líneas de código por mes.",
+        caption: "Qué cambié en cada proyecto y cuántas líneas.",
+      },
     ],
   },
   {
@@ -330,6 +343,11 @@ export const allProjects: Project[] = [
         file: "r2d2.png",
         alt: "Diagrama de los seis programas y sus conexiones: el planificador, la memoria del kernel, la CPU, los dispositivos, la memoria física y el disco.",
         caption: "Los seis programas y quién habla con quién.",
+      },
+      {
+        file: "r2d2-memoria.png",
+        alt: "Dos dibujos de la misma memoria. Arriba, tres procesos separados por huecos, y un cuarto que no entra en ninguno. Abajo, los tres juntos y el cuarto ya adentro.",
+        caption: "La compactación: hay lugar para P4 cuando los huecos se juntan.",
       },
     ],
   },

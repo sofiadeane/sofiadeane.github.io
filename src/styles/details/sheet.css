@@ -1,0 +1,207 @@
+/* Cómo se dibuja una lámina (charts/sheet.ts), en la página y en el explorador. */
+
+.sheet {
+  fill: none;
+  font:
+    12px Arial,
+    Helvetica,
+    "Liberation Sans",
+    sans-serif; /* las cajas se miden con estas letras (charts/text.ts) */
+
+  :is(.line, polygon, circle, .edge, .header, .frame, .group rect, .tag rect) {
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+
+  .dashed {
+    stroke-dasharray: 7 5;
+  }
+
+  .full {
+    fill: currentColor;
+  }
+
+  :is(polygon, circle):not(.full) {
+    fill: var(--sheet);
+  }
+
+  /* En un cruce, la línea de abajo se corta apenas: se ve cuál es cuál. */
+  .gap {
+    stroke: var(--sheet);
+    stroke-width: 7;
+  }
+
+  text {
+    fill: currentColor;
+  }
+
+  :is(.title, .place, .label text, .far text) {
+    text-anchor: middle;
+  }
+
+  .title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  text.start {
+    text-anchor: start;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  /* El borde del paquete: lo atraviesan las conexiones con los demás. */
+  rect.frame {
+    stroke-width: 3;
+  }
+
+  .group rect {
+    stroke-dasharray: 7 5;
+  }
+
+  .paper {
+    fill: var(--sheet);
+  }
+
+  /* El color dice qué es cada clase. En una abstracta o una interfaz, el nombre va en
+     cursiva, como en UML. */
+  .header {
+    fill: var(--color-highlight);
+  }
+
+  .class .title {
+    fill: var(--color-on-highlight);
+  }
+
+  :is(.abstract, .external) .header {
+    fill: var(--sheet);
+  }
+
+  :is(.abstract, .external) .title {
+    fill: currentColor;
+  }
+
+  .abstract :is(.title, .far text) {
+    font-style: italic;
+  }
+
+  .enum .header {
+    fill: currentColor;
+  }
+
+  .enum .title {
+    fill: var(--sheet);
+  }
+
+  .external :is(.edge, .header) {
+    stroke-dasharray: 7 5;
+  }
+
+  /* Un borde del color del papel separa las letras de las flechas. */
+  .label text {
+    paint-order: stroke;
+    stroke: var(--sheet);
+    stroke-linejoin: round;
+    stroke-width: 5px;
+  }
+
+  /* De lejos no se leen los renglones: queda el nombre, en grande. */
+  .far {
+    display: none;
+    font-weight: 700;
+  }
+
+  &.is-far {
+    .far {
+      display: block;
+    }
+
+    :is(.near, .header, .label) {
+      display: none;
+    }
+
+    .class:not(.abstract, .enum, .external) .paper {
+      fill: var(--color-highlight);
+    }
+
+    .class:not(.abstract, .enum, .external) .far {
+      color: var(--color-on-highlight);
+    }
+
+    .enum .paper {
+      fill: currentColor;
+    }
+
+    .enum .far text {
+      fill: var(--sheet);
+    }
+  }
+
+  /* Las clases y las etiquetas se tocan. */
+  :is(.class, .tag) {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .class:is(:hover, :focus-visible) .edge {
+    stroke-width: 4;
+  }
+
+  .tag rect {
+    fill: var(--sheet);
+  }
+
+  .tag .place {
+    font-size: 11px;
+  }
+
+  .tag:is(:hover, :focus-visible, .is-near) {
+    color: var(--color-on-highlight);
+
+    rect {
+      fill: var(--color-highlight);
+      stroke: var(--tag-edge, currentColor);
+    }
+  }
+
+  .tag:focus-visible rect {
+    stroke-width: 4;
+  }
+
+  /* Con una clase elegida, lo que no se conecta con ella se apaga. */
+  &.has-choice :is(.class, .link, .label, .tag):not(.is-near) {
+    opacity: 0.18;
+  }
+
+  .is-near .line {
+    stroke-width: 2.5;
+  }
+
+  .is-chosen .edge {
+    stroke-width: 5;
+  }
+}
+
+/* En la página, un dibujo angosto se ve como de lejos. */
+@container (max-width: 48rem) {
+  .drawing .sheet {
+    .far {
+      display: block;
+    }
+
+    :is(.near, .header, .label) {
+      display: none;
+    }
+
+    .class:not(.external) .paper {
+      fill: var(--color-highlight);
+    }
+
+    .class:not(.external) .far {
+      color: var(--color-on-highlight);
+    }
+  }
+}

@@ -7,7 +7,7 @@ interface Props {
   list: Contribution[];
 }
 
-const { t, nameOf } = speak(Astro.currentLocale);
+const { t, labelOf } = speak(Astro.currentLocale);
 ---
 
 <ul class="contributions">
@@ -15,7 +15,7 @@ const { t, nameOf } = speak(Astro.currentLocale);
     <li>
       {`${t(text)} `}
       {evidence.map(({ label, href }) => (
-        <a href={href}>{nameOf(label).replace("Cambio", t("Cambio"))}</a>
+        <a href={href}>{labelOf(label)}</a>
       ))}
     </li>
   ))}

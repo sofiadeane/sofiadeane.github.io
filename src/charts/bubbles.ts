@@ -1,7 +1,7 @@
 // Acomoda círculos lo más juntos posible, del más grande al más chico: cada uno prueba
 // todos los huecos entre dos ya ubicados y se queda con el más cercano al centro.
 
-export interface Bubble {
+interface Bubble {
   x: number; // el centro y el diámetro, en % del ancho del espacio
   y: number; // en % del alto
   size: number;

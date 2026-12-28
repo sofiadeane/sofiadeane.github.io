@@ -23,10 +23,13 @@ export function speak(locale = "es") {
   /** Traduce un nombre si tiene traducción. Las tecnologías, por ejemplo, casi nunca. */
   const nameOf = (text: string) => (language === "en" && english[text]) || text;
 
+  /** El texto de un enlace a la evidencia: "Cambio 3f4b1b9" pasa a "Change 3f4b1b9". */
+  const labelOf = (text: string) => nameOf(text).replace(/^Cambio(?= )/, t("Cambio"));
+
   /** Arma un enlace interno en el mismo idioma. */
   const to = (path: string) => languages[language].prefix + path;
 
-  return { language, other: language === "es" ? "en" : "es", t, nameOf, to } as const;
+  return { language, other: language === "es" ? "en" : "es", t, nameOf, labelOf, to } as const;
 }
 
 interface Route {

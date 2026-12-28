@@ -5,6 +5,7 @@ import { backgroundIn } from "../src/data/about";
 import { areas, contributionsIn, projectsBy } from "../src/data/areas";
 import { allProjects, projects, projectsPage } from "../src/data/projects";
 import { skins, type SkinId } from "../src/data/skins";
+import { removeLeftovers } from "./leftovers";
 
 const skinIds = Object.keys(skins) as SkinId[];
 
@@ -26,18 +27,17 @@ for (const id of skinIds) {
         await expect(page.locator(".menu [aria-current]:visible")).toHaveText("Proyectos");
       });
 
-      test("CA2 y CA3: van todos los proyectos, con lo del área a la vista", async ({ page }) => {
+      test("CA2 y CA3: van todos los proyectos, y lo del área va primero", async ({ page }) => {
         await page.goto(path + area.path);
         const list = projectsBy(area.id);
         await expect(page.locator("article h2")).toHaveText(list.map(({ name }) => name));
 
         for (const [i, project] of list.entries()) {
-          const article = page.getByRole("article").nth(i);
           const featured = contributionsIn(area.id, project);
-          for (const contribution of project.contributions) {
-            const point = article.getByText(contribution.text);
-            await expect(point).toBeVisible({ visible: featured.includes(contribution) });
-          }
+          const points = page.getByRole("article").nth(i).locator(".summary li");
+          await expect(points).toHaveCount(project.contributions.length);
+          const first = (await points.allTextContents()).slice(0, featured.length);
+          expect(first.map((text) => text.trim())).toEqual(featured.map(({ text }) => text));
         }
       });
 
@@ -59,6 +59,7 @@ for (const id of skinIds) {
         test(`a ${width} px entra en la pantalla y es accesible`, async ({ page }) => {
           await page.setViewportSize({ width, height: 800 });
           await page.goto(path + area.path, { waitUntil: "networkidle" });
+          await removeLeftovers(page);
 
           const cut = await page.evaluate(() =>
             [...document.querySelectorAll("h1, h2, h3, p, li, dd, summary, a")]

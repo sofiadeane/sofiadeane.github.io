@@ -1,0 +1,4446 @@
+{
+  "packages": [
+    {
+      "id": "P_PERSONAS",
+      "name": "Personas",
+      "width": 1652,
+      "height": 952,
+      "classes": [
+        {
+          "id": "ent0009",
+          "name": "Localidad",
+          "x": 56,
+          "y": 70,
+          "width": 224,
+          "height": 112,
+          "title": ["«Record»", "Localidad"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "nombre: String", "y": 79 },
+            { "x": 10, "text": "provincia: Provincia", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0010",
+          "name": "Provincia",
+          "x": 56,
+          "y": 238,
+          "width": 224,
+          "height": 112,
+          "title": ["«Record»", "Provincia"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "nombre: String", "y": 79 },
+            { "x": 10, "text": "pais: Pais", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0011",
+          "name": "Pais",
+          "x": 56,
+          "y": 406,
+          "width": 224,
+          "height": 84,
+          "title": ["«Record»", "Pais"],
+          "titles": [20.5, 38.5],
+          "rules": [51],
+          "lines": [{ "x": 10, "text": "nombre: String", "y": 71.5 }]
+        },
+        {
+          "id": "ent0007",
+          "name": "Telefono",
+          "x": 56,
+          "y": 546,
+          "width": 224,
+          "height": 168,
+          "title": ["Telefono"],
+          "titles": [20],
+          "rules": [32, 118],
+          "lines": [
+            { "x": 10, "text": "− caracteristica: String", "y": 52 },
+            { "x": 10, "text": "− codigoArea: String", "y": 70 },
+            { "x": 10, "text": "− numero: String", "y": 88 },
+            { "x": 10, "text": "− tipo: TipoTelefono", "y": 106 },
+            { "x": 10, "text": "+ obtenerNumeroCompleto(): String", "y": 138 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 156 }
+          ]
+        },
+        {
+          "id": "ent0018",
+          "name": "TipoTelefono",
+          "kind": "enum",
+          "x": 56,
+          "y": 770,
+          "width": 224,
+          "height": 112,
+          "title": ["«Enum»", "TipoTelefono"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "ESTANDAR", "y": 79 },
+            { "x": 10, "text": "WHATSAPP", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0008",
+          "name": "Direccion",
+          "x": 350,
+          "y": 56,
+          "width": 224,
+          "height": 196,
+          "title": ["«Record»", "Direccion"],
+          "titles": [26, 44],
+          "rules": [62],
+          "lines": [
+            { "x": 10, "text": "calle: String", "y": 88 },
+            { "x": 10, "text": "altura: Integer", "y": 106 },
+            { "x": 10, "text": "piso: Integer", "y": 124 },
+            { "x": 10, "text": "departamento: String", "y": 142 },
+            { "x": 10, "text": "codigoPostal: String", "y": 160 },
+            { "x": 10, "text": "localidad: Localidad", "y": 178 }
+          ]
+        },
+        {
+          "id": "ent0013",
+          "name": "PersonaFactory",
+          "x": 350,
+          "y": 308,
+          "width": 224,
+          "height": 112,
+          "title": ["PersonaFactory"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "+ crearHumana(...): Humana", "y": 61 },
+            { "x": 10, "text": "+ crearHumanaConId(...): Humana", "y": 79 },
+            { "x": 10, "text": "+ crearJuridica(...): Juridica", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0019",
+          "name": "TipoPersona",
+          "kind": "enum",
+          "x": 350,
+          "y": 476,
+          "width": 224,
+          "height": 112,
+          "title": ["«Enum»", "TipoPersona"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "HUMANA", "y": 79 },
+            { "x": 10, "text": "JURIDICA", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0005",
+          "name": "MedioDeContacto",
+          "kind": "abstract",
+          "x": 350,
+          "y": 644,
+          "width": 224,
+          "height": 84,
+          "title": ["«Abstract»", "MedioDeContacto"],
+          "titles": [20.5, 38.5],
+          "rules": [51],
+          "lines": [{ "x": 10, "text": "− esPredeterminado: Boolean", "y": 71.5 }]
+        },
+        {
+          "id": "ent0006",
+          "name": "Correo",
+          "x": 350,
+          "y": 784,
+          "width": 224,
+          "height": 112,
+          "title": ["Correo"],
+          "titles": [22.7],
+          "rules": [37.3, 74.7],
+          "lines": [
+            { "x": 10, "text": "− direccionCorreo: String", "y": 60 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 97.3 }
+          ]
+        },
+        {
+          "id": "ent0002",
+          "name": "Persona",
+          "kind": "abstract",
+          "x": 644,
+          "y": 196,
+          "width": 336,
+          "height": 420,
+          "title": ["«Abstract, sealed, AggregateRoot»", "Persona"],
+          "titles": [20, 38],
+          "rules": [50, 154],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 70 },
+            { "x": 10, "text": "− tipoDocumento: TipoDocumento", "y": 88 },
+            { "x": 10, "text": "− documento: String", "y": 106 },
+            { "x": 10, "text": "− direccion: Direccion", "y": 124 },
+            { "x": 10, "text": "− mediosDeContacto: List<MedioDeContacto>", "y": 142 },
+            { "x": 10, "text": "+ actualizarDocumento(TipoDocumento, String): void", "y": 174 },
+            { "x": 10, "text": "+ actualizarDireccion(Direccion): void", "y": 192 },
+            { "x": 10, "text": "+ agregarMedioDeContacto(MedioDeContacto): void", "y": 210 },
+            { "x": 10, "text": "+ quitarMedioDeContacto(MedioDeContacto): void", "y": 228 },
+            { "x": 10, "text": "+ definirMedioDeContactoPredeterminado(", "y": 246 },
+            { "x": 24, "text": "MedioDeContacto): void", "y": 264 },
+            { "x": 10, "text": "+ esDuplicadaDe(Persona): Boolean", "y": 282 },
+            { "x": 10, "text": "+ entraEnConflictoCon(Persona): boolean", "y": 300 },
+            { "x": 10, "text": "+ direccionesDeCorreo(): List<String>", "y": 318 },
+            { "x": 10, "text": "+ tieneMedioDeContacto(MedioDeContacto): boolean", "y": 336 },
+            { "x": 10, "text": "+ limpiarMediosDeContacto(): void", "y": 354 },
+            { "x": 10, "text": "+ getTipoPersona(): TipoPersona", "isItalic": true, "y": 372 },
+            { "x": 10, "text": "+ getNombreCompleto(): String", "isItalic": true, "y": 390 },
+            { "x": 10, "text": "+ estaAnonimizada(): boolean", "isItalic": true, "y": 408 }
+          ]
+        },
+        {
+          "id": "ent0014",
+          "name": "Anonimizable",
+          "kind": "abstract",
+          "x": 644,
+          "y": 672,
+          "width": 336,
+          "height": 84,
+          "title": ["Anonimizable"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ anonimizar(): void", "y": 67 }]
+        },
+        {
+          "id": "ent0012",
+          "name": "AceptacionLegales",
+          "x": 1050,
+          "y": 70,
+          "width": 308,
+          "height": 140,
+          "title": ["«Record, AggregateRoot»", "AceptacionLegales"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "id: UUID", "y": 73 },
+            { "x": 10, "text": "personaId: UUID", "y": 91 },
+            { "x": 10, "text": "version: int", "y": 109 },
+            { "x": 10, "text": "aceptadaEn: LocalDateTime", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0003",
+          "name": "Humana",
+          "x": 1050,
+          "y": 266,
+          "width": 308,
+          "height": 252,
+          "title": ["«final»", "Humana"],
+          "titles": [22, 40],
+          "rules": [54, 144],
+          "lines": [
+            { "x": 10, "text": "− nombre: String", "y": 76 },
+            { "x": 10, "text": "− apellido: String", "y": 94 },
+            { "x": 10, "text": "− genero: Genero", "y": 112 },
+            { "x": 10, "text": "− fechaNacimiento: LocalDate", "y": 130 },
+            { "x": 10, "text": "+ actualizar(String, String, LocalDate, Genero): void", "y": 166 },
+            { "x": 10, "text": "+ getTipoPersona(): TipoPersona", "y": 184 },
+            { "x": 10, "text": "+ getNombreCompleto(): String", "y": 202 },
+            { "x": 10, "text": "+ estaAnonimizada(): boolean", "y": 220 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 238 }
+          ]
+        },
+        {
+          "id": "ent0004",
+          "name": "Juridica",
+          "x": 1050,
+          "y": 574,
+          "width": 308,
+          "height": 308,
+          "title": ["«final»", "Juridica"],
+          "titles": [22.3, 40.3],
+          "rules": [54.7, 145.3],
+          "lines": [
+            { "x": 10, "text": "− razonSocial: String", "y": 77 },
+            { "x": 10, "text": "− tipo: TipoJuridico", "y": 95 },
+            { "x": 10, "text": "− rubro: String", "y": 113 },
+            { "x": 10, "text": "− representantes: List<Humana>", "y": 131 },
+            { "x": 10, "text": "+ actualizar(String, TipoJuridico, String): void", "y": 167.7 },
+            { "x": 10, "text": "+ agregarRepresentante(Humana): void", "y": 185.7 },
+            { "x": 10, "text": "+ quitarRepresentante(Humana): void", "y": 203.7 },
+            { "x": 10, "text": "+ limpiarRepresentantes(): void", "y": 221.7 },
+            { "x": 10, "text": "+ getTipoPersona(): TipoPersona", "y": 239.7 },
+            { "x": 10, "text": "+ getNombreCompleto(): String", "y": 257.7 },
+            { "x": 10, "text": "+ estaAnonimizada(): boolean", "y": 275.7 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 293.7 }
+          ]
+        },
+        {
+          "id": "ent0015",
+          "name": "TipoDocumento",
+          "kind": "enum",
+          "x": 1428,
+          "y": 210,
+          "width": 168,
+          "height": 140,
+          "title": ["«Enum»", "TipoDocumento"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "DNI", "y": 73 },
+            { "x": 10, "text": "PASAPORTE", "y": 91 },
+            { "x": 10, "text": "LIBRETA", "y": 109 },
+            { "x": 10, "text": "CUIT", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0016",
+          "name": "Genero",
+          "kind": "enum",
+          "x": 1428,
+          "y": 406,
+          "width": 168,
+          "height": 140,
+          "title": ["«Enum»", "Genero"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "PREFIERO_NO_DECIR", "y": 73 },
+            { "x": 10, "text": "HOMBRE", "y": 91 },
+            { "x": 10, "text": "MUJER", "y": 109 },
+            { "x": 10, "text": "NO_BINARIO", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0017",
+          "name": "TipoJuridico",
+          "kind": "enum",
+          "x": 1428,
+          "y": 602,
+          "width": 168,
+          "height": 140,
+          "title": ["«Enum»", "TipoJuridico"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "GUBERNAMENTAL", "y": 73 },
+            { "x": 10, "text": "ONG", "y": 91 },
+            { "x": 10, "text": "EMPRESA", "y": 109 },
+            { "x": 10, "text": "INSTITUCION", "y": 127 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0003",
+          "to": "ent0002",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1050, 392],
+            [980, 392]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0004",
+          "to": "ent0002",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1050, 588],
+            [980, 588]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0014",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [812, 616],
+            [812, 672]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0005",
+          "to": "ent0014",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [574, 700],
+            [644, 700]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0006",
+          "to": "ent0005",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [462, 784],
+            [462, 728]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0007",
+          "to": "ent0005",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [280, 672],
+            [350, 672]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0005",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [644, 602],
+            [602, 602],
+            [602, 658],
+            [574, 658]
+          ],
+          "labels": [{ "text": "*", "x": 593.3, "y": 654 }]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0008",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [644, 238],
+            [574, 238]
+          ],
+          "labels": [{ "text": "0..1", "x": 601.1, "y": 234 }]
+        },
+        {
+          "from": "ent0004",
+          "to": "ent0003",
+          "heads": [
+            { "at": "from", "kind": "diamond" },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [1204, 574],
+            [1204, 518]
+          ],
+          "labels": [
+            { "text": "1..*", "x": 1218.1, "y": 544 },
+            { "text": "0..1", "x": 1219.1, "y": 557 },
+            { "text": "representantes", "x": 1157.1, "y": 548 }
+          ]
+        },
+        {
+          "from": "ent0008",
+          "to": "ent0009",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [350, 140],
+            [280, 140]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0009",
+          "to": "ent0010",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [168, 182],
+            [168, 238]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0010",
+          "to": "ent0011",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [168, 350],
+            [168, 406]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0015",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [980, 238],
+            [1428, 238]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0003",
+          "to": "ent0016",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1358, 434],
+            [1428, 434]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0004",
+          "to": "ent0017",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1358, 714],
+            [1428, 714]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0007",
+          "to": "ent0018",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [168, 714],
+            [168, 770]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0019",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [644, 490],
+            [574, 490]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0013",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [574, 392],
+            [644, 392]
+          ],
+          "labels": [{ "text": "crea", "x": 610.1, "y": 396, "isOver": true }]
+        },
+        {
+          "from": "ent0012",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1050, 168],
+            [966, 168],
+            [966, 196]
+          ],
+          "labels": [{ "text": "por id", "x": 1003.6, "y": 172, "isOver": true }]
+        },
+        {
+          "from": "ent0040",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [882, 1008],
+            [882, 812],
+            [1008, 812],
+            [1008, 602],
+            [980, 602]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0040",
+          "to": "ent0014",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [812, 1008],
+            [812, 756]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0014",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [938, 1008],
+            [938, 756]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0004",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1064, 1008],
+            [1064, 882]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0068",
+          "to": "ent0008",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [462, -56],
+            [462, 56]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0068",
+          "name": "Deposito",
+          "package": "P_DON",
+          "place": "Donaciones",
+          "title": ["Deposito"],
+          "x": 378,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0040",
+          "name": "Donante",
+          "package": "P_DONANTES",
+          "place": "Donantes",
+          "title": ["Donante"],
+          "x": 728,
+          "y": 1008,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0054",
+          "name": "EntidadBeneficiaria",
+          "package": "P_BENEF",
+          "place": "Beneficiarios",
+          "title": ["EntidadBeneficiaria"],
+          "x": 924,
+          "y": 1008,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_DONANTES",
+      "name": "Donantes",
+      "width": 1092,
+      "height": 728,
+      "classes": [
+        {
+          "id": "ent0047",
+          "name": "EstadoArchivo",
+          "kind": "enum",
+          "x": 56,
+          "y": 70,
+          "width": 280,
+          "height": 168,
+          "title": ["«Enum»", "EstadoArchivo"],
+          "titles": [23.5, 41.5],
+          "rules": [57],
+          "lines": [
+            { "x": 10, "text": "PENDIENTE", "y": 80.5 },
+            { "x": 10, "text": "PROCESANDO", "y": 98.5 },
+            { "x": 10, "text": "PROCESADO", "y": 116.5 },
+            { "x": 10, "text": "PROCESADO_CON_ERRORES", "y": 134.5 },
+            { "x": 10, "text": "ERROR", "y": 152.5 }
+          ]
+        },
+        {
+          "id": "ent0042",
+          "name": "FilaConError",
+          "x": 56,
+          "y": 294,
+          "width": 280,
+          "height": 140,
+          "title": ["«Record»", "FilaConError"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "archivoId: UUID", "y": 73 },
+            { "x": 10, "text": "linea: int", "y": 91 },
+            { "x": 10, "text": "motivo: MotivoErrorFila", "y": 109 },
+            { "x": 10, "text": "codigo: String", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0048",
+          "name": "MotivoErrorFila",
+          "kind": "enum",
+          "x": 56,
+          "y": 490,
+          "width": 280,
+          "height": 168,
+          "title": ["«Enum»", "MotivoErrorFila"],
+          "titles": [23.5, 41.5],
+          "rules": [57],
+          "lines": [
+            { "x": 10, "text": "FORMATO_INVALIDO", "y": 80.5 },
+            { "x": 10, "text": "DATOS_INVALIDOS", "y": 98.5 },
+            { "x": 10, "text": "DONANTE_DADO_DE_BAJA", "y": 116.5 },
+            { "x": 10, "text": "PERSONA_DUPLICADA_EN_CONFLICTO", "y": 134.5 },
+            { "x": 10, "text": "ERROR_INESPERADO", "y": 152.5 }
+          ]
+        },
+        {
+          "id": "ent0041",
+          "name": "Archivo",
+          "x": 406,
+          "y": 70,
+          "width": 336,
+          "height": 448,
+          "title": ["«AggregateRoot»", "Archivo"],
+          "titles": [21.7, 39.7],
+          "rules": [53.3, 250.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 75 },
+            { "x": 10, "text": "− path: String", "y": 93 },
+            { "x": 10, "text": "− nombreOriginal: String", "y": 111 },
+            { "x": 10, "text": "− subidoEn: LocalDateTime", "y": 129 },
+            { "x": 10, "text": "− estado: EstadoArchivo", "y": 147 },
+            { "x": 10, "text": "− totalFilas: Integer", "y": 165 },
+            { "x": 10, "text": "− creadas: int", "y": 183 },
+            { "x": 10, "text": "− actualizadas: int", "y": 201 },
+            { "x": 10, "text": "− conError: int", "y": 219 },
+            { "x": 10, "text": "− ultimos: List<UltimoImportado>", "y": 237 },
+            { "x": 10, "text": "+ marcarComoProcesando(): void", "y": 272.3 },
+            { "x": 10, "text": "+ iniciarConteo(int): void", "y": 290.3 },
+            { "x": 10, "text": "+ registrarCreada(String): void", "y": 308.3 },
+            { "x": 10, "text": "+ registrarActualizada(String): void", "y": 326.3 },
+            { "x": 10, "text": "+ registrarError(): void", "y": 344.3 },
+            { "x": 10, "text": "+ restaurarUltimos(List<UltimoImportado>): void", "y": 362.3 },
+            { "x": 10, "text": "+ finalizarProcesamiento(): void", "y": 380.3 },
+            { "x": 10, "text": "+ marcarComoProcesado(): void", "y": 398.3 },
+            { "x": 10, "text": "+ marcarComoCompletadoConErrores(): void", "y": 416.3 },
+            { "x": 10, "text": "+ marcarComoError(): void", "y": 434.3 }
+          ]
+        },
+        {
+          "id": "ent0043",
+          "name": "DonanteParser",
+          "x": 406,
+          "y": 574,
+          "width": 336,
+          "height": 84,
+          "title": ["DonanteParser"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [
+            { "x": 10, "text": "+ procesarLinea(String, String[]): Map<String, String>", "y": 67 }
+          ]
+        },
+        {
+          "id": "ent0045",
+          "name": "UltimoImportado.Resultado",
+          "kind": "enum",
+          "x": 812,
+          "y": 56,
+          "width": 224,
+          "height": 112,
+          "title": ["«Enum»", "UltimoImportado.Resultado"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "NUEVO", "y": 79 },
+            { "x": 10, "text": "ACTUALIZADO", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0044",
+          "name": "UltimoImportado",
+          "x": 812,
+          "y": 224,
+          "width": 224,
+          "height": 112,
+          "title": ["«Record»", "UltimoImportado"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "nombre: String", "y": 79 },
+            { "x": 10, "text": "resultado: Resultado", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0040",
+          "name": "Donante",
+          "x": 812,
+          "y": 392,
+          "width": 224,
+          "height": 280,
+          "title": ["«AggregateRoot»", "Donante"],
+          "titles": [20.7, 38.7],
+          "rules": [51.3, 138.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 72 },
+            { "x": 10, "text": "− activo: boolean", "y": 90 },
+            { "x": 10, "text": "− mostrarNombre: boolean", "y": 108 },
+            { "x": 10, "text": "− fechaAlta: LocalDateTime", "y": 126 },
+            { "x": 10, "text": "+ personaId(): UUID", "y": 159.3 },
+            { "x": 10, "text": "+ muestraNombre(): boolean", "y": 177.3 },
+            { "x": 10, "text": "+ mostrarNombre(boolean): void", "y": 195.3 },
+            { "x": 10, "text": "+ estaActivo(): boolean", "y": 213.3 },
+            { "x": 10, "text": "+ darDeBaja(): boolean", "y": 231.3 },
+            { "x": 10, "text": "+ reactivar(): boolean", "y": 249.3 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 267.3 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0044",
+          "to": "ent0045",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [924, 224],
+            [924, 168]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0041",
+          "to": "ent0047",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [406, 182],
+            [336, 182]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0042",
+          "to": "ent0041",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [336, 336],
+            [406, 336]
+          ],
+          "labels": [{ "text": "por id", "x": 368.4, "y": 340, "isOver": true }]
+        },
+        {
+          "from": "ent0042",
+          "to": "ent0048",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [196, 434],
+            [196, 490]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0041",
+          "to": "ent0044",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [742, 294],
+            [812, 294]
+          ],
+          "labels": [{ "text": "*", "x": 792.7, "y": 290 }]
+        },
+        {
+          "from": "ent0040",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1036, 476],
+            [1148, 476]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0040",
+          "to": "ent0014",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1036, 532],
+            [1148, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0040",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1148, 602],
+            [1036, 602]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0002",
+          "name": "Persona",
+          "package": "P_PERSONAS",
+          "place": "Personas",
+          "title": ["Persona"],
+          "x": 1148,
+          "y": 448,
+          "width": 140,
+          "height": 42
+        },
+        {
+          "id": "ent0014",
+          "name": "Anonimizable",
+          "package": "P_PERSONAS",
+          "place": "Personas",
+          "title": ["Anonimizable"],
+          "x": 1148,
+          "y": 518,
+          "width": 140,
+          "height": 42
+        },
+        {
+          "id": "ent0065",
+          "name": "Donacion",
+          "package": "P_DON",
+          "place": "Donaciones",
+          "title": ["Donacion"],
+          "x": 1148,
+          "y": 588,
+          "width": 140,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_BENEF",
+      "name": "Beneficiarios",
+      "width": 392,
+      "height": 364,
+      "classes": [
+        {
+          "id": "ent0054",
+          "name": "EntidadBeneficiaria",
+          "x": 56,
+          "y": 56,
+          "width": 280,
+          "height": 252,
+          "title": ["«AggregateRoot»", "EntidadBeneficiaria"],
+          "titles": [22, 40],
+          "rules": [54, 108],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 76 },
+            { "x": 10, "text": "− activo: boolean", "y": 94 },
+            { "x": 10, "text": "+ validarApta(Persona): Juridica", "y": 130 },
+            { "x": 10, "text": "+ validarRequisitos(TipoJuridico, boolean): void", "y": 148 },
+            { "x": 10, "text": "+ juridicaId(): UUID", "y": 166 },
+            { "x": 10, "text": "+ estaActivo(): boolean", "y": 184 },
+            { "x": 10, "text": "+ darDeBaja(): boolean", "y": 202 },
+            { "x": 10, "text": "+ reactivar(): boolean", "y": 220 },
+            { "x": 10, "text": "+ anonimizar(): void", "y": 238 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0054",
+          "to": "ent0014",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [336, 84],
+            [448, 84]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0054",
+          "to": "ent0004",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [336, 154],
+            [448, 154]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0156",
+          "to": "ent0054",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [448, 210],
+            [336, 210]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0054",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [448, 280],
+            [336, 280]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0014",
+          "name": "Anonimizable",
+          "package": "P_PERSONAS",
+          "place": "Personas",
+          "title": ["Anonimizable"],
+          "x": 448,
+          "y": 56,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0004",
+          "name": "Juridica",
+          "package": "P_PERSONAS",
+          "place": "Personas",
+          "title": ["Juridica"],
+          "x": 448,
+          "y": 126,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0156",
+          "name": "Necesidad",
+          "package": "P_NEC",
+          "place": "Necesidades",
+          "title": ["Necesidad"],
+          "x": 448,
+          "y": 196,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["DonacionIndependiente"],
+          "x": 448,
+          "y": 266,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_CAT",
+      "name": "Categorías",
+      "width": 952,
+      "height": 476,
+      "classes": [
+        {
+          "id": "ent0057",
+          "name": "Subcategoria",
+          "x": 56,
+          "y": 98,
+          "width": 224,
+          "height": 280,
+          "title": ["«AggregateRoot»", "Subcategoria"],
+          "titles": [20.7, 38.7],
+          "rules": [51.3, 156.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 72 },
+            { "x": 10, "text": "− categoriaId: UUID", "y": 90 },
+            { "x": 10, "text": "− nombre: String", "y": 108 },
+            { "x": 10, "text": "− unidad: Unidad", "y": 126 },
+            { "x": 10, "text": "− aliases: List<AliasSubcategoria>", "y": 144 },
+            { "x": 10, "text": "+ agregarAlias(String): void", "y": 177.3 },
+            { "x": 10, "text": "+ removerAlias(String): void", "y": 195.3 },
+            { "x": 10, "text": "+ tieneAlias(String): boolean", "y": 213.3 },
+            { "x": 10, "text": "+ actualizar(UUID, String): void", "y": 231.3 },
+            { "x": 10, "text": "+ asignarUnidad(Unidad): void", "y": 249.3 },
+            { "x": 10, "text": "+ unidadCon(Unidad): Unidad", "y": 267.3 }
+          ]
+        },
+        {
+          "id": "ent0059",
+          "name": "Unidad",
+          "kind": "enum",
+          "x": 336,
+          "y": 56,
+          "width": 196,
+          "height": 196,
+          "title": ["«Enum»", "Unidad"],
+          "titles": [26, 44],
+          "rules": [62],
+          "lines": [
+            { "x": 10, "text": "UNIDADES", "y": 88 },
+            { "x": 10, "text": "KILOGRAMO", "y": 106 },
+            { "x": 10, "text": "LITROS", "y": 124 },
+            { "x": 10, "text": "METRO", "y": 142 },
+            { "x": 10, "text": "METRO_CUADRADO", "y": 160 },
+            { "x": 10, "text": "METRO_CUBICO", "y": 178 }
+          ]
+        },
+        {
+          "id": "ent0058",
+          "name": "AliasSubcategoria",
+          "x": 336,
+          "y": 308,
+          "width": 196,
+          "height": 112,
+          "title": ["«Record»", "AliasSubcategoria"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "alias: String", "y": 79 },
+            { "x": 10, "text": "subcategoriaNombre: String", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0056",
+          "name": "Categoria",
+          "x": 588,
+          "y": 140,
+          "width": 308,
+          "height": 196,
+          "title": ["«AggregateRoot»", "Categoria"],
+          "titles": [21.7, 39.7],
+          "rules": [53.3, 160.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 75 },
+            { "x": 10, "text": "− nombre: String", "y": 93 },
+            { "x": 10, "text": "− conUso: Boolean", "y": 111 },
+            { "x": 10, "text": "− conVencimiento: Boolean", "y": 129 },
+            { "x": 10, "text": "− tipoUnidad: Unidad", "y": 147 },
+            { "x": 10, "text": "+ actualizar(String, Boolean, Boolean, Unidad): void", "y": 182.3 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0057",
+          "to": "ent0056",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [280, 280],
+            [588, 280]
+          ],
+          "labels": [{ "text": "por id", "x": 431.4, "y": 284, "isOver": true }]
+        },
+        {
+          "from": "ent0057",
+          "to": "ent0058",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [280, 322],
+            [336, 322]
+          ],
+          "labels": [{ "text": "*", "x": 316.7, "y": 318 }]
+        },
+        {
+          "from": "ent0056",
+          "to": "ent0059",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [588, 224],
+            [532, 224]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0057",
+          "to": "ent0059",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [280, 196],
+            [336, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0088",
+          "to": "ent0057",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [140, 532],
+            [140, 378]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0156",
+          "to": "ent0057",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [266, 532],
+            [266, 378]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0088",
+          "name": "BienNormalizado",
+          "package": "P_ITEMS",
+          "place": "Items normalizados",
+          "title": ["BienNormalizado"],
+          "x": 28,
+          "y": 532,
+          "width": 140,
+          "height": 42
+        },
+        {
+          "id": "ent0156",
+          "name": "Necesidad",
+          "package": "P_NEC",
+          "place": "Necesidades",
+          "title": ["Necesidad"],
+          "x": 196,
+          "y": 532,
+          "width": 140,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_DON",
+      "name": "Donaciones",
+      "width": 924,
+      "height": 840,
+      "classes": [
+        {
+          "id": "ent0071",
+          "name": "DonacionCargada",
+          "x": 56,
+          "y": 70,
+          "width": 196,
+          "height": 56,
+          "title": ["DonacionCargada"],
+          "titles": [32],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0070",
+          "name": "EventoDonacion",
+          "kind": "abstract",
+          "x": 56,
+          "y": 182,
+          "width": 196,
+          "height": 112,
+          "title": ["«Abstract»", "EventoDonacion"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "− donacionId: UUID {final}", "y": 79 },
+            { "x": 10, "text": "− donanteId: UUID {final}", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0067",
+          "name": "Bien",
+          "x": 56,
+          "y": 350,
+          "width": 196,
+          "height": 224,
+          "title": ["«Record»", "Bien"],
+          "titles": [20.3, 38.3],
+          "rules": [50.7, 173.3],
+          "lines": [
+            { "x": 10, "text": "descripcion: String", "y": 71 },
+            { "x": 10, "text": "fotoUrl: String", "y": 89 },
+            { "x": 10, "text": "fechaVencimiento: LocalDate", "y": 107 },
+            { "x": 10, "text": "estado: Estado", "y": 125 },
+            { "x": 10, "text": "pesoUnitario: Double", "y": 143 },
+            { "x": 10, "text": "volumenUnitario: Double", "y": 161 },
+            { "x": 10, "text": "+ esPerecedero(): boolean", "y": 193.7 },
+            { "x": 10, "text": "+ estaVencido(): boolean", "y": 211.7 }
+          ]
+        },
+        {
+          "id": "ent0075",
+          "name": "Estado",
+          "kind": "enum",
+          "x": 56,
+          "y": 630,
+          "width": 196,
+          "height": 140,
+          "title": ["«Enum»", "Estado"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "NUEVO", "y": 86.5 },
+            { "x": 10, "text": "USADO", "y": 104.5 },
+            { "x": 10, "text": "DESGASTADO", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0073",
+          "name": "DonacionSegmentada",
+          "x": 308,
+          "y": 154,
+          "width": 168,
+          "height": 56,
+          "title": ["DonacionSegmentada"],
+          "titles": [32],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0072",
+          "name": "DonacionNormalizada",
+          "x": 308,
+          "y": 266,
+          "width": 168,
+          "height": 56,
+          "title": ["DonacionNormalizada"],
+          "titles": [32],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0066",
+          "name": "ItemDonacion",
+          "x": 308,
+          "y": 378,
+          "width": 168,
+          "height": 112,
+          "title": ["«Record»", "ItemDonacion"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "bien: Bien", "y": 79 },
+            { "x": 10, "text": "cantidad: Integer", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0074",
+          "name": "EstadoDonacion",
+          "kind": "enum",
+          "x": 308,
+          "y": 546,
+          "width": 168,
+          "height": 140,
+          "title": ["«Enum»", "EstadoDonacion"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "CARGADA", "y": 86.5 },
+            { "x": 10, "text": "NORMALIZADA", "y": 104.5 },
+            { "x": 10, "text": "SEGMENTADA", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0068",
+          "name": "Deposito",
+          "x": 532,
+          "y": 56,
+          "width": 336,
+          "height": 112,
+          "title": ["«Record»", "Deposito"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "nombre: String", "y": 79 },
+            { "x": 10, "text": "direccion: Direccion", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0065",
+          "name": "Donacion",
+          "x": 532,
+          "y": 224,
+          "width": 336,
+          "height": 392,
+          "title": ["«AggregateRoot»", "Donacion"],
+          "titles": [24.3, 42.3],
+          "rules": [58.7, 243.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 83 },
+            { "x": 10, "text": "− donanteId: UUID", "y": 101 },
+            { "x": 10, "text": "− items: List<ItemDonacion>", "y": 119 },
+            { "x": 10, "text": "− descripcion: String", "y": 137 },
+            { "x": 10, "text": "− fecha: LocalDateTime", "y": 155 },
+            { "x": 10, "text": "− depositoRecepcion: Deposito", "y": 173 },
+            { "x": 10, "text": "− estadoActual: EstadoDonacion", "y": 191 },
+            { "x": 10, "text": "− historialEstados: List<CambioEstadoDonacion> {final}", "y": 209 },
+            { "x": 10, "text": "− nombreOculto: boolean", "y": 227 },
+            { "x": 10, "text": "+ agregarItem(ItemDonacion): void", "y": 267.7 },
+            { "x": 10, "text": "+ quitarItem(ItemDonacion): void", "y": 285.7 },
+            { "x": 10, "text": "+ marcarNormalizada(): void", "y": 303.7 },
+            { "x": 10, "text": "+ marcarSegmentada(): void", "y": 321.7 },
+            { "x": 10, "text": "+ esPerecedera(): boolean", "y": 339.7 },
+            { "x": 10, "text": "+ ocultarNombre(): void", "y": 357.7 },
+            { "x": 10, "text": "+ muestraNombreDe(Donante): boolean", "y": 375.7 }
+          ]
+        },
+        {
+          "id": "ent0069",
+          "name": "CambioEstadoDonacion",
+          "x": 532,
+          "y": 672,
+          "width": 336,
+          "height": 112,
+          "title": ["CambioEstadoDonacion"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "− estadoAnterior: EstadoDonacion {final}", "y": 61 },
+            { "x": 10, "text": "− estadoNuevo: EstadoDonacion {final}", "y": 79 },
+            { "x": 10, "text": "− timestamp: LocalDateTime {final}", "y": 97 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0065",
+          "to": "ent0066",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [532, 420],
+            [476, 420]
+          ],
+          "labels": [{ "text": "*", "x": 495.3, "y": 416 }]
+        },
+        {
+          "from": "ent0066",
+          "to": "ent0067",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [308, 448],
+            [252, 448]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0067",
+          "to": "ent0075",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [154, 574],
+            [154, 630]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0068",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [700, 224],
+            [700, 168]
+          ],
+          "labels": [{ "text": "0..1", "x": 715.1, "y": 194 }]
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0069",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [700, 616],
+            [700, 672]
+          ],
+          "labels": [{ "text": "*", "x": 707.3, "y": 655 }]
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0074",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [532, 588],
+            [476, 588]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0070",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [532, 238],
+            [252, 238]
+          ],
+          "labels": [{ "text": "registra", "x": 389.2, "y": 242, "isOver": true }]
+        },
+        {
+          "from": "ent0071",
+          "to": "ent0070",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [154, 126],
+            [154, 182]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0072",
+          "to": "ent0070",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [308, 280],
+            [252, 280]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0073",
+          "to": "ent0070",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [308, 196],
+            [252, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0068",
+          "to": "ent0008",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [868, 112],
+            [980, 112]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0065",
+          "to": "ent0040",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [868, 364],
+            [980, 364]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0087",
+          "to": "ent0065",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [980, 420],
+            [868, 420]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0088",
+          "to": "ent0067",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [-56, 462],
+            [56, 462]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0065",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [980, 490],
+            [868, 490]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0088",
+          "name": "BienNormalizado",
+          "package": "P_ITEMS",
+          "place": "Items normalizados",
+          "title": ["BienNormalizado"],
+          "x": -252,
+          "y": 448,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0008",
+          "name": "Direccion",
+          "package": "P_PERSONAS",
+          "place": "Personas",
+          "title": ["Direccion"],
+          "x": 980,
+          "y": 98,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0040",
+          "name": "Donante",
+          "package": "P_DONANTES",
+          "place": "Donantes",
+          "title": ["Donante"],
+          "x": 980,
+          "y": 336,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0087",
+          "name": "ItemDonacionNormalizado",
+          "package": "P_ITEMS",
+          "place": "Items normalizados",
+          "title": ["ItemDonacionNormalizado"],
+          "x": 980,
+          "y": 406,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["DonacionIndependiente"],
+          "x": 980,
+          "y": 476,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_ITEMS",
+      "name": "Items normalizados",
+      "width": 1176,
+      "height": 700,
+      "classes": [
+        {
+          "id": "ent0091",
+          "name": "ComparadorTexto",
+          "x": 56,
+          "y": 126,
+          "width": 308,
+          "height": 112,
+          "title": ["ComparadorTexto"],
+          "titles": [22.7],
+          "rules": [37.3, 74.7],
+          "lines": [
+            { "x": 10, "text": "− normalizador: Normalizador", "y": 60 },
+            { "x": 10, "text": "+ contarPalabrasEnComun(String, String): Integer", "y": 97.3 }
+          ]
+        },
+        {
+          "id": "ent0092",
+          "name": "Normalizador",
+          "kind": "abstract",
+          "x": 56,
+          "y": 294,
+          "width": 308,
+          "height": 84,
+          "title": ["Normalizador"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ normalizar(String): String", "y": 67 }]
+        },
+        {
+          "id": "ent0094",
+          "name": "NormalizadorSemantico",
+          "x": 56,
+          "y": 434,
+          "width": 308,
+          "height": 140,
+          "title": ["NormalizadorSemantico"],
+          "titles": [24.3],
+          "rules": [40.7, 99.3],
+          "lines": [
+            { "x": 10, "text": "− basicNormalizer: Normalizador", "y": 65 },
+            { "x": 10, "text": "− semanticMap: Map<String, String>", "y": 83 },
+            { "x": 10, "text": "+ normalizar(String): String", "y": 123.7 }
+          ]
+        },
+        {
+          "id": "ent0090",
+          "name": "NormalizadorSemanticoBien",
+          "x": 434,
+          "y": 56,
+          "width": 336,
+          "height": 112,
+          "title": ["NormalizadorSemanticoBien"],
+          "titles": [22.7],
+          "rules": [37.3, 74.7],
+          "lines": [
+            { "x": 10, "text": "− comparador: ComparadorTexto", "y": 60 },
+            { "x": 10, "text": "+ normalizar(...): List<ItemDonacionNormalizado>", "y": 97.3 }
+          ]
+        },
+        {
+          "id": "ent0089",
+          "name": "EvaluadorNormalizacion",
+          "x": 434,
+          "y": 224,
+          "width": 336,
+          "height": 84,
+          "title": ["EvaluadorNormalizacion"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ estanTodosNormalizados(List<", "y": 53.5 },
+            { "x": 24, "text": "ItemDonacionNormalizado>): boolean", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0093",
+          "name": "NormalizadorBasicoTexto",
+          "x": 434,
+          "y": 364,
+          "width": 336,
+          "height": 84,
+          "title": ["NormalizadorBasicoTexto"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ normalizar(String): String", "y": 67 }]
+        },
+        {
+          "id": "ent0095",
+          "name": "EstadoNormalizacion",
+          "kind": "enum",
+          "x": 434,
+          "y": 504,
+          "width": 336,
+          "height": 140,
+          "title": ["«Enum»", "EstadoNormalizacion"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "PENDIENTE_REVISION", "y": 86.5 },
+            { "x": 10, "text": "ACEPTADO", "y": 104.5 },
+            { "x": 10, "text": "RECHAZADO", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0087",
+          "name": "ItemDonacionNormalizado",
+          "x": 840,
+          "y": 98,
+          "width": 280,
+          "height": 280,
+          "title": ["«AggregateRoot»", "ItemDonacionNormalizado"],
+          "titles": [23.7, 41.7],
+          "rules": [57.3, 168.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 81 },
+            { "x": 10, "text": "− donacionOriginalId: UUID {final}", "y": 99 },
+            { "x": 10, "text": "− bien: BienNormalizado", "y": 117 },
+            { "x": 10, "text": "− cantidad: Integer {final}", "y": 135 },
+            { "x": 10, "text": "− segmentado: boolean", "y": 153 },
+            { "x": 10, "text": "+ actualizarBien(BienNormalizado): void", "y": 192.3 },
+            { "x": 10, "text": "+ marcarComoSegmentado(): void", "y": 210.3 },
+            { "x": 10, "text": "+ estaPendienteDeRevision(): boolean", "y": 228.3 },
+            { "x": 10, "text": "+ estaResuelto(): boolean", "y": 246.3 },
+            { "x": 10, "text": "+ estaAceptado(): boolean", "y": 264.3 }
+          ]
+        },
+        {
+          "id": "ent0088",
+          "name": "BienNormalizado",
+          "x": 840,
+          "y": 434,
+          "width": 280,
+          "height": 168,
+          "title": ["«Record»", "BienNormalizado"],
+          "titles": [20, 38],
+          "rules": [50, 136],
+          "lines": [
+            { "x": 10, "text": "bienOriginal: Bien", "y": 70 },
+            { "x": 10, "text": "subcategoriaId: UUID", "y": 88 },
+            { "x": 10, "text": "confianza: Double", "y": 106 },
+            { "x": 10, "text": "estadoNormalizacion: EstadoNormalizacion", "y": 124 },
+            { "x": 10, "text": "+ estaVencido(): Boolean", "y": 156 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0087",
+          "to": "ent0088",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [980, 378],
+            [980, 434]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0088",
+          "to": "ent0095",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [840, 532],
+            [770, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0089",
+          "to": "ent0087",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [770, 252],
+            [840, 252]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0090",
+          "to": "ent0087",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [770, 154],
+            [840, 154]
+          ],
+          "labels": [{ "text": "crea", "x": 806.1, "y": 158, "isOver": true }]
+        },
+        {
+          "from": "ent0090",
+          "to": "ent0091",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [434, 140],
+            [364, 140]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0091",
+          "to": "ent0092",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [210, 238],
+            [210, 294]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0093",
+          "to": "ent0092",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [434, 406],
+            [350, 406],
+            [350, 378]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0094",
+          "to": "ent0092",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [210, 434],
+            [210, 378]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0094",
+          "to": "ent0093",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [364, 476],
+            [448, 476],
+            [448, 448]
+          ],
+          "labels": [
+            { "text": "1", "x": 456.4, "y": 474 },
+            { "text": "delega", "x": 406.1, "y": 480, "isOver": true }
+          ]
+        },
+        {
+          "from": "ent0087",
+          "to": "ent0065",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1120, 210],
+            [1232, 210]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0088",
+          "to": "ent0067",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [1120, 448],
+            [1232, 448]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0088",
+          "to": "ent0057",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1120, 518],
+            [1232, 518]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0106",
+          "to": "ent0087",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1232, 266],
+            [1120, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0115",
+          "to": "ent0088",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [1232, 588],
+            [1120, 588]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0174",
+          "to": "ent0091",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [210, -56],
+            [210, 126]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0065",
+          "name": "Donacion",
+          "package": "P_DON",
+          "place": "Donaciones",
+          "title": ["Donacion"],
+          "x": 1232,
+          "y": 182,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0106",
+          "name": "Segmentador",
+          "package": "P_SEG",
+          "place": "Segmentación",
+          "title": ["Segmentador"],
+          "x": 1232,
+          "y": 252,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0067",
+          "name": "Bien",
+          "package": "P_DON",
+          "place": "Donaciones",
+          "title": ["Bien"],
+          "x": 1232,
+          "y": 420,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0057",
+          "name": "Subcategoria",
+          "package": "P_CAT",
+          "place": "Categorías",
+          "title": ["Subcategoria"],
+          "x": 1232,
+          "y": 490,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0115",
+          "name": "ItemDonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["ItemDonacion", "Independiente"],
+          "x": 1232,
+          "y": 560,
+          "width": 196,
+          "height": 56
+        },
+        {
+          "id": "ent0174",
+          "name": "AlgoritmoCompatibilidadSemantica",
+          "package": "P_ALG",
+          "place": "Algoritmos de asignación",
+          "title": ["AlgoritmoCompatibilidad", "Semantica"],
+          "x": 112,
+          "y": -112,
+          "width": 196,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "id": "P_SEG",
+      "name": "Segmentación",
+      "width": 840,
+      "height": 532,
+      "classes": [
+        {
+          "id": "ent0109",
+          "name": "SegmentadorComplejo",
+          "x": 56,
+          "y": 224,
+          "width": 336,
+          "height": 84,
+          "title": ["SegmentadorComplejo"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "# obtenerClaveDeAgrupacion(", "y": 53.5 },
+            { "x": 24, "text": "ItemDonacionNormalizado): GroupingKey", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0106",
+          "name": "Segmentador",
+          "kind": "abstract",
+          "x": 448,
+          "y": 56,
+          "width": 336,
+          "height": 84,
+          "title": ["Segmentador"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ segmentar(List<ItemDonacionNormalizado>):", "y": 53.5 },
+            { "x": 24, "text": "List<DonacionIndependiente>", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0107",
+          "name": "AbstractSegmentador<K>",
+          "kind": "abstract",
+          "x": 448,
+          "y": 196,
+          "width": 336,
+          "height": 140,
+          "title": ["«Abstract»", "AbstractSegmentador<K>"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "+ segmentar(List<ItemDonacionNormalizado>):", "y": 73 },
+            { "x": 24, "text": "List<DonacionIndependiente>", "y": 91 },
+            { "x": 10, "text": "# obtenerClaveDeAgrupacion(", "isItalic": true, "y": 109 },
+            { "x": 24, "text": "ItemDonacionNormalizado): K", "isItalic": true, "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0108",
+          "name": "SegmentadorSimple",
+          "x": 448,
+          "y": 392,
+          "width": 336,
+          "height": 84,
+          "title": ["SegmentadorSimple"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "# obtenerClaveDeAgrupacion(", "y": 53.5 },
+            { "x": 24, "text": "ItemDonacionNormalizado): GroupingKey", "y": 71.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0107",
+          "to": "ent0106",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [616, 196],
+            [616, 140]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0108",
+          "to": "ent0107",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [616, 392],
+            [616, 336]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0109",
+          "to": "ent0107",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [392, 266],
+            [448, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0107",
+          "to": "ent0114",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [784, 266],
+            [896, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0106",
+          "to": "ent0087",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [784, 98],
+            [896, 98]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0087",
+          "name": "ItemDonacionNormalizado",
+          "package": "P_ITEMS",
+          "place": "Items normalizados",
+          "title": ["ItemDonacionNormalizado"],
+          "x": 896,
+          "y": 84,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["DonacionIndependiente"],
+          "x": 896,
+          "y": 252,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_DI",
+      "name": "Donaciones independientes",
+      "width": 1764,
+      "height": 1092,
+      "classes": [
+        {
+          "id": "ent0115",
+          "name": "ItemDonacionIndependiente",
+          "x": 56,
+          "y": 56,
+          "width": 336,
+          "height": 168,
+          "title": ["«Record»", "ItemDonacionIndependiente"],
+          "titles": [23, 41],
+          "rules": [56, 130],
+          "lines": [
+            { "x": 10, "text": "itemNormalizadoId: UUID", "y": 79 },
+            { "x": 10, "text": "bien: BienNormalizado", "y": 97 },
+            { "x": 10, "text": "cantidad: Integer", "y": 115 },
+            { "x": 10, "text": "+ fragmentarse(Integer): ItemDonacionIndependiente", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "x": 56,
+          "y": 280,
+          "width": 336,
+          "height": 756,
+          "title": ["«AggregateRoot»", "DonacionIndependiente"],
+          "titles": [22, 40],
+          "rules": [54, 324],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 76 },
+            { "x": 10, "text": "− donacionOriginalId: UUID {final}", "y": 94 },
+            { "x": 10, "text": "− items: List<ItemDonacionIndependiente>", "y": 112 },
+            { "x": 10, "text": "− estadoActual: EstadoDonacionIndependiente", "y": 130 },
+            { "x": 10, "text": "− historial: List<CambioEstado> {final}", "y": 148 },
+            { "x": 10, "text": "− fechaRegistro: LocalDateTime {final}", "y": 166 },
+            { "x": 10, "text": "− necesidadId: UUID", "y": 184 },
+            { "x": 10, "text": "− periodoId: UUID", "y": 202 },
+            { "x": 10, "text": "− entidadBeneficiariaId: UUID", "y": 220 },
+            { "x": 10, "text": "− cantidadNoRecibida: Integer", "y": 238 },
+            { "x": 10, "text": "− fechaEntrega: LocalDateTime", "y": 256 },
+            { "x": 10, "text": "− fotosRecepcion: List<String>", "y": 274 },
+            { "x": 10, "text": "− cancelacionPedida: boolean", "y": 292 },
+            { "x": 10, "text": "− version: Long", "y": 310 },
+            { "x": 10, "text": "+ agregarItem(ItemDonacionIndependiente): void", "y": 346 },
+            { "x": 10, "text": "+ quitarItem(ItemDonacionIndependiente): void", "y": 364 },
+            { "x": 10, "text": "+ fragmentarse(int): DonacionIndependiente", "y": 382 },
+            { "x": 10, "text": "+ estaVencida(): Boolean", "y": 400 },
+            { "x": 10, "text": "+ cambiarEstado(", "y": 418 },
+            { "x": 24, "text": "SolicitudCambioEstadoDonacionIndependiente): void", "y": 436 },
+            { "x": 10, "text": "+ registrar(String): void", "y": 454 },
+            { "x": 10, "text": "+ asignar(String, DestinoAsignacion): void", "y": 472 },
+            { "x": 10, "text": "+ planificarRuta(String): void", "y": 490 },
+            { "x": 10, "text": "+ iniciarRecorrido(String): void", "y": 508 },
+            { "x": 10, "text": "+ llegarAPuerta(String): void", "y": 526 },
+            { "x": 10, "text": "+ confirmarEntrega(String): void", "y": 544 },
+            { "x": 10, "text": "+ registrarFalla(String, String): void", "y": 562 },
+            { "x": 10, "text": "+ retornar(String): void", "y": 580 },
+            { "x": 10, "text": "+ replanificar(String): void", "y": 598 },
+            { "x": 10, "text": "+ vencer(String): void", "y": 616 },
+            { "x": 10, "text": "+ pedirCancelacion(): void", "y": 634 },
+            { "x": 10, "text": "+ esCancelable(): boolean", "y": 652 },
+            { "x": 10, "text": "+ liberarPorCancelacion(String): void", "y": 670 },
+            { "x": 10, "text": "+ registrarCantidadRecibida(double): void", "y": 688 },
+            { "x": 10, "text": "+ registrarFotosDeRecepcion(LocalDateTime,", "y": 706 },
+            { "x": 24, "text": "List<String>): void", "y": 724 },
+            { "x": 10, "text": "+ asignarDestino(DestinoAsignacion): void", "y": 742 }
+          ]
+        },
+        {
+          "id": "ent0130",
+          "name": "EventoDonacionRecibida",
+          "x": 448,
+          "y": 126,
+          "width": 336,
+          "height": 84,
+          "title": ["EventoDonacionRecibida"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "− idNecesidad: UUID", "y": 53.5 },
+            { "x": 10, "text": "− patenteCamion: String", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0127",
+          "name": "EventoDonacionIndependiente",
+          "kind": "abstract",
+          "x": 448,
+          "y": 266,
+          "width": 336,
+          "height": 112,
+          "title": ["«Abstract»", "EventoDonacionIndependiente"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "− donacionIndependienteId: UUID {final}", "y": 79 },
+            { "x": 10, "text": "− donacionOriginalId: UUID {final}", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0129",
+          "name": "EventoRutaIniciada",
+          "x": 448,
+          "y": 434,
+          "width": 336,
+          "height": 84,
+          "title": ["EventoRutaIniciada"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "− idNecesidad: UUID", "y": 53.5 },
+            { "x": 10, "text": "− urlMapa: String", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0116",
+          "name": "CambioEstado",
+          "x": 448,
+          "y": 574,
+          "width": 336,
+          "height": 140,
+          "title": ["CambioEstado"],
+          "titles": [21],
+          "rules": [34],
+          "lines": [
+            { "x": 10, "text": "− estadoAnterior: EstadoDonacionIndependiente {final}", "y": 55 },
+            { "x": 10, "text": "− estadoNuevo: EstadoDonacionIndependiente {final}", "y": 73 },
+            { "x": 10, "text": "− timestamp: LocalDateTime {final}", "y": 91 },
+            { "x": 10, "text": "− justificacion: String {final}", "y": 109 },
+            { "x": 10, "text": "− actor: String {final}", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0117",
+          "name": "SolicitudCambioEstadoDonacionIndependiente",
+          "x": 448,
+          "y": 770,
+          "width": 336,
+          "height": 196,
+          "title": ["SolicitudCambioEstadoDonacionIndependiente"],
+          "titles": [26],
+          "rules": [44],
+          "lines": [
+            { "x": 10, "text": "− estado: TipoEstadoDonacion", "y": 70 },
+            { "x": 10, "text": "− necesidad: Necesidad", "y": 88 },
+            { "x": 10, "text": "− justificacion: String", "y": 106 },
+            { "x": 10, "text": "− urlMapa: String", "y": 124 },
+            { "x": 10, "text": "− patenteCamion: String", "y": 142 },
+            { "x": 10, "text": "− replanificable: Boolean", "y": 160 },
+            { "x": 10, "text": "− actor: String", "y": 178 }
+          ]
+        },
+        {
+          "id": "ent0131",
+          "name": "EventoDonacionFallida",
+          "x": 840,
+          "y": 84,
+          "width": 196,
+          "height": 112,
+          "title": ["EventoDonacionFallida"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "− idNecesidad: UUID", "y": 61 },
+            { "x": 10, "text": "− justificacion: String", "y": 79 },
+            { "x": 10, "text": "− replanificable: Boolean", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0128",
+          "name": "EventoDonacionAsignada",
+          "x": 840,
+          "y": 252,
+          "width": 196,
+          "height": 84,
+          "title": ["EventoDonacionAsignada"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "− idNecesidad: UUID", "y": 67 }]
+        },
+        {
+          "id": "ent0132",
+          "name": "EventoDonacionVencida",
+          "x": 840,
+          "y": 392,
+          "width": 196,
+          "height": 84,
+          "title": ["EventoDonacionVencida"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "− motivo: String", "y": 67 }]
+        },
+        {
+          "id": "ent0126",
+          "name": "Vencida",
+          "x": 840,
+          "y": 532,
+          "width": 196,
+          "height": 56,
+          "title": ["Vencida"],
+          "titles": [32],
+          "rules": [],
+          "lines": []
+        },
+        {
+          "id": "ent0133",
+          "name": "TipoEstadoDonacion",
+          "kind": "enum",
+          "x": 840,
+          "y": 644,
+          "width": 196,
+          "height": 224,
+          "title": ["«Enum»", "TipoEstadoDonacion"],
+          "titles": [24, 42],
+          "rules": [58],
+          "lines": [
+            { "x": 10, "text": "EN_DEPOSITO", "y": 82 },
+            { "x": 10, "text": "ASIGNACION_REALIZADA", "y": 100 },
+            { "x": 10, "text": "LISTA_PARA_ENTREGAR", "y": 118 },
+            { "x": 10, "text": "EN_TRASLADO", "y": 136 },
+            { "x": 10, "text": "EN_PUERTA", "y": 154 },
+            { "x": 10, "text": "ENTREGADA", "y": 172 },
+            { "x": 10, "text": "ENTREGA_FALLIDA", "y": 190 },
+            { "x": 10, "text": "VENCIDA", "y": 208 }
+          ]
+        },
+        {
+          "id": "ent0123",
+          "name": "EnPuerta",
+          "x": 840,
+          "y": 924,
+          "width": 196,
+          "height": 84,
+          "title": ["EnPuerta"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ llegarAPuerta(...): void", "y": 67 }]
+        },
+        {
+          "id": "ent0120",
+          "name": "AsignacionRealizada",
+          "x": 1092,
+          "y": 224,
+          "width": 336,
+          "height": 84,
+          "title": ["AsignacionRealizada"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ planificarRuta(...): void", "y": 53.5 },
+            { "x": 10, "text": "+ liberarPorCancelacion(...): void", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0118",
+          "name": "EstadoDonacionIndependiente",
+          "kind": "abstract",
+          "x": 1092,
+          "y": 364,
+          "width": 336,
+          "height": 336,
+          "title": ["EstadoDonacionIndependiente"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [
+            { "x": 10, "text": "+ getTipo(): TipoEstadoDonacion", "y": 67 },
+            { "x": 10, "text": "+ registrar(DonacionIndependiente, String): void", "y": 85 },
+            { "x": 10, "text": "+ asignar(DonacionIndependiente, String): void", "y": 103 },
+            { "x": 10, "text": "+ planificarRuta(DonacionIndependiente, String): void", "y": 121 },
+            {
+              "x": 10,
+              "text": "+ iniciarRecorrido(DonacionIndependiente, String): void",
+              "y": 139
+            },
+            { "x": 10, "text": "+ llegarAPuerta(DonacionIndependiente, String): void", "y": 157 },
+            {
+              "x": 10,
+              "text": "+ confirmarEntrega(DonacionIndependiente, String): void",
+              "y": 175
+            },
+            {
+              "x": 10,
+              "text": "+ registrarFalla(DonacionIndependiente, String, String):",
+              "y": 193
+            },
+            { "x": 24, "text": "void", "y": 211 },
+            { "x": 10, "text": "+ retornar(DonacionIndependiente, String): void", "y": 229 },
+            { "x": 10, "text": "+ replanificar(DonacionIndependiente, String): void", "y": 247 },
+            { "x": 10, "text": "+ vencer(DonacionIndependiente, String): void", "y": 265 },
+            { "x": 10, "text": "+ liberarPorCancelacion(DonacionIndependiente,", "y": 283 },
+            { "x": 24, "text": "String): void", "y": 301 },
+            { "x": 10, "text": "+ lanzarTransicionInvalida(): void", "y": 319 }
+          ]
+        },
+        {
+          "id": "ent0122",
+          "name": "EnTraslado",
+          "x": 1092,
+          "y": 756,
+          "width": 336,
+          "height": 112,
+          "title": ["EnTraslado"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "+ llegarAPuerta(...): void", "y": 61 },
+            { "x": 10, "text": "+ confirmarEntrega(...): void", "y": 79 },
+            { "x": 10, "text": "+ registrarFalla(...): void", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0121",
+          "name": "ListaParaEntregar",
+          "x": 1484,
+          "y": 294,
+          "width": 224,
+          "height": 84,
+          "title": ["ListaParaEntregar"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ iniciarRecorrido(...): void", "y": 53.5 },
+            { "x": 10, "text": "+ liberarPorCancelacion(...): void", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0124",
+          "name": "Entregada",
+          "x": 1484,
+          "y": 434,
+          "width": 224,
+          "height": 84,
+          "title": ["Entregada"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "− patenteCamion: String {final}", "y": 67 }]
+        },
+        {
+          "id": "ent0125",
+          "name": "EntregaFallida",
+          "x": 1484,
+          "y": 574,
+          "width": 224,
+          "height": 84,
+          "title": ["EntregaFallida"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ retornar(...): void", "y": 53.5 },
+            { "x": 10, "text": "+ replanificar(...): void", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0119",
+          "name": "EnDeposito",
+          "x": 1484,
+          "y": 714,
+          "width": 224,
+          "height": 84,
+          "title": ["EnDeposito"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ asignar(...): void", "y": 53.5 },
+            { "x": 10, "text": "+ vencer(...): void", "y": 71.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0114",
+          "to": "ent0115",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [224, 280],
+            [224, 224]
+          ],
+          "labels": [{ "text": "*", "x": 231.3, "y": 250 }]
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0118",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [392, 546],
+            [812, 546],
+            [812, 504],
+            [1092, 504]
+          ],
+          "labels": [
+            { "text": "1", "x": 1071.6, "y": 500 },
+            { "text": "estadoActual", "x": 758.9, "y": 550, "isOver": true }
+          ]
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0116",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [392, 658],
+            [448, 658]
+          ],
+          "labels": [{ "text": "*", "x": 428.7, "y": 654 }]
+        },
+        {
+          "from": "ent0116",
+          "to": "ent0118",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [784, 616],
+            [1092, 616]
+          ],
+          "labels": [
+            { "text": "2", "x": 1071.6, "y": 612 },
+            { "text": "anterior, nuevo", "x": 939.9, "y": 620, "isOver": true }
+          ]
+        },
+        {
+          "from": "ent0118",
+          "to": "ent0133",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1092, 658],
+            [1036, 658]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0117",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 854],
+            [448, 854]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0117",
+          "to": "ent0133",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [784, 854],
+            [840, 854]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0119",
+          "to": "ent0118",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1484, 728],
+            [1414, 728],
+            [1414, 700]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0120",
+          "to": "ent0118",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1260, 308],
+            [1260, 364]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0121",
+          "to": "ent0118",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1484, 336],
+            [1414, 336],
+            [1414, 364]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0122",
+          "to": "ent0118",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1260, 756],
+            [1260, 700]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0123",
+          "to": "ent0122",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1036, 938],
+            [1106, 938],
+            [1106, 868]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0124",
+          "to": "ent0118",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1484, 490],
+            [1428, 490]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0125",
+          "to": "ent0118",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1484, 616],
+            [1428, 616]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0126",
+          "to": "ent0118",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [1036, 546],
+            [1092, 546]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0127",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 364],
+            [448, 364]
+          ],
+          "labels": [{ "text": "registra", "x": 420, "y": 359 }]
+        },
+        {
+          "from": "ent0128",
+          "to": "ent0127",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [840, 308],
+            [784, 308]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0129",
+          "to": "ent0127",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [616, 434],
+            [616, 378]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0130",
+          "to": "ent0127",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [616, 210],
+            [616, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0131",
+          "to": "ent0127",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [840, 182],
+            [812, 182],
+            [812, 280],
+            [784, 280]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0132",
+          "to": "ent0127",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [854, 392],
+            [854, 364],
+            [784, 364]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0107",
+          "to": "ent0114",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 462],
+            [56, 462]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0065",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 532],
+            [-56, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0115",
+          "to": "ent0088",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [56, 140],
+            [-56, 140]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0156",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [350, 1036],
+            [350, 1148]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0160",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 602],
+            [-56, 602]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0185",
+          "to": "ent0114",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 658],
+            [56, 658]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0176",
+          "to": "ent0114",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 728],
+            [56, 728]
+          ],
+          "labels": [{ "text": "*", "x": 36.7, "y": 724 }]
+        },
+        {
+          "from": "ent0201",
+          "to": "ent0114",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 798],
+            [56, 798]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0054",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 868],
+            [-56, 868]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0159",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [224, 1036],
+            [224, 1148]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0117",
+          "to": "ent0156",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [490, 966],
+            [490, 1148]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0088",
+          "name": "BienNormalizado",
+          "package": "P_ITEMS",
+          "place": "Items normalizados",
+          "title": ["BienNormalizado"],
+          "x": -252,
+          "y": 126,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0107",
+          "name": "AbstractSegmentador<K>",
+          "package": "P_SEG",
+          "place": "Segmentación",
+          "title": ["AbstractSegmentador<K>"],
+          "x": -252,
+          "y": 434,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0065",
+          "name": "Donacion",
+          "package": "P_DON",
+          "place": "Donaciones",
+          "title": ["Donacion"],
+          "x": -252,
+          "y": 504,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0160",
+          "name": "DestinoAsignacion",
+          "package": "P_NEC",
+          "place": "Necesidades",
+          "title": ["DestinoAsignacion"],
+          "x": -252,
+          "y": 574,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0185",
+          "name": "PosibleFragmentacion",
+          "package": "P_PROP",
+          "place": "Propuestas",
+          "title": ["PosibleFragmentacion"],
+          "x": -252,
+          "y": 644,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0176",
+          "name": "StockDeDonaciones",
+          "package": "P_ALG",
+          "place": "Algoritmos de asignación",
+          "title": ["StockDeDonaciones"],
+          "x": -252,
+          "y": 714,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0201",
+          "name": "SolicitudEntrega",
+          "package": "P_LOG",
+          "place": "Logística",
+          "title": ["SolicitudEntrega"],
+          "x": -252,
+          "y": 784,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0054",
+          "name": "EntidadBeneficiaria",
+          "package": "P_BENEF",
+          "place": "Beneficiarios",
+          "title": ["EntidadBeneficiaria"],
+          "x": -252,
+          "y": 854,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0159",
+          "name": "PeriodoNecesidad",
+          "package": "P_NEC",
+          "place": "Necesidades",
+          "title": ["PeriodoNecesidad"],
+          "x": 112,
+          "y": 1148,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0156",
+          "name": "Necesidad",
+          "package": "P_NEC",
+          "place": "Necesidades",
+          "title": ["Necesidad"],
+          "x": 336,
+          "y": 1148,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_NEC",
+      "name": "Necesidades",
+      "width": 1344,
+      "height": 784,
+      "classes": [
+        {
+          "id": "ent0156",
+          "name": "Necesidad",
+          "kind": "abstract",
+          "x": 56,
+          "y": 56,
+          "width": 280,
+          "height": 504,
+          "title": ["«Abstract, AggregateRoot»", "Necesidad"],
+          "titles": [22, 40],
+          "rules": [54, 234],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 76 },
+            { "x": 10, "text": "− subcategoriaId: UUID {final}", "y": 94 },
+            { "x": 10, "text": "− entidadId: UUID", "y": 112 },
+            { "x": 10, "text": "− cantidadNecesitada: Integer", "y": 130 },
+            { "x": 10, "text": "− descripcion: String", "y": 148 },
+            { "x": 10, "text": "− fechaInicio: LocalDate {final}", "y": 166 },
+            { "x": 10, "text": "− cantidadAnterior: Integer", "y": 184 },
+            { "x": 10, "text": "− fechaUltimoCambio: LocalDate", "y": 202 },
+            { "x": 10, "text": "− version: Long", "y": 220 },
+            { "x": 10, "text": "+ asociarAEntidad(UUID): void", "y": 256 },
+            { "x": 10, "text": "+ actualizar(String, Integer): void", "y": 274 },
+            { "x": 10, "text": "+ actualizarCantidadNecesitada(Integer): void", "y": 292 },
+            { "x": 10, "text": "+ admiteAsignaciones(LocalDate): boolean", "y": 310 },
+            { "x": 10, "text": "+ cantidadRestante(int): int", "y": 328 },
+            { "x": 10, "text": "+ finDelPeriodoActual(): LocalDate", "y": 346 },
+            { "x": 10, "text": "+ muestraUltimoCambio(): boolean", "y": 364 },
+            { "x": 10, "text": "+ getTipoNecesidad(): TipoNecesidad", "isItalic": true, "y": 382 },
+            { "x": 10, "text": "+ isActiva(): boolean", "isItalic": true, "y": 400 },
+            { "x": 10, "text": "+ desactivar(): void", "isItalic": true, "y": 418 },
+            {
+              "x": 10,
+              "text": "+ estado(int, LocalDate): EstadoNecesidad",
+              "isItalic": true,
+              "y": 436
+            },
+            {
+              "x": 10,
+              "text": "+ destinoDeAsignacion(): DestinoAsignacion",
+              "isItalic": true,
+              "y": 454
+            },
+            { "x": 10, "text": "+ periodoActualId(): UUID", "isItalic": true, "y": 472 },
+            { "x": 10, "text": "+ estaSatisfechaCon(int): boolean", "isItalic": true, "y": 490 }
+          ]
+        },
+        {
+          "id": "ent0163",
+          "name": "TipoNecesidad",
+          "kind": "enum",
+          "x": 56,
+          "y": 616,
+          "width": 280,
+          "height": 112,
+          "title": ["«Enum»", "TipoNecesidad"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "RECURRENTE", "y": 79 },
+            { "x": 10, "text": "EXTRAORDINARIA", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0160",
+          "name": "DestinoAsignacion",
+          "x": 392,
+          "y": 70,
+          "width": 280,
+          "height": 140,
+          "title": ["«Record»", "DestinoAsignacion"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "necesidadId: UUID", "y": 86.5 },
+            { "x": 10, "text": "periodoId: UUID", "y": 104.5 },
+            { "x": 10, "text": "entidadBeneficiariaId: UUID", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0161",
+          "name": "EstadoNecesidad",
+          "kind": "enum",
+          "x": 392,
+          "y": 266,
+          "width": 280,
+          "height": 140,
+          "title": ["«Enum»", "EstadoNecesidad"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "VIGENTE", "y": 73 },
+            { "x": 10, "text": "CUMPLIDA", "y": 91 },
+            { "x": 10, "text": "TERMINADA", "y": 109 },
+            { "x": 10, "text": "DADA_DE_BAJA", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0157",
+          "name": "NecesidadExtraordinaria",
+          "x": 392,
+          "y": 462,
+          "width": 280,
+          "height": 252,
+          "title": ["NecesidadExtraordinaria"],
+          "titles": [22],
+          "rules": [36, 90],
+          "lines": [
+            { "x": 10, "text": "− activa: boolean", "y": 58 },
+            { "x": 10, "text": "− fechaLimite: LocalDate {final}", "y": 76 },
+            { "x": 10, "text": "+ getTipoNecesidad(): TipoNecesidad", "y": 112 },
+            { "x": 10, "text": "+ isActiva(): boolean", "y": 130 },
+            { "x": 10, "text": "+ estado(int, LocalDate): EstadoNecesidad", "y": 148 },
+            { "x": 10, "text": "+ admiteAsignaciones(LocalDate): boolean", "y": 166 },
+            { "x": 10, "text": "+ destinoDeAsignacion(): DestinoAsignacion", "y": 184 },
+            { "x": 10, "text": "+ periodoActualId(): UUID", "y": 202 },
+            { "x": 10, "text": "+ estaSatisfechaCon(int): boolean", "y": 220 },
+            { "x": 10, "text": "+ desactivar(): void", "y": 238 }
+          ]
+        },
+        {
+          "id": "ent0159",
+          "name": "PeriodoNecesidad",
+          "x": 728,
+          "y": 56,
+          "width": 336,
+          "height": 196,
+          "title": ["«Record»", "PeriodoNecesidad"],
+          "titles": [21.7, 39.7],
+          "rules": [53.3, 124.7],
+          "lines": [
+            { "x": 10, "text": "id: UUID", "y": 75 },
+            { "x": 10, "text": "fechaFin: LocalDate", "y": 93 },
+            { "x": 10, "text": "cantidadObjetivo: Integer", "y": 111 },
+            { "x": 10, "text": "+ estaSatisfechaCon(int): boolean", "y": 146.3 },
+            { "x": 10, "text": "+ estaEnPeriodo(LocalDate): boolean", "y": 164.3 },
+            { "x": 10, "text": "+ finalizo(int): void", "y": 182.3 }
+          ]
+        },
+        {
+          "id": "ent0158",
+          "name": "NecesidadRecurrente",
+          "x": 728,
+          "y": 308,
+          "width": 336,
+          "height": 420,
+          "title": ["NecesidadRecurrente"],
+          "titles": [20],
+          "rules": [32, 100],
+          "lines": [
+            { "x": 10, "text": "− periodo: Period {final}", "y": 52 },
+            { "x": 10, "text": "− periodos: List<PeriodoNecesidad>", "y": 70 },
+            { "x": 10, "text": "− activa: Boolean", "y": 88 },
+            { "x": 10, "text": "+ actualizarPeriodos(List<PeriodoNecesidad>): void", "y": 120 },
+            { "x": 10, "text": "+ obtenerPeriodoActual(): PeriodoNecesidad", "y": 138 },
+            { "x": 10, "text": "+ hayQueGenerarNuevo(LocalDate): boolean", "y": 156 },
+            { "x": 10, "text": "+ renovarPeriodoSiCorresponde(LocalDate, int): boolean", "y": 174 },
+            { "x": 10, "text": "+ generarNuevoPeriodo(): void", "y": 192 },
+            { "x": 10, "text": "+ inicioDe(PeriodoNecesidad): LocalDate", "y": 210 },
+            { "x": 10, "text": "+ getPeriodicidad(): Periodicidad", "y": 228 },
+            { "x": 10, "text": "+ getTipoNecesidad(): TipoNecesidad", "y": 246 },
+            { "x": 10, "text": "+ isActiva(): boolean", "y": 264 },
+            { "x": 10, "text": "+ estado(int, LocalDate): EstadoNecesidad", "y": 282 },
+            { "x": 10, "text": "+ destinoDeAsignacion(): DestinoAsignacion", "y": 300 },
+            { "x": 10, "text": "+ periodoActualId(): UUID", "y": 318 },
+            { "x": 10, "text": "+ finDelPeriodoActual(): LocalDate", "y": 336 },
+            { "x": 10, "text": "+ actualizarCantidadNecesitada(Integer): void", "y": 354 },
+            { "x": 10, "text": "+ muestraUltimoCambio(): boolean", "y": 372 },
+            { "x": 10, "text": "+ estaSatisfechaCon(int): boolean", "y": 390 },
+            { "x": 10, "text": "+ desactivar(): void", "y": 408 }
+          ]
+        },
+        {
+          "id": "ent0164",
+          "name": "ResultadoPeriodo",
+          "kind": "enum",
+          "x": 1120,
+          "y": 182,
+          "width": 168,
+          "height": 140,
+          "title": ["«Enum»", "ResultadoPeriodo"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "EN_CURSO", "y": 86.5 },
+            { "x": 10, "text": "CUMPLIDO", "y": 104.5 },
+            { "x": 10, "text": "INCOMPLETO", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0162",
+          "name": "Periodicidad",
+          "kind": "enum",
+          "x": 1120,
+          "y": 378,
+          "width": 168,
+          "height": 224,
+          "title": ["«Enum»", "Periodicidad"],
+          "titles": [23, 41],
+          "rules": [56, 130, 168],
+          "lines": [
+            { "x": 10, "text": "SEMANAL", "y": 79 },
+            { "x": 10, "text": "QUINCENAL", "y": 97 },
+            { "x": 10, "text": "MENSUAL", "y": 115 },
+            { "x": 10, "text": "− periodo: Period {final}", "y": 153 },
+            { "x": 10, "text": "+ periodo(): Period", "y": 191 },
+            { "x": 10, "text": "+ de(Period): Periodicidad", "y": 209 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0157",
+          "to": "ent0156",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [392, 546],
+            [336, 546]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0158",
+          "to": "ent0156",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [728, 434],
+            [336, 434]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0158",
+          "to": "ent0159",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [896, 308],
+            [896, 252]
+          ],
+          "labels": [{ "text": "1..*", "x": 910.1, "y": 278 }]
+        },
+        {
+          "from": "ent0156",
+          "to": "ent0160",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [336, 196],
+            [392, 196]
+          ],
+          "labels": [{ "text": "crea", "x": 364, "y": 191 }]
+        },
+        {
+          "from": "ent0156",
+          "to": "ent0161",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [336, 322],
+            [392, 322]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0156",
+          "to": "ent0163",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [196, 560],
+            [196, 616]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0158",
+          "to": "ent0162",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1064, 504],
+            [1120, 504]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0156",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [462, -56],
+            [462, 28],
+            [322, 28],
+            [322, 56]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0160",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [546, -56],
+            [546, 70]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0156",
+          "to": "ent0057",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 238],
+            [-56, 238]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0156",
+          "to": "ent0054",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [196, 56],
+            [196, -56]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0184",
+          "to": "ent0156",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 308],
+            [56, 308]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0114",
+          "to": "ent0159",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [630, -56],
+            [630, 28],
+            [742, 28],
+            [742, 56]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0117",
+          "to": "ent0156",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [-56, 378],
+            [56, 378]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0057",
+          "name": "Subcategoria",
+          "package": "P_CAT",
+          "place": "Categorías",
+          "title": ["Subcategoria"],
+          "x": -252,
+          "y": 210,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0184",
+          "name": "Propuesta",
+          "package": "P_PROP",
+          "place": "Propuestas",
+          "title": ["Propuesta"],
+          "x": -252,
+          "y": 280,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0117",
+          "name": "SolicitudCambioEstadoDonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["SolicitudCambioEstado", "DonacionIndependiente"],
+          "x": -252,
+          "y": 350,
+          "width": 196,
+          "height": 56
+        },
+        {
+          "id": "ent0054",
+          "name": "EntidadBeneficiaria",
+          "package": "P_BENEF",
+          "place": "Beneficiarios",
+          "title": ["EntidadBeneficiaria"],
+          "x": 98,
+          "y": -98,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["DonacionIndependiente"],
+          "x": 448,
+          "y": -98,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_ALG",
+      "name": "Algoritmos de asignación",
+      "width": 1204,
+      "height": 476,
+      "classes": [
+        {
+          "id": "ent0177",
+          "name": "DatosDeAsignacion",
+          "x": 56,
+          "y": 56,
+          "width": 308,
+          "height": 168,
+          "title": ["«Record»", "DatosDeAsignacion"],
+          "titles": [20, 38],
+          "rules": [50, 100],
+          "lines": [
+            { "x": 10, "text": "asignadoPorNecesidad: Map<UUID, Integer>", "y": 70 },
+            { "x": 10, "text": "recibidasPorEntidad: Map<UUID, Integer>", "y": 88 },
+            { "x": 10, "text": "+ sinAsignaciones(): DatosDeAsignacion", "y": 120 },
+            { "x": 10, "text": "+ asignadoA(UUID): int", "y": 138 },
+            { "x": 10, "text": "+ recibidasPor(UUID): int", "y": 156 }
+          ]
+        },
+        {
+          "id": "ent0176",
+          "name": "StockDeDonaciones",
+          "x": 56,
+          "y": 280,
+          "width": 308,
+          "height": 140,
+          "title": ["StockDeDonaciones"],
+          "titles": [21.3],
+          "rules": [34.7, 69.3],
+          "lines": [
+            { "x": 10, "text": "− cantidades: Map<DonacionIndependiente, Integer>", "y": 56 },
+            { "x": 10, "text": "+ disponibles(): List<DonacionIndependiente>", "y": 90.7 },
+            { "x": 10, "text": "+ disponibleDe(DonacionIndependiente): int", "y": 108.7 },
+            { "x": 10, "text": "+ registrarReservas(Propuesta): void", "y": 126.7 }
+          ]
+        },
+        {
+          "id": "ent0173",
+          "name": "AlgoritmoAsignacion",
+          "kind": "abstract",
+          "x": 420,
+          "y": 70,
+          "width": 336,
+          "height": 336,
+          "title": ["«Abstract»", "AlgoritmoAsignacion"],
+          "titles": [24, 42],
+          "rules": [58, 98],
+          "lines": [
+            { "x": 10, "text": "− limitePropuestas: int {final}", "y": 82 },
+            { "x": 10, "text": "+ ejecutar(List<Necesidad>,", "y": 122 },
+            { "x": 24, "text": "List<DonacionIndependiente>, DatosDeAsignacion):", "y": 140 },
+            { "x": 24, "text": "List<Propuesta>", "y": 158 },
+            { "x": 10, "text": "+ ordenarNecesidades(List<Necesidad>,", "y": 176 },
+            { "x": 24, "text": "DatosDeAsignacion): List<Necesidad>", "y": 194 },
+            { "x": 10, "text": "# mismaSubcategoria(DonacionIndependiente,", "y": 212 },
+            { "x": 24, "text": "Necesidad): boolean", "y": 230 },
+            { "x": 10, "text": "# filtrarPorSubcategoria(Necesidad,", "y": 248 },
+            { "x": 24, "text": "List<DonacionIndependiente>):", "y": 266 },
+            { "x": 24, "text": "List<DonacionIndependiente>", "y": 284 },
+            { "x": 10, "text": "+ tipo(): TipoAlgoritmo", "isItalic": true, "y": 302 },
+            {
+              "x": 10,
+              "text": "+ filtrarDonaciones(...): List<DonacionIndependiente>",
+              "isItalic": true,
+              "y": 320
+            }
+          ]
+        },
+        {
+          "id": "ent0175",
+          "name": "AlgoritmoPrioridadSubAtendidos",
+          "x": 812,
+          "y": 84,
+          "width": 336,
+          "height": 112,
+          "title": ["AlgoritmoPrioridadSubAtendidos"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "+ ordenarNecesidades(...): List<Necesidad>", "y": 61 },
+            { "x": 10, "text": "+ tipo(): TipoAlgoritmo", "y": 79 },
+            { "x": 10, "text": "+ filtrarDonaciones(...): List<DonacionIndependiente>", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0174",
+          "name": "AlgoritmoCompatibilidadSemantica",
+          "x": 812,
+          "y": 252,
+          "width": 336,
+          "height": 140,
+          "title": ["AlgoritmoCompatibilidadSemantica"],
+          "titles": [24.3],
+          "rules": [40.7, 81.3],
+          "lines": [
+            { "x": 10, "text": "− comparadorTexto: ComparadorTexto {final}", "y": 65 },
+            { "x": 10, "text": "+ tipo(): TipoAlgoritmo", "y": 105.7 },
+            { "x": 10, "text": "+ filtrarDonaciones(...): List<DonacionIndependiente>", "y": 123.7 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0174",
+          "to": "ent0173",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [812, 308],
+            [756, 308]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0175",
+          "to": "ent0173",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [812, 154],
+            [756, 154]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0173",
+          "to": "ent0176",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [420, 336],
+            [364, 336]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0173",
+          "to": "ent0177",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [420, 196],
+            [364, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0183",
+          "to": "ent0173",
+          "heads": [
+            { "at": "from", "kind": "diamond" },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [560, 532],
+            [560, 406]
+          ],
+          "labels": [{ "text": "1..*", "x": 574.1, "y": 432 }]
+        },
+        {
+          "from": "ent0173",
+          "to": "ent0184",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [672, 406],
+            [672, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0174",
+          "to": "ent0091",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [980, 392],
+            [980, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0176",
+          "to": "ent0114",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [210, 420],
+            [210, 532]
+          ],
+          "labels": [{ "text": "*", "x": 217.3, "y": 515 }]
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["DonacionIndependiente"],
+          "x": 112,
+          "y": 532,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0183",
+          "name": "GestorPropuestasDeAsignacion",
+          "package": "P_PROP",
+          "place": "Propuestas",
+          "title": ["GestorPropuestasDe", "Asignacion"],
+          "x": 378,
+          "y": 532,
+          "width": 196,
+          "height": 56
+        },
+        {
+          "id": "ent0184",
+          "name": "Propuesta",
+          "package": "P_PROP",
+          "place": "Propuestas",
+          "title": ["Propuesta"],
+          "x": 602,
+          "y": 532,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0091",
+          "name": "ComparadorTexto",
+          "package": "P_ITEMS",
+          "place": "Items normalizados",
+          "title": ["ComparadorTexto"],
+          "x": 882,
+          "y": 532,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_PROP",
+      "name": "Propuestas",
+      "width": 1484,
+      "height": 700,
+      "classes": [
+        {
+          "id": "ent0190",
+          "name": "TipoAlgoritmo",
+          "kind": "enum",
+          "x": 56,
+          "y": 294,
+          "width": 224,
+          "height": 112,
+          "title": ["«Enum»", "TipoAlgoritmo"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "COMPATIBILIDAD_SEMANTICA", "y": 79 },
+            { "x": 10, "text": "PRIORIDAD_SUBATENDIDOS", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0188",
+          "name": "EjecucionAsignacion",
+          "x": 336,
+          "y": 84,
+          "width": 308,
+          "height": 140,
+          "title": ["«AggregateRoot»", "EjecucionAsignacion"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 86.5 },
+            { "x": 10, "text": "− fechaEjecucion: LocalDateTime {final}", "y": 104.5 },
+            { "x": 10, "text": "− cantidadPropuestasGeneradas: Integer {final}", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0186",
+          "name": "SugerenciaDeAlgoritmo",
+          "x": 336,
+          "y": 280,
+          "width": 308,
+          "height": 168,
+          "title": ["«Record»", "SugerenciaDeAlgoritmo"],
+          "titles": [20, 38],
+          "rules": [50, 136],
+          "lines": [
+            { "x": 10, "text": "algoritmo: TipoAlgoritmo", "y": 70 },
+            { "x": 10, "text": "puesto: int", "y": 88 },
+            { "x": 10, "text": "deCuantas: int", "y": 106 },
+            { "x": 10, "text": "eligioLasDonaciones: boolean", "y": 124 },
+            { "x": 10, "text": "+ sinElegirLasDonaciones(): SugerenciaDeAlgoritmo", "y": 156 }
+          ]
+        },
+        {
+          "id": "ent0183",
+          "name": "GestorPropuestasDeAsignacion",
+          "x": 336,
+          "y": 504,
+          "width": 308,
+          "height": 112,
+          "title": ["GestorPropuestasDeAsignacion"],
+          "titles": [22.7],
+          "rules": [37.3, 74.7],
+          "lines": [
+            { "x": 10, "text": "− algoritmos: List<AlgoritmoAsignacion> {final}", "y": 60 },
+            { "x": 10, "text": "+ generarPropuestas(...): List<Propuesta>", "y": 97.3 }
+          ]
+        },
+        {
+          "id": "ent0189",
+          "name": "EstadoPropuesta",
+          "kind": "enum",
+          "x": 700,
+          "y": 56,
+          "width": 336,
+          "height": 140,
+          "title": ["«Enum»", "EstadoPropuesta"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "PENDIENTE", "y": 86.5 },
+            { "x": 10, "text": "APROBADA", "y": 104.5 },
+            { "x": 10, "text": "DESCARTADA", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0184",
+          "name": "Propuesta",
+          "x": 700,
+          "y": 252,
+          "width": 336,
+          "height": 392,
+          "title": ["«AggregateRoot»", "Propuesta"],
+          "titles": [24.3, 42.3],
+          "rules": [58.7, 243.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID", "y": 83 },
+            { "x": 10, "text": "− necesidadQueSatisfaceId: UUID", "y": 101 },
+            { "x": 10, "text": "− posiblesFragmentaciones: List<PosibleFragmentacion>", "y": 119 },
+            { "x": 10, "text": "− estado: EstadoPropuesta", "y": 137 },
+            { "x": 10, "text": "− fechaCreacion: LocalDateTime", "y": 155 },
+            { "x": 10, "text": "− decididaPor: String", "y": 173 },
+            { "x": 10, "text": "− fechaDecision: LocalDateTime", "y": 191 },
+            { "x": 10, "text": "− motivoDescarte: String", "y": 209 },
+            { "x": 10, "text": "− sugerencias: List<SugerenciaDeAlgoritmo>", "y": 227 },
+            { "x": 10, "text": "+ asociarNecesidad(UUID): void", "y": 267.7 },
+            { "x": 10, "text": "+ agregarFragmentacion(DonacionIndependiente, int):", "y": 285.7 },
+            { "x": 24, "text": "void", "y": 303.7 },
+            { "x": 10, "text": "+ registrarSugerencia(SugerenciaDeAlgoritmo): void", "y": 321.7 },
+            { "x": 10, "text": "+ estaActiva(): boolean", "y": 339.7 },
+            { "x": 10, "text": "+ aceptar(String): void", "y": 357.7 },
+            { "x": 10, "text": "+ rechazar(String, String): void", "y": 375.7 }
+          ]
+        },
+        {
+          "id": "ent0191",
+          "name": "SituacionPropuesta",
+          "kind": "enum",
+          "x": 1092,
+          "y": 70,
+          "width": 336,
+          "height": 168,
+          "title": ["«Enum»", "SituacionPropuesta"],
+          "titles": [23, 41],
+          "rules": [56, 130],
+          "lines": [
+            { "x": 10, "text": "LIBRE", "y": 79 },
+            { "x": 10, "text": "EN_CONFLICTO", "y": 97 },
+            { "x": 10, "text": "SIN_STOCK", "y": 115 },
+            { "x": 10, "text": "+ de(List<Pedido>, int): SituacionPropuesta", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0187",
+          "name": "PropuestaAprobada",
+          "x": 1092,
+          "y": 294,
+          "width": 336,
+          "height": 140,
+          "title": ["PropuestaAprobada"],
+          "titles": [25.5],
+          "rules": [43],
+          "lines": [
+            { "x": 10, "text": "− propuestaId: UUID {final}", "y": 68.5 },
+            { "x": 10, "text": "− necesidadId: UUID {final}", "y": 86.5 },
+            {
+              "x": 10,
+              "text": "− fragmentaciones: List<PosibleFragmentacion> {final}",
+              "y": 104.5
+            },
+            { "x": 10, "text": "− actor: String {final}", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0185",
+          "name": "PosibleFragmentacion",
+          "x": 1092,
+          "y": 490,
+          "width": 336,
+          "height": 140,
+          "title": ["PosibleFragmentacion"],
+          "titles": [21.3],
+          "rules": [34.7, 105.3],
+          "lines": [
+            { "x": 10, "text": "− donacionOriginal: DonacionIndependiente", "y": 56 },
+            { "x": 10, "text": "− donacionOriginalId: UUID", "y": 74 },
+            { "x": 10, "text": "− cantidadNecesaria: Integer", "y": 92 },
+            { "x": 10, "text": "+ confirmar(Necesidad, String): DonacionIndependiente", "y": 126.7 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0184",
+          "to": "ent0185",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [1036, 546],
+            [1092, 546]
+          ],
+          "labels": [{ "text": "*", "x": 1072.7, "y": 542 }]
+        },
+        {
+          "from": "ent0184",
+          "to": "ent0186",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [700, 434],
+            [644, 434]
+          ],
+          "labels": [{ "text": "*", "x": 663.3, "y": 430 }]
+        },
+        {
+          "from": "ent0184",
+          "to": "ent0189",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [868, 252],
+            [868, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0186",
+          "to": "ent0190",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [336, 364],
+            [280, 364]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0184",
+          "to": "ent0187",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1036, 420],
+            [1092, 420]
+          ],
+          "labels": [{ "text": "registra", "x": 1064, "y": 415 }]
+        },
+        {
+          "from": "ent0187",
+          "to": "ent0185",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1260, 434],
+            [1260, 490]
+          ],
+          "labels": [{ "text": "*", "x": 1267.3, "y": 473 }]
+        },
+        {
+          "from": "ent0183",
+          "to": "ent0184",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [644, 546],
+            [700, 546]
+          ],
+          "labels": [{ "text": "usa", "x": 670.7, "y": 550, "isOver": true }]
+        },
+        {
+          "from": "ent0183",
+          "to": "ent0186",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [490, 504],
+            [490, 448]
+          ],
+          "labels": [{ "text": "crea", "x": 490, "y": 479.5, "isOver": true }]
+        },
+        {
+          "from": "ent0183",
+          "to": "ent0173",
+          "heads": [
+            { "at": "from", "kind": "diamond" },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [574, 616],
+            [574, 756]
+          ],
+          "labels": [{ "text": "1..*", "x": 588.1, "y": 739 }]
+        },
+        {
+          "from": "ent0173",
+          "to": "ent0184",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [714, 756],
+            [714, 644]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0184",
+          "to": "ent0156",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [868, 644],
+            [868, 756]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0185",
+          "to": "ent0114",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [1260, 630],
+            [1260, 756]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0173",
+          "name": "AlgoritmoAsignacion",
+          "package": "P_ALG",
+          "place": "Algoritmos de asignación",
+          "title": ["AlgoritmoAsignacion"],
+          "x": 560,
+          "y": 756,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0156",
+          "name": "Necesidad",
+          "package": "P_NEC",
+          "place": "Necesidades",
+          "title": ["Necesidad"],
+          "x": 784,
+          "y": 756,
+          "width": 196,
+          "height": 42
+        },
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["DonacionIndependiente"],
+          "x": 1162,
+          "y": 756,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_LOG",
+      "name": "Logística",
+      "width": 588,
+      "height": 476,
+      "classes": [
+        {
+          "id": "ent0201",
+          "name": "SolicitudEntrega",
+          "x": 56,
+          "y": 56,
+          "width": 252,
+          "height": 364,
+          "title": ["«AggregateRoot»", "SolicitudEntrega"],
+          "titles": [22.7, 40.7],
+          "rules": [55.3, 200.7],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 78 },
+            { "x": 10, "text": "− donacionIndependienteId: UUID {final}", "y": 96 },
+            { "x": 10, "text": "− fechaCreacion: LocalDateTime {final}", "y": 114 },
+            { "x": 10, "text": "− proveedoresDescartados: Set<String>", "y": 132 },
+            { "x": 10, "text": "− proveedorActual: String", "y": 150 },
+            { "x": 10, "text": "− estado: EstadoSolicitudEntrega", "y": 168 },
+            { "x": 10, "text": "− ronda: int", "y": 186 },
+            { "x": 10, "text": "+ asignarProveedor(String): void", "y": 223.3 },
+            { "x": 10, "text": "+ marcarEnviada(): void", "y": 241.3 },
+            { "x": 10, "text": "+ descartarProveedorActual(): void", "y": 259.3 },
+            { "x": 10, "text": "+ iniciarNuevaRonda(): void", "y": 277.3 },
+            { "x": 10, "text": "+ marcarFallida(): void", "y": 295.3 },
+            { "x": 10, "text": "+ marcarCancelada(): void", "y": 313.3 },
+            { "x": 10, "text": "+ estaActiva(): boolean", "y": 331.3 },
+            { "x": 10, "text": "+ fueDescartado(String): boolean", "y": 349.3 }
+          ]
+        },
+        {
+          "id": "ent0202",
+          "name": "EstadoSolicitudEntrega",
+          "kind": "enum",
+          "x": 364,
+          "y": 154,
+          "width": 168,
+          "height": 168,
+          "title": ["«Enum»", "EstadoSolicitud", "Entrega"],
+          "titles": [23.5, 41.5, 59.5],
+          "rules": [75],
+          "lines": [
+            { "x": 10, "text": "PENDIENTE", "y": 98.5 },
+            { "x": 10, "text": "ENVIADA", "y": 116.5 },
+            { "x": 10, "text": "FALLIDA", "y": 134.5 },
+            { "x": 10, "text": "CANCELADA", "y": 152.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0201",
+          "to": "ent0202",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [308, 238],
+            [364, 238]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0201",
+          "to": "ent0114",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [56, 238],
+            [-56, 238]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0114",
+          "name": "DonacionIndependiente",
+          "package": "P_DI",
+          "place": "Donaciones independientes",
+          "title": ["DonacionIndependiente"],
+          "x": -252,
+          "y": 224,
+          "width": 196,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_ACT",
+      "name": "Actividad",
+      "width": 756,
+      "height": 532,
+      "classes": [
+        {
+          "id": "ent0205",
+          "name": "Actividad",
+          "x": 56,
+          "y": 154,
+          "width": 336,
+          "height": 224,
+          "title": ["«Record»", "Actividad"],
+          "titles": [20.3, 38.3],
+          "rules": [50.7, 173.3],
+          "lines": [
+            { "x": 10, "text": "id: UUID", "y": 71 },
+            { "x": 10, "text": "ocurrioEn: LocalDateTime", "y": 89 },
+            { "x": 10, "text": "autor: String", "y": 107 },
+            { "x": 10, "text": "accion: AccionDeAdministracion", "y": 125 },
+            { "x": 10, "text": "objetoId: String", "y": 143 },
+            { "x": 10, "text": "detalle: String", "y": 161 },
+            { "x": 10, "text": "+ nueva(LocalDateTime, String,", "y": 193.7 },
+            { "x": 24, "text": "AccionDeAdministracion, String, String): Actividad", "y": 211.7 }
+          ]
+        },
+        {
+          "id": "ent0206",
+          "name": "AccionDeAdministracion",
+          "kind": "enum",
+          "x": 448,
+          "y": 56,
+          "width": 252,
+          "height": 420,
+          "title": ["«Enum»", "AccionDeAdministracion"],
+          "titles": [22.8, 40.8],
+          "rules": [55.5, 327, 364.5],
+          "lines": [
+            { "x": 10, "text": "PROPUESTA_APROBADA", "y": 78.3 },
+            { "x": 10, "text": "PROPUESTA_DESCARTADA", "y": 96.3 },
+            { "x": 10, "text": "ASIGNACION_CORRIDA", "y": 114.3 },
+            { "x": 10, "text": "DONACION_REGISTRADA", "y": 132.3 },
+            { "x": 10, "text": "DONACION_VENCIDA", "y": 150.3 },
+            { "x": 10, "text": "DONANTE_REGISTRADO", "y": 168.3 },
+            { "x": 10, "text": "IMPORTACION_SUBIDA", "y": 186.3 },
+            { "x": 10, "text": "ORGANIZACION_APROBADA", "y": 204.3 },
+            { "x": 10, "text": "ORGANIZACION_REGISTRADA", "y": 222.3 },
+            { "x": 10, "text": "ADMINISTRADOR_DADO_DE_ALTA", "y": 240.3 },
+            { "x": 10, "text": "CONTRASENA_PROVISORIA_NUEVA", "y": 258.3 },
+            { "x": 10, "text": "CAMION_AGREGADO", "y": 276.3 },
+            { "x": 10, "text": "CAMION_DESHABILITADO", "y": 294.3 },
+            { "x": 10, "text": "CAMION_HABILITADO", "y": 312.3 },
+            { "x": 10, "text": "− laAnotaElSitio: boolean {final}", "y": 349.8 },
+            { "x": 10, "text": "+ laAnotaElSitio(): boolean", "y": 387.3 },
+            { "x": 10, "text": "+ esSobreUnaCuenta(): boolean", "y": 405.3 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0205",
+          "to": "ent0206",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 266],
+            [448, 266]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": []
+    }
+  ],
+  "map": {
+    "width": 1064,
+    "height": 798,
+    "places": [
+      { "id": "P_ITEMS", "x": 28, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_SEG", "x": 308, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_DON", "x": 588, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_DONANTES", "x": 868, "y": 28, "width": 196, "height": 140 },
+      { "id": "P_ALG", "x": 28, "y": 238, "width": 196, "height": 140 },
+      { "id": "P_DI", "x": 308, "y": 238, "width": 196, "height": 140 },
+      { "id": "P_LOG", "x": 588, "y": 238, "width": 196, "height": 140 },
+      { "id": "P_PERSONAS", "x": 868, "y": 238, "width": 196, "height": 140 },
+      { "id": "P_PROP", "x": 28, "y": 448, "width": 196, "height": 140 },
+      { "id": "P_NEC", "x": 308, "y": 448, "width": 196, "height": 140 },
+      { "id": "P_CAT", "x": 588, "y": 448, "width": 196, "height": 140 },
+      { "id": "P_BENEF", "x": 868, "y": 448, "width": 196, "height": 140 },
+      { "id": "P_ACT", "x": 448, "y": 658, "width": 196, "height": 140 }
+    ],
+    "lines": [
+      {
+        "from": "P_DONANTES",
+        "to": "P_PERSONAS",
+        "points": [
+          [966, 168],
+          [966, 238]
+        ]
+      },
+      {
+        "from": "P_BENEF",
+        "to": "P_PERSONAS",
+        "points": [
+          [966, 448],
+          [966, 378]
+        ]
+      },
+      {
+        "from": "P_DON",
+        "to": "P_PERSONAS",
+        "points": [
+          [784, 154],
+          [840, 154],
+          [840, 252],
+          [868, 252]
+        ]
+      },
+      {
+        "from": "P_DON",
+        "to": "P_DONANTES",
+        "points": [
+          [784, 98],
+          [868, 98]
+        ]
+      },
+      {
+        "from": "P_ITEMS",
+        "to": "P_DON",
+        "points": [
+          [210, 28],
+          [210, 0],
+          [602, 0],
+          [602, 28]
+        ]
+      },
+      {
+        "from": "P_ITEMS",
+        "to": "P_CAT",
+        "points": [
+          [28, 154],
+          [0, 154],
+          [0, 616],
+          [602, 616],
+          [602, 588]
+        ]
+      },
+      {
+        "from": "P_SEG",
+        "to": "P_DI",
+        "points": [
+          [406, 168],
+          [406, 238]
+        ]
+      },
+      {
+        "from": "P_SEG",
+        "to": "P_ITEMS",
+        "points": [
+          [308, 98],
+          [224, 98]
+        ]
+      },
+      {
+        "from": "P_DI",
+        "to": "P_DON",
+        "points": [
+          [504, 252],
+          [560, 252],
+          [560, 154],
+          [588, 154]
+        ]
+      },
+      {
+        "from": "P_DI",
+        "to": "P_ITEMS",
+        "points": [
+          [308, 252],
+          [252, 252],
+          [252, 154],
+          [224, 154]
+        ]
+      },
+      {
+        "from": "P_DI",
+        "to": "P_NEC",
+        "points": [
+          [406, 378],
+          [406, 448]
+        ]
+      },
+      {
+        "from": "P_NEC",
+        "to": "P_CAT",
+        "points": [
+          [504, 518],
+          [588, 518]
+        ]
+      },
+      {
+        "from": "P_NEC",
+        "to": "P_BENEF",
+        "points": [
+          [490, 448],
+          [490, 420],
+          [882, 420],
+          [882, 448]
+        ]
+      },
+      {
+        "from": "P_PROP",
+        "to": "P_ALG",
+        "points": [
+          [126, 448],
+          [126, 378]
+        ]
+      },
+      {
+        "from": "P_ALG",
+        "to": "P_PROP",
+        "points": [
+          [112, 378],
+          [112, 448]
+        ]
+      },
+      {
+        "from": "P_ALG",
+        "to": "P_ITEMS",
+        "points": [
+          [126, 238],
+          [126, 168]
+        ]
+      },
+      {
+        "from": "P_PROP",
+        "to": "P_NEC",
+        "points": [
+          [224, 518],
+          [308, 518]
+        ]
+      },
+      {
+        "from": "P_PROP",
+        "to": "P_DI",
+        "points": [
+          [224, 462],
+          [280, 462],
+          [280, 364],
+          [308, 364]
+        ]
+      },
+      {
+        "from": "P_ALG",
+        "to": "P_DI",
+        "points": [
+          [224, 308],
+          [308, 308]
+        ]
+      },
+      {
+        "from": "P_LOG",
+        "to": "P_DI",
+        "points": [
+          [588, 308],
+          [504, 308]
+        ]
+      },
+      {
+        "from": "P_DI",
+        "to": "P_BENEF",
+        "points": [
+          [490, 378],
+          [490, 406],
+          [896, 406],
+          [896, 448]
+        ]
+      }
+    ]
+  }
+}

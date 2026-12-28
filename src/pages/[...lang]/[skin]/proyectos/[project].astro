@@ -1,0 +1,117 @@
+---
+// El detalle de un proyecto (/moderna/proyectos/donatrack/). Primero las pantallas y con qué
+// se hizo; después el recorrido con lo que hice y lo que se decidió, los diagramas y, al final, todo lo demás.
+// Se llega con "Ver más".
+// Es una sola página para las tres skins: lo que cambia es el CSS (styles/).
+import "../../../../styles/skins/sober.css";
+import "../../../../styles/skins/medium.css";
+import "../../../../styles/skins/disruptive.css";
+import "../../../../styles/details/sheet.css";
+import "../../../../styles/details/skins.css";
+import Audience from "../../../../components/Audience.astro";
+import Contact from "../../../../components/Contact.astro";
+import Contributions from "../../../../components/Contributions.astro";
+import AllChanges from "../../../../components/details/AllChanges.astro";
+import Decisions from "../../../../components/details/Decisions.astro";
+import Diagrams from "../../../../components/details/Diagrams.astro";
+import Explorer from "../../../../components/details/Explorer.astro";
+import Gallery from "../../../../components/details/Gallery.astro";
+import Journey from "../../../../components/details/Journey.astro";
+import Fold from "../../../../components/Fold.astro";
+import PageHeader from "../../../../components/PageHeader.astro";
+import ProjectFacts from "../../../../components/ProjectFacts.astro";
+import ProjectLinks from "../../../../components/ProjectLinks.astro";
+import { details } from "../../../../data/details";
+import type { Detail } from "../../../../data/details/types";
+import { inEveryLanguage, speak } from "../../../../data/languages";
+import { coverOf, detailPath, projects, type Project } from "../../../../data/projects";
+import { skinPaths, type SkinId } from "../../../../data/skins";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = () =>
+  inEveryLanguage(
+    skinPaths().flatMap(({ params, props }) =>
+      projects
+        .filter(({ id }) => details[id])
+        .map((project) => ({
+          params: { ...params, project: project.id },
+          props: { ...props, project, detail: details[project.id] },
+        })),
+    ),
+  );
+
+interface Props {
+  skin: SkinId;
+  project: Project;
+  detail: Detail;
+}
+
+const { skin, project, detail } = Astro.props;
+const { t } = speak(Astro.currentLocale);
+const { screens = [], decisions, video } = detail;
+const page = {
+  path: detailPath(project.id),
+  title: project.name,
+  description: project.problem,
+};
+// La captura que ya representa al proyecto en el resto de la web va primera.
+const cover = coverOf(project);
+const images = [cover, ...project.images.filter((image) => image !== cover), ...screens];
+const hasFish = skin === "disruptive"; // cruza el agua entre una parte y otra
+---
+
+<BaseLayout skin={skin} page={page}>
+  <!-- Sin JavaScript no hay botones que elijan: se ve todo. -->
+  <noscript>
+    <style is:inline>
+      .detail [role="tabpanel"] {
+        display: grid !important;
+      }
+
+      .detail :is([data-tabs], [data-next], [data-open].action) {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+
+  <PageHeader skin={skin} title={page.title} isLong>
+    <div class="intro">
+      <p class="lead">{t(project.problem)}</p>
+      <ProjectLinks skin={skin} project={project} isDetail />
+    </div>
+    <Gallery name={t(project.name)} images={images} video={video} />
+    <ProjectFacts project={project} evidenceIn={skin} />
+  </PageHeader>
+
+  <main class="detail">
+    {hasFish && <div class="water" data-water />}
+    <Journey journey={detail.journey} />
+
+    {hasFish && <div class="water" data-water />}
+    <Diagrams classes={detail.classes} deployment={detail.deployment} />
+
+    {hasFish && <div class="water" data-water />}
+    <article id="mas">
+      <h2>{t("Todo lo demás")}</h2>
+      <div class="rest">
+        <Fold title={t(project.contributionsTitle)}>
+          <div class="inside">
+            <Contributions list={project.contributions} />
+          </div>
+        </Fold>
+        {decisions && (
+          <Fold title={t(decisions.title)}>
+            <div class="inside">
+              <Decisions list={decisions.list} heading="h3" />
+            </div>
+          </Fold>
+        )}
+        <AllChanges project={project.id} />
+      </div>
+    </article>
+  </main>
+
+  <Explorer />
+  <Audience current={skin} page={page.path} />
+  <Contact />
+</BaseLayout>

@@ -5,10 +5,11 @@ import "../styles/base.css";
 import unbounded from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url";
 import Analytics from "../components/Analytics.astro";
 import Menu from "../components/Menu.astro";
+import Person from "../components/Person.astro";
 import WandHint from "../components/WandHint.astro";
 import { languages, speak } from "../data/languages";
 import { profile } from "../data/profile";
-import { skins, type SkinId } from "../data/skins";
+import { mainAddress, type SkinId } from "../data/skins";
 
 interface Props {
   skin: SkinId;
@@ -22,9 +23,7 @@ const description = page
   ? t(page.description)
   : `${t(profile.headline)}. ${t(profile.availability)}.`;
 
-// Las tres skins dicen lo mismo: para los buscadores, la principal es la única, y su
-// portada es la entrada de la web.
-const main = page ? skins.disruptive.path + page.path : "/";
+const main = mainAddress(page?.path);
 const canonical = new URL(languages[language].prefix + main, Astro.site);
 ---
 
@@ -55,6 +54,7 @@ const canonical = new URL(languages[language].prefix + main, Astro.site);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${profile.name}. ${t(profile.headline)}.`} />
     <meta name="twitter:card" content="summary_large_image" />
+    {!page && <Person />}
     <Analytics />
   </head>
   <body class:list={{ inner: page }}>

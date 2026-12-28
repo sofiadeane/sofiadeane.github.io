@@ -1,8 +1,10 @@
 // La página de proyectos en las tres skins. Los criterios están en specs/003-proyectos.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { coverOf, projects, projectsPage } from "../src/data/projects";
+import { areas } from "../src/data/areas";
+import { coverOf, detailPath, projects, projectsPage } from "../src/data/projects";
 import { skins, type SkinId } from "../src/data/skins";
+import { removeLeftovers } from "./leftovers";
 
 const skinIds = Object.keys(skins) as SkinId[];
 const pathOf = (id: SkinId) => `${skins[id].path}${projectsPage.path}`;
@@ -11,11 +13,26 @@ const pauseButton = (page: Page) => page.getByRole("button", { name: "Pausar" })
 const arrowOpacity = (name: Locator) =>
   name.evaluate((h3) => getComputedStyle(h3, "::after").opacity);
 
-/** Despliega las contribuciones de todos los proyectos. */
-const openAll = (page: Page) =>
-  page
-    .locator("article details")
-    .evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
+/** Lo que está mal en los proyectos con capturas al lado: vacío si todo entra en su alto. */
+const overflowing = (page: Page) =>
+  page.locator("article:not(.text-only)").evaluateAll((articles) =>
+    articles.flatMap((article) => {
+      const boxOf = (element: Element) => element.getBoundingClientRect();
+      const images = boxOf([...article.querySelectorAll("figure")].at(-1)!);
+      const summary = boxOf(article.querySelector(".summary")!);
+      // Lo que no entra pasa a otra columna, a la derecha, que no se ve.
+      const seen = [...article.querySelectorAll(".summary :is(h3, li, dl)")].filter(
+        (element) => boxOf(element).width > 0 && boxOf(element).left < summary.right,
+      );
+      const problems = [
+        boxOf(article.querySelector(".project-detail")!).bottom > images.bottom + 1 &&
+          "pasa las capturas",
+        seen.some((element) => boxOf(element).bottom > summary.bottom + 1) && "un punto cortado",
+        seen.length === 1 && "el título quedó solo",
+      ];
+      return problems.filter(Boolean).map((problem) => `${article.id}: ${problem}`);
+    }),
+  );
 
 for (const id of skinIds) {
   const path = pathOf(id);
@@ -67,9 +84,8 @@ for (const id of skinIds) {
       expect(await startsWithImage("article", "img", "h2")).toEqual(sides);
     });
 
-    test("CA2 y CA3: cada proyecto cuenta su problema y sus puntos con evidencia", async ({
-      page,
-    }) => {
+    test("CA2: cada proyecto resume su problema, lo que hice y el contexto", async ({ page }) => {
+      await page.setViewportSize({ width: 2560, height: 1440 });
       await page.goto(path);
 
       for (const [i, project] of projects.entries()) {
@@ -78,28 +94,45 @@ for (const id of skinIds) {
         await expect(article.getByRole("heading", { level: 3 })).toHaveText(
           project.contributionsTitle,
         );
-        const visible = project.contributions.map((_, j) => j < 3);
-        for (const [j, { text }] of project.contributions.entries()) {
-          await expect(article.getByText(text)).toBeVisible({ visible: visible[j] });
-        }
-        await article.getByText("Otras contribuciones").click();
         await expect(article.getByText(project.context)).toBeVisible();
-
-        const points = article.getByRole("listitem");
-        for (const [j, { text, evidence = [] }] of project.contributions.entries()) {
-          await expect(points.nth(j)).toContainText(text);
-          for (const { label, href } of evidence) {
-            await expect(points.nth(j).getByRole("link", { name: label })).toHaveAttribute(
-              "href",
-              href,
-            );
-          }
+        for (const { text } of project.contributions) {
+          await expect(article.getByText(text)).toBeVisible();
         }
         for (const { label, href } of project.links) {
           const link = article.getByRole("link", { name: label, exact: true });
           const isExternal = href.startsWith("https://");
           await expect(link).toHaveAttribute("href", isExternal ? href : skins[id].path + href);
         }
+      }
+    });
+
+    // El detalle lo cuenta con otras palabras: lo que se compara es la evidencia.
+    test("CA3: en el detalle está la evidencia de cada punto", async ({ page }) => {
+      for (const { id: project, contributions } of projects) {
+        await page.goto(skins[id].path + detailPath(project));
+        for (const { href } of contributions.flatMap(({ evidence = [] }) => evidence)) {
+          await expect(page.locator(`main a[href="${href}"]`), href).not.toHaveCount(0);
+        }
+      }
+    });
+
+    for (const language of ["", "/en"]) {
+      test(`CA20: el texto no pasa a las capturas (${language || "/es"})`, async ({ page }) => {
+        for (const { path: section } of [projectsPage, ...areas]) {
+          await page.goto(language + skins[id].path + section);
+          for (const width of [800, 1024, 1180, 1280, 1440, 1920, 2560]) {
+            await page.setViewportSize({ width, height: Math.round(width * 0.6) });
+            expect(await overflowing(page), `${section} a ${width} px`).toEqual([]);
+          }
+        }
+      });
+    }
+
+    test("CA21: en el celular van los dos primeros puntos", async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 760 });
+      await page.goto(path);
+      for (const article of await page.getByRole("article").all()) {
+        await expect(article.locator(".summary li:visible")).toHaveCount(2);
       }
     });
 
@@ -143,7 +176,7 @@ for (const id of skinIds) {
       test(`CA8: a ${width} px se lee sin desplazarse hacia los costados`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         await page.goto(path);
-        await openAll(page);
+        await removeLeftovers(page);
 
         // Mira también los textos: un estilo que esconde el sobrante no los salva.
         const cut = await page.evaluate(() =>
@@ -163,7 +196,7 @@ for (const id of skinIds) {
       test(`001-CA4: sin errores de accesibilidad a ${width} px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         await page.goto(path, { waitUntil: "networkidle" });
-        await openAll(page);
+        await removeLeftovers(page);
 
         const { violations } = await new AxeBuilder({ page }).analyze();
         expect(violations).toEqual([]);
@@ -172,7 +205,6 @@ for (const id of skinIds) {
 
     test("001-CA3: con Tab se llega a todo y se ve el foco", async ({ page }) => {
       await page.goto(path);
-      await openAll(page);
       // El botón de pausa aparece cuando el pez está listo.
       if (id === "disruptive") {
         await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible();
@@ -194,6 +226,29 @@ for (const id of skinIds) {
       await expect(logos).toHaveCount(1);
       await expect(logos).toHaveAttribute("src", `/logos/${id}.svg`);
     });
+  });
+}
+
+test("CA22: en la única, el primer proyecto asoma apenas se abre la página", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(skins.disruptive.path + projectsPage.path);
+  await expect(page.getByRole("heading", { level: 2 }).first()).toBeInViewport({ ratio: 1 });
+});
+
+for (const id of ["sober", "disruptive"] as const) {
+  test(`CA1: en la portada ${id}, los proyectos están a un toque apenas se abre`, async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { width: 360, height: 640 },
+      { width: 1280, height: 720 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto(skins[id].path);
+      const link = page.getByRole("main").getByRole("link", { name: "Ver proyectos" });
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await expect(link).toHaveAttribute("href", skins[id].path + projectsPage.path);
+    }
   });
 }
 

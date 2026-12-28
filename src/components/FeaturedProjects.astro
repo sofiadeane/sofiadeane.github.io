@@ -2,6 +2,8 @@
 // Los proyectos en la portada: captura, nombre, tipo, lo principal que hizo Sofía, su rol
 // y las tecnologías, alternando los lados. Cada uno lleva a su relato. Los colores de cada
 // skin están en styles/skins/.
+// En la única, antes de cada uno hay un tramo de agua: el pez lo cruza y se esconde detrás de
+// la captura (scripts/dive/crossings.ts).
 import { speak } from "../data/languages";
 import { coverOf, projects, projectsPage } from "../data/projects";
 import { skins, type SkinId } from "../data/skins";
@@ -11,33 +13,37 @@ interface Props {
   skin: SkinId;
 }
 
+const { skin } = Astro.props;
 const { t, nameOf, to } = speak(Astro.currentLocale);
-const page = to(skins[Astro.props.skin].path + projectsPage.path);
+const page = to(skins[skin].path + projectsPage.path);
 ---
 
 <section class="featured" aria-labelledby="proyectos">
   <h2 id="proyectos">{t("Proyectos")}</h2>
 
   {projects.map((project) => (
-    <a class="project" href={`${page}#${project.id}`}>
-      <div class="picture">
-        <Screenshot
-          file={coverOf(project).file}
-          alt=""
-          sizes="(orientation: landscape) 48vw, 100vw"
-        />
-      </div>
-      <div class="label">
-        <h3>{t(project.name)}</h3>
-        <p class="area">{t(project.area)}</p>
-        <p class="result">{t(project.result)}</p>
-        <p class="made">
-          {t(project.role)}
-          <br />
-          {project.technologies.slice(0, 4).map(nameOf).join(", ")}
-        </p>
-      </div>
-    </a>
+    <>
+      {skin === "disruptive" && <div class="water" data-water />}
+      <a class="project" href={`${page}#${project.id}`}>
+        <div class="picture" data-stop>
+          <Screenshot
+            file={coverOf(project).file}
+            alt=""
+            sizes="(orientation: landscape) 48vw, 100vw"
+          />
+        </div>
+        <div class="label">
+          <h3>{t(project.name)}</h3>
+          <p class="area">{t(project.area)}</p>
+          <p class="result">{t(project.result)}</p>
+          <p class="made">
+            {t(project.role)}
+            <br />
+            {project.technologies.slice(0, 4).map(nameOf).join(", ")}
+          </p>
+        </div>
+      </a>
+    </>
   ))}
 
   <a class="more" href={page}>

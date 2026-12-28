@@ -112,8 +112,11 @@ export function createLiquid(canvas: HTMLCanvasElement, code: string) {
     }
   }
 
-  /** `surface` es la altura del líquido en la pantalla, en píxeles desde arriba. */
-  function draw(surface: number): void {
+  /**
+   * `surface` es la altura del líquido en la pantalla, en píxeles desde arriba. Con `isDeep`
+   * llega hasta abajo de todo; si no, hasta donde termina su sección.
+   */
+  function draw(surface: number, isDeep: boolean): void {
     // Aunque nadie lo toque, el líquido se mece un poco.
     const waveAt = (i: number) =>
       waves[i] +
@@ -122,7 +125,7 @@ export function createLiquid(canvas: HTMLCanvasElement, code: string) {
     context.clearRect(0, 0, width, height);
     if (surface + depth < 0) return; // ya quedó arriba
     context.fillStyle = liquidColor;
-    const bottom = Math.min(height, surface + depth); // hasta donde llega su sección
+    const bottom = isDeep ? height : Math.min(height, surface + depth);
     context.beginPath();
     context.moveTo(0, bottom);
     for (let i = 0; i < waves.length; i++) context.lineTo(i * GAP, surface + waveAt(i));

@@ -1,5 +1,6 @@
 // Las secciones del menú. Cada ícono es un dibujo de líneas en un cuadrado de 24 × 24.
 import { aboutPage } from "./about";
+import { dashboardPage } from "./dashboard/page";
 import { projectsPage } from "./projects";
 
 export const sections = [
@@ -14,8 +15,8 @@ export const sections = [
     icon: "M5 8h4.2a2.4 2.4 0 1 1 3.6 0H17v4.2a2.4 2.4 0 1 1 0 3.6V20H5v-4.2a2.4 2.4 0 1 0 0-3.6z", // una pieza de rompecabezas,
   },
   {
-    name: "Dashboard",
-    path: "dashboard/",
+    name: dashboardPage.title,
+    path: dashboardPage.path,
     icon: "M4 4v16h16M8.5 16.5v-4M12.75 16.5v-9M17 16.5V11", // un gráfico de barras
   },
   {

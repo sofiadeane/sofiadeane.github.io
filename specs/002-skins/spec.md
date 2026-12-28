@@ -29,11 +29,11 @@ La presentación es la misma en las tres, en dos niveles. Primero, destacada: "C
 
 `/` abre directo en la única: es la portada más fuerte y la primera impresión. Hasta el 27/12/2026 era una pantalla dividida en tres para elegir la skin, y Sofía la sacó: obligaba a decidir antes de ver nada.
 
-Para los buscadores, la versión principal de cada página es la de la única.
+Para los buscadores, la versión principal de cada página es la de la única. `sitemap.xml` les dice cuáles son, y cada portada cuenta de quién es la web con datos que ellos entienden.
 
 ### Pista de la varita
 
-La primera vez que alguien entra, un cartel translúcido al lado del menú le cuenta que la varita cambia el estilo. Se va con un clic en cualquier lado, con Escape o con "Entendido", y no vuelve a salir. No frena la página: lo que se toca detrás funciona con el mismo clic. En el celular señala el botón del menú, que es donde está la varita.
+La primera vez que alguien entra, un cartel translúcido al lado del menú le cuenta que la varita cambia el estilo. Se va con un clic en cualquier lado, con Escape, con "Entendido" o al bajar más de una pantalla, y no vuelve a salir. No frena la página: lo que se toca detrás funciona con el mismo clic. En el celular señala el botón del menú, que es donde está la varita.
 
 ### Visitas
 
@@ -46,6 +46,8 @@ No hay menú de skins. En cada portada, una sección tiene tres botones que dice
 ### Zambullida
 
 En la skin única, el pez nada en la primera pantalla y gira 360 grados para seguir al mouse. Se inclina hasta donde le da el lugar, sin achicarse ni tapar el título, y el ojo termina de seguir al mouse. Al bajar aparece la segunda: un líquido negro con código binario verde en el fondo. El pez salta, se zambulle y desaparece adentro. Al subir, se da vuelta y vuelve a salir de frente. La segunda pantalla mide el 74 % de la ventana. Sofía eligió los valores del agua con los sliders, y después bajó las gotas a un cuarto.
+
+Más abajo, el pez acompaña en chico: cruza la franja libre que hay antes de cada proyecto y termina en los botones de públicos. Nunca pasa por detrás de un texto. Solo se esconde detrás de las capturas.
 
 El código es el que Sofía escribió en su logo minimalista. Dice "no functionality without design".
 
@@ -86,3 +88,7 @@ Los de la [spec 001](../001-primera-pagina/spec.md) valen para las tres skins. A
 | CA19 | La medición de visitas                           | se abre la web publicada            | se carga; al desarrollar o probar, no                                                           |
 | CA20 | El enlace de la web, en español o en inglés      | se comparte en una red              | se ve una imagen de 1200 × 630 con el nombre, el titular y lo que busca Sofía                   |
 | CA21 | Una dirección que no existe                      | se abre                             | dice que no existe, en los dos idiomas, y lleva a la portada y a los proyectos                  |
+| CA22 | La skin única, con el pez ya hundido             | se sigue bajando, también rápido    | el pez no se ve debajo del código; al subir, vuelve                                             |
+| CA23 | La portada de la única, debajo del código        | se recorre                          | un pez chico cruza el espacio libre antes de cada proyecto, sin tocar un texto                  |
+| CA24 | Un buscador                                      | lee `robots.txt`                    | llega a `sitemap.xml`, que tiene la dirección principal de cada página, en los dos idiomas      |
+| CA25 | Un buscador                                      | lee una portada                     | sabe de quién es la web, qué busca y cuáles son su GitHub y su LinkedIn                         |

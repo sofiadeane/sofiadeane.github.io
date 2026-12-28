@@ -1,0 +1,189 @@
+---
+// La ventana donde se abre un diagrama a pantalla completa (scripts/details/explorer.ts).
+import { speak } from "../../data/languages";
+
+const { t } = speak(Astro.currentLocale);
+---
+
+<dialog class="explorer" aria-labelledby="explorer-title" data-explorer>
+  <div class="top">
+    <button type="button" data-back aria-label={t("Volver al paquete anterior")} hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H8"></path>
+      </svg>
+    </button>
+    <p class="name">
+      <strong id="explorer-title" data-title></strong>
+      <span data-service></span>
+    </p>
+    <button type="button" data-close aria-label={t("Cerrar")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 5l14 14M19 5 5 19"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="stage" tabindex="0" role="group" aria-label={t("Diagrama")} data-stage></div>
+
+  <div class="bottom">
+    <p
+      aria-live="polite"
+      data-status
+      data-hint={t(
+        "Tocá una clase para ver con quién se conecta. Las etiquetas del borde llevan a otros paquetes.",
+      )}
+      data-drag={t("Arrastrá para recorrerlo y acercate con los botones.")}
+      data-linked={t("se conecta con")}
+      data-alone={t("no tiene conexiones en este diagrama")}
+    ></p>
+    <div class="zoom">
+      <button type="button" data-farther aria-label={t("Alejar")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14"></path>
+        </svg>
+      </button>
+      <button type="button" data-all aria-label={t("Ver todo")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path>
+        </svg>
+      </button>
+      <button type="button" data-closer aria-label={t("Acercar")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M12 5v14"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { startExplorer } from "../../scripts/details/explorer";
+  import { startMap } from "../../scripts/details/map";
+  import { startTabs } from "../../scripts/details/tabs";
+
+  document.querySelectorAll<HTMLElement>("[data-tabs]").forEach(startTabs);
+  document.querySelectorAll<HTMLElement>("[data-map]").forEach(startMap);
+  startExplorer(document.querySelector<HTMLDialogElement>("[data-explorer]")!);
+</script>
+
+<style>
+  dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    background: var(--sheet);
+    color: var(--ink);
+    font: var(--size-small) / 1.4 var(--font-label);
+  }
+
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  dialog::backdrop {
+    background: none;
+  }
+
+  :global(html:has(.explorer[open])) {
+    overflow: hidden;
+  }
+
+  .top,
+  .bottom {
+    display: flex;
+    align-items: center;
+    padding: var(--space-m) var(--space-l);
+    gap: var(--space-m);
+  }
+
+  .top {
+    border-bottom: var(--line);
+  }
+
+  .bottom {
+    justify-content: space-between;
+    border-top: var(--line);
+  }
+
+  .name {
+    display: grid;
+    flex-grow: 1;
+  }
+
+  .name strong {
+    font: var(--weight-display) var(--size-title) / 1.2 var(--font-display);
+    text-transform: var(--case-display, none);
+  }
+
+  .zoom {
+    display: flex;
+    flex: none;
+    gap: var(--space-s);
+  }
+
+  button {
+    display: grid;
+    width: 48px;
+    flex: none;
+    border: var(--line);
+    aspect-ratio: 1;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    place-items: center;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  button:focus-visible,
+  .stage:focus-visible {
+    outline-color: currentColor;
+  }
+
+  button svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+  }
+
+  /* Volver es lo que más se usa al saltar entre paquetes: va lleno. */
+  [data-back] {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  .stage {
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none; /* los dedos mueven el diagrama, no la página */
+    user-select: none;
+  }
+
+  .stage:active {
+    cursor: grabbing;
+  }
+
+  .stage :global(svg) {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--sheet);
+    inset: 0;
+  }
+</style>

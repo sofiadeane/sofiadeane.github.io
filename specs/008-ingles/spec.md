@@ -19,7 +19,7 @@ Sofía también se postula a puestos fuera de Argentina, y la web está solo en 
 
 ## Qué incluye
 
-- **Las mismas páginas en inglés**, en las tres skins: las portadas, Proyectos, cada área, el dashboard y Sobre mí.
+- **Las mismas páginas en inglés**, en las tres skins: las portadas, Proyectos, cada área, el dashboard, Sobre mí y el detalle de cada proyecto.
 - **La misma dirección con `/en` adelante.** Por ejemplo, `/moderna/proyectos/datos/` pasa a `/en/moderna/proyectos/datos/`.
 - **Un enlace para cambiar de idioma** arriba de todo, "English" o "Español". Se queda en la misma página y en la misma skin.
 - **Las descripciones de las imágenes** y lo que se ve al compartir un enlace, también traducidos.

@@ -1,0 +1,23 @@
+---
+// Quién es la dueña de esta web, dicho para los buscadores (https://schema.org/Person).
+// No se ve en la página.
+import { languages, speak } from "../data/languages";
+import { profile } from "../data/profile";
+
+const { language, t, to } = speak(Astro.currentLocale);
+const person = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  inLanguage: languages[language].tag,
+  mainEntity: {
+    "@type": "Person",
+    name: profile.name,
+    description: `${t(profile.headline)}. ${t(profile.availability)}.`,
+    url: new URL(to("/"), Astro.site),
+    sameAs: profile.links.map(({ href }) => href).filter((href) => href.startsWith("https://")),
+    knowsLanguage: Object.keys(languages),
+  },
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />

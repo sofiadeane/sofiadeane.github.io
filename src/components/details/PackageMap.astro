@@ -1,0 +1,276 @@
+---
+// El mapa de paquetes de un servicio: cada paquete es un botón que abre sus clases a
+// pantalla completa, y las líneas dicen quién usa a quién. En el celular es una lista.
+import type { Sheet } from "../../charts/sheet";
+import { speak } from "../../data/languages";
+import Fold from "../Fold.astro";
+
+interface Props {
+  service: string;
+}
+interface Package extends Sheet {
+  isExternal?: boolean;
+}
+interface ServiceMap {
+  packages: Package[];
+  map: {
+    width: number;
+    height: number;
+    places: { id: string; x: number; y: number; width: number; height: number }[];
+    lines: { from: string; to: string; points: [number, number][] }[];
+  };
+}
+
+const { service } = Astro.props;
+const { language, t, nameOf: translated } = speak(Astro.currentLocale);
+const files = import.meta.glob<ServiceMap>("../../data/diagrams/donatrack/*.json", {
+  eager: true,
+  import: "default",
+});
+const { packages, map } = files[`../../data/diagrams/donatrack/${service}.json`];
+
+const nameOf = (id: string) => translated(packages.find((each) => each.id === id)!.name);
+const listOf = (names: string[]) => new Intl.ListFormat(language).format(names);
+
+// Todo va en porcentajes del mapa: así se adapta al ancho sin deformar las puntas.
+const across = (value: number) => `${(value / map.width) * 100}%`;
+const down = (value: number) => `${(value / map.height) * 100}%`;
+
+const list = packages.map((each) => ({
+  ...each,
+  name: translated(each.name),
+  place: map.places.find(({ id }) => id === each.id)!,
+  uses: map.lines.filter(({ from }) => from === each.id).map(({ to }) => nameOf(to)),
+}));
+---
+
+<div class="map" style={{ "--ratio": `${map.width} / ${map.height}` }} data-map data-stop>
+  <svg class="lines" aria-hidden="true">
+    <defs>
+      <marker
+        id={`punta-${service}`}
+        viewBox="0 0 10 10"
+        refX="10"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto"
+      >
+        <path d="M0 0 10 5 0 10Z"></path>
+      </marker>
+    </defs>
+    {map.lines.map(({ from, to, points }) => (
+      <g data-from={from} data-to={to}>
+        {points.slice(1).map(([x, y], i) => (
+          <line
+            x1={across(points[i][0])}
+            y1={down(points[i][1])}
+            x2={across(x)}
+            y2={down(y)}
+            marker-end={i === points.length - 2 ? `url(#punta-${service})` : undefined}
+          />
+        ))}
+      </g>
+    ))}
+  </svg>
+
+  <ul>
+    {list.map(({ id, name, classes, width, height, place, uses, isExternal }) => (
+      <li
+        style={{
+          "--left": across(place.x),
+          "--top": down(place.y),
+          "--width": across(place.width),
+          "--height": down(place.height),
+        }}
+      >
+        <button
+          type="button"
+          class:list={{ external: isExternal }}
+          data-open={`${service}/${id}`}
+          data-package={id}
+        >
+          <strong>{name}</strong>
+          <svg class="shape" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+            {classes.map(({ x, y, width, height }) => (
+              <rect x={x} y={y} width={width} height={height} />
+            ))}
+          </svg>
+          <span>
+            {classes.length} {classes.length === 1 ? t("clase") : t("clases")}
+          </span>
+          {uses.length > 0 && (
+            <span class="uses">
+              {t("Usa")} {listOf(uses)}
+            </span>
+          )}
+        </button>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<Fold title={t("El mapa en palabras")}>
+  <ul class="words">
+    {list.map(({ name, classes, uses }) => (
+      <li>
+        <strong>{name}</strong>
+        {uses.length > 0 && ` ${t("Usa").toLowerCase()} ${listOf(uses)}`}. {t("Clases:")}{" "}
+        {classes.map(({ name }) => name).join(", ")}.
+      </li>
+    ))}
+  </ul>
+</Fold>
+
+<style>
+  .map {
+    position: relative;
+  }
+
+  .lines {
+    position: absolute;
+    display: none;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    inset: 0;
+  }
+
+  line {
+    stroke: currentColor;
+    stroke-linecap: square;
+    stroke-width: 1.5;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  .map ul {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  }
+
+  button {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    align-content: space-between;
+    padding: var(--space-m) var(--space-s);
+    border: var(--line);
+    background: var(--sheet);
+    color: var(--ink);
+    cursor: pointer;
+    font: var(--size-small) / 1.3 var(--font-label);
+    gap: var(--space-s);
+    justify-items: center;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  button:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 3px;
+  }
+
+  strong {
+    hyphens: none;
+    text-wrap: balance;
+  }
+
+  .external {
+    border-style: dashed;
+  }
+
+  .shape {
+    width: 80%;
+    height: 4rem;
+    fill: var(--color-highlight);
+    stroke: currentColor;
+    stroke-width: 1px;
+  }
+
+  .shape rect {
+    vector-effect: non-scaling-stroke;
+  }
+
+  button:is(:hover, .is-near) {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  button:is(:hover, .is-near) .shape {
+    fill: var(--color-on-highlight);
+  }
+
+  .words {
+    display: grid;
+    max-width: 60rem;
+    padding-block: var(--space-m);
+    font-size: var(--size-small);
+    gap: 0.7em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Donde hay lugar, cada paquete va en su sitio y las líneas los unen. */
+  @media (min-width: 64rem) {
+    .map {
+      width: min(100%, 85svh * var(--ratio));
+      aspect-ratio: var(--ratio);
+      justify-self: center;
+    }
+
+    .lines {
+      display: block;
+      overflow: visible;
+    }
+
+    .map ul {
+      display: block;
+    }
+
+    .map li {
+      position: absolute;
+      top: var(--top);
+      left: var(--left);
+      width: var(--width);
+      height: var(--height);
+    }
+
+    button {
+      padding: var(--space-s);
+      gap: 0.25rem;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .shape {
+      height: 100%;
+    }
+
+    .uses {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+
+    .has-choice .lines g {
+      opacity: 0.15;
+    }
+
+    .has-choice .lines .is-near {
+      opacity: 1;
+    }
+
+    .has-choice .is-near line {
+      stroke-width: 3;
+    }
+
+    .has-choice button:not(.is-near) {
+      opacity: 0.55;
+    }
+  }
+</style>

@@ -66,4 +66,11 @@ const { t } = speak(Astro.currentLocale);
       clip-path: inset(50%);
     }
   }
+
+  /* En los celulares más angostos, así entran los tres al lado del menú. */
+  @media (max-width: 22rem) {
+    a {
+      padding-inline: 0.4rem;
+    }
+  }
 </style>

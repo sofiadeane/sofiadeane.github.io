@@ -17,16 +17,17 @@ Cada paso se revisa antes de empezar el siguiente.
 
 ## Specs
 
-| N.º | Nombre                                             | Estado    |
-| --- | -------------------------------------------------- | --------- |
-| 001 | [Primera página](specs/001-primera-pagina/spec.md) | Publicada |
-| 002 | [Skins](specs/002-skins/spec.md)                   | Publicada |
-| 003 | [Proyectos](specs/003-proyectos/spec.md)           | Publicada |
-| 004 | [Sobre mí y contacto](specs/004-sobre-mi/spec.md)  | Publicada |
-| 005 | [Dashboard](specs/005-dashboard/spec.md)           | Publicada |
-| 006 | [Menú](specs/006-menu/spec.md)                     | Publicada |
-| 007 | [Proyectos por área](specs/007-perfiles/spec.md)   | Publicada |
-| 008 | [Versión en inglés](specs/008-ingles/spec.md)      | Publicada |
+| N.º | Nombre                                                | Estado      |
+| --- | ----------------------------------------------------- | ----------- |
+| 001 | [Primera página](specs/001-primera-pagina/spec.md)    | Publicada   |
+| 002 | [Skins](specs/002-skins/spec.md)                      | Publicada   |
+| 003 | [Proyectos](specs/003-proyectos/spec.md)              | Publicada   |
+| 004 | [Sobre mí y contacto](specs/004-sobre-mi/spec.md)     | Publicada   |
+| 005 | [Dashboard](specs/005-dashboard/spec.md)              | Publicada   |
+| 006 | [Menú](specs/006-menu/spec.md)                        | Publicada   |
+| 007 | [Proyectos por área](specs/007-perfiles/spec.md)      | Publicada   |
+| 008 | [Versión en inglés](specs/008-ingles/spec.md)         | Publicada   |
+| 009 | [Detalle de cada proyecto](specs/009-detalle/spec.md) | En revisión |
 
 ## Cómo correrlo
 

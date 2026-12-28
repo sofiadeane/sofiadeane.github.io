@@ -2,9 +2,12 @@
 // Si cambia el español, hay que cambiarlo también acá: si no, la web no se construye.
 
 import { changesEnglish } from "./dashboard/changes-english";
+import { detailsEnglish } from "./details/english";
 
 /** Nombres propios y palabras que se dicen igual en los dos idiomas. */
 export const sameInEnglish = [
+  "Gateway",
+  "Kubernetes.",
   "Dashboard",
   "UTN.BA Helper",
   "R2D2",
@@ -84,9 +87,9 @@ export const english: Record<string, string> = {
   "Qué me mueve, cómo llegué a sistemas y mi experiencia.":
     "What drives me, how I got into tech and my work experience.",
   "Me mueve ayudar.": "Helping people is what drives me.",
-  "Por eso empecé Bioingeniería. En una materia, Introducción a la Informática, me enamoré de programar y me pasé a Sistemas: encontré otra forma de hacer lo mismo.":
-    "What drove me to bioengineering right out of school has remained constant: a need to help and add value using my skills in STEM. While taking my bioengineering classes, I simultaneously fell out of love with biology and medicine and IN love with computing and programming. In an intro to programming class, I found the feeling of being a mini-god: able to create systems out of nothing, build things that are used daily to ease our lives, and work towards progress and improvement (without the need for organic chemistry or advanced anatomy).",
-  "Trabajo en la Fundación Red por la Infancia desde 2019. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.":
+  "Elegí Bioingeniería al terminar el colegio por algo que no cambió: la necesidad de ayudar y aportar valor con lo que sé de ciencia y tecnología. En el camino me desenamoré de la biología y la medicina, y me enamoré de la programación. En Introducción a la Informática descubrí que con una idea y una computadora podía crear sistemas de la nada y construir cosas que nos facilitan la vida todos los días (sin química orgánica ni anatomía avanzada).":
+    "I chose bioengineering right out of school for a reason that hasn’t changed: a need to help and add value using my skills in STEM. Along the way, I fell out of love with biology and medicine and IN love with programming. In an intro to programming class, I discovered that with an idea and a computer I could create systems out of nothing and build things that ease our daily lives (without the need for organic chemistry or advanced anatomy).",
+  "Desde 2019 soy parte de la Fundación Red por la Infancia, una organización argentina que trabaja para prevenir la violencia contra niñas, niños y adolescentes. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.":
     "Since 2019 I’ve been part of Fundación Red por la Infancia, an Argentine nonprofit that works to prevent violence against children. I came in as a graphic designer and now I coordinate projects. Along the way, I also taught math, physics and chemistry.",
   "Lo que más disfruto es diseñar herramientas que se entienden sin explicación.":
     "What I enjoy most is designing tools that just make sense, no instructions needed.",
@@ -127,12 +130,14 @@ export const english: Record<string, string> = {
   "Qué hice": "What I did",
   "Algunas de mis contribuciones": "Some of my contributions",
   "Lo que hice en": "What I did in",
-  "Otras contribuciones": "Other contributions",
   Contexto: "Context",
+  "En cuántos commits míos está cada una. Al tocarla se abren en el dashboard.":
+    "How many of my commits use each one. Pick one to open them in the dashboard.",
   Tecnologías: "Technologies",
   Cambio: "Commit",
   Código: "Code",
   Probar: "Try it (in Spanish)",
+  "Ver más": "See more",
   "Caso de estudio": "Case study (in Spanish)",
   Proceso: "Process (in Spanish)",
 
@@ -208,6 +213,14 @@ export const english: Record<string, string> = {
   "Trabajo individual para este portfolio, 2026. Terminado, con datos nuevos cada día.":
     "Individual work for this portfolio, 2026. Finished, with new data every day.",
   "Abrir el dashboard": "Open the dashboard",
+  "Cintas que van de cada proyecto al tipo de cambio y a su estado. Al lado, las líneas de código por mes.":
+    "Ribbons from each project to the type of change and its status. Beside them, the lines of code per month.",
+  "Qué cambié en cada proyecto y cuántas líneas.":
+    "What I changed in each project, and how many lines.",
+  "Dos dibujos de la misma memoria. Arriba, tres procesos separados por huecos, y un cuarto que no entra en ninguno. Abajo, los tres juntos y el cuarto ya adentro.":
+    "Two drawings of the same memory. Above, three processes separated by gaps, and a fourth that fits in none of them. Below, the three side by side and the fourth already in.",
+  "La compactación: hay lugar para P4 cuando los huecos se juntan.":
+    "Compaction: P4 fits once the gaps are joined.",
   "El dashboard: una frase con los filtros, la cantidad de commits en números grandes y una curva por mes.":
     "The dashboard: a sentence with the filters, the number of commits in large type and a curve by month.",
   "La primera pantalla, con los filtros y los commits de cada mes.":
@@ -307,6 +320,9 @@ export const english: Record<string, string> = {
   "Página “Cómo funciona”, con los cinco pasos de una donación: llevás, se asigna, se prepara, viaja y la confirman.":
     "“How it works” page, with the five steps of a donation: you drop it off, it’s assigned, prepared, shipped and confirmed.",
   "El recorrido de una donación, paso a paso.": "The journey of a donation, step by step.",
+  "Panel de camiones: la capacidad de la flota, un buscador, una tarjeta por camión y, al lado, la ficha del que está en ruta con su carga y sus paradas.":
+    "Truck dashboard: fleet capacity, a search box, one card per truck and, beside them, the details of the one on the road with its load and its stops.",
+  "El panel de camiones, con datos inventados.": "The truck dashboard, with made-up data.",
 
   // Guía de estudio de AM2
   "Guía de estudio de AM2": "Calculus II study guide",
@@ -314,7 +330,7 @@ export const english: Record<string, string> = {
   "En la facultad nos compartimos los apuntes, pero cuesta estudiar de un PDF eterno. Y en Análisis Matemático 2 hay temas que un gráfico fijo no alcanza a explicar.":
     "At university we share our notes, but it’s hard to study from an endless PDF. And in Calculus II, some topics need more than a static graph.",
   "Los apuntes, escritos como si se los explicara a otra persona: así aprendo mejor yo y se entiende qué hay que saber en cada paso.":
-    "The notes, written as if I were explaining them to someone else: that’s how I learn best, and it makes clear what you need to know at each step.",
+    "The notes, written as if I were explaining them to someone: I learn best that way, and each step says what you need to know.",
   "Gráficos en 3D para girar y explorar, dentro de los ejercicios resueltos.":
     "3D graphs to rotate and explore, inside the worked examples.",
   "Exploradores de los teoremas de Green, Stokes y Gauss, que muestran el cálculo mientras se mueve la figura.":
@@ -464,7 +480,6 @@ export const english: Record<string, string> = {
     "I haven’t written up a case for this project yet.",
   Cambios: "Changes",
   "cambios, con su código": "changes, with their code",
-  "Ver más": "Show more",
 
   // El dashboard: de dónde sale cada dato
   "De dónde sale": "Where the data comes from",
@@ -511,5 +526,6 @@ export const english: Record<string, string> = {
   "Bitácora del almacenamiento": "Storage log",
   "Comparaciones de pantallas": "Screen comparisons",
 
+  ...detailsEnglish,
   ...changesEnglish,
 };

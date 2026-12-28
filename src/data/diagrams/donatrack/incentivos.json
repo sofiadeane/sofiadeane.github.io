@@ -1,0 +1,1245 @@
+{
+  "packages": [
+    {
+      "id": "P_DONANTE",
+      "name": "Donante",
+      "width": 1148,
+      "height": 700,
+      "classes": [
+        {
+          "id": "ent0008",
+          "name": "CategoriaDonante",
+          "kind": "enum",
+          "x": 56,
+          "y": 56,
+          "width": 336,
+          "height": 140,
+          "title": ["«Enum»", "CategoriaDonante"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "COLABORADOR", "y": 86.5 },
+            { "x": 10, "text": "SOSTENEDOR", "y": 104.5 },
+            { "x": 10, "text": "TRANSFORMADOR", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0003",
+          "name": "CambioCategoria",
+          "x": 56,
+          "y": 266,
+          "width": 336,
+          "height": 168,
+          "title": ["CambioCategoria"],
+          "titles": [23],
+          "rules": [38, 112],
+          "lines": [
+            { "x": 10, "text": "− anterior: CategoriaDonante {final}", "y": 61 },
+            { "x": 10, "text": "− nueva: CategoriaDonante {final}", "y": 79 },
+            { "x": 10, "text": "− fecha: LocalDate {final}", "y": 97 },
+            { "x": 10, "text": "+ reconstituir(CategoriaDonante, CategoriaDonante,", "y": 135 },
+            { "x": 24, "text": "LocalDate): CambioCategoria", "y": 153 }
+          ]
+        },
+        {
+          "id": "ent0004",
+          "name": "EventoDonacion",
+          "x": 56,
+          "y": 504,
+          "width": 336,
+          "height": 140,
+          "title": ["EventoDonacion"],
+          "titles": [25.5],
+          "rules": [43],
+          "lines": [
+            { "x": 10, "text": "− donacionId: UUID {final}", "y": 68.5 },
+            { "x": 10, "text": "− categorias: List<String> {final}", "y": 86.5 },
+            { "x": 10, "text": "− cantidadBienes: Integer {final}", "y": 104.5 },
+            { "x": 10, "text": "− fecha: LocalDate {final}", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0002",
+          "name": "DonanteIncentivos",
+          "x": 448,
+          "y": 56,
+          "width": 308,
+          "height": 588,
+          "title": ["«AggregateRoot»", "DonanteIncentivos"],
+          "titles": [21, 39],
+          "rules": [52, 248],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 73 },
+            { "x": 10, "text": "− idPersona: UUID {final}", "y": 91 },
+            { "x": 10, "text": "− fechaRegistro: LocalDate {final}", "y": 109 },
+            { "x": 10, "text": "− nombre: String", "y": 127 },
+            { "x": 10, "text": "− categoria: CategoriaDonante", "y": 145 },
+            { "x": 10, "text": "− historialCategorias: List<CambioCategoria>", "y": 163 },
+            { "x": 10, "text": "− misiones: List<Mision>", "y": 181 },
+            { "x": 10, "text": "− insignias: List<InsigniaGanada>", "y": 199 },
+            { "x": 10, "text": "− metricas: Metricas", "y": 217 },
+            { "x": 10, "text": "− version: Long", "y": 235 },
+            { "x": 10, "text": "+ asignarVersion(Long): void", "y": 269 },
+            { "x": 10, "text": "+ cambiarNombre(String): void", "y": 287 },
+            { "x": 10, "text": "+ registrarDonacion(EventoDonacion): void", "y": 305 },
+            { "x": 10, "text": "+ registrarDonacionExitosa(UUID): void", "y": 323 },
+            { "x": 10, "text": "+ ascender(): void", "y": 341 },
+            { "x": 10, "text": "+ otorgarInsignia(Insignia): void", "y": 359 },
+            { "x": 10, "text": "+ otorgarInsignia(Insignia, LocalDate): void", "y": 377 },
+            { "x": 10, "text": "+ insigniasVisibles(): List<InsigniaGanada>", "y": 395 },
+            { "x": 10, "text": "+ insigniaGanadaDe(String): InsigniaGanada", "y": 413 },
+            { "x": 10, "text": "+ configurarVisibilidadInsignia(String, boolean): void", "y": 431 },
+            { "x": 10, "text": "+ getMisionActiva(): Mision", "y": 449 },
+            { "x": 10, "text": "+ misionesCompletadasEnMes(int, int): long", "y": 467 },
+            { "x": 10, "text": "+ verificarRachas(YearMonth): void", "y": 485 },
+            { "x": 10, "text": "+ misionesCompletadas(): int", "y": 503 },
+            { "x": 10, "text": "+ tuvoActividadEnMes(YearMonth): boolean", "y": 521 },
+            { "x": 10, "text": "+ donacionesEnMes(YearMonth): long", "y": 539 },
+            { "x": 10, "text": "+ fechaUltimaActividad(): LocalDate", "y": 557 },
+            { "x": 10, "text": "+ donacionesPorPeriodo(): Map<YearMonth, Long>", "y": 575 }
+          ]
+        },
+        {
+          "id": "ent0007",
+          "name": "MisionCompletada",
+          "x": 812,
+          "y": 126,
+          "width": 280,
+          "height": 112,
+          "title": ["MisionCompletada"],
+          "titles": [23],
+          "rules": [38],
+          "lines": [
+            { "x": 10, "text": "− nombreDonante: String {final}", "y": 61 },
+            { "x": 10, "text": "− nombreMision: String {final}", "y": 79 },
+            { "x": 10, "text": "− insignia: Insignia {final}", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0005",
+          "name": "EventoDonanteIncentivos",
+          "kind": "abstract",
+          "x": 812,
+          "y": 308,
+          "width": 280,
+          "height": 112,
+          "title": ["«Abstract»", "EventoDonanteIncentivos"],
+          "titles": [23, 41],
+          "rules": [56],
+          "lines": [
+            { "x": 10, "text": "− donanteId: UUID {final}", "y": 79 },
+            { "x": 10, "text": "− idPersona: UUID {final}", "y": 97 }
+          ]
+        },
+        {
+          "id": "ent0006",
+          "name": "AscensoDonante",
+          "x": 812,
+          "y": 490,
+          "width": 280,
+          "height": 84,
+          "title": ["AscensoDonante"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "− categoriaAnterior: CategoriaDonante {final}", "y": 53.5 },
+            { "x": 10, "text": "− categoriaNueva: CategoriaDonante {final}", "y": 71.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0002",
+          "to": "ent0003",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [448, 350],
+            [392, 350]
+          ],
+          "labels": [{ "text": "*", "x": 411.3, "y": 346 }]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0008",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [448, 154],
+            [392, 154]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0004",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [448, 546],
+            [392, 546]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0005",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [756, 350],
+            [812, 350]
+          ],
+          "labels": [{ "text": "registra", "x": 784, "y": 345 }]
+        },
+        {
+          "from": "ent0006",
+          "to": "ent0005",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [952, 490],
+            [952, 420]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0007",
+          "to": "ent0005",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [952, 238],
+            [952, 308]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0016",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [448, 630],
+            [420, 630],
+            [420, 756]
+          ],
+          "labels": [{ "text": "*", "x": 427.3, "y": 739 }]
+        },
+        {
+          "from": "ent0016",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [434, 756],
+            [434, 672],
+            [462, 672],
+            [462, 644]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0031",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [462, 56],
+            [462, -56]
+          ],
+          "labels": [{ "text": "*", "x": 469.3, "y": -30 }]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0033",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [602, 56],
+            [602, -56]
+          ],
+          "labels": [{ "text": "1", "x": 610.4, "y": -30 }]
+        },
+        {
+          "from": "ent0007",
+          "to": "ent0030",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [952, 126],
+            [952, -56]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0037",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [574, 756],
+            [574, 644]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0043",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [742, 756],
+            [742, 644]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0016",
+          "to": "ent0004",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [350, 756],
+            [350, 644]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0036",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [742, -56],
+            [742, 56]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0031",
+          "name": "InsigniaGanada",
+          "package": "P_INSIGNIAS",
+          "place": "Insignias",
+          "title": ["InsigniaGanada"],
+          "x": 308,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0033",
+          "name": "Metricas",
+          "package": "P_METRICAS",
+          "place": "Métricas",
+          "title": ["Metricas"],
+          "x": 504,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0036",
+          "name": "EntradaRanking",
+          "package": "P_RANKING",
+          "place": "Ranking",
+          "title": ["EntradaRanking"],
+          "x": 700,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0030",
+          "name": "Insignia",
+          "package": "P_INSIGNIAS",
+          "place": "Insignias",
+          "title": ["Insignia"],
+          "x": 896,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0016",
+          "name": "Mision",
+          "package": "P_MISIONES",
+          "place": "Misiones",
+          "title": ["Mision"],
+          "x": 280,
+          "y": 756,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0037",
+          "name": "GestorDeRankings",
+          "package": "P_RANKING",
+          "place": "Ranking",
+          "title": ["GestorDeRankings"],
+          "x": 476,
+          "y": 756,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0043",
+          "name": "CriterioInactividad",
+          "package": "P_INACTIVIDAD",
+          "place": "Inactividad",
+          "title": ["CriterioInactividad"],
+          "x": 672,
+          "y": 756,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_MISIONES",
+      "name": "Misiones",
+      "width": 1232,
+      "height": 672,
+      "classes": [
+        {
+          "id": "ent0022",
+          "name": "MisionFactory",
+          "x": 56,
+          "y": 70,
+          "width": 308,
+          "height": 84,
+          "title": ["MisionFactory"],
+          "titles": [25],
+          "rules": [42],
+          "lines": [{ "x": 10, "text": "+ crearMisionesEstandar(): List<Mision>", "y": 67 }]
+        },
+        {
+          "id": "ent0019",
+          "name": "MisionHabilDonador",
+          "x": 56,
+          "y": 210,
+          "width": 308,
+          "height": 84,
+          "title": ["MisionHabilDonador"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ reconstituir(MisionEstado): MisionHabilDonador", "y": 53.5 },
+            { "x": 10, "text": "# calcularNuevoProgreso(...): Integer", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0021",
+          "name": "MisionEstado",
+          "x": 56,
+          "y": 350,
+          "width": 308,
+          "height": 252,
+          "title": ["«Record»", "MisionEstado"],
+          "titles": [22, 40],
+          "rules": [54],
+          "lines": [
+            { "x": 10, "text": "id: UUID", "y": 76 },
+            { "x": 10, "text": "numeroMision: Integer", "y": 94 },
+            { "x": 10, "text": "nombre: String", "y": 112 },
+            { "x": 10, "text": "descripcion: String", "y": 130 },
+            { "x": 10, "text": "categoria: CategoriaDonante", "y": 148 },
+            { "x": 10, "text": "objetivo: Integer", "y": 166 },
+            { "x": 10, "text": "progresoActual: Integer", "y": 184 },
+            { "x": 10, "text": "completada: boolean", "y": 202 },
+            { "x": 10, "text": "fechaCompletada: LocalDate", "y": 220 },
+            { "x": 10, "text": "insignia: Insignia", "y": 238 }
+          ]
+        },
+        {
+          "id": "ent0016",
+          "name": "Mision",
+          "kind": "abstract",
+          "x": 434,
+          "y": 98,
+          "width": 336,
+          "height": 476,
+          "title": ["«Abstract»", "Mision"],
+          "titles": [20.3, 38.3],
+          "rules": [50.7, 245.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 71 },
+            { "x": 10, "text": "− numeroMision: Integer", "y": 89 },
+            { "x": 10, "text": "− nombre: String", "y": 107 },
+            { "x": 10, "text": "− descripcion: String", "y": 125 },
+            { "x": 10, "text": "− categoria: CategoriaDonante", "y": 143 },
+            { "x": 10, "text": "− objetivo: Integer", "y": 161 },
+            { "x": 10, "text": "− progresoActual: Integer", "y": 179 },
+            { "x": 10, "text": "− completada: boolean", "y": 197 },
+            { "x": 10, "text": "− fechaCompletada: LocalDate", "y": 215 },
+            { "x": 10, "text": "− insignia: Insignia", "y": 233 },
+            { "x": 10, "text": "+ setNumeroMision(Integer): void", "y": 265.7 },
+            { "x": 10, "text": "+ setInsignia(Insignia): void", "y": 283.7 },
+            { "x": 10, "text": "+ evaluarProgreso(DonanteIncentivos,", "y": 301.7 },
+            { "x": 24, "text": "EventoDonacion): void", "y": 319.7 },
+            { "x": 10, "text": "# completar(DonanteIncentivos, LocalDate): void", "y": 337.7 },
+            {
+              "x": 10,
+              "text": "# calcularNuevoProgreso(DonanteIncentivos,",
+              "isItalic": true,
+              "y": 355.7
+            },
+            { "x": 24, "text": "EventoDonacion): Integer", "isItalic": true, "y": 373.7 },
+            { "x": 10, "text": "+ evaluarProgresoExitoso(DonanteIncentivos): void", "y": 391.7 },
+            { "x": 10, "text": "+ verificarVigencia(YearMonth): void", "y": 409.7 },
+            { "x": 10, "text": "+ getPorcentajeProgreso(): int", "y": 427.7 },
+            { "x": 10, "text": "+ getDistanciaAlObjetivo(): int", "y": 445.7 },
+            { "x": 10, "text": "+ fueCompletadaEnMes(int, int): boolean", "y": 463.7 }
+          ]
+        },
+        {
+          "id": "ent0018",
+          "name": "MisionCompletitud",
+          "x": 840,
+          "y": 56,
+          "width": 336,
+          "height": 140,
+          "title": ["MisionCompletitud"],
+          "titles": [21.3],
+          "rules": [34.7, 69.3],
+          "lines": [
+            { "x": 10, "text": "− categoriasDonadas: Set<String> {final}", "y": 56 },
+            { "x": 10, "text": "+ reconstituir(MisionEstado, Set<String>):", "y": 90.7 },
+            { "x": 24, "text": "MisionCompletitud", "y": 108.7 },
+            { "x": 10, "text": "# calcularNuevoProgreso(...): Integer", "y": 126.7 }
+          ]
+        },
+        {
+          "id": "ent0017",
+          "name": "MisionRacha",
+          "x": 840,
+          "y": 252,
+          "width": 336,
+          "height": 140,
+          "title": ["MisionRacha"],
+          "titles": [21.3],
+          "rules": [34.7, 69.3],
+          "lines": [
+            { "x": 10, "text": "− ultimoMesDonado: YearMonth", "y": 56 },
+            { "x": 10, "text": "+ reconstituir(MisionEstado, YearMonth): MisionRacha", "y": 90.7 },
+            { "x": 10, "text": "+ verificarVigencia(YearMonth): void", "y": 108.7 },
+            { "x": 10, "text": "# calcularNuevoProgreso(...): Integer", "y": 126.7 }
+          ]
+        },
+        {
+          "id": "ent0020",
+          "name": "MisionDonacionesExitosas",
+          "x": 840,
+          "y": 448,
+          "width": 336,
+          "height": 168,
+          "title": ["MisionDonacionesExitosas"],
+          "titles": [23],
+          "rules": [38, 76],
+          "lines": [
+            { "x": 10, "text": "− fechaUltimoDonacion: LocalDate", "y": 61 },
+            { "x": 10, "text": "+ reconstituir(MisionEstado, LocalDate):", "y": 99 },
+            { "x": 24, "text": "MisionDonacionesExitosas", "y": 117 },
+            { "x": 10, "text": "+ evaluarProgresoExitoso(DonanteIncentivos): void", "y": 135 },
+            { "x": 10, "text": "# calcularNuevoProgreso(...): Integer", "y": 153 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0017",
+          "to": "ent0016",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [840, 322],
+            [770, 322]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0018",
+          "to": "ent0016",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [840, 154],
+            [770, 154]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0019",
+          "to": "ent0016",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [364, 266],
+            [434, 266]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0020",
+          "to": "ent0016",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [840, 532],
+            [770, 532]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0016",
+          "to": "ent0021",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [434, 420],
+            [364, 420]
+          ],
+          "labels": [{ "text": "reconstituye", "x": 399, "y": 415 }]
+        },
+        {
+          "from": "ent0022",
+          "to": "ent0016",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [364, 140],
+            [434, 140]
+          ],
+          "labels": [{ "text": "crea", "x": 400.1, "y": 144, "isOver": true }]
+        },
+        {
+          "from": "ent0002",
+          "to": "ent0016",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [462, -56],
+            [462, 98]
+          ],
+          "labels": [{ "text": "*", "x": 469.3, "y": 81 }]
+        },
+        {
+          "from": "ent0016",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [448, 98],
+            [448, -56]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0016",
+          "to": "ent0030",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [602, 98],
+            [602, -56]
+          ],
+          "labels": [{ "text": "0..1", "x": 617.1, "y": -30 }]
+        },
+        {
+          "from": "ent0016",
+          "to": "ent0004",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [756, 98],
+            [756, -56]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0002",
+          "name": "DonanteIncentivos",
+          "package": "P_DONANTE",
+          "place": "Donante",
+          "title": ["DonanteIncentivos"],
+          "x": 322,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0030",
+          "name": "Insignia",
+          "package": "P_INSIGNIAS",
+          "place": "Insignias",
+          "title": ["Insignia"],
+          "x": 518,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0004",
+          "name": "EventoDonacion",
+          "package": "P_DONANTE",
+          "place": "Donante",
+          "title": ["EventoDonacion"],
+          "x": 714,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_INSIGNIAS",
+      "name": "Insignias",
+      "width": 686,
+      "height": 308,
+      "classes": [
+        {
+          "id": "ent0031",
+          "name": "InsigniaGanada",
+          "x": 56,
+          "y": 56,
+          "width": 252,
+          "height": 196,
+          "title": ["«Record»", "InsigniaGanada"],
+          "titles": [21.7, 39.7],
+          "rules": [53.3, 160.7],
+          "lines": [
+            { "x": 10, "text": "nombre: String", "y": 75 },
+            { "x": 10, "text": "descripcion: String", "y": 93 },
+            { "x": 10, "text": "imagenUrl: String", "y": 111 },
+            { "x": 10, "text": "visible: boolean", "y": 129 },
+            { "x": 10, "text": "fechaObtenida: LocalDate", "y": 147 },
+            { "x": 10, "text": "+ conVisibilidad(boolean): InsigniaGanada", "y": 182.3 }
+          ]
+        },
+        {
+          "id": "ent0030",
+          "name": "Insignia",
+          "x": 462,
+          "y": 84,
+          "width": 168,
+          "height": 140,
+          "title": ["«Record»", "Insignia"],
+          "titles": [25.5, 43.5],
+          "rules": [61],
+          "lines": [
+            { "x": 10, "text": "nombre: String", "y": 86.5 },
+            { "x": 10, "text": "descripcion: String", "y": 104.5 },
+            { "x": 10, "text": "imagenUrl: String", "y": 122.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0002",
+          "to": "ent0031",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [182, -56],
+            [182, 56]
+          ],
+          "labels": [{ "text": "*", "x": 189.3, "y": 39 }]
+        },
+        {
+          "from": "ent0007",
+          "to": "ent0030",
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [434, -56],
+            [434, 98],
+            [462, 98]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0016",
+          "to": "ent0030",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [574, -56],
+            [574, 84]
+          ],
+          "labels": [{ "text": "0..1", "x": 589.1, "y": 67 }]
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0002",
+          "name": "DonanteIncentivos",
+          "package": "P_DONANTE",
+          "place": "Donante",
+          "title": ["DonanteIncentivos"],
+          "x": 98,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0007",
+          "name": "MisionCompletada",
+          "package": "P_DONANTE",
+          "place": "Donante",
+          "title": ["MisionCompletada"],
+          "x": 294,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        },
+        {
+          "id": "ent0016",
+          "name": "Mision",
+          "package": "P_MISIONES",
+          "place": "Misiones",
+          "title": ["Mision"],
+          "x": 490,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_METRICAS",
+      "name": "Métricas",
+      "width": 420,
+      "height": 448,
+      "classes": [
+        {
+          "id": "ent0033",
+          "name": "Metricas",
+          "x": 56,
+          "y": 56,
+          "width": 308,
+          "height": 336,
+          "title": ["Metricas"],
+          "titles": [21],
+          "rules": [34, 140],
+          "lines": [
+            { "x": 10, "text": "− totalDonacionesHistoricas: Integer", "y": 55 },
+            { "x": 10, "text": "− totalDonacionesExitosas: Integer", "y": 73 },
+            { "x": 10, "text": "− ultimaDonacion: LocalDate", "y": 91 },
+            { "x": 10, "text": "− conteoPorPeriodo: Map<YearMonth, Long> {final}", "y": 109 },
+            { "x": 10, "text": "− organizacionesAyudadas: Set<UUID>", "y": 127 },
+            { "x": 10, "text": "+ reconstituir(...): Metricas", "y": 161 },
+            { "x": 10, "text": "+ registrarDonacion(EventoDonacion): void", "y": 179 },
+            { "x": 10, "text": "+ registrarDonacionExitosa(UUID): void", "y": 197 },
+            { "x": 10, "text": "+ yaAyudoA(UUID): boolean", "y": 215 },
+            { "x": 10, "text": "+ registrarOrganizacionAyudada(UUID): void", "y": 233 },
+            { "x": 10, "text": "+ getTotalOrganizacionesAyudadas(): Integer", "y": 251 },
+            { "x": 10, "text": "+ donacionesPorPeriodo(): Map<YearMonth, Long>", "y": 269 },
+            { "x": 10, "text": "+ donacionesEnMes(YearMonth): long", "y": 287 },
+            { "x": 10, "text": "+ donacionesMesActual(): long", "y": 305 },
+            { "x": 10, "text": "+ donacionesMesAnterior(): long", "y": 323 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0002",
+          "to": "ent0033",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [-56, 224],
+            [56, 224]
+          ],
+          "labels": [{ "text": "1", "x": 35.6, "y": 220 }]
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0002",
+          "name": "DonanteIncentivos",
+          "package": "P_DONANTE",
+          "place": "Donante",
+          "title": ["DonanteIncentivos"],
+          "x": -224,
+          "y": 210,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_RANKING",
+      "name": "Ranking",
+      "width": 854,
+      "height": 392,
+      "classes": [
+        {
+          "id": "ent0035",
+          "name": "RankingMensual",
+          "x": 56,
+          "y": 84,
+          "width": 336,
+          "height": 224,
+          "title": ["«AggregateRoot»", "RankingMensual"],
+          "titles": [20.3, 38.3],
+          "rules": [50.7, 137.3],
+          "lines": [
+            { "x": 10, "text": "− id: UUID {final}", "y": 71 },
+            { "x": 10, "text": "− periodo: YearMonth {final}", "y": 89 },
+            { "x": 10, "text": "− entradas: List<EntradaRanking> {final}", "y": 107 },
+            { "x": 10, "text": "− calculadoEn: Instant {final}", "y": 125 },
+            { "x": 10, "text": "+ reconstituir(UUID, YearMonth,", "y": 157.7 },
+            { "x": 24, "text": "List<EntradaRanking>, Instant): RankingMensual", "y": 175.7 },
+            { "x": 10, "text": "+ agregarEntrada(EntradaRanking): void", "y": 193.7 },
+            { "x": 10, "text": "+ getPodio(): List<EntradaRanking>", "y": 211.7 }
+          ]
+        },
+        {
+          "id": "ent0036",
+          "name": "EntradaRanking",
+          "x": 462,
+          "y": 56,
+          "width": 336,
+          "height": 140,
+          "title": ["EntradaRanking"],
+          "titles": [25.5],
+          "rules": [43],
+          "lines": [
+            { "x": 10, "text": "− posicion: int {final}", "y": 68.5 },
+            { "x": 10, "text": "− donanteId: UUID {final}", "y": 86.5 },
+            { "x": 10, "text": "− nombreDonante: String {final}", "y": 104.5 },
+            { "x": 10, "text": "− misionesCompletadas: long {final}", "y": 122.5 }
+          ]
+        },
+        {
+          "id": "ent0037",
+          "name": "GestorDeRankings",
+          "x": 462,
+          "y": 252,
+          "width": 336,
+          "height": 84,
+          "title": ["GestorDeRankings"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ calcular(List<DonanteIncentivos>, YearMonth):", "y": 53.5 },
+            { "x": 24, "text": "RankingMensual", "y": 71.5 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0035",
+          "to": "ent0036",
+          "heads": [
+            { "at": "from", "kind": "diamond", "isFull": true },
+            { "at": "to", "kind": "arrow", "isFull": true }
+          ],
+          "points": [
+            [392, 182],
+            [462, 182]
+          ],
+          "labels": [{ "text": "*", "x": 442.7, "y": 178 }]
+        },
+        {
+          "from": "ent0037",
+          "to": "ent0035",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [462, 280],
+            [392, 280]
+          ],
+          "labels": [{ "text": "crea", "x": 425.9, "y": 284, "isOver": true }]
+        },
+        {
+          "from": "ent0037",
+          "to": "ent0036",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [630, 252],
+            [630, 196]
+          ],
+          "labels": [{ "text": "crea", "x": 630, "y": 227.5, "isOver": true }]
+        },
+        {
+          "from": "ent0037",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [630, 336],
+            [630, 448]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0036",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [798, 182],
+            [826, 182],
+            [826, 378],
+            [700, 378],
+            [700, 448]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0002",
+          "name": "DonanteIncentivos",
+          "package": "P_DONANTE",
+          "place": "Donante",
+          "title": ["DonanteIncentivos"],
+          "x": 546,
+          "y": 448,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "id": "P_INACTIVIDAD",
+      "name": "Inactividad",
+      "width": 840,
+      "height": 462,
+      "classes": [
+        {
+          "id": "ent0043",
+          "name": "CriterioInactividad",
+          "kind": "abstract",
+          "x": 56,
+          "y": 56,
+          "width": 336,
+          "height": 140,
+          "title": ["«Abstract»", "CriterioInactividad"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            {
+              "x": 10,
+              "text": "+ detectarInactivos(List<DonanteIncentivos>):",
+              "isItalic": true,
+              "y": 73
+            },
+            { "x": 24, "text": "List<DonanteInactivo>", "isItalic": true, "y": 91 },
+            { "x": 10, "text": "# crear(DonanteIncentivos, int, LocalDate):", "y": 109 },
+            { "x": 24, "text": "DonanteInactivo", "y": 127 }
+          ]
+        },
+        {
+          "id": "ent0044",
+          "name": "InactividadDonaciones",
+          "x": 56,
+          "y": 266,
+          "width": 336,
+          "height": 140,
+          "title": ["InactividadDonaciones"],
+          "titles": [21.3],
+          "rules": [34.7, 87.3],
+          "lines": [
+            { "x": 10, "text": "− diasSinDonar: int {final}", "y": 56 },
+            { "x": 10, "text": "− clock: Clock {final}", "y": 74 },
+            { "x": 10, "text": "+ detectarInactivos(List<DonanteIncentivos>):", "y": 108.7 },
+            { "x": 24, "text": "List<DonanteInactivo>", "y": 126.7 }
+          ]
+        },
+        {
+          "id": "ent0042",
+          "name": "GestorDeInactivos",
+          "x": 448,
+          "y": 84,
+          "width": 336,
+          "height": 84,
+          "title": ["GestorDeInactivos"],
+          "titles": [20.5],
+          "rules": [33],
+          "lines": [
+            { "x": 10, "text": "+ procesarInactividad(List<CriterioInactividad>,", "y": 53.5 },
+            { "x": 24, "text": "List<DonanteIncentivos>): List<DonanteInactivo>", "y": 71.5 }
+          ]
+        },
+        {
+          "id": "ent0045",
+          "name": "DonanteInactivo",
+          "x": 448,
+          "y": 238,
+          "width": 336,
+          "height": 140,
+          "title": ["«Record»", "DonanteInactivo"],
+          "titles": [21, 39],
+          "rules": [52],
+          "lines": [
+            { "x": 10, "text": "idDonante: UUID", "y": 73 },
+            { "x": 10, "text": "idPersona: UUID", "y": 91 },
+            { "x": 10, "text": "diasInactivo: Integer", "y": 109 },
+            { "x": 10, "text": "fecha: LocalDate", "y": 127 }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "ent0042",
+          "to": "ent0043",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [448, 126],
+            [392, 126]
+          ],
+          "labels": [{ "text": "usa", "x": 421.3, "y": 130, "isOver": true }]
+        },
+        {
+          "from": "ent0042",
+          "to": "ent0045",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [616, 168],
+            [616, 238]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0044",
+          "to": "ent0043",
+          "heads": [{ "at": "to", "kind": "triangle" }],
+          "points": [
+            [224, 266],
+            [224, 196]
+          ],
+          "labels": []
+        },
+        {
+          "from": "ent0043",
+          "to": "ent0045",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [392, 182],
+            [420, 182],
+            [420, 252],
+            [448, 252]
+          ],
+          "labels": [{ "text": "crea", "x": 420, "y": 221.5, "isOver": true }]
+        },
+        {
+          "from": "ent0043",
+          "to": "ent0002",
+          "isDashed": true,
+          "heads": [{ "at": "to", "kind": "arrow", "isFull": true }],
+          "points": [
+            [224, 56],
+            [224, -56]
+          ],
+          "labels": []
+        }
+      ],
+      "tags": [
+        {
+          "id": "ent0002",
+          "name": "DonanteIncentivos",
+          "package": "P_DONANTE",
+          "place": "Donante",
+          "title": ["DonanteIncentivos"],
+          "x": 140,
+          "y": -98,
+          "width": 168,
+          "height": 42
+        }
+      ]
+    }
+  ],
+  "map": {
+    "width": 728,
+    "height": 336,
+    "places": [
+      { "id": "P_MISIONES", "x": 0, "y": 0, "width": 196, "height": 140 },
+      { "id": "P_DONANTE", "x": 266, "y": 0, "width": 196, "height": 140 },
+      { "id": "P_INACTIVIDAD", "x": 532, "y": 0, "width": 196, "height": 140 },
+      { "id": "P_INSIGNIAS", "x": 0, "y": 196, "width": 196, "height": 140 },
+      { "id": "P_METRICAS", "x": 266, "y": 196, "width": 196, "height": 140 },
+      { "id": "P_RANKING", "x": 532, "y": 196, "width": 196, "height": 140 }
+    ],
+    "lines": [
+      {
+        "from": "P_DONANTE",
+        "to": "P_MISIONES",
+        "points": [
+          [266, 70],
+          [196, 70]
+        ]
+      },
+      {
+        "from": "P_MISIONES",
+        "to": "P_DONANTE",
+        "points": [
+          [196, 56],
+          [266, 56]
+        ]
+      },
+      {
+        "from": "P_DONANTE",
+        "to": "P_INSIGNIAS",
+        "points": [
+          [266, 126],
+          [224, 126],
+          [224, 210],
+          [196, 210]
+        ]
+      },
+      {
+        "from": "P_DONANTE",
+        "to": "P_METRICAS",
+        "points": [
+          [364, 140],
+          [364, 196]
+        ]
+      },
+      {
+        "from": "P_MISIONES",
+        "to": "P_INSIGNIAS",
+        "points": [
+          [98, 140],
+          [98, 196]
+        ]
+      },
+      {
+        "from": "P_RANKING",
+        "to": "P_DONANTE",
+        "points": [
+          [532, 210],
+          [490, 210],
+          [490, 126],
+          [462, 126]
+        ]
+      },
+      {
+        "from": "P_INACTIVIDAD",
+        "to": "P_DONANTE",
+        "points": [
+          [532, 70],
+          [462, 70]
+        ]
+      }
+    ]
+  }
+}

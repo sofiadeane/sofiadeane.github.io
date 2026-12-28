@@ -2,7 +2,7 @@
 // de cada cinta es su cantidad. Todo se mide de 0 a 100.
 import { round } from "./curve.ts";
 
-export interface Block {
+interface Block {
   top: number;
   height: number;
   slot: number; // el alto que tiene reservado, para que su texto no pise al de al lado

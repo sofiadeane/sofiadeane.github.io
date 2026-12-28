@@ -1,0 +1,134 @@
+---
+// En qué contexto y con qué tecnologías se hizo un proyecto. En la página de detalle, cada
+// tecnología que dejó rastro en GitHub dice en cuántos commits míos está y los abre en el
+// dashboard: así se puede comprobar.
+import { dashboardPage } from "../data/dashboard/page";
+import { total } from "../data/dashboard/filter";
+import { rows, stack } from "../data/dashboard/summary";
+import { wordsIn } from "../data/dashboard/words";
+import { speak } from "../data/languages";
+import type { Project } from "../data/projects";
+import { skins, type SkinId } from "../data/skins";
+
+interface Props {
+  project: Project;
+  evidenceIn?: SkinId; // en qué skin se abre el dashboard
+}
+
+const { project, evidenceIn } = Astro.props;
+const { language, t, nameOf, to } = speak(Astro.currentLocale);
+const { count } = wordsIn(language);
+
+const technologies = project.technologies.map((name) => {
+  const tech = evidenceIn && stack.find((each) => each.name === name)?.id;
+  const commits = tech ? total(rows, "commits", { project: project.id, tech }) : 0;
+  const filters = new URLSearchParams({ proyecto: project.id, tecnologia: tech ?? "" });
+  return {
+    name: nameOf(name),
+    commits,
+    href: evidenceIn && to(`${skins[evidenceIn].path}${dashboardPage.path}?${filters}`),
+  };
+});
+const hasEvidence = technologies.some(({ commits }) => commits > 0);
+---
+
+<dl class="facts">
+  <dt>{t("Contexto")}</dt>
+  <dd>{t(project.context)}</dd>
+  <dt>{t("Tecnologías")}</dt>
+  {hasEvidence ? (
+    <dd>
+      <ul>
+        {technologies.map(({ name, commits, href }) => (
+          <li>
+            {commits > 0 ? (
+              <a href={href}>
+                {name} <span class="commits">{count(commits, "commit")}</span>
+              </a>
+            ) : (
+              name
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="note">
+        {t("En cuántos commits míos está cada una. Al tocarla se abren en el dashboard.")}
+      </p>
+    </dd>
+  ) : (
+    <dd>{technologies.map(({ name }) => name).join(", ")}</dd>
+  )}
+</dl>
+
+<style>
+  dl {
+    max-width: 44em;
+    margin: 0;
+  }
+
+  dt {
+    margin: 0 0 var(--space-s);
+    font: 700 var(--size-small) / 1.4 var(--font-label);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd + dt {
+    margin-top: var(--space-m);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 0.75em;
+    border: var(--line);
+    font-weight: 700;
+    gap: 0.5em;
+    text-decoration: none;
+  }
+
+  /* En un celular van de a dos, con la cifra debajo del nombre. */
+  @media (max-width: 50rem) {
+    ul {
+      display: grid;
+      font-size: var(--size-small);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    a {
+      display: grid;
+      padding: 0.5em 0.75em;
+      gap: 0;
+    }
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  .commits,
+  .note {
+    font-size: var(--size-small);
+    font-weight: 400;
+  }
+
+  .commits {
+    white-space: nowrap;
+  }
+
+  .note {
+    padding-top: var(--space-s);
+  }
+</style>

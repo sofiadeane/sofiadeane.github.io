@@ -71,7 +71,7 @@
   --size-lead: clamp(1.625rem, min(0.7rem + 3.4vw, 8.5svh), 5rem);
   --size-fish: min(50vw, 40svh); /* largo del pez que acompaña */
   --size-title: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
-  --size-display: min(14.1vw, 8.4svh);
+  --size-display: min(13.9vw, 8.4svh);
   --size-page: min(0.116 * var(--page-width), 40svh);
 }
 
@@ -126,8 +126,8 @@
   --color-on-hover: var(--color-liquid);
 }
 
-/* Delante del pez y del líquido. */
-[data-skin="disruptive"] :is(.featured, .audience > :not(.nest)) {
+/* Delante del pez y del líquido. El fondo queda detrás: si no, taparía al pez. */
+[data-skin="disruptive"] :is(.featured > *, .audience > :not(.nest)) {
   position: relative;
   z-index: 3;
 }
@@ -231,6 +231,11 @@
     height: 38svh;
   }
 
+  /* Al entrar, lo justo para el pez: así el primer proyecto ya asoma. */
+  main > .water:first-child {
+    height: calc(0.6 * var(--size-fish));
+  }
+
   article {
     padding-block: 0;
     border: 0;
@@ -277,6 +282,13 @@
     font-size: clamp(1.125rem, 0.8rem + 1vw, 2.25rem);
     font-weight: 700;
     line-height: 1.35;
+  }
+
+  /* Al lado de las capturas, en una pantalla chica, tiene que entrar en su alto. */
+  @media (orientation: landscape) and (min-width: 50rem) {
+    .problem {
+      font-size: clamp(1rem, 2vw, 2.25rem);
+    }
   }
 
   /* Sin pez, no hace falta tanto lugar. */
