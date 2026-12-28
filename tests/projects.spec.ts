@@ -144,6 +144,7 @@ for (const id of skinIds) {
         "Código a Voluntad",
         "Dashboard de mi actividad en GitHub",
         "Rediseño Red por la Infancia",
+        "Gestión de bicicletería",
         "R2D2",
         "Guía de estudio de AM2",
         "UTN.BA Helper",

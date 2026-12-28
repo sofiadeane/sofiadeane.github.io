@@ -870,4 +870,106 @@ export const detailsEnglish: Record<string, string> = {
   "los procesos suspendidos": "the suspended processes",
   "Un dispositivo": "A device",
   "Uno por cada tipo": "One per type",
+
+  // Gestión de bicicletería
+  "Toma una tabla donde está todo mezclado, la ordena en un modelo relacional y la resume en un modelo de BI que responde once preguntas del negocio.":
+    "It takes a table where everything is mixed together, organizes it into a relational model and sums it up in a BI model that answers eleven business questions.",
+  "El modelo relacional lo diseñamos en equipo. Hice el análisis de los datos, la migración, el modelo de BI y sus once vistas.":
+    "We designed the relational model as a team. I did the data analysis, the migration, the BI model and its eleven views.",
+  "De una tabla a una respuesta": "From a table to an answer",
+  "Lo que hice en cada momento, y el porqué de cada decisión.":
+    "What I did at each stage, and the reason behind each decision.",
+  "Mirar los datos": "Look at the data",
+  "Antes de migrar, comprobé con consultas qué datos se repiten, cuáles se contradicen y cuáles sirven como clave. Encontré nueve tipos de inconsistencias.":
+    "Before migrating, I used queries to check which data repeats, which contradicts itself and which works as a key. I found nine kinds of inconsistencies.",
+  "Las consultas": "The queries",
+  "Las inconsistencias": "The inconsistencies",
+  "No confiar en el DNI para reconocer a un cliente":
+    "Not trusting the national ID to recognize a customer",
+  "Usar el DNI como clave única.": "Using the national ID as a unique key.",
+  "Hay 126 DNI que son de dos personas distintas. Con el nombre, el apellido y la fecha de nacimiento, cada una queda separada.":
+    "126 ID numbers belong to two different people. With first name, last name and date of birth, each person stays separate.",
+  "La clave del cliente": "The customer key",
+  Migrar: "Migrate",
+  "Hice los 13 procedimientos que reparten la tabla original en 28. Después comparé cantidades e importes de los dos lados: la diferencia es 0.":
+    "I wrote the 13 procedures that split the original table into 28. Then I compared counts and amounts on both sides: the difference is 0.",
+  "La migración": "The migration",
+  "El local de un empleado sale de sus ventas, compras y reparaciones":
+    "An employee’s store comes from their sales, purchases and repairs",
+  "Tomarlo de cualquier operación.": "Taking it from any operation.",
+  "En los alquileres, los 25 empleados aparecen en los cinco locales. En el resto, cada uno está siempre en el mismo.":
+    "In the rentals, all 25 employees show up in all five stores. Everywhere else, each one is always in the same store.",
+  "La carga de empleados": "The employee load",
+  "Cada línea de una venta tiene su propio número": "Each line of a sale has its own number",
+  "Reconocerla por la venta y el producto.": "Identifying it by sale and product.",
+  "Hay 12.826 casos con el mismo producto o repuesto en dos líneas. Juntarlas habría cambiado los datos originales.":
+    "In 12,826 cases the same product or part is on two lines. Merging them would have changed the original data.",
+  "El detalle de venta": "The sale lines",
+  "Cuidar lo nuevo": "Protect what’s new",
+  "Hice un trigger que rechaza un alquiler si la bicicleta ya está alquilada en esas fechas.":
+    "I wrote a trigger that rejects a rental if the bike is already rented on those dates.",
+  "El trigger": "The trigger",
+  "Crear el trigger después de migrar": "Creating the trigger after migrating",
+  "Crearlo junto con las tablas.": "Creating it along with the tables.",
+  "La tabla original ya traía 26.919 pares de alquileres superpuestos. Con el trigger puesto, la migración se habría frenado.":
+    "The original table already had 26,919 pairs of overlapping rentals. With the trigger in place, the migration would have stopped.",
+  "Revisar todos los alquileres nuevos con una sola consulta":
+    "Checking all new rentals with a single query",
+  "Recorrerlos de a uno con un cursor.": "Going through them one by one with a cursor.",
+  "Funciona igual si se carga uno o si se cargan miles juntos, sin repetir la búsqueda por cada fila.":
+    "It works the same for one rental or thousands at once, without repeating the search for each row.",
+  Resumir: "Sum up",
+  "Diseñé el modelo de BI: siete dimensiones, que son las formas de agrupar, y ocho tablas de hechos, que guardan lo que se mide por mes y por local.":
+    "I designed the BI model: seven dimensions, which are the ways to group the data, and eight fact tables, which store what is measured by month and store.",
+  "Las dimensiones y los hechos": "The dimensions and facts",
+  "Guardar sumas y cantidades": "Storing sums and counts",
+  "Guardar el promedio de cada mes.": "Storing each month’s average.",
+  "Un promedio de promedios da mal. Con la suma y la cantidad, el promedio sale bien por mes, por trimestre o por año.":
+    "An average of averages comes out wrong. With the sum and the count, the average is right by month, quarter or year.",
+  "El hecho de alquileres": "The rentals fact table",
+  "Separar el total de una venta de su apertura por tipo de producto":
+    "Keeping a sale’s total apart from its breakdown by product type",
+  "Guardar los dos importes en la misma tabla.": "Storing both amounts in the same table.",
+  "Las 43.500 ventas incluyen bicicletas y accesorios. El total se repetiría en cada tipo y se contaría dos veces.":
+    "All 43,500 sales include both bikes and accessories. The total would repeat for each type and be counted twice.",
+  "Los dos hechos de venta": "The two sales fact tables",
+  Mostrar: "Show",
+  "Escribí once vistas. Dicen, por ejemplo, cuánto facturó cada local por mes, qué bicicletas se alquilan más o cuánto se atrasan las reparaciones.":
+    "I wrote eleven views. They show, for example, each store’s monthly revenue, which bikes are rented the most or how late repairs run.",
+  "Las vistas": "The views",
+  "Calcular la edad del cliente a la fecha de la venta":
+    "Calculating the customer’s age on the date of the sale",
+  "Usar la edad que tiene hoy.": "Using their age today.",
+  "Así el resultado es el mismo sin importar qué día se consulte.":
+    "That way the result is the same no matter which day it’s queried.",
+  "La carga de ventas": "The sales load",
+  "Calcular los porcentajes sobre el importe": "Calculating percentages on the amount",
+  "Calcularlos sobre la cantidad de ventas.": "Calculating them on the number of sales.",
+  "Como todas las ventas incluyen los dos tipos de producto, la cantidad daría siempre 50 %.":
+    "Since every sale includes both product types, the count would always give 50%.",
+  "La vista de porcentajes": "The percentages view",
+  "Dejarlo listo para probar": "Make it easy to try",
+  "Después de la entrega sumé una base de ejemplo y 33 controles. Se corren con un solo comando, y GitHub los repite con cada cambio.":
+    "After turning it in, I added a sample database and 33 checks. They run with a single command, and GitHub repeats them on every change.",
+  "La base de ejemplo": "The sample database",
+  "Los controles": "The checks",
+  "Inventar los datos de ejemplo": "Making up the sample data",
+  "Publicar la base original.": "Publishing the original database.",
+  "La original es de la cátedra. La de ejemplo tiene las mismas columnas y los mismos tipos de problemas, así cualquiera puede correr el proyecto.":
+    "The original belongs to the course. The sample has the same columns and the same kinds of problems, so anyone can run the project.",
+  "Modelo relacional": "Relational model",
+  "Las tablas principales, de las 28 que tiene. Cada flecha es una clave foránea. Lo diseñamos en equipo.":
+    "The main tables, out of 28. Each arrow is a foreign key. We designed it as a team, with names in Spanish.",
+  "El diagrama completo": "The full diagram",
+  "Tres de las ocho tablas de hechos y las dimensiones por las que se agrupan. Todas comparten el tiempo y el local, así que se pueden comparar entre sí.":
+    "Three of the eight fact tables and the dimensions they are grouped by. They all share time and store, so they can be compared with each other.",
+  "se hace en": "takes place in",
+  "es parte de": "is part of",
+  lleva: "includes",
+  "es un": "is a",
+  "por edad": "by age",
+  "por tipo": "by type",
+  "por categoría": "by category",
+  "por mes": "by month",
+  "por local": "by store",
 };
