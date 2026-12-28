@@ -38,8 +38,8 @@ Un solo archivo alimenta las tres páginas. Agregar un proyecto es agregar un el
 {
   name: "DonaTrack",
   area: "Backend, datos y diseño",
-  isOpen: false, // los abiertos van primero
-  updated: "2026-12-20",
+  role: "Backend y diseño, en un equipo de nueve", // para la portada
+  result: "Cerré una falla que permitía leer cualquier archivo del servidor.",
   problem: "Quien dona no sabe si su donación llegó…",
   contributionsTitle: "Algunas de mis contribuciones",
   contributions: [
@@ -52,7 +52,7 @@ Un solo archivo alimenta las tres páginas. Agregar un proyecto es agregar un el
 }
 ```
 
-El orden se calcula con `isOpen` y `updated`: nadie tiene que acordarse de acomodar la lista.
+El orden de la lista es el de la página, y las tres primeras contribuciones de cada proyecto son las que quedan a la vista. Un enlace que no empieza con `https://` lleva a otra página de esta web, en la misma skin y en el mismo idioma.
 
 ## Decisiones
 

@@ -20,10 +20,13 @@ export function speak(locale = "es") {
     return english[text];
   };
 
+  /** Traduce un nombre si tiene traducción. Las tecnologías, por ejemplo, casi nunca. */
+  const nameOf = (text: string) => (language === "en" && english[text]) || text;
+
   /** Arma un enlace interno en el mismo idioma. */
   const to = (path: string) => languages[language].prefix + path;
 
-  return { language, other: language === "es" ? "en" : "es", t, to } as const;
+  return { language, other: language === "es" ? "en" : "es", t, nameOf, to } as const;
 }
 
 /** El dashboard todavía está solo en español. Recibe la página o su dirección entera. */

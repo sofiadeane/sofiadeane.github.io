@@ -5,6 +5,7 @@
 export const sameInEnglish = [
   "Dashboard",
   "UTN.BA Helper",
+  "R2D2",
   "DonaTrack",
   "Código a Voluntad",
   "Fundación Red por la Infancia",
@@ -155,6 +156,77 @@ export const english: Record<string, string> = {
     "In progress: anonymizing the dashboard’s data so I can publish it.",
   "Trabajo como profesora de matemática en un colegio, 2024.":
     "Work as a math teacher at a school, 2024.",
+
+  // Los proyectos en la portada
+  "Backend y diseño, en un equipo de nueve": "Back end and design, in a team of nine",
+  "Cerré una falla que permitía leer cualquier archivo del servidor.":
+    "I closed a flaw that allowed anyone to read any file on the server.",
+  "Front y backend, en un equipo de cinco": "Front end and back end, in a team of five",
+  "Conecté 26 pantallas con el backend.": "I connected 26 screens to the back end.",
+  "Investigación y diseño, trabajo individual": "Research and design, individual work",
+  "Documenté 21 problemas y analicé 12 meses de datos de uso.":
+    "I documented 21 problems and analyzed 12 months of usage data.",
+  "Contenido y desarrollo, trabajo individual": "Content and development, individual work",
+  "Llegó a 43 usuarios en un cuatrimestre.": "It reached 43 users in one term.",
+  "Aporte individual": "Individual contribution",
+  "Propuse cuatro cambios a una extensión con 10.000 usuarios. Esperan revisión.":
+    "I proposed four changes to an extension with 10K users. They’re awaiting review.",
+  "Datos, diseño y desarrollo, trabajo individual": "Data, design and development, individual work",
+  "Se actualiza solo, todos los días.": "It updates itself every day.",
+  "Memoria y planificación, en equipo": "Memory and scheduling, in a team",
+  "Seis programas que se coordinan por red como un sistema operativo.":
+    "Six programs that work together over a network like an operating system.",
+
+  // Dashboard, como proyecto
+  "Dashboard de mi actividad en GitHub": "Dashboard of my GitHub activity",
+  "Datos y full stack": "Data and full stack",
+  "Mi trabajo está repartido en repositorios de distintos equipos, y mi perfil de GitHub muestra solo una parte. El tablero lo junta y deja comprobar cada dato.":
+    "My work is spread across different teams’ repositories, and my GitHub profile only shows part of it. The dashboard brings it together and lets anyone check every number.",
+  "Un proceso que todos los días trae los datos de GitHub, los prueba y publica el tablero. Si algo falla, queda en línea lo del día anterior.":
+    "A process that pulls the data from GitHub every day, tests it and publishes the dashboard. If anything fails, the previous day’s version stays online.",
+  "Las tecnologías de cada cambio, detectadas por lo que tiene cada archivo y no solo por su nombre.":
+    "The technologies in each change, detected from what’s inside each file and not just its name.",
+  "Cuatro filtros que se combinan. Cada gráfico también filtra, y el enlace guarda lo que se está mirando.":
+    "Four filters that work together. Every chart is a filter too, and the link saves the current view.",
+  "Cada cambio clasificado con ayuda de IA y enlazado a su código, para que cualquiera lo compruebe.":
+    "Every change classified with the help of AI and linked to its code, so anyone can check it.",
+  "Solo datos públicos: lo que hago en repositorios privados suma en el total, sin nombre ni detalle.":
+    "Public data only: what I do in private repositories counts toward the total, with no names or details.",
+  "Los gráficos, programados sin librerías. También se recorren con el teclado.":
+    "The charts, coded without libraries. They also work with a keyboard.",
+  "Tarea diaria": "Daily job",
+  Reglas: "Rules",
+  Filtros: "Filters",
+  Gráficos: "Charts",
+  "Trabajo individual para este portfolio, 2026. Terminado, con datos nuevos cada día.":
+    "Individual work for this portfolio, 2026. Finished, with new data every day.",
+  "Abrir el dashboard": "Open the dashboard",
+  "El dashboard: una frase con los filtros, la cantidad de commits en números grandes y una curva por mes.":
+    "The dashboard: a sentence with the filters, the number of commits in large type and a curve by month.",
+  "La primera pantalla, con los filtros y los commits de cada mes.":
+    "The first screen, with the filters and the commits for each month.",
+
+  // R2D2
+  "Sistema operativo en C": "Operating system in C",
+  "Un sistema operativo reparte el procesador y la memoria entre programas que compiten. Para entenderlo por dentro, construimos una simulación: seis programas en C que se comunican por red.":
+    "An operating system shares the processor and memory among programs that compete for them. To understand it from the inside, we built a simulation: six C programs that talk over a network.",
+  "La compactación de la memoria: cuando queda lugar pero en pedazos, el planificador frena los procesos, la memoria los junta y todo sigue.":
+    "Memory compaction: when there’s enough free space but it’s in pieces, the scheduler pauses the processes, the memory module packs them together and everything resumes.",
+  "Una memoria física repartida entre varios programas: una lectura puede empezar en uno y terminar en otro.":
+    "A physical memory split across several programs: a single read can start in one and end in another.",
+  "Correcciones de bloqueos entre hilos y de errores que dependían de cuál llegaba primero.":
+    "Fixes for deadlocks and race conditions between threads.",
+  "Los mutex del planificador y las colas de procesos que esperan un recurso o un dispositivo.":
+    "The scheduler’s mutexes and the queues of processes waiting for a resource or a device.",
+  "La entrada y la salida de texto de los procesos, conectadas con su memoria.":
+    "Text input and output for processes, connected to their memory.",
+  "Un script que compila los programas, los levanta y corre las pruebas de la cátedra.":
+    "A script that compiles the programs, starts them and runs the course’s tests.",
+  "Trabajo en equipo para Sistemas Operativos, UTN FRBA, 2026. Terminado.":
+    "Team work for the Operating Systems course, UTN FRBA, 2026. Finished.",
+  "Diagrama de los seis programas y sus conexiones: el planificador, la memoria del kernel, la CPU, los dispositivos, la memoria física y el disco.":
+    "Diagram of the six programs and their connections: the scheduler, the kernel memory, the CPU, the devices, the physical memory and the disk.",
+  "Los seis programas y quién habla con quién.": "The six programs and who talks to whom.",
 
   // UTN.BA Helper
   "Código abierto": "Open source",

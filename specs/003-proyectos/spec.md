@@ -24,38 +24,39 @@ Una página de proyectos en cada skin: `/minimalista/proyectos/`, `/moderna/proy
 
 ### En la portada
 
-Después de la presentación, cada portada tiene una sección con los cinco proyectos: la captura principal, el nombre y el tipo. La captura y el texto alternan los lados. Cada fila lleva al relato de ese proyecto y, al final, un botón lleva a la página entera. En la única, el título y el botón van centrados, y al pasar el puntero el nombre se subraya y muestra una flecha ↗. En una pantalla táctil se ven siempre, porque no hay puntero. En la moderna son bloques de color: las estampillas quedan solo en la pila de arriba.
+Después de la presentación, cada portada tiene una sección con los siete proyectos: la captura principal, el nombre, el tipo, lo principal que hizo Sofía en una frase, su rol y hasta cuatro tecnologías. Así, quien mira rápido ya sabe qué hizo sin entrar. La captura y el texto alternan los lados. Cada fila lleva al relato de ese proyecto y, al final, un botón lleva a la página entera. En la única, el título y el botón van centrados, y al pasar el puntero el nombre se subraya y muestra una flecha ↗. En una pantalla táctil se ven siempre, porque no hay puntero. En la moderna son bloques de color: las estampillas quedan solo en la pila de arriba.
 
 ### En la página de proyectos
 
 Cada proyecto muestra siempre lo mismo, en este orden:
 
-| Parte       | Qué responde                                                       |
-| ----------- | ------------------------------------------------------------------ |
-| Nombre      | ¿Cómo se llama y de qué área es?                                   |
-| Problema    | ¿Qué le pasaba a quién?                                            |
-| Imágenes    | ¿Cómo se ve? Una o dos capturas, en las tres skins                 |
-| Qué hizo    | ¿Qué hizo Sofía? Seis puntos con su evidencia, en un desplegable   |
-| Contexto    | ¿Sola o en equipo? ¿De cuántas personas? ¿Dónde? ¿En qué estado?   |
-| Tecnologías | ¿Con qué se hizo? Solo lo que ella usó                             |
-| Enlaces     | ¿Dónde se ve? El código y, si existe, la versión que se puede usar |
+| Parte       | Qué responde                                                                                                          |
+| ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| Nombre      | ¿Cómo se llama y de qué área es?                                                                                      |
+| Problema    | ¿Qué le pasaba a quién?                                                                                               |
+| Imágenes    | ¿Cómo se ve? Una o dos capturas, en las tres skins                                                                    |
+| Qué hizo    | ¿Qué hizo Sofía? Lo más fuerte primero: tres puntos a la vista y el resto en “Otras contribuciones”, con su evidencia |
+| Contexto    | ¿Sola o en equipo? ¿De cuántas personas? ¿Dónde? ¿En qué estado?                                                      |
+| Tecnologías | ¿Con qué se hizo? Solo lo que ella usó                                                                                |
+| Enlaces     | ¿Dónde se ve? El código y, si existe, la versión que se puede usar                                                    |
 
 Al final de la página están los tres botones de públicos. Llevan a la misma página en otra skin, así la prueba de concepto se ve también con contenido más largo.
 
 ### Orden
 
-Primero los proyectos abiertos, es decir, los que siguen en curso. Después, los terminados. En cada grupo, el más reciente va arriba.
+Lo ordena Sofía a mano, de lo que mejor muestra lo que sabe hacer a lo más puntual. Antes iba primero lo que estaba en curso, y la página abría con cambios que todavía esperan revisión.
 
-| Proyecto                     | Estado      | Último avance |
-| ---------------------------- | ----------- | ------------- |
-| UTN.BA Helper                | En revisión | 25/12/2026    |
-| Rediseño Red por la Infancia | En curso    | 3/12/2026     |
-| DonaTrack                    | Terminado   | 20/12/2026    |
-| Código a Voluntad            | Terminado   | 11/12/2026    |
+1. DonaTrack
+2. Código a Voluntad
+3. Dashboard de mi actividad en GitHub
+4. Rediseño Red por la Infancia
+5. R2D2
+6. Guía de estudio de AM2
+7. UTN.BA Helper
 
 ### Textos
 
-Cada afirmación salió de leer el cambio que enlaza. Arriba de los seis puntos, los proyectos en equipo dicen: **"Algunas de mis contribuciones"**.
+Los textos vigentes están en [projects.ts](../../src/data/projects.ts). Cada afirmación salió de leer el cambio que enlaza. Arriba de los puntos, los proyectos en equipo dicen: **"Algunas de mis contribuciones"**.
 
 #### 1. UTN.BA Helper · Código abierto
 
@@ -128,19 +129,34 @@ El "casi todo" está medido: en la versión actual, Sofía escribió el 88 % de 
 - **Tecnologías:** HTML, CSS, JavaScript, GeoGebra, JSXGraph.
 - **Enlaces:** [probar](https://sofiadeane.github.io/AM2-ApuntesInteractivos/) · [código](https://github.com/sofiadeane/AM2-ApuntesInteractivos)
 
+#### 6. Dashboard de mi actividad en GitHub · Datos y full stack
+
+- **Problema:** el trabajo de Sofía está repartido en repositorios de distintos equipos, y su perfil de GitHub muestra solo una parte.
+- **Qué hice:** el proceso diario que trae, prueba y publica los datos; las reglas que detectan tecnologías; los filtros; la clasificación de cada cambio con ayuda de IA; el cuidado de lo privado; los gráficos sin librerías. La evidencia son los archivos de este repositorio.
+- **Enlaces:** abre el dashboard en la misma skin · código.
+
+#### 7. R2D2 · Sistema operativo en C
+
+- **Problema:** entender por dentro cómo un sistema operativo reparte el procesador y la memoria. Son seis programas en C que se comunican por red.
+- **Algunas de mis contribuciones:** la compactación de la memoria, la memoria física repartida entre varios programas, las correcciones de bloqueos entre hilos, los mutex y las colas del planificador, la entrada y salida de texto, y el script de pruebas. Solo se citan cambios de Sofía anteriores a la entrega, que fue el 31/7/2026 (`cf1634b`).
+- **Lo que hizo el resto del equipo no se le atribuye:** el planificador de corto plazo, las colas multinivel y los algoritmos Best Fit y Worst Fit.
+- **Contexto:** trabajo en equipo para Sistemas Operativos, UTN FRBA, 2026. Falta que Sofía confirme de cuántas personas.
+
 ### Imágenes
 
 Capturas, no video. Se entienden de un vistazo, no hay que darles play, pesan poco y se leen con un lector de pantalla. Un video obliga a esperar, y quien recluta suele mirar rápido. Lo que se entiende mejor en movimiento se prueba en la demo.
 
 Cada captura demuestra un punto del relato y lleva un epígrafe. Son dos como máximo, a la vista las dos: sin carrusel, porque lo que queda escondido no se mira.
 
-| Proyecto                     | Primera captura                           | Segunda captura                                          |
-| ---------------------------- | ----------------------------------------- | -------------------------------------------------------- |
-| UTN.BA Helper                | Antes: el plan por nivel, solo para mirar | Después: una materia mientras se arrastra de 2027 a 2028 |
-| Rediseño Red por la Infancia | Antes: la portada actual                  | Después: el concepto de la portada nueva                 |
-| DonaTrack                    | El recorrido de una donación              | No lleva                                                 |
-| Código a Voluntad            | La portada                                | La mensajería, con datos inventados                      |
-| Guía de estudio de AM2       | La portada                                | Un ejercicio con su gráfico en 3D                        |
+| Proyecto                     | Primera captura                                    | Segunda captura                                          |
+| ---------------------------- | -------------------------------------------------- | -------------------------------------------------------- |
+| UTN.BA Helper                | Antes: el plan por nivel, solo para mirar          | Después: una materia mientras se arrastra de 2027 a 2028 |
+| Rediseño Red por la Infancia | Antes: la portada actual                           | Después: el concepto de la portada nueva                 |
+| DonaTrack                    | El recorrido de una donación                       | No lleva                                                 |
+| Código a Voluntad            | La portada                                         | La mensajería, con datos inventados                      |
+| Guía de estudio de AM2       | La portada                                         | Un ejercicio con su gráfico en 3D                        |
+| Dashboard                    | La primera pantalla, en la única                   | No lleva                                                 |
+| R2D2                         | Un diagrama de los seis programas y sus conexiones | No lleva                                                 |
 
 De UTN.BA Helper, el "antes" sale del repositorio original, sin el cuadro de promedios. El "después" es el prototipo de Sofía, con una carrera inventada.
 
@@ -172,41 +188,41 @@ Cada demo vive en su propio repositorio y tiene el visto bueno del equipo. En la
 - **Una página por proyecto.** El detalle ya está en el caso de estudio y en GitHub. Si un proyecto pide más espacio, tendrá su spec.
 - **Datos en vivo de GitHub ni uso de IA.** Van en la spec del dashboard, que es la etapa siguiente.
 - **Nombres de compañeros de equipo.**
-- **Filtros por área.** Con cinco proyectos se ven todos de un vistazo.
+- **Filtros por área.** Llegaron después, en la [spec 007](../007-perfiles/spec.md).
 
 ## Criterios de aceptación
 
 Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002-skins/spec.md) que hablan de todas las skins. Además:
 
-| N.º  | Dado                                                       | Cuando                                    | Entonces                                                                                 |
-| ---- | ---------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------- |
-| CA1  | Cualquiera de las tres portadas                            | se toca el enlace a proyectos             | se abre la página de proyectos de esa misma skin                                         |
-| CA2  | La página de proyectos                                     | se lee un proyecto                        | están el problema, qué hizo Sofía, el contexto y los enlaces                             |
-| CA3  | Un proyecto en equipo                                      | se lee qué hizo Sofía                     | dice "Algunas de mis contribuciones" y cada punto enlaza su evidencia                    |
-| CA4  | Cualquier proyecto                                         | se lee su contexto                        | dice si fue individual o de cuántas personas, y en qué estado está                       |
-| CA5  | La página de proyectos en cualquier skin                   | se toca otro público                      | se abre la misma página en la otra skin                                                  |
-| CA6  | Los enlaces de evidencia                                   | corre la revisión de enlaces              | todos abren                                                                              |
-| CA7  | La página de proyectos                                     | se mira el orden                          | los proyectos en curso están primero y, en cada grupo, el más reciente arriba            |
-| CA8  | Una pantalla de 360 a 2560 px de ancho                     | se abre la página                         | todo se lee sin desplazarse hacia los costados                                           |
-| CA9  | Cualquier skin                                             | se abre la página de proyectos            | cada proyecto tiene una o dos capturas, con descripción y epígrafe                       |
-| CA10 | Un proyecto con antes y después                            | se miran sus capturas                     | cada una dice "Antes" o "Después" con texto, y se ven las dos sin tocar nada             |
-| CA11 | Cualquiera de las tres portadas                            | se baja a los proyectos                   | cada uno muestra captura, nombre y tipo, y al tocarlo se abre su relato                  |
-| CA12 | Una pantalla ancha                                         | se recorren los proyectos                 | la captura y el texto alternan los lados                                                 |
-| CA13 | Cualquier página interna de la única                       | el pez nada                               | nunca se queda quieto detrás de un texto: a lo sumo pasa                                 |
-| CA14 | Cualquiera de las tres portadas, en una pantalla táctil    | se toca el nombre de un proyecto          | recién ahí se ven el subrayado y la flecha ↗                                             |
-| CA15 | Cualquiera de las tres portadas, con mouse                 | se pasa por el nombre de un proyecto      | aparecen el subrayado y la flecha ↗                                                      |
-| CA16 | Cualquier página de la única, también la portada           | se llega a los botones de públicos        | el pez queda en su hueco: a la derecha del título o, en el celular, arriba               |
-| CA17 | Cualquier página de una skin                               | se llega a los botones de públicos        | una línea los separa de lo anterior                                                      |
-| CA18 | Los proyectos o un área en la única, en una pantalla ancha | el pez termina de cruzar un tramo de agua | queda detrás de las capturas del proyecto que sigue o, si no tiene, fuera de la pantalla |
-| CA19 | Cualquier página interna de la única                       | se mira un texto                          | va delante del pez y no tiene un fondo propio                                            |
+| N.º  | Dado                                                       | Cuando                                    | Entonces                                                                                         |
+| ---- | ---------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| CA1  | Cualquiera de las tres portadas                            | se toca el enlace a proyectos             | se abre la página de proyectos de esa misma skin                                                 |
+| CA2  | La página de proyectos                                     | se lee un proyecto                        | están el problema, los tres puntos principales, el contexto y los enlaces; el resto se despliega |
+| CA3  | Un proyecto en equipo                                      | se lee qué hizo Sofía                     | dice "Algunas de mis contribuciones" y cada punto enlaza su evidencia                            |
+| CA4  | Cualquier proyecto                                         | se lee su contexto                        | dice si fue individual o en equipo, y en qué estado está                                         |
+| CA5  | La página de proyectos en cualquier skin                   | se toca otro público                      | se abre la misma página en la otra skin                                                          |
+| CA6  | Los enlaces de evidencia                                   | corre la revisión de enlaces              | todos abren                                                                                      |
+| CA7  | La página de proyectos                                     | se mira el orden                          | es el de la sección “Orden”                                                                      |
+| CA8  | Una pantalla de 360 a 2560 px de ancho                     | se abre la página                         | todo se lee sin desplazarse hacia los costados                                                   |
+| CA9  | Cualquier skin                                             | se abre la página de proyectos            | cada proyecto tiene una o dos capturas, con descripción y epígrafe                               |
+| CA10 | Un proyecto con antes y después                            | se miran sus capturas                     | cada una dice "Antes" o "Después" con texto, y se ven las dos sin tocar nada                     |
+| CA11 | Cualquiera de las tres portadas                            | se baja a los proyectos                   | cada uno muestra captura, nombre, tipo, resultado y rol, y al tocarlo se abre su relato          |
+| CA12 | Una pantalla ancha                                         | se recorren los proyectos                 | la captura y el texto alternan los lados                                                         |
+| CA13 | Cualquier página interna de la única                       | el pez nada                               | nunca se queda quieto detrás de un texto: a lo sumo pasa                                         |
+| CA14 | Cualquiera de las tres portadas, en una pantalla táctil    | se toca el nombre de un proyecto          | recién ahí se ven el subrayado y la flecha ↗                                                     |
+| CA15 | Cualquiera de las tres portadas, con mouse                 | se pasa por el nombre de un proyecto      | aparecen el subrayado y la flecha ↗                                                              |
+| CA16 | Cualquier página de la única, también la portada           | se llega a los botones de públicos        | el pez queda en su hueco: a la derecha del título o, en el celular, arriba                       |
+| CA17 | Cualquier página de una skin                               | se llega a los botones de públicos        | una línea los separa de lo anterior                                                              |
+| CA18 | Los proyectos o un área en la única, en una pantalla ancha | el pez termina de cruzar un tramo de agua | queda detrás de las capturas del proyecto que sigue o, si no tiene, fuera de la pantalla         |
+| CA19 | Cualquier página interna de la única                       | se mira un texto                          | va delante del pez y no tiene un fondo propio                                                    |
 
 ## Decidido por Sofía
 
 - Los proyectos van también en la portada, y alternan los lados.
-- Lo que hizo en cada uno va en un desplegable, para que la página no quede tan larga.
+- Lo principal de cada uno queda a la vista y el resto va en un desplegable, para que la página no quede tan larga.
 - En la única, el tipo de proyecto va siempre resaltado y la pausa es un botón redondo.
 - Seis puntos por proyecto, y se aclara que son solo algunas de las contribuciones. En AM2, que es individual, son cinco y dice "Qué hice".
-- Los proyectos abiertos primero; después, del más reciente al más viejo.
+- El orden lo elige Sofía: primero DonaTrack y Código a Voluntad. También suma el dashboard y R2D2 (28/12/2026).
 - Las capturas van también en la minimalista.
 - El pez vuelve a aparecer en la skin única.
 - El contexto dice cuántas personas había en el equipo. En Código a Voluntad fueron cinco.

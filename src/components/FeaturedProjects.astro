@@ -1,6 +1,7 @@
 ---
-// Los proyectos en la portada: captura, nombre y tipo, alternando los lados. Cada uno
-// lleva a su relato. Los colores de cada skin están en styles/skins/.
+// Los proyectos en la portada: captura, nombre, tipo, lo principal que hizo Sofía, su rol
+// y las tecnologías, alternando los lados. Cada uno lleva a su relato. Los colores de cada
+// skin están en styles/skins/.
 import { speak } from "../data/languages";
 import { coverOf, projects, projectsPage } from "../data/projects";
 import { skins, type SkinId } from "../data/skins";
@@ -10,7 +11,7 @@ interface Props {
   skin: SkinId;
 }
 
-const { t, to } = speak(Astro.currentLocale);
+const { t, nameOf, to } = speak(Astro.currentLocale);
 const page = to(skins[Astro.props.skin].path + projectsPage.path);
 ---
 
@@ -29,6 +30,12 @@ const page = to(skins[Astro.props.skin].path + projectsPage.path);
       <div class="label">
         <h3>{t(project.name)}</h3>
         <p class="area">{t(project.area)}</p>
+        <p class="result">{t(project.result)}</p>
+        <p class="made">
+          {t(project.role)}
+          <br />
+          {project.technologies.slice(0, 4).map(nameOf).join(", ")}
+        </p>
       </div>
     </a>
   ))}
@@ -67,6 +74,17 @@ const page = to(skins[Astro.props.skin].path + projectsPage.path);
     display: grid;
     align-content: center;
     gap: var(--space-m);
+  }
+
+  .result {
+    max-width: 24em;
+    font-size: var(--size-label);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .made {
+    font: var(--size-small) / 1.6 var(--font-label);
   }
 
   h3 {

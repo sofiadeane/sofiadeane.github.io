@@ -1,5 +1,5 @@
 // Los proyectos del portfolio. Las tres skins leen de acá.
-// Para sumar uno, se agrega a la lista: el orden se calcula solo.
+// El orden de la lista es el orden en que se ven.
 
 import type { AreaId } from "./areas";
 
@@ -25,14 +25,14 @@ export interface Project {
   id: string; // para enlazarlo: /moderna/proyectos/#donatrack
   name: string;
   area: string;
-  isOpen: boolean; // sigue en curso o en revisión
-  updated: string; // último avance, en formato AAAA-MM-DD
+  role: string; // qué hice y con quiénes, para la portada
+  result: string; // lo principal, en una frase
   problem: string;
   contributionsTitle: string;
-  contributions: Contribution[];
+  contributions: Contribution[]; // las tres primeras quedan a la vista
   context: string;
   technologies: string[];
-  links: Link[];
+  links: Link[]; // los que no empiezan con https son páginas de esta web
   images: ProjectImage[]; // una o dos; ninguna solo si va con onlyIn
   onlyIn?: AreaId; // sale solo en la página de esa área
 }
@@ -58,160 +58,21 @@ const helper = "pablomatiasgomez/utn.ba-helper";
 const donaTrack = "tsorren/DonaTrack-TP-DDS";
 const codigo = "FMartineezz/Tp-dds-CodigoAVoluntad";
 const am2 = "sofiadeane/AM2-ApuntesInteractivos";
+const r2d2 = "sofiadeane/tp-2026-1c-R2D2";
+const portfolio = "https://github.com/sofiadeane/sofiadeane.github.io";
 const redesign = "https://sofiadeane.github.io/redesign-Red-por-la-Infancia/";
 
-const unordered: Project[] = [
-  {
-    id: "seguimiento-de-estudiantes",
-    name: "Seguimiento de estudiantes y tablero en Power BI",
-    area: "Datos",
-    onlyIn: "datos",
-    isOpen: true,
-    updated: "2026-12-27",
-    problem:
-      "En un aula es difícil ver a tiempo quién necesita ayuda. El seguimiento lo muestra con datos.",
-    contributionsTitle: "Qué hice",
-    contributions: [
-      {
-        text: "Un seguimiento del rendimiento en Excel y Power BI, para detectar dificultades a tiempo.",
-        areas: ["datos"],
-      },
-      {
-        text: "Con esos datos vi que el rendimiento de una parte del curso venía bajando en las materias STEM. Por eso le dimos más lugar al repaso de temas anteriores antes de empezar cada unidad.",
-        areas: ["datos"],
-      },
-      {
-        text: "En curso: anonimizar los datos del tablero para poder publicarlo.",
-        areas: ["datos"],
-      },
-    ],
-    context: "Trabajo como profesora de matemática en un colegio, 2024.",
-    technologies: ["Excel", "Power BI"],
-    links: [],
-    images: [],
-  },
-  {
-    id: "utn-ba-helper",
-    name: "UTN.BA Helper",
-    area: "Código abierto",
-    isOpen: true,
-    updated: "2026-12-25",
-    problem:
-      "Planificar la carrera en la UTN obliga a cruzar a mano el plan, las correlativas y lo aprobado.",
-    contributionsTitle: "Algunas de mis contribuciones",
-    contributions: [
-      {
-        text: "Un planificador para elegir cuándo cursar cada materia y ver cómo queda la carrera.",
-        areas: ["full-stack", "ux-ui"],
-        evidence: [pullRequest(helper, 125)],
-      },
-      {
-        text: "Avisos de lo que falta para cursar una materia y de cuáles atrasarían el título.",
-        areas: ["full-stack"],
-        evidence: [pullRequest(helper, 125)],
-      },
-      {
-        text: "Las correlativas a la vista en cada materia, en lugar de escondidas.",
-        areas: ["ux-ui"],
-        evidence: [pullRequest(helper, 122)],
-      },
-      {
-        text: "Lo que falta para el título intermedio y las certificaciones.",
-        areas: ["full-stack"],
-        evidence: [pullRequest(helper, 123)],
-      },
-      {
-        text: "El plan para descargar en PDF, imagen o Excel, sin sumar dependencias.",
-        areas: ["full-stack"],
-        evidence: [pullRequest(helper, 124)],
-      },
-      {
-        text: "Privacidad: lo planificado queda en el navegador y los archivos no llevan nombre ni legajo.",
-        evidence: [pullRequest(helper, 124), pullRequest(helper, 125)],
-      },
-    ],
-    context:
-      "Aporte individual a una extensión de Chrome de código abierto con 10.000 usuarios, hecha y mantenida por estudiantes que la usan. Mis cuatro cambios esperan revisión.",
-    technologies: ["JavaScript", "Extensiones de Chrome"],
-    links: [{ label: "Código", href: `https://github.com/${helper}` }],
-    images: [
-      {
-        file: "utn-ba-helper-antes.png",
-        alt: "Las materias en columnas por nivel, cada una con su código y su estado.",
-        caption: "Antes: las materias por nivel, solo para mirar.",
-      },
-      {
-        file: "utn-ba-helper-despues.png",
-        alt: "Las materias en columnas por año. El puntero arrastra Legislación de 2027 al segundo cuatrimestre de 2028.",
-        caption:
-          "Después: cada materia se arrastra al año en que se va a cursar. Es el prototipo, con una carrera inventada.",
-        isCover: true,
-      },
-    ],
-  },
-  {
-    id: "red-por-la-infancia",
-    name: "Rediseño Red por la Infancia",
-    area: "UX/UI",
-    isOpen: true,
-    updated: "2026-12-03",
-    problem:
-      "El sitio de la fundación no acompaña a quien llega desde el celular o necesita ayuda urgente. Solo el 4 % llega a la página “Necesito ayuda”.",
-    contributionsTitle: "Qué hice",
-    contributions: [
-      { text: "Una auditoría del sitio, con 21 problemas documentados.", areas: ["ux-ui"] },
-      { text: "El análisis de 12 meses de Google Analytics.", areas: ["datos", "ux-ui"] },
-      {
-        text: "Una entrevista con la directora ejecutiva, que sumó dos públicos nuevos.",
-        areas: ["ux-ui"],
-      },
-      { text: "La comparación con otras 18 organizaciones.", areas: ["ux-ui"] },
-      {
-        text: "Más de 30 historias de usuario. De ahí salen las secciones nuevas y las que cambian de lugar: ayuda fija en todas las pantallas, primero el celular y una entrada para cada público.",
-        areas: ["datos", "ux-ui"],
-      },
-      { text: "El sitio que cuenta el proceso, programado sin frameworks.", areas: ["full-stack"] },
-    ],
-    context: "Trabajo individual para la fundación. Prototipo en curso, etapa 4 de 5.",
-    technologies: ["Figma", "Google Analytics", "HTML", "CSS", "JavaScript"],
-    links: [
-      { label: "Caso de estudio", href: redesign },
-      { label: "Proceso", href: `${redesign}proceso.html` },
-    ],
-    images: [
-      {
-        file: "red-por-la-infancia-antes.png",
-        alt: "Portada con un título, dos párrafos largos y una foto. El botón Quiero Colaborar queda cortado.",
-        caption: "Antes: la portada actual.",
-      },
-      {
-        file: "red-por-la-infancia-despues.png",
-        alt: "Portada con una foto a todo el ancho, un título, un párrafo corto y el menú “Yo soy…”.",
-        caption: "Después: el concepto de la portada nueva.",
-        isCover: true,
-      },
-    ],
-  },
+export const allProjects: Project[] = [
   {
     id: "donatrack",
     name: "DonaTrack",
     area: "Backend, datos y diseño",
-    isOpen: false,
-    updated: "2026-12-20",
+    role: "Backend y diseño, en un equipo de nueve",
+    result: "Cerré una falla que permitía leer cualquier archivo del servidor.",
     problem:
       "Quien dona no sabe si su donación llegó, y a las organizaciones les cuesta seguirla. DonaTrack registra el recorrido completo.",
     contributionsTitle: "Algunas de mis contribuciones",
     contributions: [
-      {
-        text: "El prototipo navegable del sitio, con datos de ejemplo.",
-        areas: ["ux-ui"],
-        evidence: [{ label: "Demo", href: "https://sofiadeane.github.io/frontend-donatrack/" }],
-      },
-      {
-        text: "La estética final de las pantallas, con guías para quien entra por primera vez.",
-        areas: ["ux-ui"],
-        evidence: [pullRequest(donaTrack, 979)],
-      },
       {
         text: "Un almacenamiento privado para planillas y fotos. De paso, cerré una falla que permitía leer cualquier archivo del servidor.",
         areas: ["full-stack"],
@@ -231,6 +92,16 @@ const unordered: Project[] = [
         text: "Una sola consulta con GraphQL en lugar de dos, que pide solo lo que la pantalla muestra.",
         areas: ["datos", "full-stack"],
         evidence: [pullRequest(donaTrack, 1022)],
+      },
+      {
+        text: "La estética final de las pantallas, con guías para quien entra por primera vez.",
+        areas: ["ux-ui"],
+        evidence: [pullRequest(donaTrack, 979)],
+      },
+      {
+        text: "El prototipo navegable del sitio, con datos de ejemplo.",
+        areas: ["ux-ui"],
+        evidence: [{ label: "Demo", href: "https://sofiadeane.github.io/frontend-donatrack/" }],
       },
     ],
     context:
@@ -252,8 +123,8 @@ const unordered: Project[] = [
     id: "codigo-a-voluntad",
     name: "Código a Voluntad",
     area: "Full stack",
-    isOpen: false,
-    updated: "2026-12-11",
+    role: "Front y backend, en un equipo de cinco",
+    result: "Conecté 26 pantallas con el backend.",
     problem:
       "Hay organizaciones sociales que necesitan software y no pueden pagarlo, y personas de sistemas que quieren ayudar. La plataforma las conecta.",
     contributionsTitle: "Algunas de mis contribuciones",
@@ -309,19 +180,169 @@ const unordered: Project[] = [
     ],
   },
   {
+    id: "dashboard",
+    name: "Dashboard de mi actividad en GitHub",
+    area: "Datos y full stack",
+    role: "Datos, diseño y desarrollo, trabajo individual",
+    result: "Se actualiza solo, todos los días.",
+    problem:
+      "Mi trabajo está repartido en repositorios de distintos equipos, y mi perfil de GitHub muestra solo una parte. El tablero lo junta y deja comprobar cada dato.",
+    contributionsTitle: "Qué hice",
+    contributions: [
+      {
+        text: "Un proceso que todos los días trae los datos de GitHub, los prueba y publica el tablero. Si algo falla, queda en línea lo del día anterior.",
+        areas: ["datos", "full-stack"],
+        evidence: [
+          { label: "Tarea diaria", href: `${portfolio}/blob/main/.github/workflows/publish.yml` },
+          { label: "Script", href: `${portfolio}/blob/main/scripts/update-activity.mjs` },
+        ],
+      },
+      {
+        text: "Las tecnologías de cada cambio, detectadas por lo que tiene cada archivo y no solo por su nombre.",
+        areas: ["datos"],
+        evidence: [
+          {
+            label: "Reglas",
+            href: `${portfolio}/blob/main/src/data/dashboard/technologies.ts`,
+          },
+        ],
+      },
+      {
+        text: "Cuatro filtros que se combinan. Cada gráfico también filtra, y el enlace guarda lo que se está mirando.",
+        areas: ["datos", "full-stack", "ux-ui"],
+        evidence: [
+          { label: "Filtros", href: `${portfolio}/blob/main/src/data/dashboard/filter.ts` },
+        ],
+      },
+      {
+        text: "Cada cambio clasificado con ayuda de IA y enlazado a su código, para que cualquiera lo compruebe.",
+        areas: ["datos"],
+      },
+      {
+        text: "Solo datos públicos: lo que hago en repositorios privados suma en el total, sin nombre ni detalle.",
+        areas: ["datos"],
+      },
+      {
+        text: "Los gráficos, programados sin librerías. También se recorren con el teclado.",
+        areas: ["full-stack", "ux-ui"],
+        evidence: [{ label: "Gráficos", href: `${portfolio}/tree/main/src/charts` }],
+      },
+    ],
+    context: "Trabajo individual para este portfolio, 2026. Terminado, con datos nuevos cada día.",
+    technologies: ["TypeScript", "Node.js", "GraphQL", "Git", "GitHub Actions", "Astro", "SVG"],
+    links: [
+      { label: "Abrir el dashboard", href: "dashboard/" },
+      { label: "Código", href: portfolio },
+    ],
+    images: [
+      {
+        file: "dashboard.png",
+        alt: "El dashboard: una frase con los filtros, la cantidad de commits en números grandes y una curva por mes.",
+        caption: "La primera pantalla, con los filtros y los commits de cada mes.",
+      },
+    ],
+  },
+  {
+    id: "red-por-la-infancia",
+    name: "Rediseño Red por la Infancia",
+    area: "UX/UI",
+    role: "Investigación y diseño, trabajo individual",
+    result: "Documenté 21 problemas y analicé 12 meses de datos de uso.",
+    problem:
+      "El sitio de la fundación no acompaña a quien llega desde el celular o necesita ayuda urgente. Solo el 4 % llega a la página “Necesito ayuda”.",
+    contributionsTitle: "Qué hice",
+    contributions: [
+      { text: "Una auditoría del sitio, con 21 problemas documentados.", areas: ["ux-ui"] },
+      { text: "El análisis de 12 meses de Google Analytics.", areas: ["datos", "ux-ui"] },
+      {
+        text: "Más de 30 historias de usuario. De ahí salen las secciones nuevas y las que cambian de lugar: ayuda fija en todas las pantallas, primero el celular y una entrada para cada público.",
+        areas: ["datos", "ux-ui"],
+      },
+      {
+        text: "Una entrevista con la directora ejecutiva, que sumó dos públicos nuevos.",
+        areas: ["ux-ui"],
+      },
+      { text: "La comparación con otras 18 organizaciones.", areas: ["ux-ui"] },
+      { text: "El sitio que cuenta el proceso, programado sin frameworks.", areas: ["full-stack"] },
+    ],
+    context: "Trabajo individual para la fundación. Prototipo en curso, etapa 4 de 5.",
+    technologies: ["Figma", "Google Analytics", "HTML", "CSS", "JavaScript"],
+    links: [
+      { label: "Caso de estudio", href: redesign },
+      { label: "Proceso", href: `${redesign}proceso.html` },
+    ],
+    images: [
+      {
+        file: "red-por-la-infancia-antes.png",
+        alt: "Portada con un título, dos párrafos largos y una foto. El botón Quiero Colaborar queda cortado.",
+        caption: "Antes: la portada actual.",
+      },
+      {
+        file: "red-por-la-infancia-despues.png",
+        alt: "Portada con una foto a todo el ancho, un título, un párrafo corto y el menú “Yo soy…”.",
+        caption: "Después: el concepto de la portada nueva.",
+        isCover: true,
+      },
+    ],
+  },
+  {
+    id: "r2d2",
+    name: "R2D2",
+    area: "Sistema operativo en C",
+    role: "Memoria y planificación, en equipo",
+    result: "Seis programas que se coordinan por red como un sistema operativo.",
+    problem:
+      "Un sistema operativo reparte el procesador y la memoria entre programas que compiten. Para entenderlo por dentro, construimos una simulación: seis programas en C que se comunican por red.",
+    contributionsTitle: "Algunas de mis contribuciones",
+    contributions: [
+      {
+        text: "La compactación de la memoria: cuando queda lugar pero en pedazos, el planificador frena los procesos, la memoria los junta y todo sigue.",
+        areas: ["full-stack"],
+        evidence: [commit(r2d2, "f503828")],
+      },
+      {
+        text: "Una memoria física repartida entre varios programas: una lectura puede empezar en uno y terminar en otro.",
+        areas: ["full-stack"],
+        evidence: [commit(r2d2, "3f4b1b9"), commit(r2d2, "08a5f4e")],
+      },
+      {
+        text: "Correcciones de bloqueos entre hilos y de errores que dependían de cuál llegaba primero.",
+        evidence: [commit(r2d2, "ed7f4ac"), commit(r2d2, "df5a746")],
+      },
+      {
+        text: "Los mutex del planificador y las colas de procesos que esperan un recurso o un dispositivo.",
+        evidence: [commit(r2d2, "60ca498"), commit(r2d2, "1dfd4d8")],
+      },
+      {
+        text: "La entrada y la salida de texto de los procesos, conectadas con su memoria.",
+        evidence: [commit(r2d2, "ed7f4ac")],
+      },
+      {
+        text: "Un script que compila los programas, los levanta y corre las pruebas de la cátedra.",
+        evidence: [commit(r2d2, "20e5693")],
+      },
+    ],
+    context: "Trabajo en equipo para Sistemas Operativos, UTN FRBA, 2026. Terminado.",
+    technologies: ["C", "TCP", "pthreads", "Bash"],
+    links: [{ label: "Código", href: `https://github.com/${r2d2}` }],
+    images: [
+      {
+        file: "r2d2.png",
+        alt: "Diagrama de los seis programas y sus conexiones: el planificador, la memoria del kernel, la CPU, los dispositivos, la memoria física y el disco.",
+        caption: "Los seis programas y quién habla con quién.",
+      },
+    ],
+  },
+  {
     id: "am2",
     name: "Guía de estudio de AM2",
     area: "Apuntes interactivos",
-    isOpen: false,
-    updated: "2026-07-29",
+    role: "Contenido y desarrollo, trabajo individual",
+    result: "Llegó a 43 usuarios en un cuatrimestre.",
     problem:
       "En la facultad nos compartimos los apuntes, pero cuesta estudiar de un PDF eterno. Y en Análisis Matemático 2 hay temas que un gráfico fijo no alcanza a explicar.",
     contributionsTitle: "Qué hice",
     contributions: [
-      {
-        text: "Los apuntes, escritos como si se los explicara a otra persona: así aprendo mejor yo y se entiende qué hay que saber en cada paso.",
-        areas: ["ux-ui"],
-      },
       {
         text: "Gráficos en 3D para girar y explorar, dentro de los ejercicios resueltos.",
         areas: ["ux-ui", "full-stack"],
@@ -336,6 +357,10 @@ const unordered: Project[] = [
         text: "Cuestionarios que corrigen al instante y un cronómetro de examen. El avance queda guardado en el navegador.",
         areas: ["full-stack"],
         evidence: [pullRequest(am2, 3)],
+      },
+      {
+        text: "Los apuntes, escritos como si se los explicara a otra persona: así aprendo mejor yo y se entiende qué hay que saber en cada paso.",
+        areas: ["ux-ui"],
       },
       {
         text: "Todo en un solo lugar: las doce unidades, los apuntes para descargar y parciales de otros años.",
@@ -362,12 +387,95 @@ const unordered: Project[] = [
       },
     ],
   },
+  {
+    id: "utn-ba-helper",
+    name: "UTN.BA Helper",
+    area: "Código abierto",
+    role: "Aporte individual",
+    result: "Propuse cuatro cambios a una extensión con 10.000 usuarios. Esperan revisión.",
+    problem:
+      "Planificar la carrera en la UTN obliga a cruzar a mano el plan, las correlativas y lo aprobado.",
+    contributionsTitle: "Algunas de mis contribuciones",
+    contributions: [
+      {
+        text: "Un planificador para elegir cuándo cursar cada materia y ver cómo queda la carrera.",
+        areas: ["full-stack", "ux-ui"],
+        evidence: [pullRequest(helper, 125)],
+      },
+      {
+        text: "Avisos de lo que falta para cursar una materia y de cuáles atrasarían el título.",
+        areas: ["full-stack"],
+        evidence: [pullRequest(helper, 125)],
+      },
+      {
+        text: "Las correlativas a la vista en cada materia, en lugar de escondidas.",
+        areas: ["ux-ui"],
+        evidence: [pullRequest(helper, 122)],
+      },
+      {
+        text: "Lo que falta para el título intermedio y las certificaciones.",
+        areas: ["full-stack"],
+        evidence: [pullRequest(helper, 123)],
+      },
+      {
+        text: "El plan para descargar en PDF, imagen o Excel, sin sumar dependencias.",
+        areas: ["full-stack"],
+        evidence: [pullRequest(helper, 124)],
+      },
+      {
+        text: "Privacidad: lo planificado queda en el navegador y los archivos no llevan nombre ni legajo.",
+        evidence: [pullRequest(helper, 124), pullRequest(helper, 125)],
+      },
+    ],
+    context:
+      "Aporte individual a una extensión de Chrome de código abierto con 10.000 usuarios, hecha y mantenida por estudiantes que la usan. Mis cuatro cambios esperan revisión.",
+    technologies: ["JavaScript", "Extensiones de Chrome"],
+    links: [{ label: "Código", href: `https://github.com/${helper}` }],
+    images: [
+      {
+        file: "utn-ba-helper-antes.png",
+        alt: "Las materias en columnas por nivel, cada una con su código y su estado.",
+        caption: "Antes: las materias por nivel, solo para mirar.",
+      },
+      {
+        file: "utn-ba-helper-despues.png",
+        alt: "Las materias en columnas por año. El puntero arrastra Legislación de 2027 al segundo cuatrimestre de 2028.",
+        caption:
+          "Después: cada materia se arrastra al año en que se va a cursar. Es el prototipo, con una carrera inventada.",
+        isCover: true,
+      },
+    ],
+  },
+  {
+    id: "seguimiento-de-estudiantes",
+    name: "Seguimiento de estudiantes y tablero en Power BI",
+    area: "Datos",
+    role: "Trabajo individual",
+    result: "Detecté a tiempo quién necesitaba ayuda.",
+    onlyIn: "datos",
+    problem:
+      "En un aula es difícil ver a tiempo quién necesita ayuda. El seguimiento lo muestra con datos.",
+    contributionsTitle: "Qué hice",
+    contributions: [
+      {
+        text: "Un seguimiento del rendimiento en Excel y Power BI, para detectar dificultades a tiempo.",
+        areas: ["datos"],
+      },
+      {
+        text: "Con esos datos vi que el rendimiento de una parte del curso venía bajando en las materias STEM. Por eso le dimos más lugar al repaso de temas anteriores antes de empezar cada unidad.",
+        areas: ["datos"],
+      },
+      {
+        text: "En curso: anonimizar los datos del tablero para poder publicarlo.",
+        areas: ["datos"],
+      },
+    ],
+    context: "Trabajo como profesora de matemática en un colegio, 2024.",
+    technologies: ["Excel", "Power BI"],
+    links: [],
+    images: [],
+  },
 ];
-
-/** Los abiertos primero y, en cada grupo, el más reciente arriba. */
-export const allProjects = unordered.toSorted(
-  (a, b) => Number(b.isOpen) - Number(a.isOpen) || b.updated.localeCompare(a.updated),
-);
 
 /** Los que van en la portada y en la página de proyectos. */
 export const projects = allProjects.filter(({ onlyIn }) => !onlyIn);

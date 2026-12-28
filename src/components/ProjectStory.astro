@@ -1,27 +1,33 @@
 ---
-// El detalle de un proyecto, igual en todas las skins: qué hizo Sofía, en qué
-// contexto y con qué. En la página de un área, lo de esa área queda a la vista. Los colores y las letras los pone cada skin.
+// El detalle de un proyecto, igual en todas las skins: qué hizo Sofía, en qué contexto y
+// con qué. Lo principal queda a la vista: tres puntos o, en la página de un área, los de
+// esa área. El resto se despliega. Los colores y las letras los pone cada skin.
 import { contributionsIn, type Area } from "../data/areas";
 import { speak } from "../data/languages";
 import type { Project } from "../data/projects";
+import { skins, type SkinId } from "../data/skins";
 import Contributions from "./Contributions.astro";
 
 interface Props {
+  skin: SkinId;
   project: Project;
   area?: Area;
 }
 
-const { project, area } = Astro.props;
-const { t } = speak(Astro.currentLocale);
+const { skin, project, area } = Astro.props;
+const { t, nameOf, to } = speak(Astro.currentLocale);
 const { contributionsTitle, contributions, context, technologies, links } = project;
-const featured = area ? contributionsIn(area.id, project) : [];
+const featured = area ? contributionsIn(area.id, project) : contributions.slice(0, 3);
 const others = contributions.filter((contribution) => !featured.includes(contribution));
+
+/** Los enlaces a otra página de esta web siguen en la misma skin y en el mismo idioma. */
+const linkTo = (href: string) => (href.startsWith("https://") ? href : to(skins[skin].path + href));
 ---
 
 <div class="project-detail">
-  {area && featured.length > 0 && (
+  {featured.length > 0 && (
     <div>
-      <h3>{`${t("Lo que hice en")} ${t(area.title)}`}</h3>
+      <h3>{area ? `${t("Lo que hice en")} ${t(area.title)}` : t(contributionsTitle)}</h3>
       <Contributions list={featured} />
     </div>
   )}
@@ -37,14 +43,14 @@ const others = contributions.filter((contribution) => !featured.includes(contrib
     <dt>{t("Contexto")}</dt>
     <dd>{t(context)}</dd>
     <dt>{t("Tecnologías")}</dt>
-    <dd>{technologies.map((name) => (name.includes("Chrome") ? t(name) : name)).join(", ")}</dd>
+    <dd>{technologies.map(nameOf).join(", ")}</dd>
   </dl>
 
   {links.length > 0 && (
     <ul class="links">
       {links.map(({ label, href }) => (
         <li>
-          <a href={href}>{t(label)}</a>
+          <a href={linkTo(href)}>{t(label)}</a>
         </li>
       ))}
     </ul>
@@ -58,7 +64,7 @@ const others = contributions.filter((contribution) => !featured.includes(contrib
     gap: var(--space-l);
   }
 
-  /* Lo que hizo Sofía se despliega: así la página se recorre rápido. */
+  /* El resto de lo que hizo Sofía se despliega: así la página se recorre rápido. */
   summary {
     display: flex;
     align-items: center;
