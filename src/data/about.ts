@@ -29,8 +29,8 @@ export const aboutPage = {
 export const lead = "Me mueve ayudar.";
 
 export const story = [
-  "Por eso empecé Bioingeniería. En una materia, Introducción a la Informática, me enamoré de programar y me pasé a Sistemas: encontré otra forma de hacer lo mismo.",
-  "Trabajo en la Fundación Red por la Infancia desde 2019. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.",
+  "Elegí Bioingeniería al terminar el colegio por algo que no cambió: la necesidad de ayudar y aportar valor con lo que sé de ciencia y tecnología. En el camino me desenamoré de la biología y la medicina, y me enamoré de la programación. En Introducción a la Informática descubrí que con una idea y una computadora podía crear sistemas de la nada y construir cosas que nos facilitan la vida todos los días (sin química orgánica ni anatomía avanzada).",
+  "Desde 2019 soy parte de la Fundación Red por la Infancia, una organización argentina que trabaja para prevenir la violencia contra niñas, niños y adolescentes. Entré como diseñadora gráfica y hoy coordino proyectos. En el medio también di clases de matemática y fisicoquímica.",
   "Lo que más disfruto es diseñar herramientas que se entienden sin explicación.",
 ];
 
