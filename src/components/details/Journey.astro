@@ -1,10 +1,12 @@
 ---
-// El hilo conductor: un recorrido en pasos, de a uno por vez. En cada paso, qué hice, qué se
-// decidió y la pantalla o la parte del diagrama donde se ve.
+// El hilo conductor: un recorrido en pasos, de a uno por vez. A la vista queda solo qué
+// hice, al lado de la pantalla. Lo que se decidió, la evidencia y el diagrama se despliegan.
 import type { Detail } from "../../data/details/types";
 import { speak } from "../../data/languages";
+import Fold from "../Fold.astro";
 import Screenshot from "../Screenshot.astro";
 import Decisions from "./Decisions.astro";
+import Proof from "./Proof.astro";
 import Tabs from "./Tabs.astro";
 
 interface Props {
@@ -12,7 +14,7 @@ interface Props {
 }
 
 const { title, lead, steps } = Astro.props.journey;
-const { t, nameOf, labelOf } = speak(Astro.currentLocale);
+const { t } = speak(Astro.currentLocale);
 const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) }));
 ---
 
@@ -38,31 +40,21 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
       )}
       <div class="telling">
         <p class="did">{t(did)}</p>
-        {evidence.length > 0 && (
-          <p class="evidence">
-            {evidence.map(({ label, href }) => (
-              <a href={href}>{labelOf(label)}</a>
-            ))}
-          </p>
+        {decisions.length > 0 ? (
+          <Fold title={t("Decisiones y evidencia")}>
+            <div class="more">
+              <Decisions list={decisions} />
+              <Proof links={evidence} spot={spot} />
+            </div>
+          </Fold>
+        ) : (
+          <Proof links={evidence} spot={spot} />
         )}
-        {decisions.length > 0 && <Decisions list={decisions} />}
-        <p class="actions">
-          {spot && (
-            <button
-              type="button"
-              class="action"
-              data-open={spot.sheet}
-              data-name={nameOf(spot.name)}
-            >
-              {t("Verlo en el diagrama")}
-            </button>
-          )}
-          {i < steps.length - 1 && (
-            <button type="button" class="action main" data-next>
-              {t("Sigue")}: {tabs[i + 1].name.toLowerCase()}
-            </button>
-          )}
-        </p>
+        {i < steps.length - 1 && (
+          <button type="button" class="action main" data-next>
+            {t("Sigue")}: {tabs[i + 1].name.toLowerCase()}
+          </button>
+        )}
       </div>
     </div>
   ))}
@@ -80,6 +72,13 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
     .has-image:not([hidden]) {
       align-items: start;
       grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+
+    /* La pantalla acompaña mientras se lee lo de al lado, a mitad de la ventana: 13.5vw es la
+       mitad de su alto. */
+    figure {
+      position: sticky;
+      top: max(var(--space-l), 50svh - 13.5vw);
     }
   }
 
@@ -104,7 +103,17 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
 
   .telling {
     display: grid;
-    gap: var(--space-m);
+    gap: var(--space-l);
+  }
+
+  .more {
+    display: grid;
+    padding-block: var(--space-l);
+    gap: var(--space-l);
+  }
+
+  [data-next] {
+    justify-self: start;
   }
 
   h3 {
@@ -128,36 +137,6 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
     font-size: calc(1.12 * var(--size-text));
     line-height: 1.45;
     text-wrap: pretty;
-  }
-
-  .evidence,
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s) var(--space-m);
-  }
-
-  .evidence {
-    font: var(--size-small) / 1.4 var(--font-label);
-  }
-
-  .evidence a {
-    padding: 0.15em 0;
-  }
-
-  .evidence a:hover {
-    background: var(--color-hover);
-    color: var(--color-on-hover);
-  }
-
-  .evidence a:focus-visible {
-    outline-color: currentColor;
-    outline-offset: 2px;
-  }
-
-  .actions {
-    padding-top: var(--space-s);
-    gap: var(--space-m);
   }
 
   /* Al entrar, un paso no ensancha la página. */

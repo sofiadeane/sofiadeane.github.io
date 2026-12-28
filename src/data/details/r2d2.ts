@@ -7,6 +7,10 @@ const commit = (id: string) => ({ label: `Cambio ${id}`, href: `${code}/commit/$
 const delivered = { label: "El código que entregamos", href: `${code}/tree/cf1634b` };
 
 export const r2d2: Detail = {
+  summary: {
+    does: "Decide qué proceso usa el procesador, le da un lugar en la memoria y lo hace esperar cuando lo que necesita está ocupado.",
+    did: "Trabajé en la memoria y la planificación, en equipo. Hice la memoria repartida entre varios programas, la compactación que junta los huecos libres y las colas de los procesos que esperan.",
+  },
   journey: {
     title: "Un proceso pide lugar en la memoria",
     lead: "Lo que hice en cada momento, y las decisiones que tomé.",

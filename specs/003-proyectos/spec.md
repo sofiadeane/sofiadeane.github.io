@@ -24,7 +24,7 @@ Una página de proyectos en cada skin: `/minimalista/proyectos/`, `/moderna/proy
 
 ### En la portada
 
-Después de la presentación, cada portada tiene una sección con los siete proyectos: la captura principal, el nombre, el tipo, lo principal que hizo Sofía en una frase, su rol y hasta cuatro tecnologías. Así, quien mira rápido ya sabe qué hizo sin entrar. La captura y el texto alternan los lados. Cada fila lleva al relato de ese proyecto y, al final, un botón lleva a la página entera. En la única, el título y el botón van centrados, y al pasar el puntero el nombre se subraya y muestra una flecha ↗. En una pantalla táctil se ven siempre, porque no hay puntero. En la moderna son bloques de color: las estampillas quedan solo en la pila de arriba.
+Después de la presentación, cada portada tiene una sección con los siete proyectos: la captura principal, el nombre, el tipo, lo principal que hizo Sofía en una frase, su rol y hasta cuatro tecnologías. Así, quien mira rápido ya sabe qué hizo sin entrar. La captura y el texto alternan los lados. Cada fila lleva directo al detalle de ese proyecto (spec 009) y, al final, un botón lleva a la página entera. En la única, el título y el botón van centrados, y al pasar el puntero el nombre se subraya y muestra una flecha ↗. En una pantalla táctil se ven siempre, porque no hay puntero. En la moderna son bloques de color: las estampillas quedan solo en la pila de arriba.
 
 ### En la página de proyectos
 
@@ -208,7 +208,7 @@ Valen los de la [spec 001](../001-primera-pagina/spec.md) y la [spec 002](../002
 | CA8  | Una pantalla de 360 a 2560 px de ancho                     | se abre la página                         | todo se lee sin desplazarse hacia los costados                                           |
 | CA9  | Cualquier skin                                             | se abre la página de proyectos            | cada proyecto tiene una o dos capturas, con descripción y epígrafe                       |
 | CA10 | Un proyecto con antes y después                            | se miran sus capturas                     | cada una dice "Antes" o "Después" con texto, y se ven las dos sin tocar nada             |
-| CA11 | Cualquiera de las tres portadas                            | se baja a los proyectos                   | cada uno muestra captura, nombre, tipo, resultado y rol, y al tocarlo se abre su relato  |
+| CA11 | Cualquiera de las tres portadas                            | se baja a los proyectos                   | cada uno muestra captura, nombre, tipo, resultado y rol, y al tocarlo se abre su detalle |
 | CA12 | Una pantalla ancha                                         | se recorren los proyectos                 | la captura y el texto alternan los lados                                                 |
 | CA13 | Cualquier página interna de la única                       | el pez nada                               | nunca se queda quieto detrás de un texto: a lo sumo pasa                                 |
 | CA14 | Cualquiera de las tres portadas, en una pantalla táctil    | se toca el nombre de un proyecto          | recién ahí se ven el subrayado y la flecha ↗                                             |

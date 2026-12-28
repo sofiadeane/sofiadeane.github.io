@@ -134,9 +134,56 @@ for (const id of skinIds) {
       await page.close();
     });
 
+    test("los botones no tiemblan con el puntero en el borde", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path + detailPath("donatrack"));
+      const next = page.locator("#paso-1 [data-next]");
+      await next.scrollIntoViewIfNeeded();
+      const { x, y } = (await next.boundingBox())!;
+      await page.mouse.move(x + 2, y + 2);
+      const places = await next.evaluate(async (button) => {
+        const seen = new Set<number>();
+        await new Promise(requestAnimationFrame);
+        for (let i = 0; i < 10; i++) {
+          await new Promise(requestAnimationFrame);
+          seen.add(button.getBoundingClientRect().top);
+        }
+        return seen.size;
+      });
+      expect(places).toBe(1);
+    });
+
+    test("CA13: la pantalla acompaña la lectura de un paso", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 1280, height: 600 });
+      await page.goto(path + detailPath("donatrack"));
+      const step = page.locator("#paso-1");
+      await step.locator("summary").click();
+      const image = step.locator("figure");
+      const topOf = (selector: string) =>
+        step.locator(selector).evaluate((element) => element.getBoundingClientRect().top);
+      await step.evaluate((element) => {
+        const { top, height } = element.getBoundingClientRect();
+        const figure = element.querySelector("figure")!.offsetHeight;
+        scrollBy({ top: top + (height - figure) / 2, behavior: "instant" });
+      });
+      expect(await topOf(".telling")).toBeLessThan(0); // el texto ya subió
+      expect(await topOf("figure")).toBeGreaterThanOrEqual(0); // la pantalla, no
+      await expect(image).toBeInViewport({ ratio: 0.99 });
+    });
+
     for (const project of projects) {
       const detail = details[project.id]!;
       const { steps } = detail.journey;
+
+      test(`CA12: ${project.name} dice primero qué hace y qué hice`, async ({ page }) => {
+        await page.goto(path + detailPath(project.id));
+        const headings = page.getByRole("heading", { level: 2 });
+        await expect(headings.nth(0)).toHaveText("Qué hace");
+        await expect(headings.nth(1)).toHaveText("Qué hice yo");
+        await expect(page.getByText(detail.summary.does)).toBeVisible();
+        await expect(page.getByText(detail.summary.did)).toBeVisible();
+      });
 
       test(`CA3 y CA4: ${project.name} está completo`, async ({ page }) => {
         await page.goto(path + detailPath(project.id));
@@ -182,10 +229,11 @@ for (const id of skinIds) {
           expect(wide).toBe(0);
           await expect(journey.getByRole("heading", { name: steps[0].title })).toHaveCount(1);
         }
-        for (const [i, { title, spot }] of steps.entries()) {
+        for (const [i, { title, spot, decisions }] of steps.entries()) {
           await expect(journey.getByRole("tab", { selected: true })).toHaveText(title);
           await expect(journey.getByRole("tabpanel")).toHaveCount(1);
           if (spot) {
+            if (decisions.length > 0) await journey.locator("summary:visible").click();
             await journey.getByRole("button", { name: "Verlo en el diagrama" }).click();
             await expect(page.locator("dialog .is-chosen")).toHaveAttribute("data-name", spot.name);
             await page.getByRole("button", { name: "Cerrar" }).click();

@@ -25,6 +25,10 @@ export const codigoAVoluntad: Detail = {
       caption: "Las opciones de accesibilidad.",
     },
   ],
+  summary: {
+    does: "Cada organización publica sus proyectos y las personas de sistemas se postulan para colaborar. Se escriben y arman el equipo en el mismo lugar.",
+    did: "Trabajé en el front y el backend, en un equipo de cinco. Hice casi todo el front, con sus 26 pantallas conectadas al backend, y rehíce las pruebas para que corran contra una base de datos real.",
+  },
   journey: {
     title: "De la pantalla a la base de datos",
     lead: "Lo que hice en cada capa, y las decisiones que tomé.",

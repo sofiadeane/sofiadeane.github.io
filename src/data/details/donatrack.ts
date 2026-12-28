@@ -93,13 +93,17 @@ export const donatrack: Detail = {
       caption: "El mapa público de las entregas confirmadas.",
     },
   ],
+  summary: {
+    does: "Acompaña cada donación desde que se carga hasta que llega: propone a qué organización le sirve, organiza el viaje y le muestra a quien donó en qué anda.",
+    did: "Trabajé en el backend y el diseño, en un equipo de nueve. Programé el cálculo que propone a quién asignar cada donación y el pedido de entregas a los transportes. También hice la estética final de las pantallas.",
+  },
   journey: {
     title: "El camino de una donación",
     lead: "Lo que hice en cada parada y las decisiones que registré: tres las tomamos en equipo y dos las tomé yo.",
     steps: [
       {
         title: "Se carga",
-        did: "Hice que la importación encuentre personas repetidas sin cargarlas a todas por cada fila. También el almacenamiento privado de planillas y fotos: de paso, cerré una falla que permitía leer cualquier archivo del servidor.",
+        did: "Quienes donan se pueden cargar desde una planilla. Hice que el sistema reconozca a quien ya estaba, sin traer a todas las personas por cada fila. También guardé las planillas y las fotos en un lugar privado: antes se podía leer cualquier archivo del servidor.",
         evidence: [commit(donaTrack, "630aba1"), pullRequest(donaTrack, 908)],
         decisions: [
           {
