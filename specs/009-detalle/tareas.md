@@ -12,3 +12,4 @@
 - [x] 10. Traducir el detalle al inglés
 - [x] 11. Correcciones de Sofía (2026-12-28): de la portada directo al detalle; primero qué hace el proyecto y qué hice; en el recorrido, menos elementos a la vista y la pantalla fija al leer
 - [x] 12. El pez recorre el detalle por la derecha, como lo dibujó Sofía (CA14)
+- [x] 13. Correcciones de Sofía (2026-12-28): el pez sin rulos (CA14), tarjetas del ancho de su nombre (CA15) y textos a todo el ancho (CA16)

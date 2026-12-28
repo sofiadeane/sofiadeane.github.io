@@ -2,38 +2,58 @@
 // dicen quién usa a quién. Igual que con las clases, primero se prueban muchos órdenes con
 // una cuenta rápida y a los mejores se les tienden las líneas de verdad.
 import { route, STEP } from "../src/charts/router.ts";
+import { widthOf } from "../src/charts/text.ts";
 import { createRandom } from "./arrange-sheet.mjs";
 
-const BOX = { width: 14 * STEP, height: 10 * STEP };
+const BOX = { width: 14 * STEP, height: 10 * STEP }; // lo que mide una tarjeta, como mínimo
 const SCREEN = 2; // ancho sobre alto
+const LETTER = 17; // el tamaño del nombre; PackageMap.astro usa el mismo
+const BROAD = 1.35; // cuánto más ancha que Arial es la letra de la única, la más ancha
+const PADDING = 32; // el borde y el aire de los dos lados
+
+/** El ancho de una tarjeta: se ensancha si el nombre no entra en dos renglones. */
+function widthFor(name) {
+  const words = name.split(" ");
+  const lineOf = (part) => widthOf(part.join(" "), LETTER * BROAD, true);
+  const splits = words.map((_, i) =>
+    Math.max(lineOf(words.slice(0, i + 1)), lineOf(words.slice(i + 1))),
+  );
+  // De a dos pasos, para que el centro siga en la grilla de las líneas.
+  const pairs = Math.ceil((Math.min(...splits) + PADDING) / (2 * STEP));
+  return Math.max(pairs * 2 * STEP, BOX.width);
+}
 
 export function arrangeMap(packages, uses, seed = 3) {
   const random = createRandom(seed);
   const ids = packages.map(({ id }) => id);
+  const widths = new Map(packages.map(({ id, name }) => [id, widthFor(name)]));
+  const cell = Math.max(...widths.values()); // el lugar de cada tarjeta, que va en el medio
 
   /** El lugar de cada paquete: en filas parejas y centradas. */
   function place({ order, cols, gapX, gapY }) {
     const rows = Math.ceil(order.length / cols);
-    const width = cols * (BOX.width + gapX) - gapX;
+    const width = cols * (cell + gapX) - gapX;
     return order.map((id, i) => {
       const row = Math.floor(i / cols);
       const count = row === rows - 1 ? order.length - row * cols : cols;
-      const left = (width - count * (BOX.width + gapX) + gapX) / 2;
-      const x = Math.round(left / STEP) * STEP + (i % cols) * (BOX.width + gapX);
-      return { id, x, y: row * (BOX.height + gapY), ...BOX };
+      const left = (width - count * (cell + gapX) + gapX) / 2;
+      const own = widths.get(id);
+      const x = Math.round(left / STEP) * STEP + (i % cols) * (cell + gapX) + (cell - own) / 2;
+      return { id, x, y: row * (BOX.height + gapY), width: own, height: BOX.height };
     });
   }
 
   function guess(boxes) {
-    const at = new Map(boxes.map((box) => [box.id, box]));
+    const centers = boxes.map(({ id, x, y, width }) => ({ id, x: x + width / 2, y }));
+    const at = new Map(centers.map((center) => [center.id, center]));
     let cost = 0;
     const lines = uses.map(({ from, to }) => [at.get(from), at.get(to)]);
     for (const [a, b] of lines) {
       const [dx, dy] = [Math.abs(a.x - b.x), Math.abs(a.y - b.y)];
       cost += (dx + dy) / STEP;
-      if (dx >= BOX.width - STEP && dy > 0) cost += 14;
+      if (dx >= cell - STEP && dy > 0) cost += 14;
       // Una caja en el medio obliga a rodearla.
-      for (const { x, y } of boxes) {
+      for (const { x, y } of centers) {
         const isBetweenX = x > Math.min(a.x, b.x) && x < Math.max(a.x, b.x);
         const isBetweenY = y > Math.min(a.y, b.y) && y < Math.max(a.y, b.y);
         if ((dy === 0 && y === a.y && isBetweenX) || (dx === 0 && x === a.x && isBetweenY)) {
@@ -85,7 +105,7 @@ export function arrangeMap(packages, uses, seed = 3) {
       Math.min(...points.map(({ x }) => x)),
       Math.min(...points.map(({ y }) => y)),
     ];
-    const right = Math.max(...boxes.map(({ x }) => x + BOX.width), ...points.map(({ x }) => x));
+    const right = Math.max(...boxes.map(({ x, width }) => x + width), ...points.map(({ x }) => x));
     const bottom = Math.max(...boxes.map(({ y }) => y + BOX.height), ...points.map(({ y }) => y));
     const [width, height] = [right - left, bottom - top];
     const cost =
@@ -112,7 +132,7 @@ export function arrangeMap(packages, uses, seed = 3) {
   return {
     width,
     height,
-    places: boxes.map(({ id, x, y }) => ({ id, x: x - left, y: y - top, ...BOX })),
+    places: boxes.map((box) => ({ ...box, x: box.x - left, y: box.y - top })),
     lines: uses.map(({ from, to }, i) => ({
       from,
       to,

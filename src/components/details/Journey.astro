@@ -82,11 +82,6 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
     }
   }
 
-  .step:not(.has-image) .telling {
-    max-width: 60rem;
-    margin-inline: auto;
-  }
-
   figure {
     margin: 0;
   }
@@ -136,7 +131,6 @@ const tabs = steps.map(({ title }, i) => ({ id: `paso-${i + 1}`, name: t(title) 
   .did {
     font-size: calc(1.12 * var(--size-text));
     line-height: 1.45;
-    text-wrap: pretty;
   }
 
   /* Al entrar, un paso no ensancha la página. */

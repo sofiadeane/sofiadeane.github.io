@@ -43,17 +43,33 @@ for (const [project, width, height] of cases) {
       await readAt(await middleOf("#diagramas [data-stop]"));
       expect((await fishBox(page)).left).toBe(Infinity); // no se dibuja ni un píxel
 
-      const start = await middleOf("#diagramas summary");
-      const end = await middleOf("[data-nest]");
+      // Debajo del diagrama cruza de derecha a izquierda, sin volver nunca para atrás.
+      const start = await page
+        .locator("#diagramas :is(li, .source):visible")
+        .last()
+        .evaluate((element) => element.getBoundingClientRect().bottom + scrollY);
+      const end = await middleOf("#mas h2");
       let seen = 0;
-      for (let share = 0; share <= 1; share += 0.1) {
+      let last = width;
+      for (let share = 0; share <= 1; share += 0.125) {
         await readAt(start + (end - start) * share);
         const fish = await fishBox(page);
         if (fish.left === Infinity) continue;
         seen++;
-        expect(await coveredText(page, fish), `a ${share} del camino`).toBeLessThan(0.1);
+        expect(await coveredText(page, fish), `a ${share} del cruce`).toBeLessThan(0.1);
+        const center = (fish.left + fish.right) / 2;
+        expect(center, `a ${share} del cruce`).toBeLessThan(last + 5);
+        last = center;
       }
-      expect(seen).toBeGreaterThan(7);
+      expect(seen).toBeGreaterThan(4);
+      expect(last).toBeLessThan(width / 2);
+
+      // Mientras se lee lo demás, está afuera.
+      for (const fold of await page.locator("#mas .rest > details > summary").all()) {
+        await fold.click();
+      }
+      await readAt(await middleOf("#mas .rest"));
+      expect((await fishBox(page)).left).toBe(Infinity);
     });
 
     test("CA14: el pez termina en su nido", async ({ page }) => {
@@ -75,24 +91,20 @@ for (const [project, width, height] of cases) {
 test.describe("al cambiar de paso", () => {
   test.use({ viewport: { width: 1690, height: 900 } });
 
-  test("CA14: el camino se rehace aunque la página mida lo mismo", async ({ page }) => {
-    await page.goto(skins.disruptive.path + detailPath("red-por-la-infancia"));
+  test("CA14: el camino se rehace", async ({ page }) => {
+    await page.goto(skins.disruptive.path + detailPath("utn-ba-helper"));
     await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible();
 
-    // Los dos pasos miden lo mismo de alto, pero el texto termina en otro lado.
     const tabs = page.locator("#recorrido").getByRole("tab");
-    const pageHeight = () => page.evaluate(() => document.body.offsetHeight);
-    await tabs.nth(2).click();
-    const before = await pageHeight();
-    await tabs.nth(3).click();
-    expect(await pageHeight()).toBe(before);
+    await tabs.last().click(); // es más corto: todo lo de abajo sube
 
     await page.locator("#recorrido").evaluate((element) => {
       const bottom = element.getBoundingClientRect().bottom + scrollY;
-      scrollTo({ top: bottom - innerHeight, behavior: "instant" });
+      scrollTo({ top: bottom - innerHeight * 0.7, behavior: "instant" });
     });
     await page.waitForTimeout(ARRIVES * 2);
     const fish = await fishBox(page);
+    expect(fish.left).toBeLessThan(Infinity); // se lo ve
 
     // Al cambiar el tamaño de la ventana se rehace siempre: tiene que quedar donde estaba.
     await page.evaluate(() => dispatchEvent(new Event("resize")));
