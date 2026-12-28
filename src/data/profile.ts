@@ -8,6 +8,8 @@ interface ContactLink {
 
 interface Profile {
   name: string;
+  headline: string; // en una línea: qué estudia y qué hace
+  availability: string; // qué busca, a la vista apenas se abre la web
   intro: {
     lead: string; // lo primero que se lee
     detail: string;
@@ -19,10 +21,12 @@ interface Profile {
 
 export const profile: Profile = {
   name: "Sofía María Deane",
+  headline:
+    "Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX",
+  availability: "Busco pasantía o primer empleo",
   intro: {
     lead: "Creo sistemas con sentido, pensados desde quienes los usan.",
-    detail:
-      "Mi nombre es Sofía María Deane, tengo 26 años, estudio Ingeniería en Sistemas en la UTN FRBA y me especializo en desarrollo web e ingeniería de datos.",
+    detail: "Tengo 26 años, hago desarrollo web y me estoy formando en ingeniería de datos.",
     highlights: ["desarrollo web", "ingeniería de datos"],
   },
   search: "Busco una pasantía o mi primer trabajo en sistemas, en desarrollo, datos o UX/UI.",

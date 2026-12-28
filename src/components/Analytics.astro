@@ -1,0 +1,20 @@
+---
+// Cuenta las visitas con Google Tag Manager. Se carga solo en la web publicada: así las
+// pruebas y lo que se ve al desarrollar no suman visitas falsas.
+const { hostname } = Astro.site!;
+---
+
+<script is:inline define:vars={{ hostname }}>
+  if (location.hostname === hostname) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-N6J68SPP";
+    document.head.append(tag);
+  }
+</script>

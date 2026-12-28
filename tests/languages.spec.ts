@@ -53,7 +53,7 @@ test.describe("la entrada", () => {
     await switchTo(page, "English");
     await expect(page).toHaveURL("/en/");
     for (const { path } of Object.values(skins)) {
-      await expect(page.locator(`main a[href="/en${path}"]`)).toBeVisible();
+      await expect(page.locator(`.audience a[href="/en${path}#publicos"]`)).toBeVisible();
     }
     await switchTo(page, "Español");
     await expect(page).toHaveURL("/");
@@ -63,11 +63,8 @@ test.describe("la entrada", () => {
     test(`CA8: en inglés entra en ${viewport.width} px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto("/en/");
-      const size = await page.evaluate(() => {
-        const { scrollWidth, scrollHeight } = document.documentElement;
-        return { width: scrollWidth, height: scrollHeight };
-      });
-      expect(size).toEqual(viewport);
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBe(viewport.width);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations).toEqual([]);
     });
@@ -135,7 +132,7 @@ for (const [id, skin] of Object.entries(skins)) {
         ]) {
           await page.goto(prefix + skin.path + path);
           await expect(page.locator("html")).toHaveAttribute("lang", lang);
-          const main = skins.medium.path + path;
+          const main = path ? skins.disruptive.path + path : "/";
           const head = (selector: string) => page.locator(`head link${selector}`);
           await expect(head('[rel="canonical"]')).toHaveAttribute("href", site + prefix + main);
           await expect(head('[hreflang="es"]')).toHaveAttribute("href", site + main);

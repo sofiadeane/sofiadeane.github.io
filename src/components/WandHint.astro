@@ -1,0 +1,136 @@
+---
+// Un aviso para quien llega por primera vez: la varita del menú cambia el estilo. No
+// bloquea la página, se va con un clic en cualquier lado o con Escape, y no vuelve a salir.
+// Sin JavaScript no aparece. Los colores son los del menú de cada skin.
+import { speak } from "../data/languages";
+import { wand } from "../data/sections";
+
+const { t } = speak(Astro.currentLocale);
+---
+
+<div class="menu hint" role="status" hidden data-wand-hint>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d={wand}></path>
+  </svg>
+  <p>{t("¿Querés ver esta web con otro estilo? Tocá la varita del menú.")}</p>
+  <button type="button">{t("Entendido")}</button>
+</div>
+
+<script is:inline>
+  {
+    const hint = document.querySelector("[data-wand-hint]");
+    if (!localStorage.getItem("wand-hint")) {
+      hint.hidden = false;
+      const close = new AbortController();
+      const dismiss = () => {
+        hint.hidden = true;
+        localStorage.setItem("wand-hint", "seen");
+        close.abort();
+      };
+      document.addEventListener("click", dismiss, close);
+      document.addEventListener("keydown", ({ key }) => key === "Escape" && dismiss(), close);
+    }
+  }
+</script>
+
+<style>
+  /* Con el menú plegado, señala el botón del menú, que es donde está la varita. */
+  .hint {
+    --arrow: 14px;
+
+    position: fixed;
+    z-index: 14; /* detrás del menú, delante de todo lo demás */
+    right: var(--menu-margin);
+    bottom: calc(var(--menu-margin) + var(--menu-button) + var(--arrow));
+    width: min(18rem, 100vw - 2 * var(--menu-margin));
+    align-items: center;
+    padding: 1rem 1.125rem 0.375rem;
+    background: color-mix(in srgb, var(--menu-background) 84%, transparent);
+    backdrop-filter: blur(10px);
+    filter: drop-shadow(
+      0 4px 14px rgb(0 0 0 / 30%)
+    ); /* la separa del pez, que es del mismo verde */
+    border-radius: min(var(--menu-radius, 0px), 22px);
+    color: var(--menu-color);
+    column-gap: 0.75rem;
+    font-family: var(--font-label);
+    font-size: 0.875rem;
+    font-weight: var(--menu-weight, 400);
+    grid-template-columns: auto 1fr;
+    line-height: 1.4;
+  }
+
+  .hint:not([hidden]) {
+    display: grid;
+  }
+
+  /* La punta, del mismo color. */
+  .hint::after {
+    position: absolute;
+    top: 100%;
+    right: calc(var(--menu-button) / 2 - var(--arrow));
+    width: calc(2 * var(--arrow));
+    height: var(--arrow);
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
+  }
+
+  svg {
+    width: 2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: var(--menu-stroke-end, round);
+    stroke-width: var(--menu-stroke);
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 0.5rem;
+    border: 0;
+    margin-right: -0.5rem;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    grid-column: 1 / -1;
+    justify-self: end;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  button:focus-visible {
+    outline-color: currentColor;
+  }
+
+  /* Con la barra abierta, va a su izquierda y señala la varita. */
+  @media (orientation: landscape) and (min-width: 64rem) and (min-height: 36rem) {
+    .hint {
+      right: calc(var(--menu-margin) + var(--menu-bar) + var(--arrow));
+      bottom: calc(var(--menu-margin) + var(--menu-button) + 0.5rem);
+    }
+
+    .hint::after {
+      top: auto;
+      right: calc(-1 * var(--arrow));
+      bottom: calc(2rem - var(--arrow));
+      width: var(--arrow);
+      height: calc(2 * var(--arrow));
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hint {
+      animation: appear 500ms 1.2s ease-out backwards;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+</style>

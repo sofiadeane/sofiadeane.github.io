@@ -3,7 +3,7 @@
 // Hay dos copias y siempre se ve una: la de la computadora arranca abierta y la del
 // celular, plegada. Los colores y las formas de cada skin están en styles/skins/.
 import { hasTranslation, speak } from "../data/languages";
-import { sections } from "../data/sections";
+import { sections, wand } from "../data/sections";
 import { skins, type SkinId } from "../data/skins";
 
 interface Props {
@@ -33,8 +33,6 @@ const copies = [
 // La varita lleva a esta misma página en la skin que sigue. Después de la última, la primera.
 const ids = Object.keys(skins) as SkinId[];
 const nextSkin = skins[ids[(ids.indexOf(skin) + 1) % ids.length]];
-
-const wand = "M4 20 14 10M17 2.5v5M14.5 5h5M20 11.5v4M18 13.5h4M8 3.5v4M6 5.5h4";
 ---
 
 <nav class="menu" aria-label={t("Secciones")}>

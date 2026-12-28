@@ -6,6 +6,7 @@ import Audience from "../../components/Audience.astro";
 import Contact from "../../components/Contact.astro";
 import ContactLinks from "../../components/ContactLinks.astro";
 import FeaturedProjects from "../../components/FeaturedProjects.astro";
+import Headline from "../../components/Headline.astro";
 import LanguageLink from "../../components/LanguageLink.astro";
 import { aboutPage } from "../../data/about";
 import { inEveryLanguage, speak } from "../../data/languages";
@@ -33,6 +34,7 @@ const words = t(skins.sober.message).split(" ");
         <p class="message">
           {words.map((word, i) => [<span style={`--order: ${i}`}>{word}</span>, " "])}
         </p>
+        <Headline />
         <p class="lead" style={`--order: ${words.length + 2}`}>
           {t(lead)}
         </p>
@@ -132,6 +134,17 @@ const words = t(skins.sober.message).split(" ");
   @media (orientation: landscape) {
     .statement {
       align-content: end;
+    }
+  }
+
+  /* En un celular, la letra chica deja los contactos a la vista. */
+  @media (max-width: 40rem) and (orientation: portrait) {
+    .statement {
+      --size-headline: 0.8125rem;
+    }
+
+    .detail {
+      font-size: 0.875rem;
     }
   }
 </style>

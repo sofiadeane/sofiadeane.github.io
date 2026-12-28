@@ -21,13 +21,6 @@ export const sameInEnglish = [
 ];
 
 export const english: Record<string, string> = {
-  // La entrada
-  "¿Cómo querés ver mi portfolio?": "How would you like to see my portfolio?",
-  "Minimalista, limpia y formal.": "Minimal, clean and formal.",
-  "Moderna, creativa y colorida.": "Modern, creative and colorful.",
-  "Única, nueva y memorable.": "Unique, new and memorable.",
-  "Entrar →": "Enter →",
-
   // El mensaje de cada skin. Lo que va con resaltador se repite aparte.
   "Convierto problemas complejos en herramientas simples de usar.":
     "I turn complex problems into tools that are simple to use.",
@@ -39,10 +32,13 @@ export const english: Record<string, string> = {
 
   // La presentación
   Presentación: "Introduction",
+  "Estudiante de Ingeniería en Sistemas (UTN) · Desarrolladora full stack con base en datos y UX":
+    "Information Systems Engineering student (UTN) · Full-stack developer with a foundation in data and UX",
+  "Busco pasantía o primer empleo": "Looking for an internship or first job",
   "Creo sistemas con sentido, pensados desde quienes los usan.":
     "I build systems with purpose, designed around the people who use them.",
-  "Mi nombre es Sofía María Deane, tengo 26 años, estudio Ingeniería en Sistemas en la UTN FRBA y me especializo en desarrollo web e ingeniería de datos.":
-    "My name is Sofía María Deane. I’m 26, I study Information Systems Engineering at UTN FRBA, in Buenos Aires, and I specialize in web development and data engineering.",
+  "Tengo 26 años, hago desarrollo web y me estoy formando en ingeniería de datos.":
+    "I’m 26, I do web development and I’m learning data engineering.",
   "desarrollo web": "web development",
   "ingeniería de datos": "data engineering",
   "Más sobre mí": "More about me",
@@ -58,6 +54,9 @@ export const english: Record<string, string> = {
   "Estilo: ver el siguiente": "Style: see the next one",
   Pausar: "Pause",
   Seguir: "Resume",
+  "¿Querés ver esta web con otro estilo? Tocá la varita del menú.":
+    "Want to see this site in another style? Tap the magic wand in the menu.",
+  Entendido: "Got it",
 
   // Los públicos
   "Un mismo contenido, tres maneras de recorrerlo.": "Same content, three ways to explore it.",

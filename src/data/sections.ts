@@ -29,3 +29,6 @@ export const sections = [
     icon: "M3.5 5.5h17v13h-17zM3.5 6.5 12 13l8.5-6.5",
   },
 ];
+
+/** El dibujo de la varita, que cambia el estilo. */
+export const wand = "M4 20 14 10M17 2.5v5M14.5 5h5M20 11.5v4M18 13.5h4M8 3.5v4M6 5.5h4";

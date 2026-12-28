@@ -24,7 +24,7 @@ Sofía también se postula a puestos fuera de Argentina, y la web está solo en 
 - **Un enlace para cambiar de idioma** arriba de todo, "English" o "Español". Se queda en la misma página y en la misma skin.
 - **Las descripciones de las imágenes** y lo que se ve al compartir un enlace, también traducidos.
 
-En inglés se agregan dos datos que en Argentina se dan por sabidos: qué hace la fundación y en qué ciudad está la UTN. Los enlaces a las demos y al caso de estudio avisan que están en español.
+En inglés se agrega un dato que en Argentina se da por sabido: qué hace la fundación. La ciudad no se dice en ningún idioma, a pedido de Sofía. Los enlaces a las demos y al caso de estudio avisan que están en español.
 
 ## Textos
 
