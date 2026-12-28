@@ -59,7 +59,10 @@ const isDeep = skin === "disruptive"; // la única está bajo el agua: ahí hay 
       <Stack />
       <Flow />
       <Lines />
-      <Calendar />
+      <!-- Ocupa el lugar de los días: adentro, la tarjeta puede acompañar al bajar sin salirse. -->
+      <div style="grid-area: dias">
+        <Calendar />
+      </div>
       <Stories />
       <Changes />
       <Sources />

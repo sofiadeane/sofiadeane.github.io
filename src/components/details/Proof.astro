@@ -1,0 +1,49 @@
+---
+// Dónde se comprueba lo que hice en un paso: el código y su lugar en el diagrama.
+import type { Spot } from "../../data/details/types";
+import { speak } from "../../data/languages";
+import type { Link } from "../../data/projects";
+
+interface Props {
+  links: Link[];
+  spot?: Spot;
+}
+
+const { links, spot } = Astro.props;
+const { t, nameOf, labelOf } = speak(Astro.currentLocale);
+---
+
+<p>
+  {links.map(({ label, href }) => (
+    <a href={href}>{labelOf(label)}</a>
+  ))}
+  {spot && (
+    <button type="button" class="action" data-open={spot.sheet} data-name={nameOf(spot.name)}>
+      {t("Verlo en el diagrama")}
+    </button>
+  )}
+</p>
+
+<style>
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  a {
+    padding: 0.15em 0;
+    font: var(--size-small) / 1.4 var(--font-label);
+  }
+
+  a:hover {
+    background: var(--color-hover);
+    color: var(--color-on-hover);
+  }
+
+  a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: 2px;
+  }
+</style>

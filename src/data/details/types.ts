@@ -54,6 +54,7 @@ export interface DiagramSection {
 export interface Detail {
   video?: { id: string; label: string; poster: string }; // de YouTube, y una captura
   screens?: ProjectImage[]; // las de la galería, además de las del proyecto
+  summary: { does: string; did: string }; // qué hace y, a grandes rasgos, qué hice yo
   journey: { title: string; lead: string; steps: Step[] };
   decisions?: { title: string; list: Decision[] }; // las que no entraron en el recorrido
   classes: DiagramSection;

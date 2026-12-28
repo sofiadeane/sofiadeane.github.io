@@ -8,7 +8,7 @@ import { HEIGHT, WIDTH } from "./fish";
 import { clamp, type Path } from "./path";
 
 /** Un lugar por el que pasa. `at` es la altura de lectura a la que llega. */
-interface Spot {
+export interface Spot {
   x: number;
   y: number;
   at?: number; // sin esto, se reparte según la distancia entre los que sí lo tienen
@@ -73,7 +73,7 @@ export function planRoute(titles: HTMLElement[], nest: HTMLElement): Path {
 }
 
 /** El rectángulo que ocupa un texto en la página, sin el lugar que sobra en su columna. */
-function findText(element: Element) {
+export function findText(element: Element) {
   const range = document.createRange();
   range.selectNodeContents(element);
   const { left, right, top, bottom } = range.getBoundingClientRect();
@@ -81,7 +81,7 @@ function findText(element: Element) {
 }
 
 /** Une los lugares con una curva suave que pasa por todos. */
-function joinSpots(spots: Spot[]): Path {
+export function joinSpots(spots: Spot[]): Path {
   const stops = spreadHeights(spots);
   const last = stops.length - 1;
 

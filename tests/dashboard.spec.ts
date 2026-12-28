@@ -355,6 +355,30 @@ for (const width of [390, 1280, 1920]) {
   });
 }
 
+test("en la única, los días acompañan a la tabla de proyectos al bajar", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(url("?proyecto=donatrack", "unica")); // con una fila abierta, la tabla crece
+  const boxOf = async (selector: string) => (await page.locator(selector).boundingBox())!;
+  await page.locator("#proyectos").evaluate((table) => {
+    const { top, height } = table.getBoundingClientRect();
+    scrollBy({ top: top + height / 4, behavior: "instant" });
+  });
+  const table = await boxOf("#proyectos");
+  const days = await boxOf("#dias");
+  const filters = await boxOf(".filters");
+  expect(days.y).toBeGreaterThan(table.y);
+  expect(days.y).toBeGreaterThanOrEqual(filters.y + filters.height); // no los tapan los filtros
+  await expect(page.locator("#dias .calendar")).toBeInViewport({ ratio: 1 });
+
+  // Al terminar la tabla se frenan: no pisan lo que sigue.
+  await page.locator("#proyectos").evaluate((table) => {
+    scrollBy({ top: table.getBoundingClientRect().bottom - 300, behavior: "instant" });
+  });
+  const end = await boxOf("#proyectos");
+  const stopped = await boxOf("#dias");
+  expect(stopped.y + stopped.height).toBeLessThanOrEqual(end.y + end.height + 1);
+});
+
 for (const skin of skins) {
   test.describe(skin, () => {
     test("CA9: axe no encuentra problemas, con y sin filtros", async ({ page }) => {

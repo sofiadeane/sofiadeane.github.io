@@ -57,6 +57,39 @@ export const detailsEnglish: Record<string, string> = {
   "Lo que hice en cada momento, y las decisiones que tomé.":
     "What I did at each point, and the decisions I made.",
 
+  // Qué hace cada proyecto y qué hice yo
+  "Qué hace": "What it does",
+  "Qué hice yo": "What I did",
+  "Decisiones y evidencia": "Decisions and evidence",
+  "Acompaña cada donación desde que se carga hasta que llega: propone a qué organización le sirve, organiza el viaje y le muestra a quien donó en qué anda.":
+    "It follows every donation from the moment it’s registered until it arrives: it suggests which organization needs it, arranges the trip and shows donors how it’s going.",
+  "Trabajé en el backend y el diseño, en un equipo de nueve. Programé el cálculo que propone a quién asignar cada donación y el pedido de entregas a los transportes. También hice la estética final de las pantallas.":
+    "I worked on the backend and the design, in a team of nine. I coded the matching that suggests who should get each donation, and the delivery requests to the carriers. I also did the final look of the screens.",
+  "Cada organización publica sus proyectos y las personas de sistemas se postulan para colaborar. Se escriben y arman el equipo en el mismo lugar.":
+    "Each organization posts its projects, and people who work in tech apply to help. They message each other and build the team in the same place.",
+  "Trabajé en el front y el backend, en un equipo de cinco. Hice casi todo el front, con sus 26 pantallas conectadas al backend, y rehíce las pruebas para que corran contra una base de datos real.":
+    "I worked on the frontend and the backend, in a team of five. I built almost all of the frontend, with its 26 screens connected to the backend, and rebuilt the tests to run against a real database.",
+  "Junta en un solo tablero mis commits, pull requests y revisiones de distintos repositorios. Se filtra por proyecto, tecnología, período o tipo de cambio.":
+    "It brings my commits, pull requests and reviews from different repositories into a single dashboard. You can filter by project, technology, period or type of change.",
+  "Es un trabajo individual. Hice el proceso que trae los datos todos los días, el modelo que los ordena y los gráficos, programados sin librerías.":
+    "It’s an individual project. I built the process that brings in the data every day, the model that organizes it and the charts, coded without libraries.",
+  "Es una propuesta para que cada persona encuentre rápido lo que vino a buscar: la ayuda siempre a la vista, primero el celular y una entrada para cada público.":
+    "It’s a proposal to help each person quickly find what they came for: help always in sight, mobile first and an entry point for each audience.",
+  "Es un trabajo individual de investigación y diseño. Audité el sitio, analicé 12 meses de datos de uso y entrevisté a la directora ejecutiva. Con eso diseñé el concepto de la portada nueva.":
+    "It’s an individual research and design project. I audited the site, analyzed 12 months of usage data and interviewed the executive director. With that, I designed the concept for the new home page.",
+  "Decide qué proceso usa el procesador, le da un lugar en la memoria y lo hace esperar cuando lo que necesita está ocupado.":
+    "It decides which process uses the processor, gives it a place in memory and makes it wait when what it needs is taken.",
+  "Trabajé en la memoria y la planificación, en equipo. Hice la memoria repartida entre varios programas, la compactación que junta los huecos libres y las colas de los procesos que esperan.":
+    "I worked on memory and scheduling, as part of a team. I built the memory shared out across several programs, the compaction that joins the free gaps and the queues of waiting processes.",
+  "Reúne las doce unidades de la materia en una página web, con ejercicios resueltos, gráficos en 3D para girar y cuestionarios que corrigen al instante.":
+    "It brings the course’s twelve units together on one web page, with solved exercises, 3D graphs you can rotate and quizzes that grade themselves instantly.",
+  "Es un trabajo individual. Escribí los apuntes como si se los explicara a otra persona y programé la guía. En un cuatrimestre llegó a 43 usuarios, con solo compartirla en dos grupos.":
+    "It’s an individual project. I wrote the notes as if I were explaining them to someone else, and coded the guide. In one term it reached 43 users, just from sharing it in two groups.",
+  "Es una extensión de Chrome que suma herramientas al sitio de la facultad y tiene 10.000 usuarios. Lo que propongo agrega un planificador: cada estudiante elige cuándo cursar cada materia y ve cómo queda su carrera.":
+    "It’s a Chrome extension that adds tools to the university’s site and has 10,000 users. What I’m proposing adds a planner: students choose when to take each course and see how their degree plays out.",
+  "Es un aporte individual. Propuse cuatro cambios, que esperan revisión: el planificador, las correlativas a la vista, lo que falta para cada título y el plan para descargar.":
+    "It’s an individual contribution. I proposed four changes, which are awaiting review: the planner, prerequisites in plain sight, what’s left for each degree and a downloadable plan.",
+
   // Palabras de los diagramas
   crea: "creates",
   guarda: "saves",
@@ -315,8 +348,8 @@ export const detailsEnglish: Record<string, string> = {
   "Lo que hice en cada parada y las decisiones que registré: tres las tomamos en equipo y dos las tomé yo.":
     "What I did at each stop and the decisions I recorded: three we made as a team and two I made myself.",
   "Se carga": "It’s registered",
-  "Hice que la importación encuentre personas repetidas sin cargarlas a todas por cada fila. También el almacenamiento privado de planillas y fotos: de paso, cerré una falla que permitía leer cualquier archivo del servidor.":
-    "I made the import find repeated people without loading everyone for each row. I also built the private storage for spreadsheets and photos and, along the way, closed a flaw that let anyone read any file on the server.",
+  "Quienes donan se pueden cargar desde una planilla. Hice que el sistema reconozca a quien ya estaba, sin traer a todas las personas por cada fila. También guardé las planillas y las fotos en un lugar privado: antes se podía leer cualquier archivo del servidor.":
+    "Donors can be added from a spreadsheet. I made the system recognize people who were already there, without loading everyone for each row. I also moved spreadsheets and photos to private storage: before that, any file on the server could be read.",
   "Repetir algunos datos a propósito en la base de Donaciones":
     "Repeating some data on purpose in the Donations database",
   "Una base sin ningún dato repetido.": "A database with no repeated data.",

@@ -594,6 +594,15 @@
   }
 }
 
+/* Al lado de la tabla de proyectos, que es más alta y crece al abrir una fila: el año la
+   acompaña mientras se baja. */
+@media (min-width: 70rem) {
+  [data-skin="disruptive"] #dias {
+    position: sticky;
+    top: 5rem; /* debajo de los filtros */
+  }
+}
+
 /* Los casos de IA: cada paso está un poco más hondo que el anterior. */
 [data-skin="disruptive"] #ia {
   --edge: 3px solid;

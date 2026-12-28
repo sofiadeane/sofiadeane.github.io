@@ -46,7 +46,7 @@ for (const id of skinIds) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(projectsPage.title);
     });
 
-    test("CA11: la portada muestra captura, nombre, tipo, resultado y rol, y lleva a cada relato", async ({
+    test("CA11: la portada muestra captura, nombre, tipo, resultado y rol, y lleva a cada detalle", async ({
       page,
     }) => {
       for (const project of projects) {
@@ -59,8 +59,8 @@ for (const id of skinIds) {
         await expect(link.locator("img")).toHaveAttribute("src", new RegExp(cover));
 
         await link.click();
-        await expect(page).toHaveURL(`${path}#${project.id}`);
-        await expect(page.getByRole("heading", { name: project.name })).toBeInViewport();
+        await expect(page).toHaveURL(skins[id].path + detailPath(project.id));
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(project.name);
       }
     });
 

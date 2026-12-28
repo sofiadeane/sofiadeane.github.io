@@ -3,6 +3,10 @@ import { helper, pullRequest } from "../projects";
 import type { Detail } from "./types";
 
 export const utnBaHelper: Detail = {
+  summary: {
+    does: "Es una extensión de Chrome que suma herramientas al sitio de la facultad y tiene 10.000 usuarios. Lo que propongo agrega un planificador: cada estudiante elige cuándo cursar cada materia y ve cómo queda su carrera.",
+    did: "Es un aporte individual. Propuse cuatro cambios, que esperan revisión: el planificador, las correlativas a la vista, lo que falta para cada título y el plan para descargar.",
+  },
   journey: {
     title: "Planificar una carrera",
     lead: "Lo que sumé en cada momento, y las decisiones que tomé. Son cuatro cambios que esperan revisión.",

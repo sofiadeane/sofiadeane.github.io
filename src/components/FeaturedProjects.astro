@@ -1,11 +1,12 @@
 ---
 // Los proyectos en la portada: captura, nombre, tipo, lo principal que hizo Sofía, su rol
-// y las tecnologías, alternando los lados. Cada uno lleva a su relato. Los colores de cada
-// skin están en styles/skins/.
+// y las tecnologías, alternando los lados. Cada uno lleva directo a su detalle. Los colores
+// de cada skin están en styles/skins/.
 // En la única, antes de cada uno hay un tramo de agua: el pez lo cruza y se esconde detrás de
 // la captura (scripts/dive/crossings.ts).
+import { details } from "../data/details";
 import { speak } from "../data/languages";
-import { coverOf, projects, projectsPage } from "../data/projects";
+import { coverOf, detailPath, projects, projectsPage } from "../data/projects";
 import { skins, type SkinId } from "../data/skins";
 import Screenshot from "./Screenshot.astro";
 
@@ -15,7 +16,10 @@ interface Props {
 
 const { skin } = Astro.props;
 const { t, nameOf, to } = speak(Astro.currentLocale);
-const page = to(skins[skin].path + projectsPage.path);
+const { path } = skins[skin];
+const page = to(path + projectsPage.path);
+/** Un proyecto sin detalle lleva a su lugar en la página de proyectos. */
+const linkTo = (id: string) => (details[id] ? to(path + detailPath(id)) : `${page}#${id}`);
 ---
 
 <section class="featured" aria-labelledby="proyectos">
@@ -24,7 +28,7 @@ const page = to(skins[skin].path + projectsPage.path);
   {projects.map((project) => (
     <>
       {skin === "disruptive" && <div class="water" data-water />}
-      <a class="project" href={`${page}#${project.id}`}>
+      <a class="project" href={linkTo(project.id)}>
         <div class="picture" data-stop>
           <Screenshot
             file={coverOf(project).file}

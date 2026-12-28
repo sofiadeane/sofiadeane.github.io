@@ -30,6 +30,10 @@ export const redPorLaInfancia: Detail = {
       caption: "Las personas que llegan al sitio.",
     },
   ],
+  summary: {
+    does: "Es una propuesta para que cada persona encuentre rápido lo que vino a buscar: la ayuda siempre a la vista, primero el celular y una entrada para cada público.",
+    did: "Es un trabajo individual de investigación y diseño. Audité el sitio, analicé 12 meses de datos de uso y entrevisté a la directora ejecutiva. Con eso diseñé el concepto de la portada nueva.",
+  },
   journey: {
     title: "De los datos al concepto",
     lead: "Lo que hice en cada etapa, y las decisiones que propuse.",

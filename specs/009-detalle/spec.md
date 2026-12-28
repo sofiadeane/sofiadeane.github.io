@@ -19,11 +19,11 @@ La página de proyectos cuenta lo principal, para leerla rápido. Quien quiere s
 
 ## Qué incluye
 
-- **Un botón "Ver más"** en cada proyecto de la página de proyectos y en cada fila de la tabla del dashboard.
+- **Un botón "Ver más"** en cada proyecto de la página de proyectos y en cada fila de la tabla del dashboard. Desde las portadas se llega con un solo clic: cada proyecto lleva directo a su detalle.
 - **Una página por proyecto**, en las tres skins, por ejemplo `/moderna/proyectos/donatrack/`:
   1. **Las pantallas**, en una galería que entra en la primera pantalla. En DonaTrack empieza con el video de la demo.
-  2. **El contexto y las tecnologías.** Cada tecnología dice en cuántos commits míos está y los abre en el dashboard, para que se pueda comprobar.
-  3. **Un recorrido**, que es el hilo conductor. En DonaTrack sigue a una donación: se carga, se asigna, viaja y se ve. Se avanza de a un paso, y cada uno dice qué hice, qué se decidió y dónde está en el diagrama.
+  2. **Qué hace el proyecto y qué hice yo**, a grandes rasgos y en dos columnas. Es lo primero que se lee después de las pantallas. Abajo, el contexto y las tecnologías. Cada tecnología dice en cuántos commits míos está y los abre en el dashboard, para que se pueda comprobar.
+  3. **Un recorrido**, que es el hilo conductor. En DonaTrack sigue a una donación: se carga, se asigna, viaja y se ve. Se avanza de a un paso. A la vista queda solo qué hice, al lado de la pantalla; las decisiones, los enlaces y el diagrama se despliegan. Mientras se leen, la pantalla se queda fija.
   4. **Los diagramas**, de a uno: clases o despliegue. Dos proyectos no tienen clases: ahí es un diagrama de módulos o de estructuras, y la página lo dice. El de componentes de DonaTrack es el original de la entrega.
   5. **Todo lo demás**, plegado: mis contribuciones, las otras decisiones y todos los cambios, uno por uno. Son los datos del dashboard y se actualizan solos.
 - **Un explorador de diagramas** a pantalla completa:
@@ -66,3 +66,6 @@ La página de proyectos cuenta lo principal, para leerla rápido. Quien quiere s
 | CA9  | El detalle de un proyecto                          | no hay JavaScript             | se ve todo, y los diagramas están escritos en palabras                                                                                                                             |
 | CA10 | Cualquier diagrama de clases, módulos o despliegue | se mira                       | los nombres entran en su caja; las líneas van en ángulo recto, no se enciman ni pasan por detrás de nada, y casi no se cruzan                                                      |
 | CA11 | Una tecnología del detalle que dejó commits        | se toca                       | el dashboard muestra esos commits, y son los que decía                                                                                                                             |
+| CA12 | El detalle de un proyecto                          | se baja de las pantallas      | lo primero que se lee es qué hace el proyecto y qué hice yo                                                                                                                        |
+| CA13 | Un paso del recorrido con pantalla, en escritorio  | se despliegan las decisiones  | la pantalla se queda a la vista mientras se lee                                                                                                                                    |
+| CA14 | El detalle en la única, en escritorio              | se baja por la página         | el pez va por la derecha sin tapar los textos, sale de la pantalla mientras se mira el diagrama y termina en su nido                                                               |

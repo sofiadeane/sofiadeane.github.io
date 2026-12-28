@@ -68,7 +68,7 @@ En la única:
 | Revisiones      | Código a oscuras que ilumina una linterna: cada palabra es una revisión                                                                                             |
 | Contribuciones  | Un tanque con agua hasta la parte pública                                                                                                                           |
 | Tecnologías     | Burbujas con brillo, con un color por familia                                                                                                                       |
-| Días            | El año en una vuelta, como un sonar: cada semana es un rayo y cada día, un punto                                                                                    |
+| Días            | El año en una vuelta, como un sonar: cada semana es un rayo y cada día, un punto. Acompaña a la tabla de proyectos mientras se baja                                 |
 | Líneas          | Lo escrito asoma sobre el agua y lo borrado se hunde                                                                                                                |
 | Tipos de cambio | Cada tipo tiene su color, el mismo en las cintas y en la lista                                                                                                      |
 

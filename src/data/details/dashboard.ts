@@ -21,6 +21,10 @@ export const dashboard: Detail = {
       caption: "Los proyectos, uno por uno, y los días con commits.",
     },
   ],
+  summary: {
+    does: "Junta en un solo tablero mis commits, pull requests y revisiones de distintos repositorios. Se filtra por proyecto, tecnología, período o tipo de cambio.",
+    did: "Es un trabajo individual. Hice el proceso que trae los datos todos los días, el modelo que los ordena y los gráficos, programados sin librerías.",
+  },
   journey: {
     title: "Un commit, de GitHub al gráfico",
     lead: "Lo que hice en cada paso, y las decisiones que tomé.",

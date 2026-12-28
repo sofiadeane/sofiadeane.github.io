@@ -13,6 +13,10 @@ export const am2: Detail = {
       caption: "El explorador del teorema de Stokes.",
     },
   ],
+  summary: {
+    does: "Reúne las doce unidades de la materia en una página web, con ejercicios resueltos, gráficos en 3D para girar y cuestionarios que corrigen al instante.",
+    did: "Es un trabajo individual. Escribí los apuntes como si se los explicara a otra persona y programé la guía. En un cuatrimestre llegó a 43 usuarios, con solo compartirla en dos grupos.",
+  },
   journey: {
     title: "Una tarde de estudio",
     lead: "Lo que hice para cada momento, y las decisiones que tomé.",
