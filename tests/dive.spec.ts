@@ -1,5 +1,6 @@
 // La zambullida del pez. Los criterios están en specs/002-skins.
 import { expect, test, type Page } from "@playwright/test";
+import { projectsPage } from "../src/data/projects";
 import { skins } from "../src/data/skins";
 import { coveredText, fishBox, greenPixels } from "./fish";
 
@@ -162,4 +163,91 @@ test("CA6: las otras skins no descargan JavaScript", async ({ page }) => {
   await page.goto(skins.medium.path, { waitUntil: "networkidle" });
 
   expect(requests.filter((url) => url.endsWith(".js"))).toEqual([]);
+});
+
+// La burbuja "Ver proyectos", que el pez se come.
+const projectsUrl = path + projectsPage.path;
+const bubble = (page: Page) => page.locator("[data-bubble]");
+const circle = (page: Page) => page.locator("[data-circle]");
+
+/** Cuánto tapa la mandíbula de esa parte de la burbuja, de 0 a 1. */
+const jawOver = (page: Page, part: string) =>
+  bubble(page).evaluate((link, part) => {
+    const jaw = link.querySelector("canvas")!;
+    const { left, top, width } = jaw.getBoundingClientRect();
+    const box = link.querySelector(part)!.getBoundingClientRect();
+    if (!jaw.width || !box.width) return 0;
+    const scale = jaw.width / width;
+    const [x, y] = [(box.left - left) * scale, (box.top - top) * scale];
+    const context = jaw.getContext("2d")!;
+    const { data } = context.getImageData(x, y, box.width * scale, box.height * scale);
+    return data.filter((value, i) => i % 4 === 3 && value > 100).length / (data.length / 4);
+  }, part);
+
+const isBitten = async (page: Page) => (await jawOver(page, "svg")) > 0.03;
+
+for (const [width, height] of [
+  [1280, 720],
+  [1920, 1000],
+  [768, 1024],
+  [360, 640],
+]) {
+  test(`CA28: a ${width} px, el pez muerde la burbuja sin tapar el texto ni salirse`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(path);
+    await expect(pauseButton(page)).toBeVisible();
+    await expect.poll(async () => (await fishBox(page)).left).toBeLessThan(Infinity);
+    expect(await isBitten(page)).toBe(false);
+
+    await bubble(page).hover();
+    await expect.poll(() => isBitten(page)).toBe(true);
+    await page.waitForTimeout(1200); // lo que tarda en llegar
+    const fish = await fishBox(page);
+    const food = (await bubble(page).boundingBox())!;
+    expect(fish.left).toBeGreaterThan(0);
+    expect(fish.right).toBeLessThan(width - 1);
+    expect(fish.right).toBeGreaterThan(food.x + food.width / 2);
+    expect(await jawOver(page, ".text")).toBeLessThan(0.02); // "Ver proyectos" se sigue leyendo
+    for (const text of [".message", ".who"]) expect(await coveredText(page, fish, text)).toBe(0);
+
+    await page.mouse.move(2, 2);
+    await expect.poll(() => isBitten(page)).toBe(false);
+  });
+}
+
+for (const way of ["clic", "teclado"]) {
+  test(`CA29: con ${way}, se la come, el círculo tapa la página y se abren los proyectos`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(pauseButton(page)).toBeVisible();
+
+    if (way === "clic") await bubble(page).click();
+    else {
+      await page.keyboard.press("Tab"); // así el navegador sabe que se usa el teclado
+      await bubble(page).focus();
+      await expect.poll(() => isBitten(page)).toBe(true);
+      await page.keyboard.press("Enter");
+    }
+    await expect(circle(page)).toBeVisible();
+    await expect(page).toHaveURL(projectsUrl);
+
+    await page.goBack();
+    await expect(circle(page)).toBeHidden();
+    await expect(bubble(page)).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("CA30: en pausa o con menos animaciones, la burbuja es un enlace común", async ({ page }) => {
+  await page.goto(path);
+  await pauseButton(page).click();
+  await bubble(page).click();
+  await expect(page).toHaveURL(projectsUrl);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(path);
+  await bubble(page).click();
+  await expect(page).toHaveURL(projectsUrl);
 });

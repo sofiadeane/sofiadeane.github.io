@@ -1,6 +1,9 @@
 ---
-// Lo que alguien que recluta busca primero: qué estudio, qué hago y qué estoy buscando.
-// Va en la primera pantalla de las tres portadas.
+// Lo que alguien que recluta busca primero: qué estudio, qué hago y que estoy buscando empleo.
+// Va en la primera pantalla de las tres portadas. Lo que busco es una estrella que lleva al
+// contacto: en la computadora va en la esquina de arriba, sobre el menú; donde no hay lugar,
+// al lado del texto. Los colores están en styles/skins/.
+import Seal from "./Seal.astro";
 import { speak } from "../data/languages";
 import { profile } from "../data/profile";
 
@@ -11,12 +14,18 @@ const headline = t(profile.headline).replace(" ·", "\u00a0·");
 
 <div class="headline">
   <p>{headline}</p>
-  <p class="availability">{t(profile.availability)}</p>
+  <a class="badge" href="#contacto">
+    <Seal>{t(profile.badge)}</Seal>
+  </a>
 </div>
 
 <style>
   .headline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     font-size: var(--size-headline, var(--size-small));
+    gap: var(--space-m);
     line-height: 1.4;
   }
 
@@ -24,8 +33,38 @@ const headline = t(profile.headline).replace(" ·", "\u00a0·");
     text-wrap: pretty;
   }
 
-  .availability {
-    margin-top: 0.3em;
-    font-weight: 700;
+  .badge {
+    --seal-size: var(--badge-size, 5.25rem);
+
+    flex: none;
+    border-radius: 50%;
+    text-decoration: none;
+    transform: rotate(8deg);
+  }
+
+  .badge:hover {
+    transform: rotate(0deg) scale(1.06);
+  }
+
+  .badge:focus-visible {
+    outline-offset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .badge {
+      transition: transform 200ms;
+    }
+  }
+
+  /* Donde el menú está abierto y sobra lugar arriba. Si la ventana es alta, crece. */
+  @media (orientation: landscape) and (min-width: 64rem) and (min-height: 38rem) {
+    .badge {
+      --seal-size: clamp(var(--badge-corner, 5.25rem), 100svh - 40rem, 7.5rem);
+
+      position: absolute;
+      z-index: 16; /* delante del menú, que en la moderna llega más arriba */
+      top: 0.5rem;
+      right: calc(var(--menu-margin) + (var(--menu-bar) - var(--seal-size)) / 2);
+    }
   }
 </style>

@@ -19,8 +19,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 export const getStaticPaths = () => inEveryLanguage();
 
 const { t, to } = speak(Astro.currentLocale);
-const { message, highlight, intro } = profile;
-const { lead, detail, highlights } = intro;
+const { message, highlight } = profile;
 const buttonColors = [
   { background: "var(--color-green)", color: "var(--color-text)" },
   { background: "var(--color-night)", color: "var(--color-green)" },
@@ -42,9 +41,7 @@ const buttonColors = [
           <Highlight text={t(message)} phrases={[t(highlight)]} />
         </p>
         <Headline />
-        <p class="lead">{t(lead)}</p>
-        <p class="detail">
-          <Highlight text={t(detail)} phrases={highlights.map(t)} />{" "}
+        <p class="about">
           <a href={to(skins.medium.path + aboutPage.path)}>{t("Más sobre mí")}</a>
         </p>
       </div>
@@ -119,16 +116,9 @@ const buttonColors = [
     white-space: nowrap;
   }
 
-  .lead {
-    font-weight: 700;
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-
-  .detail {
-    max-width: 44em;
+  .about {
     font-size: var(--size-small);
-    line-height: 1.5;
+    font-weight: 700;
   }
 
   .projects {

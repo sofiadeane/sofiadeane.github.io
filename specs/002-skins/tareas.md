@@ -13,3 +13,4 @@ Salen del [plan](plan.md).
 - [x] 9. Cuarta revisión de Sofía: botones de públicos a todo el ancho, ola redonda, skins renombradas a minimalista, moderna y única
 - [ ] 10. Sofía revisa las tres skins, los textos de los públicos, la spec y el plan
 - [ ] 11. Probar la zambullida en un celular real
+- [x] 12. Quinta revisión de Sofía: estrella "Busco empleo", moderna con menos texto y burbuja que se come el pez

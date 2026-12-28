@@ -12,11 +12,13 @@ import {
   Group,
   Mesh,
   MeshBasicMaterial,
+  Vector2,
   Vector3,
   type BufferGeometry,
 } from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
 import { TessellateModifier } from "three/addons/modifiers/TessellateModifier.js";
+import { smooth } from "./math";
 
 // Medidas del dibujo, en las unidades del SVG.
 export const WIDTH = 180.49;
@@ -43,6 +45,27 @@ const OUTLINE = [
 const PERSPECTIVE = 1.08; // cuánto agranda la cámara lo que está más cerca
 const EYE_REACH = 5; // cuánto se corre el ojo dentro de su hueco
 
+// La boca es un corte en la D. Se abre girando lo que está cerca alrededor de la comisura:
+// mucho la mandíbula de abajo, apenas la de arriba. En las unidades del SVG y en radianes.
+const MOUTH = {
+  x: 147.5, // la comisura
+  y: 55.5,
+  line: 0.12, // inclinación de la boca cerrada
+  length: 23, // de la comisura al borde
+  gap: 5, // cuánto se ve de la boca entre la comisura y lo que muerde
+  lower: { turn: 0.72, reach: 2 }, // cuánto gira y hasta qué ángulo se estira la mejilla
+  upper: { turn: -0.14, reach: 0.9 },
+};
+
+/**
+ * Dónde queda el centro de lo que muerde, medido desde el centro del pez: en el medio de la
+ * boca abierta, cerca de la comisura. No tapa la mejilla, así se nota que lo está mordiendo.
+ */
+export function findBite(radius: number) {
+  const { x, y } = lip(1).multiplyScalar((radius + MOUTH.gap) / MOUTH.length);
+  return { x: MOUTH.x + x - WIDTH / 2, y: MOUTH.y + y - HEIGHT / 2 };
+}
+
 const SWIM = {
   speed: 3.2,
   waves: 1.1, // cuántas ondas entran en el cuerpo
@@ -60,6 +83,8 @@ export interface Fish {
   body: Group;
   swim: (time: number) => void;
   look: (target: Vector3 | null, amount: number) => void;
+  bite: (open: number) => void; // 0 es cerrada y 1, abierta
+  mouth: () => Vector3[]; // la comisura y el medio entre los labios, en el mundo 3D
 }
 
 /** Cuánto sube el pez por encima de su centro con esa inclinación, si midiera 1 de largo. */
@@ -77,6 +102,8 @@ export async function loadFish(url: string, ink = "#000000"): Promise<Fish> {
   const body = new Group();
   const parts: Part[] = [];
   const eye = new Group(); // aparte, para que se mueva solo
+  let face: Part; // la D
+  let openness = 0;
 
   for (const path of drawing.paths) {
     const { id } = path.userData!.node as SVGElement;
@@ -91,7 +118,9 @@ export async function loadFish(url: string, ink = "#000000"): Promise<Fish> {
 
       paint(geometry, path.color.getHex() === 0 ? new Color(ink) : path.color);
       (id === "eye" ? eye : body).add(new Mesh(geometry, material));
-      parts.push({ geometry, rest: Float32Array.from(geometry.attributes.position.array) });
+      const part = { geometry, rest: Float32Array.from(geometry.attributes.position.array) };
+      parts.push(part);
+      if (id === "d") face = part;
     }
   }
 
@@ -105,7 +134,43 @@ export async function loadFish(url: string, ink = "#000000"): Promise<Fish> {
     eye.position.lerp(gaze.clampLength(0, EYE_REACH), amount);
   }
 
-  return { body, swim: (time) => swim(parts, time), look };
+  function bite(open: number): void {
+    if (open === openness) return;
+    openness = open;
+    const { position } = face.geometry.attributes;
+    for (let i = 0; i < face.rest.length; i += 3) {
+      const [x, y] = [face.rest[i] + WIDTH / 2, face.rest[i + 1] + HEIGHT / 2];
+      const moved = openMouth(x, y, open);
+      position.array[i] = moved.x - WIDTH / 2;
+      position.array[i + 1] = moved.y - HEIGHT / 2;
+    }
+    position.needsUpdate = true;
+  }
+
+  function mouth(): Vector3[] {
+    return [new Vector2(), lip(openness)].map(({ x, y }) => {
+      const front = THICKNESS.d / 2; // la cara que se ve
+      const point = [MOUTH.x + x - WIDTH / 2, MOUTH.y + y - HEIGHT / 2, front] as const;
+      return body.localToWorld(new Vector3(...point));
+    });
+  }
+
+  return { body, swim: (time) => swim(parts, time), look, bite, mouth };
+}
+
+/** Desde la comisura, hacia dónde queda el medio entre los dos labios. */
+function lip(open: number): Vector2 {
+  const angle = MOUTH.line + ((MOUTH.lower.turn + MOUTH.upper.turn) / 2) * open;
+  return new Vector2(Math.cos(angle), Math.sin(angle)).multiplyScalar(MOUTH.length);
+}
+
+/** A dónde va un punto de la D con la boca así de abierta. Cuanto más lejos, menos gira. */
+function openMouth(x: number, y: number, open: number): Vector2 {
+  const point = new Vector2(x - MOUTH.x, y - MOUTH.y);
+  const angle = Math.atan2(point.y, point.x) - MOUTH.line; // positivo si está debajo
+  const { turn, reach } = angle > 0 ? MOUTH.lower : MOUTH.upper;
+  const share = 1 - smooth(0, reach, Math.abs(angle));
+  return point.rotateAround(new Vector2(), turn * share * open).add(new Vector2(MOUTH.x, MOUTH.y));
 }
 
 /** Pinta las caras con el color del dibujo y el canto en otro tono: así se nota el volumen. */

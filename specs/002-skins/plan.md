@@ -35,6 +35,8 @@ src/
   scripts/dive/fish.ts          convierte el dibujo en 3D y lo hace nadar
   scripts/dive/liquid.ts        olas, gotas y código binario
   scripts/dive/dive.ts          junta al pez con el líquido
+  scripts/dive/bait.ts          la burbuja "Ver proyectos", que el pez se come
+  scripts/dive/math.ts          las cuentas que comparten
   scripts/dive/settings.ts      los valores que se pueden ajustar
   scripts/dive/panel.ts         sliders para probarlos, solo al desarrollar
 public/logos/, public/icons/    un logo y un ícono por skin

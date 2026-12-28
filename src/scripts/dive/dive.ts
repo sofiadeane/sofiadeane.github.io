@@ -3,8 +3,10 @@
 // El avance lo marca quien baja por la página. Al bajar, el líquido sube, el pez
 // salta y se hunde; al subir, vuelve a salir. No hay tiempos fijos.
 import { Group, Quaternion, Vector3 } from "three";
-import { HEIGHT, loadFish, topAt, WIDTH } from "./fish";
+import { createBait } from "./bait";
+import { findBite, HEIGHT, loadFish, topAt, WIDTH } from "./fish";
 import { createLiquid } from "./liquid";
+import { clamp, mix, smooth } from "./math";
 import { poseTowards } from "./pose";
 import { settings } from "./settings";
 import type { Stage } from "./stage";
@@ -12,6 +14,7 @@ import type { Stage } from "./stage";
 const DIVE_END = 0.85; // el pez termina de hundirse al 85 % del recorrido
 const NOSE_UP = 0.4; // inclinación al saltar, en radianes
 const NOSE_DOWN = 1.45; // inclinación al caer
+const STEEPEST = 35; // hacia el puntero, en grados: más parado, mete la cola en el agua
 // Cuánto puede bajar para inclinarse más, en partes de su lugar. Al mirar hacia abajo es
 // menos, para no meter el ojo en el agua.
 const SINK = { up: 0.2, down: 0.06 };
@@ -22,16 +25,18 @@ interface Page {
   drawing: HTMLImageElement;
   depths: HTMLElement;
   binary: HTMLElement;
+  bubble: HTMLAnchorElement; // el enlace que el pez se come
+  circle: HTMLElement; // lo que tapa la página cuando se lo comió
 }
 
 /** Suma la zambullida al escenario. */
 export async function startDive(
   stage: Stage,
-  { liquid: canvas, drawing, depths, binary }: Page,
+  { liquid: canvas, drawing, depths, binary, bubble, circle }: Page,
 ): Promise<void> {
   const fish = await loadFish(drawing.src);
   const liquid = createLiquid(canvas, canvas.dataset.code!);
-  fish.body.rotation.set(0.12, -0.35, 0); // apenas de costado, para que se note el volumen
+  const bait = createBait(bubble, circle, fish, stage);
   const watcher = new Group().add(fish.body); // mira al puntero
   const diver = new Group().add(watcher); // salta y cae
   let pointer: { x: number; y: number } | null = null; // null si no hay mouse en la página
@@ -64,9 +69,9 @@ export async function startDive(
     const progress = clamp((seaLevel - surface) / travel / DIVE_END);
 
     // 1. Dónde va el pez, según cuánto se bajó.
-    const x = home.x + progress * innerWidth * 0.08;
+    let x = home.x + progress * innerWidth * 0.08;
     const submerged = surface + home.length * 0.7;
-    const y =
+    let y =
       mix(home.y, submerged, smooth(0.35, 1, progress)) +
       findSag() -
       Math.sin(progress * Math.PI) * innerHeight * settings.jump +
@@ -80,16 +85,28 @@ export async function startDive(
     heading += (way - heading) * (1 - Math.exp(-7 * delta));
     const tilt = tiltDown * heading;
 
+    // Si el puntero se acerca a la burbuja, va a morderla: la boca termina justo ahí.
+    const attention = 1 - smooth(0, 0.25, progress);
+    const pull = bait.step(delta, pointer, attention);
+    const food = bait.place();
+    const size = home.length / WIDTH; // cuántos píxeles mide cada unidad del dibujo
+    const mouth = findBite(food.radius / size);
+    x = mix(x, food.x - mouth.x * size, pull);
+    y = mix(y, food.y - mouth.y * size, pull);
+
     diver.position.set(x - innerWidth / 2, innerHeight / 2 - y, 0);
     diver.rotation.z = tilt;
 
     // 2. El cuerpo nada y se inclina hacia el puntero hasta donde le da el lugar; el
     //    resto lo sigue el ojo. Al zambullirse, el cuerpo deja de seguirlo: manda el salto.
     fish.swim(time);
-    const attention = 1 - smooth(0, 0.25, progress);
-    const target = STRAIGHT.clone().slerp(lookFrom(x, y), attention);
-    watcher.quaternion.slerp(target, 1 - Math.exp(-5 * delta));
-    fish.look(pointer && toWorld(pointer), 1 - Math.exp(-12 * delta));
+    //    Para morder se pone derecho y de perfil.
+    const target = STRAIGHT.clone().slerp(lookFrom(x, y), attention * (1 - smooth(0, 0.3, pull)));
+    watcher.quaternion.slerp(target, 1 - Math.exp(-(5 + 7 * pull) * delta));
+    // Apenas de costado, para que se note el volumen.
+    fish.body.rotation.set(0.12 * (1 - pull), -0.35 * (1 - pull), 0);
+    const sight = pointer ?? (pull > 0.1 ? food : null);
+    fish.look(sight && toWorld(sight), 1 - Math.exp(-12 * delta));
 
     // 3. Si el pez está cruzando la superficie, la empuja y salpica.
     const depth = y - surface;
@@ -132,7 +149,7 @@ export async function startDive(
   /** La mayor inclinación que entra debajo del título, hacia arriba (1) o abajo (-1). */
   function findSteepest(direction: 1 | -1, sink: number): number {
     const room = home.height * (0.5 + sink);
-    let degrees = 90;
+    let degrees = STEEPEST;
     while (degrees > 0 && topAt(direction * radians(degrees)) * home.length > room) degrees--;
     return radians(degrees);
   }
@@ -155,7 +172,7 @@ export async function startDive(
   addEventListener("resize", resize);
 
   await document.fonts.ready; // la letra cambia el alto del título y, con eso, el lugar del pez
-  stage.add(diver, draw);
+  stage.add(diver, draw, bait.cover);
   resize();
 }
 
@@ -176,11 +193,3 @@ const toWorld = ({ x, y }: { x: number; y: number }) =>
   new Vector3(x - innerWidth / 2, innerHeight / 2 - y, 0);
 
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
-const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
-const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
-
-/** Pasa de 0 a 1 entre `start` y `end`, arrancando y frenando suave. */
-function smooth(start: number, end: number, value: number): number {
-  const amount = clamp((value - start) / (end - start));
-  return amount * amount * (3 - 2 * amount);
-}

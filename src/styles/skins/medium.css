@@ -34,6 +34,15 @@
   --size-name: calc(1.1 * var(--size-section));
   --size-display: clamp(2rem, min(11.4vw, 5svh), 8rem);
   --size-page: min(0.218 * var(--page-width), 45svh);
+
+  /* Los sellos: "Ver proyectos" y "Busco empleo". */
+  --seal-background: var(--color-night);
+  --seal-color: var(--color-green);
+  --seal-line: var(--color-text);
+  --seal-stitches: var(--color-green);
+  --seal-font: 400 1rem / 1.15 var(--font-display);
+  --seal-case: uppercase;
+  --badge-corner: 4.75rem;
 }
 
 @media (orientation: landscape) {
