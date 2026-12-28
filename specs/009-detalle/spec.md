@@ -35,15 +35,16 @@ La página de proyectos cuenta lo principal, para leerla rápido. Quien quiere s
 
 ## De dónde sale cada cosa
 
-| Proyecto               | Decisiones                                          | Diagramas                                  |
-| ---------------------- | --------------------------------------------------- | ------------------------------------------ |
-| DonaTrack              | Los registros de decisiones del repositorio         | La documentación de la entrega final       |
-| Código a Voluntad      | Los pull requests y la documentación del front      | Los modelos del backend y `docker-compose` |
-| UTN.BA Helper          | La propuesta (issue 126) y sus cuatro pull requests | El código de la extensión                  |
-| Red por la Infancia    | La investigación, en `docs/`                        | El código del sitio que cuenta el caso     |
-| Guía de estudio de AM2 | Los pull requests y el código                       | `index.html` y la publicación del sitio    |
-| Dashboard              | Las specs y el código de esta web                   | El código y `.github/workflows`            |
-| R2D2                   | Mis commits en el repositorio                       | El código en C, tal como se entregó        |
+| Proyecto                | Decisiones                                          | Diagramas                                           |
+| ----------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| DonaTrack               | Los registros de decisiones del repositorio         | La documentación de la entrega final                |
+| Código a Voluntad       | Los pull requests y la documentación del front      | Los modelos del backend y `docker-compose`          |
+| UTN.BA Helper           | La propuesta (issue 126) y sus cuatro pull requests | El código de la extensión                           |
+| Red por la Infancia     | La investigación, en `docs/`                        | El código del sitio que cuenta el caso              |
+| Guía de estudio de AM2  | Los pull requests y el código                       | `index.html` y la publicación del sitio             |
+| Dashboard               | Las specs y el código de esta web                   | El código y `.github/workflows`                     |
+| R2D2                    | Mis commits en el repositorio                       | El código en C, tal como se entregó                 |
+| Gestión de bicicletería | El documento de estrategia y los scripts            | Los dos scripts de creación, tal como se entregaron |
 
 ## Qué no incluye
 

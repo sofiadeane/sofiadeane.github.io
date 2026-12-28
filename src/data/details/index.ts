@@ -3,6 +3,7 @@ import { am2 } from "./am2";
 import { codigoAVoluntad } from "./codigo-a-voluntad";
 import { dashboard } from "./dashboard";
 import { donatrack } from "./donatrack";
+import { gestionBicicleteria } from "./gestion-bicicleteria";
 import { r2d2 } from "./r2d2";
 import { redPorLaInfancia } from "./red-por-la-infancia";
 import type { Detail } from "./types";
@@ -15,5 +16,6 @@ export const details: Record<string, Detail | undefined> = {
   "codigo-a-voluntad": codigoAVoluntad,
   am2,
   dashboard,
+  "gestion-bicicleteria": gestionBicicleteria,
   r2d2,
 };

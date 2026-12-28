@@ -8,6 +8,7 @@ import { detailsEnglish } from "./details/english";
 export const sameInEnglish = [
   "Gateway",
   "Kubernetes.",
+  "Trigger",
   "Dashboard",
   "UTN.BA Helper",
   "R2D2",
@@ -525,4 +526,42 @@ export const english: Record<string, string> = {
 
   ...detailsEnglish,
   ...changesEnglish,
+
+  // Gestión de bicicletería
+  "Gestión de bicicletería": "Bike shop management",
+  "SQL y datos": "SQL and data",
+  "Migración y modelo de BI, en un equipo de cuatro": "Migration and BI model, in a team of four",
+  "Una tabla de 89 columnas, convertida en un modelo que responde once preguntas.":
+    "An 89-column table, turned into a model that answers eleven questions.",
+  "Una cadena de bicicleterías guarda todo en una sola tabla de 291.899 filas. Así cuesta saber cuánto vende cada local o qué bicicletas se alquilan más.":
+    "A bike shop chain keeps everything in a single table of 291,899 rows. That makes it hard to know how much each store sells or which bikes are rented the most.",
+  "Once vistas que responden preguntas del negocio, como cuánto factura cada local por mes o cuánto se atrasan las reparaciones.":
+    "Eleven views that answer business questions, such as each store’s monthly revenue or how late repairs run.",
+  "La migración de la tabla original a 28 tablas, en 14 segundos y sin perder datos.":
+    "The migration from the original table to 28 tables, in 14 seconds and with no data lost.",
+  "El modelo de BI: siete dimensiones y ocho tablas de hechos que guardan sumas y cantidades, para que los promedios den bien.":
+    "The BI model: seven dimensions and eight fact tables that store sums and counts, so averages come out right.",
+  "El análisis de los datos, con nueve tipos de inconsistencias. Por ejemplo, 126 DNI que son de dos personas distintas.":
+    "The data analysis, which found nine kinds of inconsistencies. For example, 126 national ID numbers shared by two different people.",
+  "Un trigger que impide alquilar la misma bicicleta dos veces en las mismas fechas.":
+    "A trigger that stops the same bike from being rented twice on the same dates.",
+  "Una base de ejemplo y 33 controles que se corren con un solo comando. Los sumé después de la entrega.":
+    "A sample database and 33 checks that run with a single command. I added them after turning the project in.",
+  "Equipo de cuatro personas para Base de Datos, UTN FRBA, 2026. Terminado.":
+    "Team of four for the Databases course, UTN FRBA, 2026. Finished.",
+  "Arriba, la tabla original: 89 columnas y, para cada tipo de operación, cuáles usa y cuáles quedan vacías. Abajo, las 28 tablas en las que se reparte.":
+    "Above, the original table: 89 columns and, for each type of operation, which ones it uses and which stay empty. Below, the 28 tables it’s split into.",
+  "De una tabla con huecos a 28 tablas. En verde, las columnas que usa cada operación.":
+    "From one table full of gaps to 28 tables. In green, the columns each operation uses.",
+  "Una consulta en SQL que numera las categorías de cada año según sus alquileres. Debajo, el resultado de 2025: Gravel 6654, Electrica 6266, Urbana/Paseo 5248, Infantil 2315 y MTB 2031.":
+    "A SQL query that ranks each year’s categories by number of rentals. Below, the 2025 result: Gravel 6654, Electric 6266, Urban 5248, Kids 2315 and MTB 2031.",
+  "Una de las once vistas: las categorías más alquiladas de cada año.":
+    "One of the eleven views: the most rented categories of each year.",
+  Vistas: "Views",
+  Migración: "Migration",
+  "Modelo de BI": "BI model",
+  Consultas: "Queries",
+  Inconsistencias: "Inconsistencies",
+  "Base de ejemplo": "Sample database",
+  Controles: "Checks",
 };

@@ -62,6 +62,11 @@ export const donaTrack = "tsorren/DonaTrack-TP-DDS";
 export const codigo = "FMartineezz/Tp-dds-CodigoAVoluntad";
 export const am2 = "sofiadeane/AM2-ApuntesInteractivos";
 const r2d2 = "sofiadeane/tp-2026-1c-R2D2";
+const bikes = "sofiadeane/gestion-bicicleteria";
+const bike = (label: string, path: string): Link => ({
+  label,
+  href: `https://github.com/${bikes}/blob/6f3a75c/${path}`,
+});
 const portfolio = "https://github.com/sofiadeane/sofiadeane.github.io";
 export const redesign = "https://sofiadeane.github.io/redesign-Red-por-la-Infancia/";
 
@@ -295,6 +300,70 @@ export const allProjects: Project[] = [
         alt: "Portada con una foto a todo el ancho, un título, un párrafo corto y el menú “Yo soy…”.",
         caption: "Después: el concepto de la portada nueva.",
         isCover: true,
+      },
+    ],
+  },
+  {
+    id: "gestion-bicicleteria",
+    name: "Gestión de bicicletería",
+    area: "SQL y datos",
+    role: "Migración y modelo de BI, en un equipo de cuatro",
+    result: "Una tabla de 89 columnas, convertida en un modelo que responde once preguntas.",
+    problem:
+      "Una cadena de bicicleterías guarda todo en una sola tabla de 291.899 filas. Así cuesta saber cuánto vende cada local o qué bicicletas se alquilan más.",
+    contributionsTitle: "Algunas de mis contribuciones",
+    contributions: [
+      {
+        text: "Once vistas que responden preguntas del negocio, como cuánto factura cada local por mes o cuánto se atrasan las reparaciones.",
+        areas: ["datos"],
+        evidence: [bike("Vistas", "sql/script_creacion_BI.sql#L483-L627")],
+      },
+      {
+        text: "La migración de la tabla original a 28 tablas, en 14 segundos y sin perder datos.",
+        areas: ["datos"],
+        evidence: [bike("Migración", "sql/script_creacion_inicial.sql#L533-L897")],
+      },
+      {
+        text: "El modelo de BI: siete dimensiones y ocho tablas de hechos que guardan sumas y cantidades, para que los promedios den bien.",
+        areas: ["datos"],
+        evidence: [bike("Modelo de BI", "sql/script_creacion_BI.sql#L78-L253")],
+      },
+      {
+        text: "El análisis de los datos, con nueve tipos de inconsistencias. Por ejemplo, 126 DNI que son de dos personas distintas.",
+        areas: ["datos"],
+        evidence: [
+          bike("Consultas", "sql/verificacion_maestra.sql"),
+          bike("Inconsistencias", "docs/estrategia.md#8-inconsistencias-encontradas-y-tratamiento"),
+        ],
+      },
+      {
+        text: "Un trigger que impide alquilar la misma bicicleta dos veces en las mismas fechas.",
+        areas: ["datos"],
+        evidence: [bike("Trigger", "sql/script_creacion_inicial.sql#L899-L939")],
+      },
+      {
+        text: "Una base de ejemplo y 33 controles que se corren con un solo comando. Los sumé después de la entrega.",
+        areas: ["datos"],
+        evidence: [
+          bike("Base de ejemplo", "ejemplo/maestra_de_ejemplo.sql"),
+          bike("Controles", "tests/pruebas.sql"),
+        ],
+      },
+    ],
+    context: "Equipo de cuatro personas para Base de Datos, UTN FRBA, 2026. Terminado.",
+    technologies: ["SQL Server", "T-SQL", "Docker", "GitHub Actions"],
+    links: [{ label: "Código", href: `https://github.com/${bikes}` }],
+    images: [
+      {
+        file: "gestion-bicicleteria.png",
+        alt: "Arriba, la tabla original: 89 columnas y, para cada tipo de operación, cuáles usa y cuáles quedan vacías. Abajo, las 28 tablas en las que se reparte.",
+        caption:
+          "De una tabla con huecos a 28 tablas. En verde, las columnas que usa cada operación.",
+      },
+      {
+        file: "gestion-bicicleteria-vista.png",
+        alt: "Una consulta en SQL que numera las categorías de cada año según sus alquileres. Debajo, el resultado de 2025: Gravel 6654, Electrica 6266, Urbana/Paseo 5248, Infantil 2315 y MTB 2031.",
+        caption: "Una de las once vistas: las categorías más alquiladas de cada año.",
       },
     ],
   },

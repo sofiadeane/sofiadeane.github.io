@@ -52,9 +52,10 @@ Lo ordena Sofía a mano, de lo que mejor muestra lo que sabe hacer a lo más pun
 2. Código a Voluntad
 3. Dashboard de mi actividad en GitHub
 4. Rediseño Red por la Infancia
-5. R2D2
-6. Guía de estudio de AM2
-7. UTN.BA Helper
+5. Gestión de bicicletería
+6. R2D2
+7. Guía de estudio de AM2
+8. UTN.BA Helper
 
 ### Textos
 
@@ -144,6 +145,14 @@ El "casi todo" está medido: en la versión actual, Sofía escribió el 88 % de 
 - **Lo que hizo el resto del equipo no se le atribuye:** el planificador de corto plazo, las colas multinivel y los algoritmos Best Fit y Worst Fit.
 - **Contexto:** trabajo en equipo para Sistemas Operativos, UTN FRBA, 2026. Falta que Sofía confirme de cuántas personas.
 
+#### 8. Gestión de bicicletería · SQL y datos
+
+- **Problema:** una cadena de bicicleterías guarda todas sus operaciones en una sola tabla de 291.899 filas y 89 columnas.
+- **Algunas de mis contribuciones:** el análisis de los datos, la migración, el trigger, el modelo de BI y sus once vistas. La base de ejemplo y los controles son posteriores a la entrega, y se aclara.
+- **El modelo relacional se cuenta en plural:** lo diseñó todo el equipo.
+- **Contexto:** equipo de cuatro personas para Base de Datos, UTN FRBA, 2026. Los nombres de las cuatro están en el README del repositorio.
+- **La base original no se publica:** es de la cátedra.
+
 ### Imágenes
 
 Capturas, no video. Se entienden de un vistazo, no hay que darles play, pesan poco y se leen con un lector de pantalla. Un video obliga a esperar, y quien recluta suele mirar rápido. Lo que se entiende mejor en movimiento se prueba en la demo.
@@ -159,6 +168,7 @@ Cada captura demuestra un punto del relato y lleva un epígrafe. Son dos como m�
 | Guía de estudio de AM2       | La portada                                         | Un ejercicio con su gráfico en 3D                        |
 | Dashboard                    | La primera pantalla, en la única                   | No lleva                                                 |
 | R2D2                         | Un diagrama de los seis programas y sus conexiones | No lleva                                                 |
+| Gestión de bicicletería      | La tabla original y las 28 en las que se reparte   | Una vista con su resultado de 2025                       |
 
 De UTN.BA Helper, el "antes" sale del repositorio original, sin el cuadro de promedios. El "después" es el prototipo de Sofía, con una carrera inventada.
 
